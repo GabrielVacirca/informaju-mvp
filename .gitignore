@@ -1,0 +1,17 @@
+# Dependências e saídas reconstruíveis de projetos futuros
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Arquivos de sistema e editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*.local.json

@@ -1,0 +1,88 @@
+# Plano de Consolidação Arquitetural: Governança de Publicação
+
+**Versão:** 0.1.0  
+**Status:** em andamento — Tarefa 1 em validação pela equipe  
+**Atualizado em:** 03/10/2026  
+**Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
+
+## Visão geral
+
+Transformar a política de publicação aprovada em elementos claros de arquitetura: modelo lógico de dados, limite de autorização, responsabilidades dos módulos e primeiro corte vertical do catálogo. Este plano termina antes de criar código, banco ou interface.
+
+## Decisões já aprovadas
+
+- Toda versão de serviço exige revisão humana autorizada antes da publicação.
+- Catálogo público, busca e IA usam exclusivamente versão publicada.
+- A última versão continua disponível quando a fonte estiver indisponível, com aviso de possível desatualização.
+- O agente especializado no GitHub revisa código; não aprova conteúdo público.
+
+## Dependências
+
+```text
+política de publicação aprovada
+        ↓
+modelo lógico de versão, evento e autorização
+        ↓
+limites dos módulos do back-end
+        ↓
+contrato do primeiro corte vertical
+        ↓
+escolhas técnicas e setup do repositório
+```
+
+## Plano de trabalho
+
+### Fase 1: Modelo lógico e governança
+
+- [ ] Tarefa 1 — Converter estados e transições em modelo lógico de dados.
+- [ ] Tarefa 2 — Definir a autorização mínima e a trilha de auditoria para revisão de conteúdo.
+- [ ] Tarefa 3 — Especificar o aviso público de possível desatualização.
+
+### Checkpoint: Modelo e governança
+
+- [ ] O modelo diferencia versão, evento de mudança, decisão de revisão e pessoa autorizada.
+- [ ] Nenhuma regra permite publicação automática no MVP.
+- [ ] A equipe aprovou as decisões abertas da especificação.
+
+### Fase 2: Componentes e primeiro corte vertical
+
+- [ ] Tarefa 4 — Delimitar módulos do monólito e responsabilidades entre catálogo, pipeline, IA e governança.
+- [ ] Tarefa 5 — Especificar o primeiro corte vertical: pesquisar serviço, abrir detalhes e consultar fonte oficial.
+- [ ] Tarefa 6 — Definir os contratos de dados necessários entre back-end, Web e Mobile para esse corte.
+
+### Checkpoint: Arquitetura de referência
+
+- [ ] O fluxo de uma mudança de fonte até a publicação está compreensível e rastreável.
+- [ ] O primeiro corte vertical possui critérios de aceite e dependências claras.
+- [ ] A equipe aprovou a arquitetura de referência antes de escolher detalhes de implementação.
+
+### Fase 3: Preparação técnica
+
+- [ ] Tarefa 7 — Escolher tecnologias ainda abertas: banco, framework Mobile, abordagem de IA e primeiro conector de fonte.
+- [ ] Tarefa 8 — Preparar repositório, estrutura de projetos, ambiente, Git, testes e fluxo de revisão.
+- [ ] Tarefa 9 — Elaborar o Manual de Desenvolvimento do InformAju antes do início da implementação pela equipe.
+
+### Checkpoint: Pronto para desenvolver
+
+- [ ] Repositório e ambiente definidos.
+- [ ] Primeiro corte vertical planejado em tarefas implementáveis.
+- [ ] Manual da equipe aprovado.
+
+## Riscos e respostas
+
+| Risco | Impacto | Resposta planejada |
+|---|---|---|
+| A autorização ficar vaga | Alto | Definir o mínimo no modelo lógico antes de desenhar qualquer tela administrativa. |
+| Aviso de desatualização confundir o cidadão | Médio | Especificar texto e dados exibidos com linguagem simples antes da interface. |
+| Misturar revisão de código com aprovação de conteúdo | Alto | Manter fluxos, permissões e evidências separados. |
+| Escolher tecnologia antes de fechar contratos | Médio | Adiar escolhas de biblioteca e infraestrutura até o modelo e os módulos estarem claros. |
+
+## Decisões registradas após aprovação da especificação
+
+- Contas internas com papel `REVISOR_DE_CONTEUDO` autorizam revisão e publicação.
+- O aviso de possível desatualização exibe indisponibilidade da fonte, data disponível e orientação para confirmar no canal oficial.
+- Rejeição exige justificativa; publicação preserva trilha automática de auditoria e comentário opcional.
+
+## Próxima ação
+
+Após aprovação deste plano, executar a Tarefa 1. Nenhuma tarefa de implementação de software será iniciada antes do checkpoint de arquitetura de referência.

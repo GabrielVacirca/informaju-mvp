@@ -1,0 +1,147 @@
+# Decisões de Arquitetura - InformAju
+
+Este registro guarda decisões técnicas e de produto que orientam a implementação. Uma decisão aprovada só deve ser alterada com registro do motivo, impacto e nova aprovação da equipe.
+
+## ADR-001 - Catálogo validado como fonte de dados do MVP
+
+**Status:** aprovado
+
+**Data:** 02/10/2026
+
+### Contexto
+
+O InformAju orienta pessoas com 50 anos ou mais sobre serviços locais e governamentais. O produto precisa apresentar informações compreensíveis, verificáveis e vinculadas a fontes oficiais. Uma busca livre na internet não oferece controle suficiente sobre atualização, procedência e consistência das respostas, especialmente no prazo do MVP.
+
+### Decisão
+
+O MVP usará um catálogo limitado e validado de serviços reais de Aracaju.
+
+Cada serviço do catálogo terá, quando aplicável:
+
+- nome e categoria;
+- descrição em linguagem direta;
+- órgão ou instituição responsável;
+- requisitos e documentos;
+- etapas e próximos passos;
+- canais, locais, horários e forma de atendimento;
+- URL ou referência da fonte oficial;
+- data de atualização e origem da atualização.
+
+A Inteligência Artificial poderá relacionar a necessidade descrita pela pessoa usuária a serviços do catálogo e simplificar a orientação. Ela não será usada para criar informações de serviço sem base no catálogo e nas fontes oficiais registradas.
+
+### Consequências
+
+**Benefícios**
+
+- maior confiabilidade e rastreabilidade;
+- possibilidade de exibir a fonte e a data de atualização;
+- escopo viável para a primeira entrega;
+- comportamento de IA mais controlado e testável;
+- melhor aderência ao público 50+ e à política de governança já aprovada.
+
+**Custos e limites assumidos**
+
+- o MVP não cobre todos os serviços de Aracaju;
+- a equipe precisa selecionar as fontes e as regras de validação iniciais;
+- a expansão do catálogo depende de conectores automatizados e de uma rotina de governança, não de cadastro manual item a item.
+
+### Impacto na próxima etapa
+
+A arquitetura deverá incluir um modelo de dados para catálogo, fontes e atualização; uma API para Web e Mobile; e uma integração de IA que use apenas dados recuperados desse catálogo.
+
+## ADR-003 - Pipeline automatizada de ingestão e governança de dados
+
+**Status:** aprovado
+
+**Data:** 02/10/2026
+
+### Contexto
+
+Um catálogo mantido por digitação manual pela equipe de desenvolvimento não escala e não é o modelo operacional desejado para o InformAju. Fontes oficiais podem oferecer APIs, dados estruturados, páginas de serviço ou documentos atualizados em ritmos diferentes.
+
+### Decisão
+
+O catálogo será alimentado por uma pipeline de dados automatizada. A equipe de desenvolvimento constrói a plataforma; ela não atua como cadastradora rotineira de cada serviço.
+
+A pipeline terá estas etapas:
+
+1. **Registro de fontes:** lista de órgãos, URLs, APIs e regras de uso aprovadas.
+2. **Coleta automatizada:** conectores consultam APIs oficiais e demais interfaces permitidas em frequência definida por fonte.
+3. **Normalização:** os dados coletados são convertidos para o modelo do InformAju: serviço, órgão, etapas, requisitos, canais, locais e fonte.
+4. **Validação:** regras verificam estrutura, origem, links, campos obrigatórios, atualidade e diferenças em relação à versão publicada.
+5. **Versionamento e publicação:** cada coleta produz uma versão candidata; o catálogo público usa apenas versões publicadas.
+6. **Governança por exceção:** mudanças de alto impacto, fontes novas, falhas de validação ou alterações ambíguas são encaminhadas para revisão. A rotina não pressupõe reescrita manual de todo o catálogo.
+
+Uma IA poderá apoiar extração, classificação e simplificação, mas não poderá inventar fonte, serviço, requisito ou atualização ausente.
+
+### Consequências
+
+**Benefícios**
+
+- o catálogo pode crescer sem depender de digitação manual;
+- atualizações repetitivas podem ser automatizadas;
+- a origem e a versão de cada informação continuam auditáveis;
+- mudanças em fontes oficiais podem ser comparadas antes de afetar respostas ao usuário.
+
+**Limites assumidos**
+
+- nem toda fonte pública terá uma API útil; conectores precisam respeitar interfaces e regras de uso de cada órgão;
+- automação não é garantia de que toda informação está correta no instante em que muda; o produto deve exibir data de fonte e de última sincronização;
+- a governança passa a ser uma função de qualidade e exceção, não de lançamento manual de dados.
+
+## ADR-002 - Aracaju como recorte operacional do catálogo inicial
+
+**Status:** aprovado
+
+**Data:** 02/10/2026
+
+### Contexto
+
+O InformAju é uma solução regional. O público e a validação do MVP estão concentrados em Aracaju. Um catálogo genérico de serviços brasileiros não daria à pessoa usuária informações úteis sobre atendimento, órgãos e canais que ela encontra no seu cotidiano.
+
+### Decisão
+
+O catálogo inicial será curado para Aracaju.
+
+Serviços estaduais e federais podem entrar quando tiverem atendimento, canal, exigência ou orientação relevante para pessoas em Aracaju. Cada registro deverá informar seu alcance administrativo e regional:
+
+- municipal, estadual ou federal;
+- Aracaju como cidade de atendimento ou público atendido;
+- órgão responsável;
+- canais locais ou digitais de atendimento, quando aplicáveis.
+
+As fontes prioritárias serão canais oficiais da Prefeitura de Aracaju, do Governo de Sergipe, de órgãos estaduais e de órgãos federais que atendam o público local.
+
+### Consequências
+
+- A busca e a IA devem priorizar resultados aplicáveis a Aracaju.
+- O modelo de dados precisa guardar local, município, órgão, canal e abrangência do serviço.
+- Serviços de alcance nacional não entram apenas por serem conhecidos; precisam ter orientação útil e verificável para o contexto local.
+
+## ADR-004 - Publicação com revisão humana autorizada
+
+**Status:** aprovado
+
+**Data:** 03/10/2026
+
+### Contexto
+
+O catálogo precisa ser atualizado a partir de fontes oficiais sem expor automaticamente ao cidadão uma alteração mal interpretada, ambígua ou inadequada ao contexto local. A equipe também utilizará agente especializado no GitHub para auxiliar revisão de código, mas revisão de software e validação de conteúdo público são responsabilidades diferentes.
+
+### Decisão
+
+No MVP, toda alteração de conteúdo de serviço será publicada somente após revisão humana de integrante autorizado. A pipeline automatizada cria versões candidatas; o catálogo público, a busca e a IA usam somente versões publicadas.
+
+Essa autorização será concedida por contas internas da equipe com o papel `REVISOR_DE_CONTEUDO`. Rejeições exigem justificativa obrigatória; publicações registram automaticamente revisor, data, versão e fonte, com comentário opcional. Não haverá conta de cidadão apenas para revisão de conteúdo no MVP.
+
+Uma indisponibilidade da fonte mantém a última versão publicada acessível, acompanhada do aviso “Não foi possível confirmar atualizações nesta fonte no momento. Esta orientação foi publicada em [data]. Confirme as informações no canal oficial antes de seguir.” O agente de GitHub pode auxiliar a revisão de código enviado, mas não publica ou aprova conteúdo público em nome da equipe.
+
+Os estados e as transições estão detalhados em `arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`.
+
+### Consequências
+
+- maior controle e rastreabilidade sobre informações públicas;
+- custo operacional de revisão humana para cada alteração do catálogo no MVP;
+- separação explícita entre governança de conteúdo e qualidade do código;
+- necessidade futura de mecanismo de autorização e de registro de decisões.
+- A expansão para outras cidades será uma etapa posterior, não uma premissa do MVP.

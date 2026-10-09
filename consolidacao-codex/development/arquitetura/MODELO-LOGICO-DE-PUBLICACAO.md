@@ -1,0 +1,116 @@
+# Modelo Lógico de Publicação e Governança de Conteúdo
+
+**Versão:** 0.1.0  
+**Status:** proposta para validação da equipe  
+**Atualizado em:** 03/10/2026  
+**Escopo:** política de publicação aprovada no ADR-004. Este documento ainda não define SQL, tipos físicos ou framework de persistência.
+
+## 1. Objetivo
+
+Converter a política de publicação em estruturas de dados e regras que possam ser implementadas depois no banco relacional. O foco é representar versão de serviço, autorização, decisão humana, histórico e falhas de fonte sem misturar esses conceitos.
+
+## 2. Relações lógicas principais
+
+```mermaid
+erDiagram
+    SERVICO ||--o{ VERSAO_SERVICO : possui
+    VERSAO_SERVICO ||--o{ REFERENCIA_FONTE : comprova
+    FONTE_OFICIAL ||--o{ REFERENCIA_FONTE : sustenta
+    FONTE_OFICIAL ||--o{ EVENTO_MUDANCA : origina
+    EVENTO_MUDANCA ||--o| VERSAO_SERVICO : gera_candidata
+
+    USUARIO_INTERNO ||--o{ REVISAO_CONTEUDO : realiza
+    VERSAO_SERVICO ||--o| REVISAO_CONTEUDO : recebe
+    VERSAO_SERVICO ||--o{ TRANSICAO_VERSAO : registra
+    USUARIO_INTERNO o|--o{ TRANSICAO_VERSAO : executa
+
+    FONTE_OFICIAL ||--o{ COLETA_FONTE : recebe
+    COLETA_FONTE ||--o{ EVENTO_MUDANCA : informa
+```
+
+## 3. Estruturas e campos conceituais
+
+| Estrutura | Finalidade | Campos lógicos principais |
+|---|---|---|
+| `SERVICO` | Identidade duradoura do serviço público. | `id`, `nome`, `identificador`, `status` |
+| `VERSAO_SERVICO` | Conteúdo de um serviço em determinado momento. | `id`, `servico_id`, `numero`, `estado`, `evento_origem_id`, `criada_em`, `publicada_em`, `substituida_em` |
+| `FONTE_OFICIAL` | Página, API, documento ou canal oficial. | `id`, `orgao_id`, `nome`, `url`, `tipo`, `status` |
+| `REFERENCIA_FONTE` | Evidência de que uma versão usa determinada fonte. | `id`, `versao_servico_id`, `fonte_id`, `trecho_ou_secao`, `data_na_fonte` |
+| `COLETA_FONTE` | Tentativa de consultar uma fonte. | `id`, `fonte_id`, `iniciada_em`, `concluida_em`, `resultado` |
+| `EVENTO_MUDANCA` | Resultado relevante de coleta: alteração, falha ou ambiguidade. | `id`, `fonte_id`, `coleta_id`, `tipo`, `status_processamento`, `ocorrido_em` |
+| `USUARIO_INTERNO` | Membro da equipe que pode operar conteúdo interno. | `id`, `nome`, `email`, `ativo`, `papel` |
+| `REVISAO_CONTEUDO` | Decisão final de revisão de uma versão. | `id`, `versao_servico_id`, `revisor_id`, `resultado`, `justificativa`, `decidida_em` |
+| `TRANSICAO_VERSAO` | Histórico de cada mudança de estado da versão. | `id`, `versao_servico_id`, `estado_anterior`, `estado_novo`, `executada_por_id`, `justificativa`, `ocorrida_em` |
+
+## 4. Estados separados por responsabilidade
+
+### Estado de `VERSAO_SERVICO`
+
+| Estado | Uso |
+|---|---|
+| `CANDIDATA` | Conteúdo preparado pela pipeline e ainda não revisado. |
+| `EM_REVISAO` | Conteúdo em análise por revisor autorizado. |
+| `PUBLICADA` | Única versão consultada publicamente para aquele serviço. |
+| `REJEITADA` | Candidata recusada, com justificativa obrigatória. |
+| `SUBSTITUIDA` | Versão antes publicada, preservada para histórico. |
+
+### Tipo de `EVENTO_MUDANCA`
+
+| Tipo | Uso |
+|---|---|
+| `ALTERACAO_DETECTADA` | A fonte mudou e pode gerar uma candidata. |
+| `FALHA_DE_COLETA` | Não foi possível consultar a fonte. |
+| `FALHA_DE_VALIDACAO` | Conteúdo coletado não atende validações mínimas. |
+| `ALTERACAO_AMBIGUA` | Diferença encontrada, mas sem segurança para gerar conteúdo candidato. |
+
+O estado de uma versão não representa erro da fonte. Assim, uma falha não transforma uma versão publicada em rejeitada ou desatualizada; ela gera um evento próprio e o aviso ao cidadão é calculado a partir desse evento.
+
+## 5. Regras de integridade do modelo
+
+1. Cada `VERSAO_SERVICO` pertence a um único `SERVICO` e seu número é único dentro daquele serviço.
+2. Um serviço possui no máximo uma versão no estado `PUBLICADA` ao mesmo tempo.
+3. Uma versão `PUBLICADA` não tem seu conteúdo alterado; nova informação cria outra versão.
+4. `USUARIO_INTERNO.papel` precisa ser `REVISOR_DE_CONTEUDO` e a conta precisa estar ativa para publicar ou rejeitar.
+5. Uma `REVISAO_CONTEUDO` registra apenas o resultado final `PUBLICAR` ou `REJEITAR` de uma versão.
+6. `REVISAO_CONTEUDO.justificativa` é obrigatória quando o resultado for `REJEITAR`; em publicação é opcional.
+7. Toda troca de estado gera `TRANSICAO_VERSAO`; transições feitas pela automação, como criação de candidata, não possuem pessoa executora. Transições de revisão e decisão exigem pessoa autorizada.
+8. `EVENTO_MUDANCA` de falha ou ambiguidade não cria versão automaticamente.
+9. Busca e IA filtram versões por `PUBLICADA` e usam suas `REFERENCIA_FONTE` como evidência.
+10. O aviso de possível desatualização é exibido quando a fonte referenciada pela versão publicada teve falha na última tentativa de coleta registrada. A interface mostra fonte e data de publicação disponíveis.
+
+## 6. Fluxos representados pelo modelo
+
+### Alteração válida
+
+```text
+COLETA_FONTE bem-sucedida
+→ EVENTO_MUDANCA(ALTERACAO_DETECTADA)
+→ VERSAO_SERVICO(CANDIDATA)
+→ TRANSICAO_VERSAO
+→ revisor autorizado inicia e conclui a revisão
+→ REVISAO_CONTEUDO(PUBLICAR ou REJEITAR)
+→ nova TRANSICAO_VERSAO
+```
+
+### Fonte indisponível
+
+```text
+COLETA_FONTE com falha
+→ EVENTO_MUDANCA(FALHA_DE_COLETA)
+→ nenhuma versão é modificada
+→ interface calcula aviso para a versão publicada afetada
+```
+
+## 7. Decisões deixadas para o modelo físico
+
+- tipo do identificador e das datas;
+- nomes de tabelas, colunas e índices;
+- como garantir tecnicamente “uma única versão publicada”;
+- autenticação das contas internas e armazenamento seguro de credenciais;
+- mecanismo técnico que calcula o aviso de possível desatualização.
+
+## 8. Validação pendente
+
+Esta versão precisa ser aprovada pela equipe antes de atualizar o modelo de domínio como referência principal e antes de escolher banco, migrations ou classes Java.
+
+**Registro de revisão:** a revisão adversarial independente planejada para esta modelagem não foi concluída porque o ambiente do revisor atingiu limite de uso. A proposta segue para validação humana sem ser apresentada como revisada independentemente.

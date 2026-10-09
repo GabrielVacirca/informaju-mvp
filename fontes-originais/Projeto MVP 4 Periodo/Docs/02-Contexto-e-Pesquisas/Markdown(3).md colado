@@ -1,0 +1,491 @@
+# Pesquisa de evidências: dificuldade de pessoas 50+ para acessar informações sobre serviços locais e governamentais
+
+Esta resposta organiza **apenas evidências encontradas em fontes públicas**, diferenciando claramente:
+
+- **[DADO]**: informação diretamente extraída da fonte.
+- **[INTERPRETAÇÃO]**: leitura da equipe sobre o que o dado sugere.
+- **[HIPÓTESE]**: algo que ainda precisa ser validado com usuários em Aracaju/Sergipe.
+
+---
+
+## 1. Evidências mais fortes
+
+### Evidência 1 – Baixa conectividade significativa entre pessoas 60+
+
+- **[DADO]**: “O grupo 60+ … é o grupo com menos usuários com melhores níveis de conectividade significativa, apenas 8%, segundo a pesquisa TIC Domicílios.”[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-programa-conectando-saberes-60-e-cria-espaco-online-a-organizacoes-voltadas-a-populacao-60)]
+- **Público analisado**: pessoas com 60 anos ou mais, Brasil.
+- **Ano**: 2025 (declaração da Anatel com base na TIC Domicílios).
+- **Local**: Brasil.
+- **Instituição**: Anatel, com base em dados do Cetic.br (NIC.br).
+- **Metodologia**: pesquisa por amostragem domiciliar sobre acesso, uso e habilidades digitais.
+- **Fonte**: Anatel – “Anatel lança programa Conectando Saberes 60+ …”.
+- **Link**: https\://www\.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-programa-conectando-saberes-60-e-cria-espaco-online-a-organizacoes-voltadas-a-populacao-60
+- **[INTERPRETAÇÃO]**: Mesmo quando há acesso à internet, apenas uma minoria dos 60+ possui condições (dispositivo, habilidades, custo, segurança) para usá-la de forma plena. Isso sustenta a plausibilidade de dificuldades para localizar e usar informações de serviços.
+
+---
+
+### Evidência 2 – Satisfação com habilidades digitais menor entre idosos
+
+- **[DADO]**: “a satisfação com as habilidades digitais é significativamente menor entre os mais vulneráveis, como pessoas com renda de até 1 salário mínimo e idosos.”[[agenciadenoticias.ibge.gov](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/47408-proporcao-de-usuarios-da-internet-no-pais-ultrapassou-90-da-populacao-de-10-anos-ou-mais-em-2025)]
+- **Público**: população de baixa renda e pessoas idosas, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: Anatel, com contribuições do Idec.
+- **Metodologia**: Pesquisa de Conectividade Significativa (dispositivos, habilidades, franquia).
+- **Fonte**: Anatel – “Anatel divulga Pesquisa de Conectividade Significativa …”.
+- **Link**: https\://www\.gov.br/anatel/pt-br/assuntos/noticias/anatel-divulga-pesquisa-de-conectividade-significativa-com-foco-em-dispositivos-habilidades-e-franquia-de-dados
+- **[INTERPRETAÇÃO]**: Idosos relatam menos confiança nas próprias habilidades digitais, o que pode dificultar buscas autônomas por informações de serviços.
+
+---
+
+### Evidência 3 – Idosos são maioria entre quem tem internet mas não usa
+
+- **[DADO]**: “os idosos respondam por boa parte do percentual de pessoas que, mesmo tendo acesso à internet (20% a 25%, dependendo do estudo), não a utilizam”.[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-divulga-pesquisa-de-conectividade-significativa-com-foco-em-dispositivos-habilidades-e-franquia-de-dados)]
+- **Público**: pessoas idosas, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: Anatel e UNESCO.
+- **Metodologia**: oficinas e escuta ativa para identificar barreiras à inclusão digital de 60+.
+- **Fonte**: Anatel – “Anatel e UNESCO lançam projeto voltado à inserção digital de idosos”.
+- **Link**: https\://www\.gov.br/anatel/pt-br/assuntos/noticias/anatel-e-unesco-lancam-projeto-voltado-a-insercao-digital-de-idosos
+- **[INTERPRETAÇÃO]**: Ter acesso não garante uso efetivo; isso abre espaço para dificuldades em encontrar e compreender informações de serviços online.
+
+---
+
+### Evidência 4 – Alto uso de internet entre 60+, mas com queda em relação a faixas mais jovens
+
+- **[DADO]**: “O uso da Internet permanece menor entre os idosos de 60 anos ou mais, com 74,5% de usuários, em 2025.”
+- **Público**: população de 10 anos ou mais, com recorte por idade, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: IBGE (PNAD Contínua).
+- **Metodologia**: pesquisa domiciliar contínua sobre uso de internet.
+- **Fonte**: IBGE – “Proporção de usuários da internet no país ultrapassou 90% … em 2025”.
+- **Link**: https\://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/47408-proporcao-de-usuarios-da-internet-no-pais-ultrapassou-90-da-populacao-de-10-anos-ou-mais-em-2025
+- **[INTERPRETAÇÃO]**: Cerca de 1 em 4 pessoas 60+ não usa internet; entre as que usam, é provável que haja heterogeneidade de habilidades.
+
+---
+
+### Evidência 5 – Dependência de terceiros para acessar o INSS
+
+- **[DADO]**: “Desde o final do ano passado, é possível acessar o Meu INSS por meio de Procuração Eletrônica … Ferramenta facilita vida das pessoas que precisam de ajuda para acessar os serviços do INSS.”[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-e-unesco-lancam-projeto-voltado-a-insercao-digital-de-idosos)]
+- **Público**: segurados e beneficiários do INSS, Brasil.
+- **Ano**: 2025/2026.
+- **Local**: Brasil.
+- **Instituição**: INSS / Ministério da Gestão e da Inovação.
+- **Metodologia**: descrição de funcionalidade oficial.
+- **Fonte**: INSS – “Saiba o passo a passo para acesso ao Meu INSS por meio de procuração eletrônica”.
+- **Link**: https\://www\.gov.br/inss/pt-br/assuntos/saiba-o-passo-a-passo-para-acesso-ao-meu-inss-por-meio-de-procuracao-eletronica
+- **[INTERPRETAÇÃO]**: A existência de procuração eletrônica indica que há demanda por acesso assistido; o próprio governo reconhece que algumas pessoas precisam de ajuda para usar o Meu INSS.
+
+---
+
+### Evidência 6 – Baixo letramento digital em saúde entre idosos
+
+- **[DADO]**: “Os estudos sobre a literacia digital e literacia digital em saúde são fundamentais para evidenciar as barreiras de uso efetivo das tecnologias digitais aplicadas à saúde em grupos específicos, como a população idosa.”[[gov](https://www.gov.br/inss/pt-br/assuntos/saiba-o-passo-a-passo-para-acesso-ao-meu-inss-por-meio-de-procuracao-eletronica)]
+- **Público**: população idosa, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: autores em periódico científico (SciELO).
+- **Metodologia**: revisão/estudo sobre saúde digital na Atenção Primária.
+- **Fonte**: SciELO – “Saúde digital na Atenção Primária à Saúde no Brasil …”.
+- **Link**: https\://www\.scielo.br/j/sdeb/a/Wc5mqYQQvHRLDQzYpXwvKMy/?lang
+- **[INTERPRETAÇÃO]**: A literatura acadêmica reconhece barreiras de literacia digital em saúde entre idosos, o que pode se estender a outros serviços públicos.
+
+---
+
+### Evidência 7 – Idosos mais propensos a acreditar e compartilhar fake news
+
+- **[DADO]**: “Entre os 28 milhões de idosos no país, 65% usam celular e internet, sendo sete vezes mais propensos a acreditar e compartilhar fake news …”[[scielo](https://www.scielo.br/j/sdeb/a/Wc5mqYQQvHRLDQzYpXwvKMy/?lang)]
+- **Público**: idosos, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: autores em periódico científico (SciELO).
+- **Metodologia**: artigo sobre desinformação na pandemia.
+- **Fonte**: SciELO – “(Des)infodemia na pandemia de covid-19 …”.
+- **Link**: http\://www\.scielo.br/j/sausoc/a/4KFhXGKtJLbnFRJdLSqShdN/?lang
+- **[INTERPRETAÇÃO]**: Dificuldade de avaliar informações online pode afetar também a capacidade de distinguir fontes oficiais de serviços.
+
+---
+
+### Evidência 8 – Necessidade de suporte para cuidado de idosos dependentes
+
+- **[DADO]**: “A projeção é que aproximadamente 4,1 milhões apresentem algum tipo de dependência, cuja compreensão é definida pela condição que essas pessoas idosas recorrem à ajuda de terceiros na assistência diária e o cuidado pessoal …”[[scielo](http://www.scielo.br/j/sausoc/a/4KFhXGKtJLbnFRJdLSqShdN/?lang)]
+- **Público**: idosos dependentes, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: autores em periódico científico (SciELO).
+- **Metodologia**: estudo qualitativo com gestores de saúde.
+- **Fonte**: SciELO – “Violence against dependent older adults …”.
+- **Link**: https\://www\.scielo.br/j/sausoc/a/ry8kszVKfTrpMRb4THRZJBn/?lang=pt
+- **[INTERPRETAÇÃO]**: Uma parcela relevante de idosos depende de terceiros para atividades diárias; é plausível que isso inclua tarefas digitais.
+
+---
+
+### Evidência 9 – Lacuna de tradução e mobilização do conhecimento para idosos
+
+- **[DADO]**: “a principal lacuna identificada também foi a tradução e mobilização do conhecimento e acessibilidade às descobertas de pesquisa, mostrando a necessidade de tornar as evidências de pesquisa acessíveis e compreensíveis para idosos …”[[scielo](https://www.scielo.br/j/sausoc/a/ry8kszVKfTrpMRb4THRZJBn/?lang=pt)]
+- **Público**: idosos participantes de universidade da terceira idade, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: autores em periódico científico (SciELO).
+- **Metodologia**: relato de experiência em evento educativo.
+- **Fonte**: SciELO – “Universidade da terceira idade: formação de idosos como …”.
+- **Link**: https\://www\.scielo.br/j/ean/a/qcm9j7GmHkxXnJX4dnMdDMh/?format=html&lang=pt
+- **[INTERPRETAÇÃO]**: Mesmo em contextos educativos, há dificuldade de tornar informações compreensíveis para idosos.
+
+---
+
+### Evidência 10 – Fragilidades de acessibilidade digital em repositórios públicos
+
+- **[DADO]**: “identificou fragilidades semelhantes, como a baixa presença de recursos visuais de acessibilidade, falta de filtros de busca por documentos acessíveis e número reduzido de arquivos em PDF com estrutura semântica apropriada.”[[scielo](https://www.scielo.br/j/ean/a/qcm9j7GmHkxXnJX4dnMdDMh/?format=html\&lang=pt)]
+- **Público**: usuários de repositórios institucionais, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil (estudo com repositórios de universidades federais).
+- **Instituição**: autores em periódico científico (SciELO).
+- **Metodologia**: avaliação de acessibilidade digital.
+- **Fonte**: SciELO – “avaliação da acessibilidade digital no repositório …”.
+- **Link**: https\://www\.scielo.br/j/eb/a/wBsXkN8sSdrQYT73YncJqwF/?lang=pt
+- **[INTERPRETAÇÃO]**: Se repositórios acadêmicos têm fragilidades de acessibilidade, é plausível que portais de serviços públicos também apresentem barreiras para idosos.
+
+---
+
+## 2. Dados específicos de Sergipe/Aracaju
+
+### Evidência 11 – Plantão de atendimento social para beneficiários do BPC em Aracaju
+
+- **[DADO]**: “Parceria entre Assistência Social e INSS garante orientação gratuita para assegurar o acesso aos direitos da população … Para ter acesso ao atendimento, o cidadão deve procurar o Centro de Referência de Assistência Social (Cras) de sua região e solicitar o agendamento para o serviço.”[[scielo](https://www.scielo.br/j/eb/a/wBsXkN8sSdrQYT73YncJqwF/?lang=pt)]
+- **Público**: beneficiários do BPC e população que busca direitos, Aracaju.
+- **Ano**: 2026.
+- **Local**: Aracaju, Sergipe.
+- **Instituição**: Prefeitura de Aracaju (Semfas) e INSS.
+- **Metodologia**: descrição de serviço municipal.
+- **Fonte**: Prefeitura de Aracaju – “Prefeitura promove plantão de atendimento social para beneficiários do BPC”.
+- **Link**: https\://www\.aracaju.se.gov.br/noticias/118557/prefeitura\_promove\_plantao\_de\_atendimento\_social\_para\_beneficiarios\_do\_bpc.html
+- **[INTERPRETAÇÃO]**: A existência de plantão de orientação sugere que há demanda por apoio para acessar direitos; o caminho passa por procurar o Cras e agendar.
+
+---
+
+### Evidência 12 – Georreferenciamento de Cras e Creas em Aracaju
+
+- **[DADO]**: “Iniciou … o novo georreferenciamento territorial no Sistema Único da Assistência Social (Suas) em Aracaju … nove unidades são afetadas pela mudança.”[[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/118557/prefeitura_promove_plantao_de_atendimento_social_para_beneficiarios_do_bpc.html)]
+- **Público**: usuários da assistência social, Aracaju.
+- **Ano**: 2025.
+- **Local**: Aracaju, Sergipe.
+- **Instituição**: Prefeitura de Aracaju (Semfas).
+- **Metodologia**: reorganização territorial de unidades.
+- **Fonte**: Prefeitura de Aracaju – “Novo georreferenciamento de Cras e Creas …”.
+- **Link**: https\://www\.aracaju.se.gov.br/noticias/109512/novo\_georreferenciamento\_de\_cras\_e\_creas\_comeca\_nesta\_terca-\_feira,\_01.html
+- **[INTERPRETAÇÃO]**: Mudanças de área de atendimento podem gerar confusão sobre “onde procurar o serviço”, especialmente para quem já tem dificuldade de informação.
+
+---
+
+### Evidência 13 – Orientação a idosos sobre golpes digitais em Aracaju
+
+- **[DADO]**: “Procon Aracaju orienta idosos do Lamarão sobre prevenção contra golpes digitais … reforçou a ‘regra de ouro’ da segurança digital: jamais fornecer senhas ou dados pessoais pelo telefone.”[[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/109512/novo_georreferenciamento_de_cras_e_creas_comeca_nesta_terca-_feira,_01.html)]
+- **Público**: idosos do bairro Lamarão, Aracaju.
+- **Ano**: 2026.
+- **Local**: Aracaju, Sergipe.
+- **Instituição**: Procon Aracaju / Prefeitura.
+- **Metodologia**: atividade educativa comunitária.
+- **Fonte**: Prefeitura de Aracaju – “Procon Aracaju orienta idosos do Lamarão …”.
+- **Link**: https\://www\.aracaju.se.gov.br/noticias/115289/procon\_aracaju\_orienta\_idosos\_do\_lamarao\_sobre\_prevencao\_contra\_golpes\_digitais.html
+- **[INTERPRETAÇÃO]**: A necessidade de orientações específicas sobre segurança digital indica vulnerabilidade e possível dificuldade em lidar com informações online.
+
+---
+
+### Evidência 14 – Roda de conversa sobre educação financeira com idosos em Cras
+
+- **[DADO]**: “É extremamente importante estar nos Cras para orientar e trazer informações para que os idosos façam um bom uso do dinheiro. Sabemos que esse público é …”[[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/115289/procon_aracaju_orienta_idosos_do_lamarao_sobre_prevencao_contra_golpes_digitais.html)]
+- **Público**: idosos atendidos pelo Cras Pedro Averan, Aracaju.
+- **Ano**: 2026 (publicação).
+- **Local**: Aracaju, Sergipe.
+- **Instituição**: Prefeitura de Aracaju (Cras).
+- **Metodologia**: roda de conversa educativa.
+- **Fonte**: Prefeitura de Aracaju – “Cras Pedro Averan realiza roda de conversa sobre educação financeira com idosos”.
+- **Link**: https\://www\.aracaju.se.gov.br/noticias/112831/cras\_pedro\_averan\_realiza\_roda\_de\_conversa\_sobre\_educacao\_financeira\_com\_idosos.html
+- **[INTERPRETAÇÃO]**: A fala de profissional reforça que idosos precisam de orientação para lidar com informações financeiras e, por extensão, podem precisar de apoio para informações de serviços.
+
+---
+
+### Evidência 15 – Rede Viva 60+ para integrar serviços de proteção à pessoa idosa
+
+- **[DADO]**: “discutir a estruturação da Rede Viva 60+, iniciativa que busca integrar … serviços de proteção à pessoa idosa …”[[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/112831/cras_pedro_averan_realiza_roda_de_conversa_sobre_educacao_financeira_com_idosos.html)]
+- **Público**: pessoas idosas, Aracaju.
+- **Ano**: 2026.
+- **Local**: Aracaju, Sergipe.
+- **Instituição**: Semfas / Prefeitura de Aracaju.
+- **Metodologia**: seminário de integração de serviços.
+- **Fonte**: Prefeitura de Aracaju – “Semfas promove seminário para integrar serviços de proteção à pessoa idosa”.
+- **Link**: https\://www\.aracaju.se.gov.br/noticias/117813/semfas\_promove\_seminario\_para\_integrar\_servicos\_de\_protecao\_a\_pessoa\_idosa.html
+- **[INTERPRETAÇÃO]**: A criação de uma rede integrada sugere que os serviços existem, mas estão distribuídos; a integração é vista como necessária.
+
+---
+
+### Evidência 16 – Ação “Tamo Junto Aracaju” com atendimentos de Cadastro Único e BPC
+
+- **[DADO]**: “foram realizados 12 atendimentos do Cadastro Único, três relacionados ao Benefício de Prestação Continuada (BPC) e ao Auxílio Moradia …”[[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/117813/semfas_promove_seminario_para_integrar_servicos_de_protecao_a_pessoa_idosa.html)]
+- **Público**: população em situação de vulnerabilidade, Aracaju.
+- **Ano**: 2026.
+- **Local**: Aracaju, Sergipe.
+- **Instituição**: Semfas / Prefeitura de Aracaju.
+- **Metodologia**: ação socioassistencial em território.
+- **Fonte**: Prefeitura de Aracaju – “Semfas aproxima serviços socioassistenciais da população no Tamo Junto Aracaju”.
+- **Link**: https\://www\.aracaju.se.gov.br/noticias/118385/semfas\_aproxima\_servicos\_socioassistenciais\_da\_populacao\_no\_tamo\_junto\_aracaju.html
+- **[INTERPRETAÇÃO]**: Ações de aproximação indicam que parte da população não busca ou não acessa serviços espontaneamente; pode haver barreiras de informação e deslocamento.
+
+---
+
+### Evidência 17 – Nupati/UFS e inclusão digital de idosos em Sergipe
+
+- **[DADO]**: “O Núcleo de Pesquisa e Ações da Terceira Idade da Universidade Federal de Sergipe (Nupati/UFS) está fazendo parte da Rede Digital 60+, uma iniciativa coordenada pela Agência Nacional de Telecomunicações (Anatel) …”
+- **Público**: pessoas 60+, Sergipe.
+- **Ano**: 2026.
+- **Local**: Sergipe.
+- **Instituição**: UFS / Nupati e Anatel.
+- **Metodologia**: projeto de inclusão digital.
+- **Fonte**: UFS – “Nupati/UFS passa a integrar Rede Digital 60+ da Anatel”.
+- **Link**: https\://www\.ufs.br/conteudo/78654-nupati-ufs-passa-a-integrar-rede-digital-60-da-anatel
+- **[INTERPRETAÇÃO]**: A participação de Sergipe em rede nacional de inclusão digital de idosos indica reconhecimento local da necessidade de fortalecer habilidades digitais nesse público.
+
+---
+
+**[HIPÓTESE para Sergipe/Aracaju]**: Pessoas 50+ em Aracaju e no interior de Sergipe enfrentam dificuldades para localizar, compreender e acessar informações sobre serviços públicos e locais, especialmente quando há mudanças de área de atendimento, múltiplos canais e exigência de habilidades digitais. Essa hipótese ainda precisa ser validada com entrevistas.
+
+---
+
+## 3. Dados brasileiros
+
+### Evidência 18 – 84,92% da população com mais de 10 anos utiliza internet regularmente
+
+- **[DADO]**: “84,92% da população com mais de 10 anos de idade utiliza regularmente a internet no Brasil (dados Cetic.br).”[[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/118385/semfas_aproxima_servicos_socioassistenciais_da_populacao_no_tamo_junto_aracaju.html)]
+- **Público**: população de 10 anos ou mais, Brasil.
+- **Ano**: 2025 (4º trimestre).
+- **Local**: Brasil.
+- **Instituição**: Anatel, com base em Cetic.br.
+- **Metodologia**: indicadores de uso regular de internet.
+- **Fonte**: Anatel – “Anatel divulga resultados do 4º trimestre de 2025 …”.
+- **Link**: https\://www\.gov.br/anatel/pt-br/assuntos/noticias/anatel-divulga-resultados-do-4o-trimestre-de-2025-de-seu-planejamento-estrategico
+
+---
+
+### Evidência 19 – Conectividade significativa: conceito e barreiras
+
+- **[DADO]**: “A expressão ‘conectividade significativa’ refere-se a uma experiência de internet que contribua para a inserção social e econômica dos usuários, de forma segura e com custo acessível.”[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-divulga-resultados-do-4o-trimestre-de-2025-de-seu-planejamento-estrategico)]
+- **Público**: população de baixa renda e idosos, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: Anatel / Idec.
+- **Metodologia**: pesquisa sobre dispositivos, habilidades e franquia.
+- **Fonte**: Anatel – “Anatel está aberta a parcerias para promoção da conectividade significativa …”.
+- **Link**: https\://www\.gov.br/anatel/pt-br/assuntos/noticias/anatel-esta-aberta-a-parcerias-para-promocao-da-conectividade-significativa-e-lanca-projeto-voltado-a-terceira-idade
+- **[INTERPRETAÇÃO]**: A definição mostra que acesso técnico não basta; é preciso habilidade e segurança para usar a internet de forma útil.
+
+---
+
+### Evidência 20 – 51% das pessoas com renda até 1 salário mínimo possuem aparelhos inferiores a R$ 1.000
+
+- **[DADO]**: “51% das pessoas com renda de até um salário mínimo declararam possuir aparelhos com preço de compra inferior a R$ 1.000,00 …”[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-divulga-resultados-do-4o-trimestre-de-2025-de-seu-planejamento-estrategico)]
+- **Público**: população de baixa renda, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: Anatel / Idec.
+- **Metodologia**: pesquisa de conectividade significativa.
+- **Fonte**: mesma da evidência 19.
+- **[INTERPRETAÇÃO]**: Dispositivos limitados podem dificultar navegação em portais de serviços, especialmente para idosos.
+
+---
+
+### Evidência 21 – 11,6% ficam mais de 15 dias por mês sem internet por término de franquia
+
+- **[DADO]**: “11,6% desse grupo ficam mais de 15 dias por mês sem acesso à internet devido ao término da franquia de seus planos.”[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-divulga-resultados-do-4o-trimestre-de-2025-de-seu-planejamento-estrategico)]
+- **Público**: população de baixa renda, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: Anatel / Idec.
+- **Metodologia**: mesma pesquisa.
+- **Fonte**: mesma da evidência 19.
+- **[INTERPRETAÇÃO]**: Interrupções de acesso podem prejudicar a continuidade de buscas por informações de serviços.
+
+---
+
+### Evidência 22 – Saúde digital e necessidade de literacia digital em saúde
+
+- **[DADO]**: “Os estudos sobre a literacia digital e literacia digital em saúde são fundamentais para evidenciar as barreiras de uso efetivo das tecnologias digitais aplicadas à saúde em grupos específicos, como a população idosa.”[[gov](https://www.gov.br/inss/pt-br/assuntos/saiba-o-passo-a-passo-para-acesso-ao-meu-inss-por-meio-de-procuracao-eletronica)]
+- **Público**: população idosa, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: SciELO / autores.
+- **Metodologia**: revisão sobre saúde digital na APS.
+- **Fonte**: SciELO – “Saúde digital na Atenção Primária à Saúde no Brasil …”.
+- **Link**: https\://www\.scielo.br/j/sdeb/a/Wc5mqYQQvHRLDQzYpXwvKMy/?lang
+
+---
+
+### Evidência 23 – Idosos obrigados a adaptar rotinas a ferramentas online sem suporte adequado
+
+- **[DADO]**: “De forma abrupta, muitos idosos foram obrigados a adaptar suas rotinas a novas ferramentas, aplicativos e serviços online, frequentemente sem suporte adequado …”[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-esta-aberta-a-parcerias-para-promocao-da-conectividade-significativa-e-lanca-projeto-voltado-a-terceira-idade)]
+- **Público**: idosos, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: SciELO / autores.
+- **Metodologia**: análise integrativa sobre saúde de idosos e exposição a telas na pandemia.
+- **Fonte**: SciELO – “análise integrativa Saúde de idosos e exposição a telas na …”.
+- **Link**: https\://www\.scielo.br/j/sdeb/a/h6R59HVWZYZgVJXBf3RsdWn/?format
+- **[INTERPRETAÇÃO]**: A adaptação forçada a serviços digitais sem suporte sugere dificuldades sustentadas no tempo.
+
+---
+
+### Evidência 24 – Cuidadores familiares majoritariamente sem treinamento técnico
+
+- **[DADO]**: “Informal caregivers are mostly family members, friends, or neighbors who provide unpaid care, motivated by emotional bonds or necessity, often without specific technical training …”[[scielo](https://www.scielo.br/j/sdeb/a/h6R59HVWZYZgVJXBf3RsdWn/?format)]
+- **Público**: cuidadores de idosos, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: SciELO / autores.
+- **Metodologia**: estudo qualitativo com terapeutas ocupacionais.
+- **Fonte**: SciELO – “Percepções de terapeutas ocupacionais sobre a intervenção com cuidadores …”.
+- **Link**: https\://www\.scielo.br/j/cadbto/a/QM3VKyyKbMZtRdg6dHFVLnM/?lang=en
+- **[INTERPRETAÇÃO]**: Se cuidadores já têm sobrecarga e pouca formação técnica, é plausível que tarefas digitais adicionais sejam um peso.
+
+---
+
+## 4. Evidências contrárias ou limitações
+
+### Evidência 25 – Alto percentual de idosos que usam internet
+
+- **[DADO]**: 74,5% das pessoas de 60 anos ou mais usavam internet em 2025.
+- **[INTERPRETAÇÃO]**: A maioria dos 60+ já está online; isso enfraquece a ideia de que “todos os idosos são excluídos digitalmente”.
+- **[LIMITAÇÃO]**: O dado não mede autonomia para tarefas específicas (buscar serviços, entender requisitos, preencher formulários).
+
+---
+
+### Evidência 26 – Existência de canais oficiais e esforços de integração
+
+- **[DADO]**: Aracaju possui Cras, Creas, plantões de orientação, ações territoriais e rede de proteção à pessoa idosa.[[scielo](https://www.scielo.br/j/eb/a/wBsXkN8sSdrQYT73YncJqwF/?lang=pt)][[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/112831/cras_pedro_averan_realiza_roda_de_conversa_sobre_educacao_financeira_com_idosos.html)][[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/117813/semfas_promove_seminario_para_integrar_servicos_de_protecao_a_pessoa_idosa.html)][[scielo](https://www.scielo.br/j/cadbto/a/QM3VKyyKbMZtRdg6dHFVLnM/?lang=en)]
+- **[INTERPRETAÇÃO]**: Há uma rede de atendimento presencial e ações educativas; parte do problema pode já estar sendo mitigada.
+- **[LIMITAÇÃO]**: Não há dados sobre filas, tempo de espera, taxa de resolução ou nível de compreensão das orientações.
+
+---
+
+### Evidência 27 – Programas de inclusão digital para 60+
+
+- **[DADO]**: Anatel e UNESCO promovem oficinas em capitais para inclusão digital de idosos; Nupati/UFS integra a Rede Digital 60+.[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-divulga-pesquisa-de-conectividade-significativa-com-foco-em-dispositivos-habilidades-e-franquia-de-dados)]
+- **[INTERPRETAÇÃO]**: Existem iniciativas voltadas especificamente a fortalecer habilidades digitais de 60+.
+- **[LIMITAÇÃO]**: Não há evidência, nas fontes consultadas, de cobertura estadual completa ou de avaliação de impacto sobre acesso a serviços.
+
+---
+
+### Evidência 28 – Usabilidade de sistemas de saúde avaliada como aceitável/excelente
+
+- **[DADO]**: “A usabilidade foi avaliada com pontuação média de 77,5, classificando o sistema como aceitável e excelente.”[[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/89739/www.aracaju.se.gov.br/matriculaonline/)]
+- **Público**: gestores de unidades de saúde, Brasil.
+- **Ano**: 2025.
+- **Local**: Brasil.
+- **Instituição**: SciELO / autores.
+- **Metodologia**: avaliação de usabilidade do sistema eSUS.
+- **Fonte**: SciELO – “Usabilidade do sistema eSUS Feedback por gestores de …”.
+- **Link**: https\://www\.scielo.br/j/sdeb/a/WKRjZjRh7mHHfDDCsz8NZjL/?lang=pt
+- **[INTERPRETAÇÃO]**: Alguns sistemas públicos são avaliados positivamente por gestores; isso não garante que idosos os considerem fáceis.
+- **[LIMITAÇÃO]**: A avaliação foi feita por gestores, não por usuários idosos.
+
+---
+
+### Evidência 29 – Idosos participantes de universidade da terceira idade
+
+- **[DADO]**: Experiências de idosos em universidades da terceira idade mostram engajamento em aprendizagem e formação.[[scielo](https://www.scielo.br/j/sausoc/a/ry8kszVKfTrpMRb4THRZJBn/?lang=pt)]
+- **[INTERPRETAÇÃO]**: Há um subgrupo de idosos altamente motivado e ativo digitalmente.
+- **[LIMITAÇÃO]**: Esse grupo pode não representar a maioria, especialmente em faixas 70–79 e 80+.
+
+---
+
+### Evidência 30 – Ausência de dados específicos por faixa 50–59, 60–69, 70–79, 80+
+
+- **[DADO]**: As fontes consultadas não apresentaram desagregação detalhada por subfaixas etárias para uso de internet, habilidades digitais ou acesso a serviços em Sergipe.
+- **[INTERPRETAÇÃO]**: Não é possível afirmar, com base nestas fontes, que o problema é igualmente forte em 50–59 e em 80+.
+- **[LIMITAÇÃO]**: Essa diferenciação só poderá ser obtida com dados primários ou microdados do IBGE/Cetic.br.
+
+---
+
+## 5. Lacunas de pesquisa
+
+Com base nas fontes encontradas, **não conseguimos afirmar** sem pesquisa de campo:
+
+1. Quantas pessoas 50+ em Aracaju/Sergipe deixam de acessar um serviço por não saber onde procurar informação.
+2. Quais serviços (saúde, assistência, transporte, documentação, benefícios) geram mais dificuldade.
+3. Se a principal barreira é falta de informação, dificuldade de compreensão, deslocamento, documentação ou medo de erros.
+4. Qual a diferença real entre 50–59, 60–69, 70–79 e 80+ em Aracaju e no interior.
+5. Quantas pessoas dependem de familiares ou terceiros para usar Meu INSS, Gov.br ou sites de serviços.
+6. Se as pessoas preferem buscar informação por telefone, WhatsApp, presencial ou internet.
+7. Se mudanças de área de atendimento dos Cras geram confusão suficiente para justificar uma solução digital.
+8. Se a rede Viva 60+ e ações do Procon já resolvem suficientemente a necessidade de orientação.
+9. Se a dificuldade é maior em áreas rurais ou em bairros periféricos de Aracaju.
+10. Se idosos que já usam internet conseguem, sozinhos, encontrar e compreender informações de serviços locais e governamentais.
+
+Essas lacunas só poderão ser preenchidas com entrevistas, grupos focais ou análise de microdados.
+
+---
+
+## 6. Conclusão
+
+### A pesquisa disponível sustenta suficientemente a hipótese?
+
+**Classificação: MODERADA a FORTE, dependendo do recorte.**
+
+- **[DADO]**: Apenas 8% dos 60+ possuem melhores níveis de conectividade significativa.[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-programa-conectando-saberes-60-e-cria-espaco-online-a-organizacoes-voltadas-a-populacao-60)]
+- **[DADO]**: Satisfação com habilidades digitais é menor entre idosos.[[agenciadenoticias.ibge.gov](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/47408-proporcao-de-usuarios-da-internet-no-pais-ultrapassou-90-da-populacao-de-10-anos-ou-mais-em-2025)]
+- **[DADO]**: Idosos são parte importante de quem tem internet mas não usa.[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-divulga-pesquisa-de-conectividade-significativa-com-foco-em-dispositivos-habilidades-e-franquia-de-dados)]
+- **[DADO]**: 74,5% dos 60+ usam internet, mas 25,5% não usam.
+- **[DADO]**: O INSS criou procuração eletrônica para quem precisa de ajuda para acessar o Meu INSS.[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-e-unesco-lancam-projeto-voltado-a-insercao-digital-de-idosos)]
+- **[DADO]**: Aracaju mantém plantões de orientação, redes de proteção e ações territoriais para facilitar acesso a direitos.[[scielo](https://www.scielo.br/j/eb/a/wBsXkN8sSdrQYT73YncJqwF/?lang=pt)][[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/112831/cras_pedro_averan_realiza_roda_de_conversa_sobre_educacao_financeira_com_idosos.html)][[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/117813/semfas_promove_seminario_para_integrar_servicos_de_protecao_a_pessoa_idosa.html)]
+- **[DADO]**: A literatura acadêmica reconhece barreiras de literacia digital em saúde e necessidade de tornar informações compreensíveis para idosos.[[gov](https://www.gov.br/inss/pt-br/assuntos/saiba-o-passo-a-passo-para-acesso-ao-meu-inss-por-meio-de-procuracao-eletronica)][[scielo](https://www.scielo.br/j/sausoc/a/ry8kszVKfTrpMRb4THRZJBn/?lang=pt)]
+
+**[INTERPRETAÇÃO]**: O conjunto de evidências nacionais e locais sustenta de forma **moderada a forte** a ideia de que **parte significativa das pessoas 50+, especialmente 60+, pode enfrentar dificuldades para encontrar, compreender e acessar informações sobre serviços locais e governamentais**.
+
+- A evidência é **mais forte** para:
+  - baixa conectividade significativa;
+  - menor confiança em habilidades digitais;
+  - existência de mecanismos de apoio (procuração eletrônica, plantões de orientação).
+- A evidência é **mais fraca** para:
+  - magnitude exata do problema em Sergipe;
+  - diferenças entre subfaixas etárias;
+  - comparação entre Aracaju e interior;
+  - identificação de quais serviços geram mais dificuldade.
+
+**[HIPÓTESE]**: Pessoas 50+ em Aracaju e Sergipe enfrentam barreiras de informação e compreensão ao acessar serviços públicos e locais, mas a intensidade varia por idade, renda, escolaridade, localização e tipo de serviço. Essa hipótese deve ser validada com pesquisa primária.
+
+---
+
+## 7. Referências
+
+1. IBGE. “Proporção de usuários da internet no país ultrapassou 90% da população de 10 anos ou mais em 2025.” 2026. https\://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/47408-proporcao-de-usuarios-da-internet-no-pais-ultrapassou-90-da-populacao-de-10-anos-ou-mais-em-2025 – Fonte oficial (IBGE).
+2. Anatel. “Anatel lança programa Conectando Saberes 60+ e cria espaço online a organizações voltadas à população 60+.” 2025. https\://www\.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-programa-conectando-saberes-60-e-cria-espaco-online-a-organizacoes-voltadas-a-populacao-60 – Fonte oficial (Anatel).
+3. Anatel. “Anatel divulga Pesquisa de Conectividade Significativa com foco em dispositivos, habilidades e franquia de dados.” 2025. https\://www\.gov.br/anatel/pt-br/assuntos/noticias/anatel-divulga-pesquisa-de-conectividade-significativa-com-foco-em-dispositivos-habilidades-e-franquia-de-dados – Fonte oficial (Anatel/Idec).
+4. Anatel. “Anatel e UNESCO lançam projeto voltado à inserção digital de idosos.” 2025. https\://www\.gov.br/anatel/pt-br/assuntos/noticias/anatel-e-unesco-lancam-projeto-voltado-a-insercao-digital-de-idosos – Fonte oficial (Anatel/UNESCO).
+5. INSS. “Saiba o passo a passo para acesso ao Meu INSS por meio de procuração eletrônica.” 2026. https\://www\.gov.br/inss/pt-br/assuntos/saiba-o-passo-a-passo-para-acesso-ao-meu-inss-por-meio-de-procuracao-eletronica – Fonte oficial (INSS).
+6. Soibelman, G. et al. “Saúde digital na Atenção Primária à Saúde no Brasil …” Saúde em Debate, 2025. https\://www\.scielo.br/j/sdeb/a/Wc5mqYQQvHRLDQzYpXwvKMy/?lang – Artigo científico (SciELO).
+7. Yabrude et al. “(Des)infodemia na pandemia de covid-19 e a …” Saúde e Sociedade, 2025. http\://www\.scielo.br/j/sausoc/a/4KFhXGKtJLbnFRJdLSqShdN/?lang – Artigo científico (SciELO).
+8. Mendonça et al. “Violence against dependent older adults in the perception of Brazilian health managers.” Saúde e Sociedade, 2025. https\://www\.scielo.br/j/sausoc/a/ry8kszVKfTrpMRb4THRZJBn/?lang=pt – Artigo científico (SciELO).
+9. Vernasque, J.R.S. et al. “Universidade da terceira idade: formação de idosos como …” Escola Anna Nery, 2025. https\://www\.scielo.br/j/ean/a/qcm9j7GmHkxXnJX4dnMdDMh/?format=html&lang=pt – Artigo científico (SciELO).
+10. Santos, 2024 (citado em artigo de 2025). “avaliação da acessibilidade digital no repositório …” Encontros Bibli, 2025. https\://www\.scielo.br/j/eb/a/wBsXkN8sSdrQYT73YncJqwF/?lang=pt – Artigo científico (SciELO).
+11. Prefeitura de Aracaju. “Prefeitura promove plantão de atendimento social para beneficiários do BPC.” 2026. https\://www\.aracaju.se.gov.br/noticias/118557/prefeitura\_promove\_plantao\_de\_atendimento\_social\_para\_beneficiarios\_do\_bpc.html – Fonte governamental municipal.
+12. Prefeitura de Aracaju. “Novo georreferenciamento de Cras e Creas começa nesta terça-feira, 01.” 2025. https\://www\.aracaju.se.gov.br/noticias/109512/novo\_georreferenciamento\_de\_cras\_e\_creas\_comeca\_nesta\_terca-\_feira,\_01.html – Fonte governamental municipal.
+13. Prefeitura de Aracaju. “Procon Aracaju orienta idosos do Lamarão sobre prevenção contra golpes digitais.” 2026. https\://www\.aracaju.se.gov.br/noticias/115289/procon\_aracaju\_orienta\_idosos\_do\_lamarao\_sobre\_prevencao\_contra\_golpes\_digitais.html – Fonte governamental municipal.
+14. Prefeitura de Aracaju. “Cras Pedro Averan realiza roda de conversa sobre educação financeira com idosos.” 2026. https\://www\.aracaju.se.gov.br/noticias/112831/cras\_pedro\_averan\_realiza\_roda\_de\_conversa\_sobre\_educacao\_financeira\_com\_idosos.html – Fonte governamental municipal.
+15. Prefeitura de Aracaju. “Semfas promove seminário para integrar serviços de proteção à pessoa idosa.” 2026. https\://www\.aracaju.se.gov.br/noticias/117813/semfas\_promove\_seminario\_para\_integrar\_servicos\_de\_protecao\_a\_pessoa\_idosa.html – Fonte governamental municipal.
+16. Prefeitura de Aracaju. “Semfas aproxima serviços socioassistenciais da população no Tamo Junto Aracaju.” 2026. https\://www\.aracaju.se.gov.br/noticias/118385/semfas\_aproxima\_servicos\_socioassistenciais\_da\_populacao\_no\_tamo\_junto\_aracaju.html – Fonte governamental municipal.
+17. UFS. “Nupati/UFS passa a integrar Rede Digital 60+ da Anatel.” 2026. https\://www\.ufs.br/conteudo/78654-nupati-ufs-passa-a-integrar-rede-digital-60-da-anatel – Fonte universitária.
+18. Anatel. “Anatel divulga resultados do 4º trimestre de 2025 de seu planejamento estratégico.” 2026. https\://www\.gov.br/anatel/pt-br/assuntos/noticias/anatel-divulga-resultados-do-4o-trimestre-de-2025-de-seu-planejamento-estrategico – Fonte oficial (Anatel).
+19. Anatel. “Anatel está aberta a parcerias para promoção da conectividade significativa e lança projeto voltado à terceira idade.” 2025. https\://www\.gov.br/anatel/pt-br/assuntos/noticias/anatel-esta-aberta-a-parcerias-para-promocao-da-conectividade-significativa-e-lanca-projeto-voltado-a-terceira-idade – Fonte oficial (Anatel).
+20. SciELO. “análise integrativa Saúde de idosos e exposição a telas na …” 2025. https\://www\.scielo.br/j/sdeb/a/h6R59HVWZYZgVJXBf3RsdWn/?format – Artigo científico (SciELO).
+21. SciELO. “Usabilidade do sistema eSUS Feedback por gestores de …” 2025. https\://www\.scielo.br/j/sdeb/a/WKRjZjRh7mHHfDDCsz8NZjL/?lang=pt – Artigo científico (SciELO).
+22. SciELO. “Percepções de terapeutas ocupacionais sobre a intervenção com cuidadores de pessoas idosas com doença de Alzheimer …” 2025. https\://www\.scielo.br/j/cadbto/a/QM3VKyyKbMZtRdg6dHFVLnM/?lang=en – Artigo científico (SciELO).
+
+---
+
+**Resumo final para a equipe**
+
+- **[DADO]**: Há evidência nacional consistente de baixa conectividade significativa e menor confiança digital entre idosos.[[gov](https://www.gov.br/anatel/pt-br/assuntos/noticias/anatel-lanca-programa-conectando-saberes-60-e-cria-espaco-online-a-organizacoes-voltadas-a-populacao-60)][[agenciadenoticias.ibge.gov](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/47408-proporcao-de-usuarios-da-internet-no-pais-ultrapassou-90-da-populacao-de-10-anos-ou-mais-em-2025)]
+- **[DADO]**: Há evidência local de ações de orientação, integração de serviços e inclusão digital em Aracaju e Sergipe.[[scielo](https://www.scielo.br/j/eb/a/wBsXkN8sSdrQYT73YncJqwF/?lang=pt)][[aracaju.se.gov](https://www.aracaju.se.gov.br/noticias/112831/cras_pedro_averan_realiza_roda_de_conversa_sobre_educacao_financeira_com_idosos.html)]
+- **[INTERPRETAÇÃO]**: Isso sustenta de forma **moderada a forte** a hipótese de que pessoas 50+ podem enfrentar dificuldades para encontrar, compreender e acessar informações sobre serviços locais e governamentais.
+- **[HIPÓTESE]**: A intensidade do problema em Aracaju/Sergipe, por faixa etária e tipo de serviço, ainda precisa ser validada com pesquisa de campo.

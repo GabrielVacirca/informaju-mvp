@@ -1,0 +1,85 @@
+# Changelog de Arquitetura
+
+## [0.6.0] - 2026-10-03
+
+### Adicionado
+
+- Proposta de modelo lógico de publicação: versões, contas internas, revisão, transições, eventos e aviso de possível desatualização.
+- Tarefa 1 do plano iniciada e encaminhada para validação da equipe.
+
+## [0.5.2] - 2026-10-03
+
+### Alterado
+
+- Política de publicação detalhada com papel `REVISOR_DE_CONTEUDO`, texto de aviso de indisponibilidade e regra de justificativa para rejeições.
+
+## [0.5.1] - 2026-10-03
+
+### Alterado
+
+- Política de publicação marcada como aprovada pela equipe.
+- ADR-004 registrado: publicação com revisão humana autorizada.
+- Plano e tarefas de consolidação arquitetural registrados antes da implementação.
+
+## [0.5.0] - 2026-10-03
+
+### Adicionado
+
+- Especificação proposta da política de publicação do catálogo.
+- Estados de versão, revisão humana autorizada, separação entre revisão de conteúdo e código, e tratamento de fonte indisponível.
+
+## [0.4.2] - 2026-10-03
+
+### Adicionado
+
+- Manual de Desenvolvimento do InformAju registrado como entrega obrigatória antes do início da implementação pela equipe.
+
+## [0.4.1] - 2026-10-03
+
+### Corrigido
+
+- Registrada a definição de arquitetura como prioridade atual da consolidação, com a política de publicação do catálogo como próximo tópico.
+
+## [0.4.0] - 2026-10-03
+
+### Adicionado
+
+- Acordo de trabalho com IA e pacote de contexto compartilhável para a equipe.
+- Ordem de precedência, limites de atuação, pacotes de contexto e fluxo de registro de sessões.
+- Roteamento inicial das skills de engenharia por etapa de desenvolvimento.
+
+## [0.3.0] - 2026-10-02
+
+### Adicionado
+
+- Catálogo separado de restrições de negócio e de restrições técnicas/de entrega.
+- Critério de verificação para decisões futuras de produto, arquitetura e IA.
+
+## [0.2.0] - 2026-10-02
+
+### Adicionado
+
+- Primeiro conjunto explícito de regras de negócio do catálogo, da IA e da atualização automatizada.
+- Requisitos iniciais de acessibilidade, desempenho, confiabilidade, segurança, privacidade, rastreabilidade, observabilidade e manutenção.
+- Pontos de validação para a política de publicação e a evolução do modelo de domínio.
+
+## [0.1.0] - 2026-10-02
+
+### Adicionado
+
+- Primeiro modelo conceitual do domínio do InformAju.
+- Separação entre catálogo público e pipeline de atualização.
+- Entidades iniciais para serviço, versões, fontes, coletas, mudanças e publicação.
+
+### Decisões incorporadas
+
+- Catálogo regional validado para Aracaju.
+- Atualização orientada a eventos a partir de fontes oficiais.
+- Monólito modular com pipeline assíncrona.
+
+### Fora de escopo nesta versão
+
+- Campos físicos do PostgreSQL, índices e migrations.
+- Autenticação, perfis de usuário e permissões detalhadas.
+- Escolha de tecnologia de fila, cache ou provedor de IA.
+- Integração específica com cada fonte externa.
