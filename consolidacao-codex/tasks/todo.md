@@ -28,7 +28,7 @@
 
 ## Tarefa 2: Autorização e auditoria de conteúdo
 
-**Status:** Gabriel definido como único revisor inicial de conteúdo; desenho técnico em proposta
+**Status:** Gabriel definido como único revisor inicial de conteúdo; pacote técnico v0.7.0 consolidado em proposta, aguardando validação
 
 **Descrição:** definir o mínimo necessário para reconhecer quem pode revisar, publicar ou rejeitar uma versão e registrar essa decisão.
 
@@ -50,6 +50,8 @@
 - [x] Comentário textual adicional à fonte é opcional em cada correção.
 - [ ] Publicação e rejeição podem ser atribuídas a uma pessoa e data.
 - [ ] A decisão preserva justificativa conforme regra aprovada.
+
+**Próxima validação em lote:** aprovar ou ajustar o pacote técnico v0.7.0 em `development/arquitetura/PROPOSTA-AUTORIZACAO-AUDITORIA.md`; só então concluir os critérios técnicos acima e estender o modelo lógico aprovado.
 
 **Verificação:** revisão da equipe contra ADR-004 e especificação de publicação.
 

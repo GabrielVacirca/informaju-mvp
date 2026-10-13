@@ -1,5 +1,12 @@
 # Changelog de Arquitetura
 
+## [1.0.14] - 2026-10-13
+
+### Proposto para validação
+
+- Pacote técnico da Tarefa 2 na proposta de autorização e auditoria v0.7.0: convites, ativação e recuperação, sessão e matriz de papéis, histórico de correções/decisões e proteção contra edição concorrente.
+- Critérios de aceite verificáveis e riscos residuais registrados. Nenhuma nova decisão foi marcada como aprovada; o modelo lógico aprovado ainda não foi alterado.
+
 ## [1.0.13] - 2026-10-13
 
 ### Aprovado

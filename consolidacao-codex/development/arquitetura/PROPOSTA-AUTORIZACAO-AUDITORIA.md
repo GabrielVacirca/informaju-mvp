@@ -1,7 +1,7 @@
 # Proposta: Autorização e Auditoria de Conteúdo no MVP
 
-**Versão:** 0.6.5
-**Status:** papéis e responsáveis do MVP aprovados; controles detalhados em proposta
+**Versão:** 0.7.0
+**Status:** papéis e responsáveis do MVP aprovados; pacote técnico abaixo proposto para validação
 **Atualizado em:** 13/10/2026
 **Base:** ADR-004 a ADR-015 e modelo lógico de publicação 1.0.6.
 
@@ -64,13 +64,67 @@ Gerir acessos, corrigir candidatas e revisar conteúdo são capacidades independ
 | Pessoa tenta cadastrar conta interna sem convite | Operação recusada; nenhum papel é concedido. |
 | Gabriel encontra contradição entre correção e fonte | Publicação não ocorre; candidata permanece pendente de esclarecimento. |
 
-## Detalhes técnicos ainda não escolhidos
+## Pacote técnico para validação da Tarefa 2 — ainda não aprovado
 
-- detalhes de credenciais, sessão e recuperação de acesso do login próprio;
-- entrega, validade, ativação e revogação de convites, além do provisionamento inicial da conta de Gabriel;
-- representação de permissões e concessões no banco;
-- eventual substituto do Product Owner;
-- formato da correção de candidata e histórico de edições no modelo lógico;
-- interface para Gabriel conceder/revogar o papel já definido e controle de edições concorrentes da mesma candidata.
+As escolhas a seguir tornam implementáveis as regras já aprovadas sem pressupor serviço de identidade externo ou microserviços. São propostas, não alterações do modelo lógico aprovado. Após validação, serão registradas em ADR e incorporadas à extensão do modelo lógico antes de qualquer migração de banco.
 
-Esses pontos não alteram a responsabilidade aprovada no ADR-006. Serão definidos antes da implementação.
+### 1. Entrada e recuperação da conta interna
+
+- A conta interna usa e-mail individual e senha própria. Não existe cadastro público, conta compartilhada ou permissão inicial implícita.
+- Gabriel convida pela área Web: informa e-mail e, quando cabível, os papéis `EDITOR_DE_CANDIDATA` e/ou `REVISOR_DE_CONTEUDO`, confirma a ação, e o sistema envia um link de uso único com expiração de 24 horas. Um novo convite invalida o anterior; revogação ou expiração impede ativação. Os papéis só se tornam utilizáveis após a ativação. Nenhum convite concede `ADMIN_DE_CONTEUDO` no MVP.
+- A pessoa abre o link, define sua senha e ativa a conta. Tokens de convite e recuperação são aleatórios, armazenados apenas como hash e jamais exibidos novamente ou registrados em log. O e-mail serve para entrega; o provedor ainda será escolhido na etapa de infraestrutura.
+- A primeira conta de Gabriel é criada por procedimento de implantação restrito e auditável, com senha definida por ele; nunca por credencial padrão no código. Se o e-mail não estiver operacional, convites e recuperação ficam indisponíveis — não se habilita cadastro público como atalho.
+- Recuperação de senha usa link de uso único, validade de 30 minutos, resposta indistinguível para e-mail conhecido ou desconhecido e limitação de tentativas. Ao concluir, invalida sessões anteriores. Recuperação não cria nem altera papéis.
+- Senhas são armazenadas com algoritmo de hash adaptativo suportado pelo componente de segurança do backend, nunca em texto puro ou criptografia reversível. Parâmetros concretos serão fixados e testados na escolha da versão de Spring Security.
+
+### 2. Sessão e autorização
+
+- O backend usa sessão autenticada mantida no servidor e cookie `Secure`, `HttpOnly` e `SameSite` apropriado ao fluxo Web. HTTPS é obrigatório fora do desenvolvimento local. Requisições que alteram estado exigem proteção CSRF; logout invalida a sessão no servidor.
+- Proposta de expiração: 30 minutos de inatividade e 8 horas de duração máxima da sessão. A expiração é aplicada no servidor; a interface apenas a comunica.
+- Cada operação protegida verifica conta ativa e papéis atuais no backend. Concessão/revogação passa a valer na operação seguinte, mesmo em sessão aberta. Não se confia em papel armazenado apenas no navegador ou congelado no login.
+- A conta de IA/automação não recebe nenhum destes papéis; a API pública só lê versões publicadas. Negação é o padrão quando falta identidade ou papel.
+
+| Operação Web interna | `ADMIN_DE_CONTEUDO` | `EDITOR_DE_CANDIDATA` | `REVISOR_DE_CONTEUDO` |
+|---|---:|---:|---:|
+| Convidar, desativar conta e conceder/revogar papéis | Sim | Não | Não |
+| Consultar fila e detalhes de candidatas | Sim | Sim | Sim |
+| Corrigir candidata e vincular fonte oficial | Não | Sim | Não |
+| Publicar ou rejeitar candidata | Não | Não | Sim |
+
+Os papéis são cumulativos *somente quando concedidos separadamente*. Assim, Gabriel poderá administrar e revisar porque terá ambos, não porque `ADMIN_DE_CONTEUDO` herda a revisão. A desativação de uma conta bloqueia toda operação protegida e não apaga o histórico anterior.
+
+### 3. Dados e trilha de decisão
+
+- Refinar `USUARIO_INTERNO.papel` para uma relação de concessões de múltiplos papéis, com papel, titular, concedente, data de concessão e eventual revogação. Convite e estado da conta ficam separados dos papéis. O esquema físico exato virá na etapa de modelagem física.
+- Cada correção gera registro imutável de autoria, data, candidata, revisão anterior e nova, campos alterados (antes/depois), fonte oficial vinculada e comentário opcional. O conteúdo publicado não é sobrescrito pela correção.
+- Cada decisão de publicação/rejeição preserva revisor, data, revisão exata decidida, fonte consultada e resultado. Rejeição exige justificativa; publicação permite comentário opcional. Publicação promove apenas a revisão aprovada, de modo transacional; não promove uma revisão alterada enquanto o revisor decide.
+- Concessão/revogação de papéis, convite, ativação, desativação, recuperação concluída e tentativas negadas de operações críticas geram eventos de auditoria. Registrar ator, alvo, ação, momento e resultado, sem senhas, tokens ou dados desnecessários. Histórico de conteúdo e eventos de segurança podem ter armazenamento diferente, mas ambos devem ser consultáveis por quem tiver permissão adequada.
+- A área Web oferece a Gabriel tela para convidar, listar contas e papéis, conceder/revogar e desativar; ao revisor, fila, diferenças entre revisões, evidência/fonte e decisão; ao editor, edição de candidata, fonte e histórico. A interface não substitui a autorização da API.
+
+### 4. Edições simultâneas e falhas
+
+- A candidata tem número de revisão. Ao salvar, o editor informa a revisão que leu; se outro editor já a alterou, o salvamento é recusado com conflito e apresentação das diferenças. Não há sobrescrita silenciosa.
+- Se a fonte oficial obrigatória faltar, estiver inacessível ou não sustentar o campo corrigido, a edição não segue para aprovação. A confirmação especializada necessária em caso sensível/ambíguo continua sendo uma decisão humana conforme ADR-005.
+- Convite, concessão/revogação, correção e decisão são operações transacionais: falha de gravação não deixa papel ativo sem auditoria nem publicação parcial. Falha no envio do e-mail deixa o convite pendente/revogável e exige reenvio controlado; não concede acesso por si só.
+
+### Critérios de aceite adicionais (a verificar por testes de API e interface)
+
+1. Convite válido é ativado uma vez; expirado, revogado ou reutilizado não cria acesso. Ninguém se cadastra sem convite.
+2. Recuperação de senha não revela existência da conta nem modifica papéis; sessões antigas deixam de funcionar.
+3. Cada papel só executa sua coluna de ações, inclusive por chamada direta à API; papéis coexistem sem herança implícita.
+4. Revogação/desativação impede a próxima ação protegida em sessão aberta; eventos anteriores continuam atribuídos ao autor original.
+5. Correção sem fonte oficial é recusada; comentário vazio é aceito; edição concorrente não sobrescreve revisão nova.
+6. Publicação/rejeição sempre atribuem pessoa, momento e revisão; rejeição sem justificativa falha; revisão modificada depois de aberta não é publicada por engano.
+7. A versão pública permanece inalterada durante correção e rejeição; IA e automação não obtêm autorização de publicar.
+8. Logs e histórico não expõem senha, token ou cookie de sessão.
+
+### Fora do escopo e decisões residuais
+
+Ficam fora deste MVP: cadastro público, login por GitHub/SSO, operação interna no Mobile, publicação automática e atribuição obrigatória de candidata por editor. Ainda serão definidos na escolha tecnológica/implantação: provedor de e-mail, banco relacional específico, parâmetros concretos do hash, retenção e acesso aos logs de auditoria, proteção adicional da conta administrativa (por exemplo, MFA) e procedimento formal para eventual substituto de Gabriel. Essas decisões não autorizam relaxar os controles acima nem criam um segundo administrador automaticamente. Os tempos de convite, recuperação e sessão propostos aqui também podem ser ajustados por Gabriel na validação deste pacote.
+
+### Referências para a proposta técnica
+
+- [OWASP — Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html): negar por padrão e verificar acesso em cada requisição.
+- [OWASP — Forgot Password Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html): tokens de uso único, expiração, resposta genérica e controle de abuso.
+- [OWASP — Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html): trilha de ações administrativas e cuidado com dados sensíveis.
+- [Spring Security — Session Management](https://docs.spring.io/spring-security/reference/servlet/authentication/session-management.html), [CSRF](https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html) e [Password Storage](https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html): mecanismos disponíveis para implementar os controles no backend exigido pelo edital.
