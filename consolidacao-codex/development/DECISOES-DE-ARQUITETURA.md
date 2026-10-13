@@ -261,3 +261,28 @@ A conferência final de Gabriel será curta e baseada em evidências: identifica
 - Para o MVP, a pessoa designada para corrigir será integrante da equipe, com conta interna e acesso restrito à correção de candidatas. Não será criado acesso externo nem uma estrutura permanente de especialistas por área.
 - A designação será feita conforme cada caso. Ser da equipe, por si só, não comprova domínio de todo serviço: sem evidência oficial suficiente ou conhecimento para resolver uma dúvida sensível, a candidata continua pendente até confirmação pelo órgão ou pessoa competente.
 - A forma de conceder a permissão de correção, representar seu histórico e escolher a plataforma da área interna ainda precisa ser especificada antes da implementação.
+
+**Evolução posterior:** o ADR-010 define quem concede e revoga o acesso de correção e a separação entre os papéis internos. Permanecem pendentes o esquema físico, a designação por caso e a plataforma.
+
+## ADR-010 - Administração restrita dos papéis de conteúdo no MVP
+
+**Status:** aprovado por Gabriel para o MVP
+
+**Data:** 13/10/2026
+
+### Contexto
+
+O MVP terá uma pessoa da equipe corrigindo candidatas e Gabriel decidindo publicações. É necessário controlar quem recebe cada acesso sem confundir administração, edição e revisão.
+
+### Decisão
+
+Gabriel terá o papel `ADMIN_DE_CONTEUDO` e será o único responsável inicial por conceder e revogar os papéis internos `EDITOR_DE_CANDIDATA` e `REVISOR_DE_CONTEUDO`. `EDITOR_DE_CANDIDATA` permite corrigir candidatas na área interna, mas não publicar ou rejeitar. `REVISOR_DE_CONTEUDO` permite a decisão final de publicação ou rejeição; inicialmente só Gabriel o terá, conforme ADR-007.
+
+Uma conta poderá acumular papéis autorizados explicitamente. Ser `ADMIN_DE_CONTEUDO` não concede automaticamente poderes de edição ou publicação: Gabriel terá também `REVISOR_DE_CONTEUDO` enquanto atuar como revisor. O papel de administrador limita-se à governança do conteúdo; não é acesso irrestrito a código, infraestrutura ou dados de cidadãos.
+
+### Consequências e limites
+
+- Concessões, revogações, correções e decisões precisam manter autoria e data; a API verifica o papel vigente a cada operação protegida.
+- Nenhuma IA ou automação recebe qualquer desses papéis de decisão humana.
+- A substituição de Gabriel como administrador, se necessária, exigirá nova decisão explícita; não haverá administrador adicional presumido.
+- O modelo lógico com `USUARIO_INTERNO.papel` único precisa representar múltiplos papéis antes do esquema físico. A escolha de tabelas e telas fica para a Tarefa 2.

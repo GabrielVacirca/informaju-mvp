@@ -1,5 +1,20 @@
 # Changelog de Arquitetura
 
+## [1.0.8] - 2026-10-13
+
+### Aprovado
+
+- ADR-010: Gabriel é o único administrador inicial de conteúdo e concede/revoga os papéis internos de editor de candidata e revisor de conteúdo.
+- Administração, correção e publicação são capacidades distintas; o papel administrativo não equivale a acesso irrestrito nem publica por si só.
+
+### Pendente
+
+- Esquema físico para múltiplos papéis, trilha de concessão/revogação, designação por caso e interface administrativa.
+
+### Atualizado
+
+- Modelo lógico 1.0.4 registra a extensão necessária para múltiplos papéis, preservando a validação anterior do núcleo de publicação.
+
 ## [1.0.7] - 2026-10-13
 
 ### Aprovado

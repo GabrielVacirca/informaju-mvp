@@ -41,7 +41,8 @@
 - [x] Foi decidido que a candidata poderá ser encaminhada para correção especializada antes da decisão final de Gabriel.
 - [ ] A equipe define detalhes de credenciais, sessão e representação de permissões.
 - [x] Foi escolhida pessoa designada da equipe, com conta interna e acesso restrito, para corrigir candidatas no MVP.
-- [ ] Definir designação e concessão/revogação da permissão de correção; modelar o histórico das edições.
+- [x] Gabriel, como administrador de conteúdo, concede e revoga os papéis de editor de candidata e revisor de conteúdo.
+- [ ] Definir designação do editor por caso, esquema de múltiplos papéis e interface para concessão/revogação; modelar o histórico das edições.
 - [ ] Publicação e rejeição podem ser atribuídas a uma pessoa e data.
 - [ ] A decisão preserva justificativa conforme regra aprovada.
 
