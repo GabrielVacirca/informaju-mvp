@@ -1,9 +1,9 @@
 # Proposta: Autorização e Auditoria de Conteúdo no MVP
 
-**Versão:** 0.6.3
+**Versão:** 0.6.4
 **Status:** papéis e responsáveis do MVP aprovados; controles detalhados em proposta
 **Atualizado em:** 13/10/2026
-**Base:** ADR-004 a ADR-013 e modelo lógico de publicação 1.0.6.
+**Base:** ADR-004 a ADR-014 e modelo lógico de publicação 1.0.6.
 
 ## Limites de confiança
 
@@ -26,6 +26,7 @@ O conteúdo público, as credenciais internas e o histórico de decisões são o
 - Qualquer conta ativa com `EDITOR_DE_CANDIDATA` pode corrigir qualquer candidata da fila; não há atribuição obrigatória por candidata (ADR-011).
 - Cada correção salva exige referência à fonte oficial comprobatória, que pode ser uma fonte existente da candidata se sustentar o ajuste (ADR-012).
 - O comentário textual do editor é opcional em cada correção; não se confunde com a justificativa obrigatória de rejeição (ADR-013).
+- A área interna de administração, correção e decisão de conteúdo fica apenas na aplicação Web no MVP; não será implementada no Mobile (ADR-014).
 
 Gerir acessos, corrigir candidatas e revisar conteúdo são capacidades independentes. Quando Gabriel deixar de atuar como revisor, sua permissão de gestão permanece. Outros revisores poderão ser autorizados explicitamente por ele no futuro.
 
@@ -66,7 +67,6 @@ Gerir acessos, corrigir candidatas e revisar conteúdo são capacidades independ
 - detalhes de credenciais, sessão e recuperação de acesso do login próprio;
 - representação de permissões e concessões no banco;
 - eventual substituto do Product Owner;
-- localização da área interna na Web, no Mobile ou em ambos;
 - formato da correção de candidata e histórico de edições no modelo lógico;
 - interface para Gabriel conceder/revogar o papel já definido e controle de edições concorrentes da mesma candidata.
 

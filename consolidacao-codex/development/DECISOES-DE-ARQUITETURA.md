@@ -231,6 +231,8 @@ O login do GitHub não será usado como autenticação da área de conteúdo no 
 
 **Evolução posterior:** o ADR-009 resolveu a necessidade de correção da candidata antes da publicação e definiu acesso interno restrito para integrante da equipe. A plataforma continua pendente.
 
+**Evolução posterior:** o ADR-014 limitou a área interna à aplicação Web no MVP; a pendência de plataforma acima fica preservada apenas como histórico.
+
 ### Consequências
 
 - A aplicação precisará autenticar contas internas e autorizar ações no backend; a interface sozinha não concede permissão.
@@ -353,3 +355,25 @@ Esta regra não altera a justificativa obrigatória para **rejeitar** uma candid
 
 - A interface não bloqueia uma correção válida por falta de comentário livre.
 - O revisor continua vendo fonte, campos alterados, autoria e data antes da decisão final.
+
+## ADR-014 - Área interna de conteúdo somente na Web no MVP
+
+**Status:** aprovado por Gabriel para o MVP
+
+**Data:** 13/10/2026
+
+### Contexto
+
+A operação interna de concessão de acessos, correção de candidatas e decisão de publicação precisa de uma interface. Implementá-la também no aplicativo Mobile ampliaria o escopo do MVP sem ser necessário para a consulta dos cidadãos.
+
+### Decisão
+
+No MVP, a área interna de administração e revisão de conteúdo existirá somente na aplicação Web do InformAju. Nela ocorrerão a gestão dos papéis de conteúdo, a correção das candidatas e a publicação ou rejeição por revisor autorizado. O aplicativo Mobile voltado ao cidadão não terá essas telas nem capacidades administrativas.
+
+O backend continua responsável por autenticar e autorizar cada operação; não oferecer uma tela no Mobile não é um controle de segurança suficiente por si só.
+
+### Consequências
+
+- A equipe implementa um único fluxo de interface interna no MVP, preservando a API protegida.
+- A experiência pública de consulta no Mobile permanece no escopo já definido; esta decisão só limita a operação interna.
+- A eventual área interna no Mobile dependerá de nova decisão após o MVP.

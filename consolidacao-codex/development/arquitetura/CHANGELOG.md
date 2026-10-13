@@ -1,5 +1,15 @@
 # Changelog de Arquitetura
 
+## [1.0.12] - 2026-10-13
+
+### Aprovado
+
+- ADR-014: área interna de administração, correção e publicação disponível somente na aplicação Web no MVP; o Mobile permanece para consulta pública.
+
+### Pendente
+
+- Definir como contas internas são criadas; detalhar esquema de papéis, credenciais, sessão, histórico e concorrência de edições.
+
 ## [1.0.11] - 2026-10-13
 
 ### Aprovado

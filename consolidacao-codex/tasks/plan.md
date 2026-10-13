@@ -1,6 +1,6 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
-**Versão:** 0.1.6
+**Versão:** 0.1.7
 **Status:** em andamento — Tarefa 1 aprovada; Tarefa 2 em definição
 **Atualizado em:** 13/10/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
@@ -93,6 +93,7 @@ escolhas técnicas e setup do repositório
 - Qualquer editor autorizado pode corrigir qualquer candidata da fila, sem atribuição individual obrigatória no MVP (ADR-011).
 - Cada correção salva precisa de referência à fonte oficial que sustenta a mudança, para que a revisão final seja verificável (ADR-012).
 - O comentário textual do editor é opcional, sem dispensar fonte e histórico; a rejeição continua exigindo justificativa (ADR-013).
+- A área interna de administração, correção e decisão de conteúdo será Web somente no MVP; o Mobile não terá essas telas (ADR-014).
 
 ## Próxima ação
 
