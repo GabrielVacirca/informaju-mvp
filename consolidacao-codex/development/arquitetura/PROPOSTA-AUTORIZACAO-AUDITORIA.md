@@ -1,9 +1,9 @@
 # Proposta: Autorização e Auditoria de Conteúdo no MVP
 
-**Versão:** 0.6.0
+**Versão:** 0.6.1
 **Status:** papéis e responsáveis do MVP aprovados; controles detalhados em proposta
 **Atualizado em:** 13/10/2026
-**Base:** ADR-004 a ADR-010 e modelo lógico de publicação 1.0.4.
+**Base:** ADR-004 a ADR-011 e modelo lógico de publicação 1.0.5.
 
 ## Limites de confiança
 
@@ -20,9 +20,10 @@ O conteúdo público, as credenciais internas e o histórico de decisões são o
 - Uma nova versão pública sempre exige decisão humana; agente de IA e automação não recebem permissão de publicar.
 - A conta interna usa login próprio do InformAju; revisão e decisão de conteúdo acontecem em uma área interna da aplicação, sem edição operacional de arquivos no GitHub.
 - A área interna contempla encaminhamento para correção especializada, aprovação e rejeição de candidatas. A correção não concede ao stakeholder poder de publicação (ADR-009).
-- A correção no MVP cabe a integrante designado da equipe, por conta interna com acesso restrito. Não haverá conta de stakeholder externo nem papel permanente por domínio de serviço.
+- A correção no MVP cabe a integrante autorizado da equipe, por conta interna com acesso restrito. Não haverá conta de stakeholder externo nem papel permanente por domínio de serviço.
 - Gabriel é o único `ADMIN_DE_CONTEUDO` inicial. Ele concede e revoga `EDITOR_DE_CANDIDATA` e `REVISOR_DE_CONTEUDO` para contas internas; apenas ele possui o segundo papel no início do MVP.
 - Os papéis podem coexistir na mesma conta, mas nenhum herda automaticamente as capacidades do outro. O administrador de conteúdo não é administrador geral do produto.
+- Qualquer conta ativa com `EDITOR_DE_CANDIDATA` pode corrigir qualquer candidata da fila; não há atribuição obrigatória por candidata (ADR-011).
 
 Gerir acessos, corrigir candidatas e revisar conteúdo são capacidades independentes. Quando Gabriel deixar de atuar como revisor, sua permissão de gestão permanece. Outros revisores poderão ser autorizados explicitamente por ele no futuro.
 
@@ -51,6 +52,7 @@ Gerir acessos, corrigir candidatas e revisar conteúdo são capacidades independ
 | Gabriel deixa de revisar, mas continua PO | Sua permissão de revisão é revogada por decisão explícita; a gestão de revisores continua disponível e o histórico de publicações anteriores permanece. |
 | Stakeholder corrige candidata sem permissão de publicação | Correção e evidência são registradas; versão pública não muda e a decisão final continua com Gabriel. |
 | Pessoa sem permissão tenta corrigir candidata pela API | Operação recusada; candidata e histórico não mudam. |
+| Editor autorizado corrige candidata sem atribuição individual | Correção permitida, com identificação do editor e evidência; conteúdo público permanece igual. |
 | Editor tenta conceder papel a outra conta ou publicar | Ambas as operações são recusadas; nenhum acesso ou versão pública muda. |
 | Gabriel revoga `EDITOR_DE_CANDIDATA` durante sessão aberta | Nova correção é recusada; correções anteriores continuam auditáveis. |
 | Gabriel encontra contradição entre correção e fonte | Publicação não ocorre; candidata permanece pendente de esclarecimento. |
@@ -62,6 +64,6 @@ Gerir acessos, corrigir candidatas e revisar conteúdo são capacidades independ
 - eventual substituto do Product Owner;
 - localização da área interna na Web, no Mobile ou em ambos;
 - formato da correção de candidata e histórico de edições no modelo lógico;
-- forma de designar o integrante da equipe para cada caso e interface para Gabriel conceder/revogar o papel já definido.
+- interface para Gabriel conceder/revogar o papel já definido e controle de edições concorrentes da mesma candidata.
 
 Esses pontos não alteram a responsabilidade aprovada no ADR-006. Serão definidos antes da implementação.

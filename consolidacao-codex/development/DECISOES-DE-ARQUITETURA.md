@@ -264,6 +264,8 @@ A conferência final de Gabriel será curta e baseada em evidências: identifica
 
 **Evolução posterior:** o ADR-010 define quem concede e revoga o acesso de correção e a separação entre os papéis internos. Permanecem pendentes o esquema físico, a designação por caso e a plataforma.
 
+**Evolução posterior:** o ADR-011 elimina a designação obrigatória por caso no MVP. O trecho sobre designação acima fica preservado como histórico da proposta anterior.
+
 ## ADR-010 - Administração restrita dos papéis de conteúdo no MVP
 
 **Status:** aprovado por Gabriel para o MVP
@@ -286,3 +288,23 @@ Uma conta poderá acumular papéis autorizados explicitamente. Ser `ADMIN_DE_CON
 - Nenhuma IA ou automação recebe qualquer desses papéis de decisão humana.
 - A substituição de Gabriel como administrador, se necessária, exigirá nova decisão explícita; não haverá administrador adicional presumido.
 - O modelo lógico com `USUARIO_INTERNO.papel` único precisa representar múltiplos papéis antes do esquema físico. A escolha de tabelas e telas fica para a Tarefa 2.
+
+## ADR-011 - Fila compartilhada para editores autorizados
+
+**Status:** aprovado por Gabriel para o MVP
+
+**Data:** 13/10/2026
+
+### Contexto
+
+A designação obrigatória de um editor para cada candidata aumentaria o trabalho administrativo de uma equipe pequena. O papel de editor já é concedido individualmente por Gabriel.
+
+### Decisão
+
+Qualquer conta interna ativa com `EDITOR_DE_CANDIDATA` pode consultar e corrigir qualquer candidata da fila do MVP, sem atribuição prévia por candidata. Cada correção registra quem a fez e a evidência utilizada. O papel não permite publicar, rejeitar ou conceder acessos. Casos que exigem conhecimento não disponível ou fonte inconclusiva permanecem pendentes; acesso à fila não equivale a competência para confirmar qualquer informação.
+
+### Consequências
+
+- Não é necessário fluxo de distribuição ou reserva de candidatas por editor no MVP.
+- O backend verifica o papel de editor na operação de correção e preserva a autoria de cada edição.
+- A forma de evitar perda de edições concorrentes e representar o histórico será detalhada antes da implementação.

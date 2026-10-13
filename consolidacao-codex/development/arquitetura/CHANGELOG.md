@@ -1,5 +1,19 @@
 # Changelog de Arquitetura
 
+## [1.0.9] - 2026-10-13
+
+### Aprovado
+
+- ADR-011: qualquer editor autorizado pode corrigir qualquer candidata da fila do MVP, sem atribuição obrigatória por caso.
+
+### Atualizado
+
+- Modelo lógico 1.0.5 explicita que não há relação de atribuição editor–candidata; autoria e evidência de cada correção continuam necessárias.
+
+### Pendente
+
+- Histórico e concorrência de edições, esquema de papéis, credenciais e sessão do login próprio.
+
 ## [1.0.8] - 2026-10-13
 
 ### Aprovado

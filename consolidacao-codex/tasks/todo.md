@@ -40,9 +40,10 @@
 - [x] Foi escolhido login próprio do InformAju e revisão de conteúdo pela interface interna do produto.
 - [x] Foi decidido que a candidata poderá ser encaminhada para correção especializada antes da decisão final de Gabriel.
 - [ ] A equipe define detalhes de credenciais, sessão e representação de permissões.
-- [x] Foi escolhida pessoa designada da equipe, com conta interna e acesso restrito, para corrigir candidatas no MVP.
+- [x] A correção cabe a integrante da equipe com conta interna e acesso restrito no MVP.
 - [x] Gabriel, como administrador de conteúdo, concede e revoga os papéis de editor de candidata e revisor de conteúdo.
-- [ ] Definir designação do editor por caso, esquema de múltiplos papéis e interface para concessão/revogação; modelar o histórico das edições.
+- [x] Qualquer editor autorizado pode corrigir qualquer candidata; não haverá designação obrigatória por caso.
+- [ ] Definir esquema de múltiplos papéis e interface para concessão/revogação; modelar histórico e concorrência das edições.
 - [ ] Publicação e rejeição podem ser atribuídas a uma pessoa e data.
 - [ ] A decisão preserva justificativa conforme regra aprovada.
 
