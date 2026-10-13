@@ -15,7 +15,7 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 - A arquitetura de referência é um monólito modular orientado a eventos, com pipeline assíncrona para atualização de fontes oficiais.
 - A política de publicação foi aprovada: mudança detectada vira versão candidata e só pessoa autorizada publica conteúdo público.
 - O modelo lógico de publicação foi aprovado por Gabriel em 13/10/2026, incluindo a revisão humana da primeira versão de cada serviço.
-- A divisão de revisão entre mudanças rotineiras e casos sensíveis foi aprovada para o MVP (ADR-005). Gabriel, como PO, concede e revoga o papel de revisor e também pode revisar temporariamente (ADR-006). Critérios de triagem e detalhes de autenticação e auditoria ainda precisam de definição.
+- A divisão de revisão entre mudanças rotineiras e casos sensíveis foi aprovada para o MVP (ADR-005). Gabriel gere o papel de revisor (ADR-006) e é o único revisor humano inicial de código e conteúdo, com IA auxiliando a análise de código (ADR-007). Critérios de triagem e detalhes de autenticação e auditoria ainda precisam de definição.
 
 ## Estrutura
 

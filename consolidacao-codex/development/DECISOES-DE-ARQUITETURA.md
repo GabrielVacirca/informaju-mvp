@@ -190,3 +190,25 @@ Durante a fase inicial do MVP, Gabriel também pode atuar como `REVISOR_DE_CONTE
 - Gestão de revisores e revisão de conteúdo devem ser permissões independentes, para que Gabriel possa deixar de publicar sem perder a gestão de acessos.
 - O sistema deverá permitir identificar o responsável por cada alteração de permissão e manter o histórico de decisões de conteúdo já tomadas.
 - O método de autenticação e a representação detalhada das permissões ainda serão especificados na Tarefa 2.
+
+## ADR-007 - Responsáveis iniciais pelas duas revisões
+
+**Status:** aprovado por Gabriel para a fase inicial do MVP
+
+**Data:** 13/10/2026
+
+### Contexto
+
+Revisar uma alteração de código enviada ao GitHub e aprovar uma alteração de informação pública são decisões diferentes. A equipe ainda não distribuiu essas responsabilidades entre vários integrantes.
+
+### Decisão
+
+- **Código:** Gabriel é o revisor humano inicial. Um modelo de IA auxilia na análise do código enviado, apontando problemas e sugestões. A decisão humana de aceitar ou solicitar correções fica com Gabriel nesta fase.
+- **Conteúdo informativo:** Gabriel é, por enquanto, a única pessoa autorizada a revisar, publicar ou rejeitar versões candidatas do catálogo. A IA pode preparar comparações e evidências, mas não toma a decisão de publicação.
+- A ampliação do grupo de revisores depende de concessão explícita de acesso por Gabriel, conforme ADR-006.
+
+### Consequências
+
+- O custo e a capacidade de revisão humana ficam concentrados em Gabriel no início do MVP; a fila precisa ser medida e priorizada.
+- Revisão de código e revisão de conteúdo mantêm registros, critérios e permissões próprios.
+- A integração do agente de revisão ao GitHub ainda precisa ser configurada e verificada; esta decisão registra responsabilidades, não afirma que a automação já esteja ativa.

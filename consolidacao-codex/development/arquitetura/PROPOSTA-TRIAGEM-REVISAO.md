@@ -1,6 +1,6 @@
 # Proposta: Triagem e Capacidade de Revisão de Conteúdo
 
-**Versão:** 0.2.0
+**Versão:** 0.2.1
 **Status:** regra de alocação aprovada para o MVP; triagem técnica em proposta
 **Atualizado em:** 13/10/2026
 **Base:** modelo lógico de publicação 1.0.0 e ADR-004.
@@ -35,6 +35,8 @@ Uma fonte pode mudar por atualização de layout, rodapé, notícias ou vários 
 ## Regra aprovada para o MVP
 
 Gabriel aprovou em 13/10/2026 que um revisor autorizado valide mudanças rotineiras com evidência oficial clara. Mudanças sensíveis ou ambíguas precisam de confirmação por alguém com conhecimento do tema ou pelo órgão responsável antes da publicação. A regra não cria um cargo permanente de especialista nem dispensa a revisão humana.
+
+Na fase inicial, Gabriel é o único revisor humano autorizado de conteúdo. A triagem proposta deve reduzir sua carga de trabalho e não pressupõe que outros integrantes já tenham permissão de publicação.
 
 ## Detalhes ainda em proposta
 

@@ -1,5 +1,15 @@
 # Changelog de Arquitetura
 
+## [1.0.4] - 2026-10-13
+
+### Aprovado
+
+- ADR-007: Gabriel é o único revisor humano inicial de código e conteúdo; o modelo de IA auxilia a revisão do código, mas não aprova publicações do catálogo.
+
+### Atualizado
+
+- Contexto compartilhado para outras IAs alinhado ao repositório existente e ao estágio atual de autorização e auditoria.
+
 ## [1.0.3] - 2026-10-13
 
 ### Aprovado

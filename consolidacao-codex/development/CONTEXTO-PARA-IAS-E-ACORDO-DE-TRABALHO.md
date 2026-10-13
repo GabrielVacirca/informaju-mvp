@@ -1,8 +1,8 @@
 # Contexto para IAs e Acordo de Trabalho da Equipe - InformAju
 
-**Versão:** 0.1.2  
+**Versão:** 0.1.3
 **Status:** proposta operacional para validação da equipe  
-**Atualizado em:** 03/10/2026  
+**Atualizado em:** 13/10/2026
 **Complementa:** política de governança e planejamento de IA aprovados pela equipe. Não os substitui.
 
 ## 1. Propósito
@@ -75,6 +75,8 @@ As skills não substituem este acordo; elas definem o processo adequado em cada 
 | Interface, API, segurança ou fontes externas | Skill específica aplicável | Decisões e validações adequadas ao risco. |
 | Antes de integrar uma mudança | `code-review-and-quality` e `git-workflow-and-versioning` | Revisão, evidência de teste e histórico limpo. |
 
+Na fase inicial, Gabriel é o revisor humano das mudanças de código, com análise auxiliar de IA. Ele também é a única pessoa autorizada a decidir publicações de conteúdo informativo. São fluxos distintos; a IA não recebe autoridade para publicar conteúdo. Consulte ADR-007.
+
 ## 7. Modelo de pedido para a IA
 
 ```text
@@ -101,7 +103,7 @@ Antes de encerrar uma tarefa relevante, registrar:
 4. perguntas ainda abertas;
 5. próximo passo recomendado.
 
-Quando houver repositório Git do produto, o histórico de mudanças técnicas ficará nele. Enquanto isso, os documentos versionados e o changelog desta pasta preservam o histórico de decisão.
+O repositório Git do produto já existe e preserva o histórico das mudanças técnicas. Os documentos versionados e o changelog desta pasta registram o estado e os motivos das decisões.
 
 ## 9. Evolução planejada
 
@@ -111,7 +113,7 @@ A versão 0.2.0 deste acordo deverá adicionar adaptadores curtos por ferramenta
 
 O InformAju ainda está em definição de arquitetura. Este acordo de trabalho com IA existe para apoiar essa etapa, não para substituí-la.
 
-A próxima frente de produto e arquitetura é definir a política de publicação do catálogo: estados de `VERSAO_SERVICO`, critérios para publicação automática, situações que exigem revisão e tratamento de falhas. Essa definição evoluirá o modelo conceitual para o modelo lógico de dados.
+A política de publicação e o modelo lógico já foram aprovados. A frente atual é detalhar autorização, auditoria e triagem de mudanças para que a revisão humana obrigatória seja implementável no MVP.
 
 As skills mais adequadas para essa frente são:
 

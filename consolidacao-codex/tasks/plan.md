@@ -1,6 +1,6 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
-**Versão:** 0.1.4
+**Versão:** 0.1.5
 **Status:** em andamento — Tarefa 1 aprovada; Tarefa 2 em definição
 **Atualizado em:** 13/10/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
@@ -86,6 +86,7 @@ escolhas técnicas e setup do repositório
 - Um revisor autorizado pode concluir mudanças rotineiras com evidência clara; casos sensíveis ou ambíguos aguardam confirmação por pessoa com conhecimento do tema ou pelo órgão responsável (ADR-005).
 - Gabriel, como PO, concede e revoga o papel `REVISOR_DE_CONTEUDO` nas contas internas do MVP (ADR-006).
 - Gabriel também pode revisar e publicar temporariamente; as duas capacidades devem ser independentes para permitir revogar apenas a revisão (ADR-006).
+- Na fase inicial, Gabriel é o único revisor humano de código e de conteúdo; a IA auxilia a análise do código, sem autoridade para publicar conteúdo (ADR-007).
 
 ## Próxima ação
 

@@ -1,6 +1,6 @@
 # Proposta: Autorização e Auditoria de Conteúdo no MVP
 
-**Versão:** 0.2.0
+**Versão:** 0.3.0
 **Status:** responsabilidades de Gabriel aprovadas; representação e controles detalhados em proposta
 **Atualizado em:** 13/10/2026
 **Base:** ADR-004, ADR-005, ADR-006 e modelo lógico de publicação 1.0.2.
@@ -15,10 +15,11 @@ O conteúdo público, as credenciais internas e o histórico de decisões são o
 
 - Gabriel, como Product Owner, concede e revoga `REVISOR_DE_CONTEUDO` para contas internas do MVP.
 - Gabriel também pode revisar, publicar ou rejeitar conteúdo durante a fase inicial do MVP. Sua permissão de revisão é temporária, sem data de expiração automática definida.
+- No início do MVP, Gabriel é a única conta humana autorizada a decidir publicações e rejeições de conteúdo. Nenhuma outra conta recebe `REVISOR_DE_CONTEUDO` por padrão.
 - Só uma conta interna ativa e autorizada pode publicar ou rejeitar conteúdo.
 - Uma nova versão pública sempre exige decisão humana; agente de IA e automação não recebem permissão de publicar.
 
-Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabriel deixar de atuar como revisor, sua permissão de gestão permanece. A regra não o torna o único revisor possível.
+Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabriel deixar de atuar como revisor, sua permissão de gestão permanece. Outros revisores poderão ser autorizados explicitamente por ele no futuro.
 
 ## Controles propostos para implementação
 
