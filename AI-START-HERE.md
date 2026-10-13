@@ -21,7 +21,7 @@ Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Ed
 
 O trabalho está na consolidação da arquitetura, antes do desenvolvimento do produto.
 
-O modelo lógico de publicação foi aprovado por Gabriel em 13/10/2026 e está em `consolidacao-codex/development/arquitetura/MODELO-LOGICO-DE-PUBLICACAO.md`. A próxima ação é definir como filtrar, priorizar e distribuir as revisões humanas quando muitas fontes mudarem. A proposta em `consolidacao-codex/development/arquitetura/PROPOSTA-TRIAGEM-REVISAO.md` ainda não foi aprovada.
+O modelo lógico de publicação foi aprovado por Gabriel em 13/10/2026 e está em `consolidacao-codex/development/arquitetura/MODELO-LOGICO-DE-PUBLICACAO.md`. O ADR-005 permite ao revisor autorizado decidir mudanças rotineiras com evidência clara e exige confirmação adicional para casos sensíveis ou ambíguos. A próxima ação é detalhar critérios de triagem, fila, autorização e auditoria. Esses detalhes em `consolidacao-codex/development/arquitetura/PROPOSTA-TRIAGEM-REVISAO.md` ainda são proposta.
 
 ## Decisões aprovadas
 

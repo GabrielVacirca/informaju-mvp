@@ -24,7 +24,7 @@
 
 **Escopo estimado:** pequeno.
 
-**Observação operacional:** o volume de revisão e a necessidade de especialistas foram levantados após a aprovação do modelo. A proposta está em `development/arquitetura/PROPOSTA-TRIAGEM-REVISAO.md` e ainda não foi aprovada.
+**Observação operacional:** a regra de alocação foi aprovada para o MVP no ADR-005. A classificação precisa e o desenho da fila permanecem em proposta em `development/arquitetura/PROPOSTA-TRIAGEM-REVISAO.md`.
 
 ## Tarefa 2: Autorização e auditoria de conteúdo
 

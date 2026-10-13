@@ -1,5 +1,15 @@
 # Changelog de Arquitetura
 
+## [1.0.1] - 2026-10-13
+
+### Aprovado
+
+- ADR-005: revisor autorizado decide mudanças rotineiras com evidência oficial clara; casos sensíveis ou ambíguos aguardam confirmação especializada ou do órgão responsável antes da publicação.
+
+### Pendente
+
+- Critérios técnicos de triagem, desenho da fila e tratamento público de mudanças relevantes ainda em revisão.
+
 ## [1.0.0] - 2026-10-13
 
 ### Aprovado

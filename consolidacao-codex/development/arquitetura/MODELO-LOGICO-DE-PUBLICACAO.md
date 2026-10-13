@@ -1,6 +1,6 @@
 # Modelo Lógico de Publicação e Governança de Conteúdo
 
-**Versão:** 1.0.0
+**Versão:** 1.0.1
 **Status:** validado por Gabriel
 **Atualizado em:** 13/10/2026
 **Escopo:** política de publicação aprovada no ADR-004. Este documento ainda não define SQL, tipos físicos ou framework de persistência.
@@ -125,6 +125,6 @@ primeira COLETA_FONTE válida
 
 O modelo lógico e a inclusão inicial sob revisão humana foram aprovados por Gabriel em 13/10/2026. Esta aprovação cobre entidades, estados e regras lógicas; não escolhe ainda SQL, índices, migrations, tela administrativa nem mecanismo de autenticação.
 
-A organização da fila quando muitas fontes mudarem e a necessidade de especialistas por tipo de serviço permanecem em proposta separada: `PROPOSTA-TRIAGEM-REVISAO.md`.
+A alocação das revisões foi definida no ADR-005: um revisor autorizado pode decidir mudanças rotineiras com evidência clara; casos sensíveis ou ambíguos exigem confirmação antes de publicar. Os critérios de triagem e o desenho da fila permanecem em proposta separada: `PROPOSTA-TRIAGEM-REVISAO.md`.
 
 **Registro de revisão:** a revisão adversarial independente planejada para esta modelagem não foi concluída porque o ambiente do revisor atingiu limite de uso. A aprovação humana não equivale a uma revisão adversarial independente.

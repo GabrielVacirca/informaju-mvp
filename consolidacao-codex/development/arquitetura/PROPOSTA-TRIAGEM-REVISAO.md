@@ -1,7 +1,7 @@
 # Proposta: Triagem e Capacidade de Revisão de Conteúdo
 
-**Versão:** 0.1.0
-**Status:** proposta, não aprovada
+**Versão:** 0.2.0
+**Status:** regra de alocação aprovada para o MVP; triagem técnica em proposta
 **Atualizado em:** 13/10/2026
 **Base:** modelo lógico de publicação 1.0.0 e ADR-004.
 
@@ -15,7 +15,7 @@ Uma fonte pode mudar por atualização de layout, rodapé, notícias ou vários 
 2. A automação registra duplicatas e diferenças técnicas sem conteúdo de serviço, mas não gera candidata pública para elas. Essa classificação fica auditável e sujeita a conferência por amostragem; casos incertos seguem para revisão.
 3. Mudanças com possível impacto em serviço são agrupadas por serviço e comparadas com a versão publicada. A fila mostra o trecho anterior, o novo trecho, a fonte, a data e os campos afetados.
 4. A fila prioriza possíveis mudanças em elegibilidade, documentos, prazos, custos e canais de atendimento. Mudanças de apresentação ou links sem impacto no conteúdo podem ser tratadas com prioridade menor, mas publicação continua exigindo aprovação humana.
-5. Um revisor autorizado decide publicar ou rejeitar. Se não conseguir confirmar a interpretação na fonte oficial, mantém a versão publicada e encaminha o caso para pessoa com conhecimento do tema ou para o canal oficial do órgão.
+5. Um revisor autorizado pode decidir sozinho uma mudança rotineira cuja evidência oficial seja clara. Mudanças sensíveis ou ambíguas ficam pendentes até consulta a alguém com conhecimento do tema ou ao órgão responsável. Até a decisão, permanece a última versão publicada.
 
 ## Três situações
 
@@ -32,6 +32,13 @@ Uma fonte pode mudar por atualização de layout, rodapé, notícias ou vários 
 - A quantidade real de revisão deve ser medida em um piloto com poucas fontes: coletas, diferenças detectadas, candidatas criadas, falsos alarmes, tempo por revisão e tamanho da fila.
 - Se a fila superar a capacidade da equipe, reduzir o número de fontes monitoradas ou priorizar serviços de maior utilidade; não liberar publicação automática por pressão de volume.
 
-## Decisão pendente
+## Regra aprovada para o MVP
 
-Definir se um revisor autorizado pode validar sozinho mudanças rotineiras com evidência oficial clara, encaminhando obrigatoriamente mudanças sensíveis ou ambíguas a uma pessoa com conhecimento do tema. Esta proposta não cria um novo papel nem obriga especialista para toda alteração.
+Gabriel aprovou em 13/10/2026 que um revisor autorizado valide mudanças rotineiras com evidência oficial clara. Mudanças sensíveis ou ambíguas precisam de confirmação por alguém com conhecimento do tema ou pelo órgão responsável antes da publicação. A regra não cria um cargo permanente de especialista nem dispensa a revisão humana.
+
+## Detalhes ainda em proposta
+
+- critérios objetivos para classificar uma mudança como rotineira, sensível ou ambígua;
+- como a ferramenta agrupa documentos e apresenta a comparação ao revisor;
+- como sinalizar ao cidadão uma mudança relevante conhecida que ainda aguarda revisão;
+- capacidade de revisão e periodicidade de coleta, a medir no piloto.

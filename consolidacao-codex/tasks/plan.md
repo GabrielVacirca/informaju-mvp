@@ -1,6 +1,6 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
-**Versão:** 0.1.1
+**Versão:** 0.1.2
 **Status:** em andamento — Tarefa 1 aprovada; Tarefa 2 em preparação
 **Atualizado em:** 13/10/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
@@ -83,7 +83,8 @@ escolhas técnicas e setup do repositório
 - Contas internas com papel `REVISOR_DE_CONTEUDO` autorizam revisão e publicação.
 - O aviso de possível desatualização exibe indisponibilidade da fonte, data disponível e orientação para confirmar no canal oficial.
 - Rejeição exige justificativa; publicação preserva trilha automática de auditoria e comentário opcional.
+- Um revisor autorizado pode concluir mudanças rotineiras com evidência clara; casos sensíveis ou ambíguos aguardam confirmação por pessoa com conhecimento do tema ou pelo órgão responsável (ADR-005).
 
 ## Próxima ação
 
-Definir a triagem operacional de mudanças e a alocação de revisores para orientar a Tarefa 2. Nenhuma tarefa de implementação de software será iniciada antes do checkpoint de arquitetura de referência.
+Detalhar a classificação e a fila de mudanças, além da autorização e auditoria da Tarefa 2. Nenhuma tarefa de implementação de software será iniciada antes do checkpoint de arquitetura de referência.

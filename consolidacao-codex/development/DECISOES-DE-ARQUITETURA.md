@@ -145,3 +145,25 @@ Os estados e as transições estão detalhados em `arquitetura/ESPEC-POLITICA-DE
 - separação explícita entre governança de conteúdo e qualidade do código;
 - necessidade futura de mecanismo de autorização e de registro de decisões.
 - A expansão para outras cidades será uma etapa posterior, não uma premissa do MVP.
+
+## ADR-005 - Revisão proporcional à complexidade da mudança
+
+**Status:** aprovado por Gabriel para o MVP
+
+**Data:** 13/10/2026
+
+### Contexto
+
+Uma fonte pode alterar vários documentos ao mesmo tempo. Exigir uma pessoa especialista para confirmar toda correção simples tornaria a revisão humana do catálogo difícil de sustentar no MVP.
+
+### Decisão
+
+Um integrante autorizado com o papel `REVISOR_DE_CONTEUDO` pode validar sozinho uma mudança rotineira quando a evidência oficial for clara. Mudanças sensíveis ou ambíguas ficam pendentes até confirmação por alguém com conhecimento do tema ou pelo órgão responsável. Nenhuma candidata é publicada automaticamente.
+
+Esta decisão define quem pode concluir a revisão; os critérios precisos de classificação e o desenho da fila ainda serão especificados. Veja `arquitetura/PROPOSTA-TRIAGEM-REVISAO.md`.
+
+### Consequências
+
+- Correções claras podem ser resolvidas pela equipe autorizada sem especialista para cada item.
+- Casos sensíveis ou incertos podem permanecer pendentes e aumentar a fila; o tamanho desse trabalho precisa ser medido no piloto.
+- A última versão publicada permanece disponível enquanto a nova candidata aguarda decisão.

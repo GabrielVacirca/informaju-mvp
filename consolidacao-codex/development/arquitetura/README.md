@@ -13,7 +13,7 @@ Esta pasta reúne os documentos de arquitetura do projeto.
 - `MODELO-DE-DOMINIO.md`: entidades e relações de negócio do InformAju.
 - `MODELO-LOGICO-DE-PUBLICACAO.md`: modelo aprovado de entidades, estados, integridade e auditoria da publicação.
 - `ESPEC-POLITICA-DE-PUBLICACAO.md`: política aprovada de estados, revisão humana e publicação do catálogo.
-- `PROPOSTA-TRIAGEM-REVISAO.md`: proposta operacional para filtrar mudanças e distribuir revisões sem publicação automática.
+- `PROPOSTA-TRIAGEM-REVISAO.md`: regra aprovada de alocação da revisão e detalhes técnicos de triagem ainda em proposta.
 - `CHANGELOG.md`: histórico das versões da documentação de arquitetura.
 
 ## Convenção de versões
