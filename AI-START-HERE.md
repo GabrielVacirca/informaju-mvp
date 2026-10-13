@@ -21,7 +21,7 @@ Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Ed
 
 O trabalho está na consolidação da arquitetura, antes do desenvolvimento do produto.
 
-O modelo lógico de publicação já foi elaborado em `consolidacao-codex/development/arquitetura/MODELO-LOGICO-DE-PUBLICACAO.md`. A próxima ação é apresentar esse modelo à equipe e obter aprovação humana explícita, ou registrar ajustes solicitados. Não trate essa aprovação como já concluída.
+O modelo lógico de publicação foi aprovado por Gabriel em 13/10/2026 e está em `consolidacao-codex/development/arquitetura/MODELO-LOGICO-DE-PUBLICACAO.md`. A próxima ação é definir como filtrar, priorizar e distribuir as revisões humanas quando muitas fontes mudarem. A proposta em `consolidacao-codex/development/arquitetura/PROPOSTA-TRIAGEM-REVISAO.md` ainda não foi aprovada.
 
 ## Decisões aprovadas
 

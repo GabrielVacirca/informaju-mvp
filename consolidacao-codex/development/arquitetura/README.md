@@ -6,14 +6,14 @@ Esta pasta reúne os documentos de arquitetura do projeto.
 
 - Cada documento possui versão, status e data de atualização no início.
 - Alterações de conteúdo, relações, decisões ou escopo exigem aumento de versão e registro no `CHANGELOG.md`.
-- Enquanto o repositório Git do produto não estiver inicializado, este changelog preserva a trilha de decisões localmente.
-- Quando o repositório for iniciado, o Git será o histórico técnico autoritativo; as versões documentais continuarão indicando marcos de leitura e aprovação.
+- O Git é o histórico técnico autoritativo; este changelog e as versões documentais indicam marcos de leitura e aprovação.
 
 ## Documentos
 
 - `MODELO-DE-DOMINIO.md`: entidades e relações de negócio do InformAju.
-- `MODELO-LOGICO-DE-PUBLICACAO.md`: proposta de entidades, estados, integridade e auditoria da publicação.
-- `ESPEC-POLITICA-DE-PUBLICACAO.md`: proposta de estados, revisão humana e publicação do catálogo.
+- `MODELO-LOGICO-DE-PUBLICACAO.md`: modelo aprovado de entidades, estados, integridade e auditoria da publicação.
+- `ESPEC-POLITICA-DE-PUBLICACAO.md`: política aprovada de estados, revisão humana e publicação do catálogo.
+- `PROPOSTA-TRIAGEM-REVISAO.md`: proposta operacional para filtrar mudanças e distribuir revisões sem publicação automática.
 - `CHANGELOG.md`: histórico das versões da documentação de arquitetura.
 
 ## Convenção de versões

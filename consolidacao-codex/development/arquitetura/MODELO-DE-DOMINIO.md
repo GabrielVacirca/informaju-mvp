@@ -1,6 +1,6 @@
 # Modelo de Domínio - InformAju
 
-**Versão:** 0.1.1
+**Versão:** 0.1.2
 
 **Status:** em consolidação com a equipe
 
@@ -172,7 +172,7 @@ Esse evento inicia a pipeline: normalização, validação e criação de uma ve
 ## 6. Perguntas a confirmar na próxima versão
 
 1. Uma fonte pode alimentar vários serviços diretamente ou será necessário um mapeamento de regras por serviço?
-2. Como representar no modelo a inclusão inicial de um serviço, antes de existir uma versão publicada?
+2. Quando uma fonte afetar vários serviços, como identificar e agrupar as candidatas sem sobrecarregar a revisão?
 3. Qual fonte e qual serviço serão o primeiro conector de ponta a ponta?
 4. O local de atendimento deve guardar coordenadas geográficas já no MVP ou apenas endereço e município?
 5. A categoria será única por serviço no MVP ou um serviço poderá pertencer a várias categorias?

@@ -1,5 +1,15 @@
 # Changelog de Arquitetura
 
+## [1.0.0] - 2026-10-13
+
+### Aprovado
+
+- Modelo lógico de publicação validado por Gabriel, incluindo a primeira versão candidata de um serviço após coleta válida e revisão humana antes da publicação.
+
+### Proposto
+
+- Triagem operacional para reduzir a fila humana quando muitas fontes mudarem; critérios e alocação de especialistas ainda aguardam decisão da equipe.
+
 ## [0.6.1] - 2026-10-13
 
 ### Corrigido

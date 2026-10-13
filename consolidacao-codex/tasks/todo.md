@@ -1,20 +1,20 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** em andamento — Tarefa 1 em validação pela equipe  
-**Atualizado em:** 03/10/2026
+**Status:** em andamento — Tarefa 1 aprovada; Tarefa 2 em preparação
+**Atualizado em:** 13/10/2026
 
 ## Tarefa 1: Modelo lógico de publicação
 
-**Status:** em validação pela equipe
+**Status:** aprovada por Gabriel em 13/10/2026
 
 **Descrição:** evoluir o modelo conceitual para representar estados de versão, transições, eventos de mudança e histórico.
 
 **Critérios de aceite:**
 
-- [ ] Estados da versão e do evento não se confundem.
-- [ ] Histórico de versões e publicação humana são representáveis.
-- [ ] O modelo não depende de publicação automática.
+- [x] Estados da versão e do evento não se confundem.
+- [x] Histórico de versões e publicação humana são representáveis.
+- [x] O modelo não depende de publicação automática.
 
 **Verificação:** revisão da equipe no diagrama e rastreio com a especificação aprovada.
 
@@ -23,6 +23,8 @@
 **Arquivos produzidos:** `development/arquitetura/MODELO-LOGICO-DE-PUBLICACAO.md`.
 
 **Escopo estimado:** pequeno.
+
+**Observação operacional:** o volume de revisão e a necessidade de especialistas foram levantados após a aprovação do modelo. A proposta está em `development/arquitetura/PROPOSTA-TRIAGEM-REVISAO.md` e ainda não foi aprovada.
 
 ## Tarefa 2: Autorização e auditoria de conteúdo
 

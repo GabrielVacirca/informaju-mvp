@@ -14,8 +14,8 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 - Lean Inception, MVP Canvas, sequenciador, público, escopo e métricas foram definidos.
 - A arquitetura de referência é um monólito modular orientado a eventos, com pipeline assíncrona para atualização de fontes oficiais.
 - A política de publicação foi aprovada: mudança detectada vira versão candidata e só pessoa autorizada publica conteúdo público.
-- O modelo lógico de publicação foi proposto e documentado, mas a aprovação humana final ainda está pendente.
-- Não iniciar implementação do produto sem retomar essa aprovação e consolidar as decisões arquiteturais restantes.
+- O modelo lógico de publicação foi aprovado por Gabriel em 13/10/2026, incluindo a revisão humana da primeira versão de cada serviço.
+- A próxima discussão arquitetural trata do volume de revisão, da autorização e da auditoria de conteúdo. A política de triagem ainda está em proposta.
 
 ## Estrutura
 

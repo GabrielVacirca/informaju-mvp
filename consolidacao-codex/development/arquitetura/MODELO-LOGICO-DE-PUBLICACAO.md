@@ -1,8 +1,8 @@
 # Modelo Lógico de Publicação e Governança de Conteúdo
 
-**Versão:** 0.1.0  
-**Status:** proposta para validação da equipe  
-**Atualizado em:** 03/10/2026  
+**Versão:** 1.0.0
+**Status:** validado por Gabriel
+**Atualizado em:** 13/10/2026
 **Escopo:** política de publicação aprovada no ADR-004. Este documento ainda não define SQL, tipos físicos ou framework de persistência.
 
 ## 1. Objetivo
@@ -59,6 +59,7 @@ erDiagram
 | Tipo | Uso |
 |---|---|
 | `ALTERACAO_DETECTADA` | A fonte mudou e pode gerar uma candidata. |
+| `INCLUSAO_INICIAL` | A primeira coleta válida permite preparar a primeira versão candidata de um serviço. |
 | `FALHA_DE_COLETA` | Não foi possível consultar a fonte. |
 | `FALHA_DE_VALIDACAO` | Conteúdo coletado não atende validações mínimas. |
 | `ALTERACAO_AMBIGUA` | Diferença encontrada, mas sem segurança para gerar conteúdo candidato. |
@@ -77,6 +78,7 @@ O estado de uma versão não representa erro da fonte. Assim, uma falha não tra
 8. `EVENTO_MUDANCA` de falha ou ambiguidade não cria versão automaticamente.
 9. Busca e IA filtram versões por `PUBLICADA` e usam suas `REFERENCIA_FONTE` como evidência.
 10. O aviso de possível desatualização é exibido quando a fonte referenciada pela versão publicada teve falha na última tentativa de coleta registrada. A interface mostra fonte e data de publicação disponíveis.
+11. A inclusão inicial de um serviço segue o mesmo controle: primeira coleta válida, evento `INCLUSAO_INICIAL`, versão `CANDIDATA` e publicação apenas após revisão humana autorizada.
 
 ## 6. Fluxos representados pelo modelo
 
@@ -101,6 +103,16 @@ COLETA_FONTE com falha
 → interface calcula aviso para a versão publicada afetada
 ```
 
+### Inclusão inicial
+
+```text
+primeira COLETA_FONTE válida
+→ EVENTO_MUDANCA(INCLUSAO_INICIAL)
+→ primeira VERSAO_SERVICO(CANDIDATA)
+→ revisão humana autorizada
+→ PUBLICADA ou REJEITADA
+```
+
 ## 7. Decisões deixadas para o modelo físico
 
 - tipo do identificador e das datas;
@@ -109,8 +121,10 @@ COLETA_FONTE com falha
 - autenticação das contas internas e armazenamento seguro de credenciais;
 - mecanismo técnico que calcula o aviso de possível desatualização.
 
-## 8. Validação pendente
+## 8. Aprovação e próximos detalhamentos
 
-Esta versão precisa ser aprovada pela equipe antes de atualizar o modelo de domínio como referência principal e antes de escolher banco, migrations ou classes Java.
+O modelo lógico e a inclusão inicial sob revisão humana foram aprovados por Gabriel em 13/10/2026. Esta aprovação cobre entidades, estados e regras lógicas; não escolhe ainda SQL, índices, migrations, tela administrativa nem mecanismo de autenticação.
 
-**Registro de revisão:** a revisão adversarial independente planejada para esta modelagem não foi concluída porque o ambiente do revisor atingiu limite de uso. A proposta segue para validação humana sem ser apresentada como revisada independentemente.
+A organização da fila quando muitas fontes mudarem e a necessidade de especialistas por tipo de serviço permanecem em proposta separada: `PROPOSTA-TRIAGEM-REVISAO.md`.
+
+**Registro de revisão:** a revisão adversarial independente planejada para esta modelagem não foi concluída porque o ambiente do revisor atingiu limite de uso. A aprovação humana não equivale a uma revisão adversarial independente.

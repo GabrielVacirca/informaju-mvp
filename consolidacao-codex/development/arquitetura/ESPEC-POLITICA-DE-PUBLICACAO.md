@@ -1,7 +1,7 @@
 # Especificação: Política de Publicação do Catálogo
 
 **Identificador:** `publication-governance`  
-**Versão:** 0.1.2
+**Versão:** 0.1.3
 **Status:** aprovada pela equipe  
 **Atualizado em:** 13/10/2026
 **Base:** ADR-001, ADR-003, regras RN-02, RN-03, RN-08 e RN-09.
@@ -20,6 +20,7 @@ O objetivo é proteger a confiança da pessoa usuária: uma automação pode det
 4. Se uma fonte oficial ficar indisponível, o InformAju mantém a última versão publicada e exibe aviso de possível desatualização, com a data da versão disponível.
 5. A autorização do MVP será feita por contas internas da equipe com o papel `REVISOR_DE_CONTEUDO`; não haverá conta de cidadão apenas para esta finalidade.
 6. Rejeitar uma versão exige justificativa obrigatória. Publicar registra automaticamente revisor, data, versão e fonte; comentário adicional de publicação é opcional.
+7. A primeira inclusão de um serviço também gera uma versão candidata a partir de uma coleta válida e exige revisão humana autorizada antes de aparecer publicamente.
 
 ## 3. Escopo
 

@@ -1,8 +1,8 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
-**Versão:** 0.1.0  
-**Status:** em andamento — Tarefa 1 em validação pela equipe  
-**Atualizado em:** 03/10/2026  
+**Versão:** 0.1.1
+**Status:** em andamento — Tarefa 1 aprovada; Tarefa 2 em preparação
+**Atualizado em:** 13/10/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
 ## Visão geral
@@ -34,7 +34,7 @@ escolhas técnicas e setup do repositório
 
 ### Fase 1: Modelo lógico e governança
 
-- [ ] Tarefa 1 — Converter estados e transições em modelo lógico de dados.
+- [x] Tarefa 1 — Converter estados e transições em modelo lógico de dados.
 - [ ] Tarefa 2 — Definir a autorização mínima e a trilha de auditoria para revisão de conteúdo.
 - [ ] Tarefa 3 — Especificar o aviso público de possível desatualização.
 
@@ -75,6 +75,7 @@ escolhas técnicas e setup do repositório
 | A autorização ficar vaga | Alto | Definir o mínimo no modelo lógico antes de desenhar qualquer tela administrativa. |
 | Aviso de desatualização confundir o cidadão | Médio | Especificar texto e dados exibidos com linguagem simples antes da interface. |
 | Misturar revisão de código com aprovação de conteúdo | Alto | Manter fluxos, permissões e evidências separados. |
+| Volume de mudanças superar a capacidade de revisão | Alto | Filtrar mudanças técnicas, agrupar por serviço, priorizar por impacto e medir a fila em um piloto com poucas fontes. |
 | Escolher tecnologia antes de fechar contratos | Médio | Adiar escolhas de biblioteca e infraestrutura até o modelo e os módulos estarem claros. |
 
 ## Decisões registradas após aprovação da especificação
@@ -85,4 +86,4 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-Após aprovação deste plano, executar a Tarefa 1. Nenhuma tarefa de implementação de software será iniciada antes do checkpoint de arquitetura de referência.
+Definir a triagem operacional de mudanças e a alocação de revisores para orientar a Tarefa 2. Nenhuma tarefa de implementação de software será iniciada antes do checkpoint de arquitetura de referência.
