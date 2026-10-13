@@ -1,7 +1,7 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** em andamento — Tarefa 1 aprovada; Tarefa 2 em preparação
+**Status:** em andamento — Tarefa 1 aprovada; Tarefa 2 em definição
 **Atualizado em:** 13/10/2026
 
 ## Tarefa 1: Modelo lógico de publicação
@@ -28,11 +28,14 @@
 
 ## Tarefa 2: Autorização e auditoria de conteúdo
 
+**Status:** responsável por concessão e revogação aprovado; desenho técnico em proposta
+
 **Descrição:** definir o mínimo necessário para reconhecer quem pode revisar, publicar ou rejeitar uma versão e registrar essa decisão.
 
 **Critérios de aceite:**
 
-- [ ] A equipe define como identifica integrantes autorizados no MVP.
+- [x] Gabriel, como PO, foi definido como responsável por conceder e revogar o papel de revisor.
+- [ ] A equipe define como as contas internas se autenticam e como a permissão é representada.
 - [ ] Publicação e rejeição podem ser atribuídas a uma pessoa e data.
 - [ ] A decisão preserva justificativa conforme regra aprovada.
 
@@ -40,7 +43,7 @@
 
 **Dependências:** Tarefa 1.
 
-**Arquivos previstos:** documento de modelo lógico e decisão de arquitetura, se necessário.
+**Arquivos produzidos:** `development/DECISOES-DE-ARQUITETURA.md` (ADR-006) e `development/arquitetura/PROPOSTA-AUTORIZACAO-AUDITORIA.md`.
 
 **Escopo estimado:** pequeno.
 

@@ -167,3 +167,23 @@ Esta decisão define quem pode concluir a revisão; os critérios precisos de cl
 - Correções claras podem ser resolvidas pela equipe autorizada sem especialista para cada item.
 - Casos sensíveis ou incertos podem permanecer pendentes e aumentar a fila; o tamanho desse trabalho precisa ser medido no piloto.
 - A última versão publicada permanece disponível enquanto a nova candidata aguarda decisão.
+
+## ADR-006 - Gestão de revisores pelo Product Owner
+
+**Status:** aprovado por Gabriel para o MVP
+
+**Data:** 13/10/2026
+
+### Contexto
+
+O catálogo só pode receber novas versões públicas após decisão de integrante autorizado. A equipe precisa saber quem pode conceder e retirar essa autorização.
+
+### Decisão
+
+Gabriel, como Product Owner, é o responsável por conceder e revogar o papel `REVISOR_DE_CONTEUDO` nas contas internas do MVP. A concessão e a revogação não ficam disponíveis para qualquer revisor e não podem ser executadas por um agente de IA em nome da equipe.
+
+### Consequências
+
+- A gestão de permissões tem um responsável definido.
+- O sistema deverá permitir identificar o responsável por cada alteração de permissão e manter o histórico de decisões de conteúdo já tomadas.
+- O método de autenticação e a representação detalhada das permissões ainda serão especificados na Tarefa 2.

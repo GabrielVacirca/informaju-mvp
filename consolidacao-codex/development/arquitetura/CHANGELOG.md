@@ -1,5 +1,15 @@
 # Changelog de Arquitetura
 
+## [1.0.2] - 2026-10-13
+
+### Aprovado
+
+- ADR-006: Gabriel, como PO, concede e revoga o papel de revisor de conteúdo nas contas internas do MVP.
+
+### Proposto
+
+- Controles mínimos de autorização por operação e trilha de auditoria para permissões e decisões de conteúdo; método de login e representação física ainda não escolhidos.
+
 ## [1.0.1] - 2026-10-13
 
 ### Aprovado

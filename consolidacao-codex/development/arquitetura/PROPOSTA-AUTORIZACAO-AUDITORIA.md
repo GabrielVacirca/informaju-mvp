@@ -1,0 +1,46 @@
+# Proposta: Autorização e Auditoria de Conteúdo no MVP
+
+**Versão:** 0.1.0
+**Status:** autoridade de Gabriel aprovada; controles detalhados em proposta
+**Atualizado em:** 13/10/2026
+**Base:** ADR-004, ADR-005, ADR-006 e modelo lógico de publicação 1.0.1.
+
+## Limites de confiança
+
+A interface administrativa, as chamadas à API, as coletas de fontes e as respostas da IA são entradas distintas. Uma tela que esconde o botão de publicar não concede segurança: o backend precisa conferir a identidade e a permissão em cada operação protegida.
+
+O conteúdo público, as credenciais internas e o histórico de decisões são os dados que precisam de proteção. As ações críticas são conceder ou revogar o papel de revisor e publicar ou rejeitar uma versão candidata.
+
+## Regra já aprovada
+
+- Gabriel, como Product Owner, concede e revoga `REVISOR_DE_CONTEUDO` para contas internas do MVP.
+- Só uma conta interna ativa e autorizada pode publicar ou rejeitar conteúdo.
+- Uma nova versão pública sempre exige decisão humana; agente de IA e automação não recebem permissão de publicar.
+
+## Controles propostos para implementação
+
+1. A API identifica quem fez o pedido e confere a permissão atual em toda ação de revisão, publicação, rejeição, concessão ou revogação. A interface não é a fonte de autoridade.
+2. Ao conceder ou revogar o papel, registrar quem executou, quem foi afetado, qual permissão mudou e quando. Não apagar registros de decisões tomadas antes de uma revogação.
+3. Publicação e rejeição registram o revisor, a versão, a data, a decisão e a fonte usada. Rejeição exige justificativa; publicação permite comentário opcional.
+4. Uma revogação impede novas decisões a partir da próxima operação protegida, inclusive se a pessoa ainda estiver com uma sessão aberta.
+5. Tentativas negadas de executar ações protegidas ficam registradas para diagnóstico, sem armazenar credenciais ou conteúdo sensível desnecessário no log.
+6. Se Gabriel estiver indisponível, a equipe define uma substituição de responsabilidade em decisão posterior; nenhuma conta recebe gestão de acesso por inferência.
+
+## Cenários para verificar quando houver código
+
+| Cenário | Resultado esperado |
+|---|---|
+| Pessoa sem papel de revisor tenta publicar por chamada direta à API | Pedido recusado; candidata e versão pública não mudam. |
+| Gabriel concede papel a integrante da equipe | A nova permissão passa a valer e a concessão fica registrada. |
+| Gabriel revoga papel enquanto há sessão aberta | Novas decisões são recusadas; decisões anteriores permanecem auditáveis. |
+| Revisor autorizado rejeita candidata | Rejeição só conclui com justificativa e identificação do revisor. |
+| Agente de IA tenta publicar | Operação recusada; o agente não recebe identidade com esse poder. |
+
+## Detalhes técnicos ainda não escolhidos
+
+- forma de login das contas internas;
+- representação de permissões e concessões no banco;
+- recuperação de acesso e eventual substituto do Product Owner;
+- interface administrativa mínima.
+
+Esses pontos não alteram a responsabilidade aprovada no ADR-006. Serão definidos antes da implementação.
