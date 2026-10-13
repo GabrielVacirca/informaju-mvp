@@ -1,5 +1,17 @@
 # Changelog de Arquitetura
 
+## [1.0.15] - 2026-10-13
+
+### Aprovado
+
+- ADR-016 e especificação de autorização/auditoria v1.0.0: Gabriel aprovou o pacote técnico apresentado na versão 0.7.0, incluindo prazos de convite, recuperação e sessão.
+- Modelo lógico v1.1.0: múltiplos papéis, convite, correção com fonte, revisão exata da candidata e trilha de auditoria, preservando o núcleo de publicação v1.0.6.
+- Tarefa 2 concluída no nível de arquitetura; Tarefa 3 é a próxima decisão da fase.
+
+### Pendente
+
+- Escolhas de implantação do ADR-016 (e-mail, banco, hash, retenção de logs, proteção adicional do administrador e substituição de Gabriel), triagem detalhada e aviso público de desatualização.
+
 ## [1.0.14] - 2026-10-13
 
 ### Proposto para validação

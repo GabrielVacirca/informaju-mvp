@@ -1,7 +1,7 @@
 # Proposta: Autorização e Auditoria de Conteúdo no MVP
 
-**Versão:** 0.7.0
-**Status:** papéis e responsáveis do MVP aprovados; pacote técnico abaixo proposto para validação
+**Versão:** 1.0.0
+**Status:** pacote técnico aprovado por Gabriel em 13/10/2026; ADR-016
 **Atualizado em:** 13/10/2026
 **Base:** ADR-004 a ADR-015 e modelo lógico de publicação 1.0.6.
 
@@ -31,7 +31,7 @@ O conteúdo público, as credenciais internas e o histórico de decisões são o
 
 Gerir acessos, corrigir candidatas e revisar conteúdo são capacidades independentes. Quando Gabriel deixar de atuar como revisor, sua permissão de gestão permanece. Outros revisores poderão ser autorizados explicitamente por ele no futuro.
 
-## Controles propostos para implementação
+## Controles aprovados para implementação futura
 
 1. A API identifica quem fez o pedido e confere a permissão atual em toda ação de revisão, publicação, rejeição, concessão ou revogação. A interface não é a fonte de autoridade.
 2. Ao conceder ou revogar o papel, registrar quem executou, quem foi afetado, qual permissão mudou e quando. Não apagar registros de decisões tomadas antes de uma revogação.
@@ -39,9 +39,9 @@ Gerir acessos, corrigir candidatas e revisar conteúdo são capacidades independ
 4. Uma revogação impede novas decisões a partir da próxima operação protegida, inclusive se a pessoa ainda estiver com uma sessão aberta.
 5. Tentativas negadas de executar ações protegidas ficam registradas para diagnóstico, sem armazenar credenciais ou conteúdo sensível desnecessário no log.
 6. Se Gabriel estiver indisponível, a equipe define uma substituição de responsabilidade em decisão posterior; nenhuma conta recebe gestão de acesso por inferência.
-7. Representar separadamente `ADMIN_DE_CONTEUDO`, `EDITOR_DE_CANDIDATA` e `REVISOR_DE_CONTEUDO`. O campo único `USUARIO_INTERNO.papel` no modelo lógico aprovado precisa ser refinado antes de escolher o esquema físico; administrar ou corrigir não autoriza publicar.
-8. O login próprio deverá proteger credenciais, limitar tentativas abusivas e manter sessões controladas. A escolha técnica de armazenamento de senha, recuperação e duração de sessão será especificada antes de implementar.
-9. Separar a capacidade de corrigir candidatas da de publicar/rejeitar. Antes de salvar edição pela interface, conferir a autorização no backend e a presença de fonte oficial vinculada à correção; registrar autor, data, campos anteriores e novos e fonte utilizada. Guardar comentário textual quando fornecido, sem exigi-lo. A forma de guardar o histórico de edições ainda precisa ser modelada.
+7. Representar separadamente `ADMIN_DE_CONTEUDO`, `EDITOR_DE_CANDIDATA` e `REVISOR_DE_CONTEUDO`. O campo único `USUARIO_INTERNO.papel` foi refinado logicamente em `CONCESSAO_PAPEL` no modelo v1.1.0; administrar ou corrigir não autoriza publicar.
+8. O login próprio protege credenciais, limita tentativas abusivas e mantém sessões controladas conforme o pacote aprovado abaixo. Parâmetros concretos do hash e infraestrutura serão definidos na escolha técnica.
+9. Separar a capacidade de corrigir candidatas da de publicar/rejeitar. Antes de salvar edição pela interface, conferir a autorização no backend e a presença de fonte oficial vinculada à correção; registrar autor, data, campos anteriores e novos e fonte utilizada. Guardar comentário textual quando fornecido, sem exigi-lo. O histórico lógico está em `EDICAO_CANDIDATA` no modelo v1.1.0.
 10. Na decisão final, apresentar a Gabriel uma lista curta: fonte oficial acessível, correspondência entre campos corrigidos e evidência, registro da confirmação especializada quando exigida e ausência de dúvida relevante. Em caso de dúvida, manter a candidata pendente; não tratar a confirmação do stakeholder como publicação automática.
 
 ## Cenários para verificar quando houver código
@@ -64,9 +64,9 @@ Gerir acessos, corrigir candidatas e revisar conteúdo são capacidades independ
 | Pessoa tenta cadastrar conta interna sem convite | Operação recusada; nenhum papel é concedido. |
 | Gabriel encontra contradição entre correção e fonte | Publicação não ocorre; candidata permanece pendente de esclarecimento. |
 
-## Pacote técnico para validação da Tarefa 2 — ainda não aprovado
+## Pacote técnico aprovado da Tarefa 2
 
-As escolhas a seguir tornam implementáveis as regras já aprovadas sem pressupor serviço de identidade externo ou microserviços. São propostas, não alterações do modelo lógico aprovado. Após validação, serão registradas em ADR e incorporadas à extensão do modelo lógico antes de qualquer migração de banco.
+As escolhas a seguir tornam implementáveis as regras já aprovadas sem pressupor serviço de identidade externo ou microserviços. Gabriel aprovou a versão 0.7.0 deste pacote; o ADR-016 registra a decisão e o modelo lógico foi estendido antes de qualquer migração de banco.
 
 ### 1. Entrada e recuperação da conta interna
 
@@ -80,7 +80,7 @@ As escolhas a seguir tornam implementáveis as regras já aprovadas sem pressupo
 ### 2. Sessão e autorização
 
 - O backend usa sessão autenticada mantida no servidor e cookie `Secure`, `HttpOnly` e `SameSite` apropriado ao fluxo Web. HTTPS é obrigatório fora do desenvolvimento local. Requisições que alteram estado exigem proteção CSRF; logout invalida a sessão no servidor.
-- Proposta de expiração: 30 minutos de inatividade e 8 horas de duração máxima da sessão. A expiração é aplicada no servidor; a interface apenas a comunica.
+- A sessão expira após 30 minutos de inatividade ou 8 horas de duração máxima. A expiração é aplicada no servidor; a interface apenas a comunica.
 - Cada operação protegida verifica conta ativa e papéis atuais no backend. Concessão/revogação passa a valer na operação seguinte, mesmo em sessão aberta. Não se confia em papel armazenado apenas no navegador ou congelado no login.
 - A conta de IA/automação não recebe nenhum destes papéis; a API pública só lê versões publicadas. Negação é o padrão quando falta identidade ou papel.
 
@@ -120,7 +120,7 @@ Os papéis são cumulativos *somente quando concedidos separadamente*. Assim, Ga
 
 ### Fora do escopo e decisões residuais
 
-Ficam fora deste MVP: cadastro público, login por GitHub/SSO, operação interna no Mobile, publicação automática e atribuição obrigatória de candidata por editor. Ainda serão definidos na escolha tecnológica/implantação: provedor de e-mail, banco relacional específico, parâmetros concretos do hash, retenção e acesso aos logs de auditoria, proteção adicional da conta administrativa (por exemplo, MFA) e procedimento formal para eventual substituto de Gabriel. Essas decisões não autorizam relaxar os controles acima nem criam um segundo administrador automaticamente. Os tempos de convite, recuperação e sessão propostos aqui também podem ser ajustados por Gabriel na validação deste pacote.
+Ficam fora deste MVP: cadastro público, login por GitHub/SSO, operação interna no Mobile, publicação automática e atribuição obrigatória de candidata por editor. Ainda serão definidos na escolha tecnológica/implantação: provedor de e-mail, banco relacional específico, parâmetros concretos do hash, retenção e acesso aos logs de auditoria, proteção adicional da conta administrativa (por exemplo, MFA) e procedimento formal para eventual substituto de Gabriel. Essas decisões não autorizam relaxar os controles acima nem criam um segundo administrador automaticamente. Alterar os tempos aprovados de convite, recuperação ou sessão exigirá nova decisão documentada.
 
 ### Referências para a proposta técnica
 

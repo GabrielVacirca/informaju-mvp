@@ -1,7 +1,7 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** em andamento — Tarefa 1 aprovada; Tarefa 2 em definição
+**Status:** em andamento — Tarefas 1 e 2 aprovadas; Tarefa 3 pendente
 **Atualizado em:** 13/10/2026
 
 ## Tarefa 1: Modelo lógico de publicação
@@ -28,7 +28,7 @@
 
 ## Tarefa 2: Autorização e auditoria de conteúdo
 
-**Status:** Gabriel definido como único revisor inicial de conteúdo; pacote técnico v0.7.0 consolidado em proposta, aguardando validação
+**Status:** aprovada por Gabriel em 13/10/2026; especificação v1.0.0 e ADR-016
 
 **Descrição:** definir o mínimo necessário para reconhecer quem pode revisar, publicar ou rejeitar uma versão e registrar essa decisão.
 
@@ -41,17 +41,17 @@
 - [x] A área interna de conteúdo foi limitada à aplicação Web no MVP.
 - [x] Contas internas serão criadas por convite de Gabriel, sem cadastro público.
 - [x] Foi decidido que a candidata poderá ser encaminhada para correção especializada antes da decisão final de Gabriel.
-- [ ] A equipe define detalhes de credenciais, sessão e representação de permissões.
+- [x] A equipe define detalhes de credenciais, sessão e representação de permissões no nível lógico, deixando provedor e parâmetros de infraestrutura para a Tarefa 7.
 - [x] A correção cabe a integrante da equipe com conta interna e acesso restrito no MVP.
 - [x] Gabriel, como administrador de conteúdo, concede e revoga os papéis de editor de candidata e revisor de conteúdo.
 - [x] Qualquer editor autorizado pode corrigir qualquer candidata; não haverá designação obrigatória por caso.
 - [x] Cada correção salva exige fonte oficial comprobatória vinculada.
-- [ ] Definir esquema de múltiplos papéis e interface para concessão/revogação; modelar histórico e concorrência das edições.
+- [x] Definir esquema lógico de múltiplos papéis e interface para concessão/revogação; modelar histórico e concorrência das edições.
 - [x] Comentário textual adicional à fonte é opcional em cada correção.
-- [ ] Publicação e rejeição podem ser atribuídas a uma pessoa e data.
-- [ ] A decisão preserva justificativa conforme regra aprovada.
+- [x] Publicação e rejeição podem ser atribuídas a uma pessoa e data.
+- [x] A decisão preserva justificativa conforme regra aprovada.
 
-**Próxima validação em lote:** aprovar ou ajustar o pacote técnico v0.7.0 em `development/arquitetura/PROPOSTA-AUTORIZACAO-AUDITORIA.md`; só então concluir os critérios técnicos acima e estender o modelo lógico aprovado.
+**Registro:** o pacote técnico v0.7.0 foi aprovado e convertido na especificação v1.0.0, ADR-016 e modelo lógico v1.1.0. Os itens residuais de implantação estão documentados para a Tarefa 7; a Tarefa 3 é a próxima nesta fase.
 
 **Verificação:** revisão da equipe contra ADR-004 e especificação de publicação.
 

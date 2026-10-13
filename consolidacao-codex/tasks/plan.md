@@ -1,7 +1,7 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
-**Versão:** 0.1.8
-**Status:** em andamento — Tarefa 1 aprovada; Tarefa 2 em definição
+**Versão:** 0.1.9
+**Status:** em andamento — Tarefas 1 e 2 aprovadas; Tarefa 3 pendente
 **Atualizado em:** 13/10/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
@@ -35,7 +35,7 @@ escolhas técnicas e setup do repositório
 ### Fase 1: Modelo lógico e governança
 
 - [x] Tarefa 1 — Converter estados e transições em modelo lógico de dados.
-- [ ] Tarefa 2 — Definir a autorização mínima e a trilha de auditoria para revisão de conteúdo.
+- [x] Tarefa 2 — Definir a autorização mínima e a trilha de auditoria para revisão de conteúdo.
 - [ ] Tarefa 3 — Especificar o aviso público de possível desatualização.
 
 ### Checkpoint: Modelo e governança
@@ -95,7 +95,8 @@ escolhas técnicas e setup do repositório
 - O comentário textual do editor é opcional, sem dispensar fonte e histórico; a rejeição continua exigindo justificativa (ADR-013).
 - A área interna de administração, correção e decisão de conteúdo será Web somente no MVP; o Mobile não terá essas telas (ADR-014).
 - Contas internas entram somente por convite de Gabriel; não há cadastro público (ADR-015).
+- Login próprio, sessão no servidor, papéis verificados a cada operação, convite/recuperação, histórico e controle de revisão concorrente foram aprovados no ADR-016. A especificação é `PROPOSTA-AUTORIZACAO-AUDITORIA.md` v1.0.0 e o modelo lógico estendido é v1.1.0.
 
 ## Próxima ação
 
-Detalhar a classificação e a fila de mudanças, além da autorização e auditoria da Tarefa 2. Nenhuma tarefa de implementação de software será iniciada antes do checkpoint de arquitetura de referência.
+Concluir a Tarefa 3: especificar e validar o aviso público de possível desatualização. A classificação e fila de mudanças ainda exigem validação própria. Nenhuma implementação de software começa antes do checkpoint de arquitetura de referência.

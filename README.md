@@ -14,8 +14,8 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 - Lean Inception, MVP Canvas, sequenciador, público, escopo e métricas foram definidos.
 - A arquitetura de referência é um monólito modular orientado a eventos, com pipeline assíncrona para atualização de fontes oficiais.
 - A política de publicação foi aprovada: mudança detectada vira versão candidata e só pessoa autorizada publica conteúdo público.
-- O modelo lógico de publicação foi aprovado por Gabriel em 13/10/2026, incluindo a revisão humana da primeira versão de cada serviço.
-- A divisão de revisão entre mudanças rotineiras e casos sensíveis foi aprovada para o MVP (ADR-005). Gabriel gere o papel de revisor (ADR-006) e é o único revisor humano inicial de código e conteúdo, com IA auxiliando a análise de código (ADR-007). A revisão de conteúdo terá login próprio e área interna no InformAju (ADR-008). Critérios de triagem e detalhes de autenticação e auditoria ainda precisam de definição.
+- O modelo lógico de publicação v1.1.0 foi aprovado por Gabriel em 13/10/2026, incluindo revisão humana da primeira versão e extensão para acesso, correção e auditoria.
+- A Tarefa 2 da arquitetura foi concluída com o ADR-016: login próprio, convites, papéis independentes, sessão, histórico e controle de edições concorrentes. Detalhes de implantação permanecem para etapa técnica. A próxima é a Tarefa 3, aviso público de possível desatualização; critérios detalhados de triagem ainda aguardam validação.
 
 ## Estrutura
 

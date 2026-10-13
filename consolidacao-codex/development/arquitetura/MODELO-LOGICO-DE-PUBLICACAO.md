@@ -1,7 +1,7 @@
 # Modelo Lógico de Publicação e Governança de Conteúdo
 
-**Versão:** 1.0.6
-**Status:** validado por Gabriel
+**Versão:** 1.1.0
+**Status:** núcleo validado por Gabriel; extensão de autorização e auditoria aprovada no ADR-016
 **Atualizado em:** 13/10/2026
 **Escopo:** política de publicação aprovada no ADR-004. Este documento ainda não define SQL, tipos físicos ou framework de persistência.
 
@@ -20,6 +20,13 @@ erDiagram
     EVENTO_MUDANCA ||--o| VERSAO_SERVICO : gera_candidata
 
     USUARIO_INTERNO ||--o{ REVISAO_CONTEUDO : realiza
+    USUARIO_INTERNO ||--o{ CONCESSAO_PAPEL : recebe
+    USUARIO_INTERNO ||--o{ CONVITE_INTERNO : envia
+    USUARIO_INTERNO ||--o{ EDICAO_CANDIDATA : executa
+    USUARIO_INTERNO o|--o{ EVENTO_AUDITORIA : origina
+    VERSAO_SERVICO ||--o{ EDICAO_CANDIDATA : recebe
+    EDICAO_CANDIDATA ||--|{ REFERENCIA_EDICAO : fundamenta
+    FONTE_OFICIAL ||--o{ REFERENCIA_EDICAO : comprova
     VERSAO_SERVICO ||--o| REVISAO_CONTEUDO : recebe
     VERSAO_SERVICO ||--o{ TRANSICAO_VERSAO : registra
     USUARIO_INTERNO o|--o{ TRANSICAO_VERSAO : executa
@@ -33,24 +40,23 @@ erDiagram
 | Estrutura | Finalidade | Campos lógicos principais |
 |---|---|---|
 | `SERVICO` | Identidade duradoura do serviço público. | `id`, `nome`, `identificador`, `status` |
-| `VERSAO_SERVICO` | Conteúdo de um serviço em determinado momento. | `id`, `servico_id`, `numero`, `estado`, `evento_origem_id`, `criada_em`, `publicada_em`, `substituida_em` |
+| `VERSAO_SERVICO` | Conteúdo de um serviço em determinado momento. | `id`, `servico_id`, `numero`, `revisao_atual`, `estado`, `evento_origem_id`, `criada_em`, `publicada_em`, `substituida_em` |
 | `FONTE_OFICIAL` | Página, API, documento ou canal oficial. | `id`, `orgao_id`, `nome`, `url`, `tipo`, `status` |
 | `REFERENCIA_FONTE` | Evidência de que uma versão usa determinada fonte. | `id`, `versao_servico_id`, `fonte_id`, `trecho_ou_secao`, `data_na_fonte` |
 | `COLETA_FONTE` | Tentativa de consultar uma fonte. | `id`, `fonte_id`, `iniciada_em`, `concluida_em`, `resultado` |
 | `EVENTO_MUDANCA` | Resultado relevante de coleta: alteração, falha ou ambiguidade. | `id`, `fonte_id`, `coleta_id`, `tipo`, `status_processamento`, `ocorrido_em` |
-| `USUARIO_INTERNO` | Membro da equipe que pode operar conteúdo interno. | `id`, `nome`, `email`, `ativo`, `papel` |
-| `REVISAO_CONTEUDO` | Decisão final de revisão de uma versão. | `id`, `versao_servico_id`, `revisor_id`, `resultado`, `justificativa`, `decidida_em` |
+| `USUARIO_INTERNO` | Membro da equipe que pode operar conteúdo interno. | `id`, `nome`, `email`, `ativo`, `credencial_hash` |
+| `CONCESSAO_PAPEL` | Papel concedido explicitamente a uma conta; concessões e revogações permanecem rastreáveis. | `id`, `usuario_id`, `papel`, `concedido_por_id`, `concedido_em`, `revogado_por_id`, `revogado_em` |
+| `CONVITE_INTERNO` | Convite individual, de uso único, para ativar conta sem cadastro público. | `id`, `email_destino`, `papeis_autorizados`, `convidado_por_id`, `token_hash`, `expira_em`, `estado`, `ativado_por_id`, `ativado_em` |
+| `EDICAO_CANDIDATA` | Histórico imutável das correções de uma candidata. | `id`, `versao_servico_id`, `editor_id`, `revisao_anterior`, `revisao_nova`, `campos_antes_depois`, `comentario_opcional`, `editada_em` |
+| `REFERENCIA_EDICAO` | Fonte oficial específica que sustenta uma correção. | `id`, `edicao_id`, `fonte_id`, `trecho_ou_secao` |
+| `EVENTO_AUDITORIA` | Trilha de gestão de acesso e eventos críticos, sem segredos. | `id`, `ator_id`, `alvo_id`, `acao`, `resultado`, `ocorrido_em` |
+| `REVISAO_CONTEUDO` | Decisão final de revisão de uma revisão exata da candidata. | `id`, `versao_servico_id`, `revisao_candidata`, `revisor_id`, `resultado`, `justificativa`, `fonte_consultada_id`, `decidida_em` |
 | `TRANSICAO_VERSAO` | Histórico de cada mudança de estado da versão. | `id`, `versao_servico_id`, `estado_anterior`, `estado_novo`, `executada_por_id`, `justificativa`, `ocorrida_em` |
 
-**Extensão pendente de modelagem:** o campo singular `USUARIO_INTERNO.papel` representa a revisão, mas não expressa separadamente a gestão de revisores aprovada no ADR-006. Como Gabriel terá as duas capacidades no início do MVP, a representação de permissões deverá ser refinada antes do esquema físico. O núcleo de publicação aprovado permanece válido.
+`USUARIO_INTERNO.papel` singular foi substituído logicamente por `CONCESSAO_PAPEL`: os três papéis são independentes e podem coexistir. `CONVITE_INTERNO` registra a entrada autorizada; os papéis só podem ser exercidos depois da ativação e enquanto a conta e a concessão estiverem ativas. O token é guardado somente como hash. A representação de recuperação de senha e sessão será detalhada no modelo físico/segurança sem criar novos poderes de conteúdo.
 
-**Extensão pendente após ADR-009:** o modelo ainda não representa o encaminhamento para correção, cada edição da candidata, sua autoria/evidência e a confirmação especializada. Esses atos não são uma `REVISAO_CONTEUDO` final nem uma `TRANSICAO_VERSAO` de publicação. Refinar antes do esquema físico sem permitir alteração direta de versão `PUBLICADA`.
-
-**Extensão pendente após ADR-010:** `USUARIO_INTERNO.papel` único também não expressa os três papéis independentes `ADMIN_DE_CONTEUDO`, `EDITOR_DE_CANDIDATA` e `REVISOR_DE_CONTEUDO`. Uma conta pode acumular papéis concedidos explicitamente. O esquema físico e a trilha de concessão/revogação ainda serão definidos na Tarefa 2.
-
-**Limite definido no ADR-011:** a permissão `EDITOR_DE_CANDIDATA` vale para todas as candidatas da fila do MVP; não é necessária relação de atribuição entre editor e candidata. Cada edição continua exigindo registro de autoria, evidência e proteção contra sobrescrita concorrente, ainda a modelar.
-
-**Limite definido no ADR-012:** cada correção salva precisa de referência à fonte oficial que a comprova, inclusive quando reutilizar fonte já associada à candidata. O modelo lógico ainda precisa distinguir a referência da correção da referência geral da versão e registrar os campos alterados e quem editou. Isso não altera a regra de imutabilidade da versão `PUBLICADA`.
+`EDICAO_CANDIDATA` é distinta da decisão final `REVISAO_CONTEUDO`. Cada edição tem ao menos uma `REFERENCIA_EDICAO` oficial, inclusive quando reutiliza fonte da candidata. Não há relação de designação editor–candidata no MVP. A confirmação especializada de caso sensível/ambíguo continua exigida pelo ADR-005; seu registro operacional será detalhado na especificação de triagem, sem inferir aprovação automática.
 
 ## 4. Estados separados por responsabilidade
 
@@ -81,7 +87,7 @@ O estado de uma versão não representa erro da fonte. Assim, uma falha não tra
 1. Cada `VERSAO_SERVICO` pertence a um único `SERVICO` e seu número é único dentro daquele serviço.
 2. Um serviço possui no máximo uma versão no estado `PUBLICADA` ao mesmo tempo.
 3. Uma versão `PUBLICADA` não tem seu conteúdo alterado; nova informação cria outra versão.
-4. `USUARIO_INTERNO.papel` precisa ser `REVISOR_DE_CONTEUDO` e a conta precisa estar ativa para publicar ou rejeitar.
+4. A conta precisa estar ativa e ter concessão vigente de `REVISOR_DE_CONTEUDO` para publicar ou rejeitar. A API confere o papel vigente em toda operação protegida; `ADMIN_DE_CONTEUDO` e `EDITOR_DE_CANDIDATA` não herdam esse poder.
 5. Uma `REVISAO_CONTEUDO` registra apenas o resultado final `PUBLICAR` ou `REJEITAR` de uma versão.
 6. `REVISAO_CONTEUDO.justificativa` é obrigatória quando o resultado for `REJEITAR`; em publicação é opcional.
 7. Toda troca de estado gera `TRANSICAO_VERSAO`; transições feitas pela automação, como criação de candidata, não possuem pessoa executora. Transições de revisão e decisão exigem pessoa autorizada.
@@ -89,6 +95,9 @@ O estado de uma versão não representa erro da fonte. Assim, uma falha não tra
 9. Busca e IA filtram versões por `PUBLICADA` e usam suas `REFERENCIA_FONTE` como evidência.
 10. O aviso de possível desatualização é exibido quando a fonte referenciada pela versão publicada teve falha na última tentativa de coleta registrada. A interface mostra fonte e data de publicação disponíveis.
 11. A inclusão inicial de um serviço segue o mesmo controle: primeira coleta válida, evento `INCLUSAO_INICIAL`, versão `CANDIDATA` e publicação apenas após revisão humana autorizada.
+12. Uma correção só altera candidata, exige editor com papel vigente e referência à fonte oficial. O número `revisao_atual` deve corresponder ao número lido pelo editor; conflito impede sobrescrita e a edição bem-sucedida aumenta o número.
+13. A decisão registra `revisao_candidata` e só promove a candidata se essa revisão ainda for a atual; revisão e promoção pública são transacionais. Rejeição exige justificativa; publicação admite comentário opcional.
+14. Convite, ativação, concessão/revogação e desativação mantêm trilha de auditoria. Revogação/desativação impedem a próxima operação protegida sem apagar autoria e decisões anteriores. Eventos de auditoria não guardam senha, token nem cookie de sessão.
 
 ## 6. Fluxos representados pelo modelo
 
@@ -129,11 +138,12 @@ primeira COLETA_FONTE válida
 - nomes de tabelas, colunas e índices;
 - como garantir tecnicamente “uma única versão publicada”;
 - autenticação das contas internas e armazenamento seguro de credenciais;
+- provedor de e-mail, persistência de sessões, recuperação de senha e política de retenção/acesso aos eventos de auditoria;
 - mecanismo técnico que calcula o aviso de possível desatualização.
 
 ## 8. Aprovação e próximos detalhamentos
 
-O modelo lógico e a inclusão inicial sob revisão humana foram aprovados por Gabriel em 13/10/2026. Esta aprovação cobre entidades, estados e regras lógicas; não escolhe ainda SQL, índices, migrations, tela administrativa nem mecanismo de autenticação.
+O núcleo do modelo lógico e a inclusão inicial sob revisão humana foram aprovados por Gabriel em 13/10/2026. A extensão de autorização, correção e auditoria reflete o pacote técnico aprovado em 13/10/2026 e registrado no ADR-016. Estas aprovações não escolhem SQL, índices, migrations, provedor de e-mail ou biblioteca concreta de autenticação.
 
 A alocação das revisões foi definida no ADR-005: um revisor autorizado pode decidir mudanças rotineiras com evidência clara; casos sensíveis ou ambíguos exigem confirmação antes de publicar. Os critérios de triagem e o desenho da fila permanecem em proposta separada: `PROPOSTA-TRIAGEM-REVISAO.md`.
 

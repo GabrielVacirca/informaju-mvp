@@ -398,3 +398,39 @@ No MVP, a entrada de novos integrantes na área interna ocorre somente por convi
 - Convite não significa acesso até que a conta seja ativada; contas inativas não podem operar conteúdo.
 - O mecanismo de entrega, validade, ativação de credencial e recuperação de acesso permanece para a especificação técnica da Tarefa 2.
 - A conta inicial de Gabriel exigirá um procedimento de provisionamento seguro, sem autoatribuição pública do papel de administrador.
+
+## ADR-016 - Login, autorização e auditoria da área interna
+
+**Status:** aprovado por Gabriel para o MVP
+
+**Data:** 13/10/2026
+
+**Especificação aprovada:** `arquitetura/PROPOSTA-AUTORIZACAO-AUDITORIA.md`, versão 0.7.0, aprovada por Gabriel após apresentação do pacote técnico.
+
+### Contexto
+
+Os ADR-004 a ADR-015 exigem revisão humana de toda publicação, entrada por convite, papéis independentes e correções fundamentadas em fontes oficiais. Sem definir credenciais, sessão, histórico e concorrência, duas pessoas ou uma automação poderiam alterar ou publicar informação fora desse controle.
+
+### Decisão
+
+- A área interna Web usa e-mail individual, senha própria e sessão mantida pelo servidor. Somente Gabriel convida novas contas; convite de uso único expira em 24 horas, pode ser revogado e não concede `ADMIN_DE_CONTEUDO`. A conta inicial de Gabriel é provisionada de forma restrita, sem credencial padrão.
+- Recuperação de senha usa link de uso único com 30 minutos de validade, resposta que não revela a existência da conta, limitação de tentativas e invalidação das sessões anteriores. Senhas e tokens não são armazenados em texto puro.
+- A sessão expira após 30 minutos de inatividade ou 8 horas de duração total. Fora do desenvolvimento local, usa HTTPS, cookie protegido e defesa CSRF em operações que mudam estado. Logout invalida a sessão no servidor.
+- A API confere conta ativa e papéis vigentes a cada operação protegida. Administração de convites/papéis, edição de candidata e decisão de publicação são capacidades independentes; a revogação vale na próxima operação, mesmo com sessão aberta. IA e automações não recebem esses papéis.
+- Cada concessão/revogação, convite, ativação, desativação e evento crítico de segurança mantém trilha de auditoria sem segredos. Cada edição preserva autor, momento, revisão anterior e nova, campos antes/depois, fonte oficial e comentário opcional. Publicação/rejeição preservam revisor, data, revisão decidida e evidência; rejeição exige justificativa.
+- Edições simultâneas usam verificação de revisão e não sobrescrevem alterações alheias. Uma decisão de publicação promove transacionalmente apenas a revisão efetivamente analisada. Falha de gravação não deixa publicação parcial ou permissão ativa sem auditoria.
+
+A matriz completa de operações, os critérios de aceite e o tratamento de falhas permanecem na especificação aprovada, sem duplicar aqui cada cenário.
+
+### Alternativas consideradas
+
+- **Cadastro público:** rejeitado por contrariar o convite obrigatório e ampliar a superfície de acesso interno.
+- **GitHub como ferramenta de edição e identidade:** rejeitado para conteúdo informativo; o GitHub permanece no fluxo de código, enquanto a revisão de conteúdo ocorre no InformAju.
+- **Permissão confiada apenas à interface ou à sessão inicial:** rejeitada porque revogação e chamadas diretas à API precisam ser respeitadas imediatamente.
+- **Bloqueio exclusivo da candidata por editor:** não adotado no MVP; verificação de revisão evita perda silenciosa sem exigir distribuição ou reserva manual da fila.
+
+### Consequências e limites
+
+- O modelo lógico passa a representar múltiplos papéis, convites, correções e auditoria, preservando o núcleo de publicação já aprovado.
+- Implementação ainda depende de escolher provedor de e-mail, banco, parâmetros do hash, retenção/acesso aos logs, proteção adicional da conta administrativa e procedimento de substituição de Gabriel. Nenhum desses pontos concede um segundo administrador por inferência.
+- Esta decisão não implementa software nem aprova a Tarefa 3, a triagem detalhada ou qualquer publicação automática.
