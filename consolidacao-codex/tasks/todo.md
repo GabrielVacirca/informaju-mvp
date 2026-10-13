@@ -28,13 +28,14 @@
 
 ## Tarefa 2: Autorização e auditoria de conteúdo
 
-**Status:** responsável por concessão e revogação aprovado; desenho técnico em proposta
+**Status:** gestão pelo PO e revisão temporária pelo PO aprovadas; desenho técnico em proposta
 
 **Descrição:** definir o mínimo necessário para reconhecer quem pode revisar, publicar ou rejeitar uma versão e registrar essa decisão.
 
 **Critérios de aceite:**
 
 - [x] Gabriel, como PO, foi definido como responsável por conceder e revogar o papel de revisor.
+- [x] Gabriel pode revisar e publicar temporariamente, sem perder a capacidade de administrar revisores quando encerrar essa atuação.
 - [ ] A equipe define como as contas internas se autenticam e como a permissão é representada.
 - [ ] Publicação e rejeição podem ser atribuídas a uma pessoa e data.
 - [ ] A decisão preserva justificativa conforme regra aprovada.

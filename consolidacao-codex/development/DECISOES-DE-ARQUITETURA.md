@@ -182,8 +182,11 @@ O catálogo só pode receber novas versões públicas após decisão de integran
 
 Gabriel, como Product Owner, é o responsável por conceder e revogar o papel `REVISOR_DE_CONTEUDO` nas contas internas do MVP. A concessão e a revogação não ficam disponíveis para qualquer revisor e não podem ser executadas por um agente de IA em nome da equipe.
 
+Durante a fase inicial do MVP, Gabriel também pode atuar como `REVISOR_DE_CONTEUDO`, inclusive para decidir publicações. Essa permissão de revisão é temporária e poderá ser retirada por decisão explícita dele, preservando sua responsabilidade de gerir os revisores. Não há data de expiração definida nesta decisão.
+
 ### Consequências
 
 - A gestão de permissões tem um responsável definido.
+- Gestão de revisores e revisão de conteúdo devem ser permissões independentes, para que Gabriel possa deixar de publicar sem perder a gestão de acessos.
 - O sistema deverá permitir identificar o responsável por cada alteração de permissão e manter o histórico de decisões de conteúdo já tomadas.
 - O método de autenticação e a representação detalhada das permissões ainda serão especificados na Tarefa 2.

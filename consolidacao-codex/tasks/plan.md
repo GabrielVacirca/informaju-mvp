@@ -1,6 +1,6 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
-**Versão:** 0.1.3
+**Versão:** 0.1.4
 **Status:** em andamento — Tarefa 1 aprovada; Tarefa 2 em definição
 **Atualizado em:** 13/10/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
@@ -85,6 +85,7 @@ escolhas técnicas e setup do repositório
 - Rejeição exige justificativa; publicação preserva trilha automática de auditoria e comentário opcional.
 - Um revisor autorizado pode concluir mudanças rotineiras com evidência clara; casos sensíveis ou ambíguos aguardam confirmação por pessoa com conhecimento do tema ou pelo órgão responsável (ADR-005).
 - Gabriel, como PO, concede e revoga o papel `REVISOR_DE_CONTEUDO` nas contas internas do MVP (ADR-006).
+- Gabriel também pode revisar e publicar temporariamente; as duas capacidades devem ser independentes para permitir revogar apenas a revisão (ADR-006).
 
 ## Próxima ação
 

@@ -1,5 +1,15 @@
 # Changelog de Arquitetura
 
+## [1.0.3] - 2026-10-13
+
+### Aprovado
+
+- Gabriel pode atuar temporariamente como revisor de conteúdo e continuar responsável por conceder e revogar revisores, sem data de expiração automática definida.
+
+### Proposto
+
+- Representar gestão de revisores e revisão de conteúdo como permissões independentes antes do esquema físico.
+
 ## [1.0.2] - 2026-10-13
 
 ### Aprovado

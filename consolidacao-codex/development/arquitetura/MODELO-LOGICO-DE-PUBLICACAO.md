@@ -1,6 +1,6 @@
 # Modelo Lógico de Publicação e Governança de Conteúdo
 
-**Versão:** 1.0.1
+**Versão:** 1.0.2
 **Status:** validado por Gabriel
 **Atualizado em:** 13/10/2026
 **Escopo:** política de publicação aprovada no ADR-004. Este documento ainda não define SQL, tipos físicos ou framework de persistência.
@@ -41,6 +41,8 @@ erDiagram
 | `USUARIO_INTERNO` | Membro da equipe que pode operar conteúdo interno. | `id`, `nome`, `email`, `ativo`, `papel` |
 | `REVISAO_CONTEUDO` | Decisão final de revisão de uma versão. | `id`, `versao_servico_id`, `revisor_id`, `resultado`, `justificativa`, `decidida_em` |
 | `TRANSICAO_VERSAO` | Histórico de cada mudança de estado da versão. | `id`, `versao_servico_id`, `estado_anterior`, `estado_novo`, `executada_por_id`, `justificativa`, `ocorrida_em` |
+
+**Extensão pendente de modelagem:** o campo singular `USUARIO_INTERNO.papel` representa a revisão, mas não expressa separadamente a gestão de revisores aprovada no ADR-006. Como Gabriel terá as duas capacidades no início do MVP, a representação de permissões deverá ser refinada antes do esquema físico. O núcleo de publicação aprovado permanece válido.
 
 ## 4. Estados separados por responsabilidade
 
