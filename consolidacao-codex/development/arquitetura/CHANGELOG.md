@@ -1,5 +1,11 @@
 # Changelog de Arquitetura
 
+## [1.0.16] - 2026-10-13
+
+### Proposto para validação
+
+- Proposta do aviso de possível desatualização v0.1.0: preserva o texto já aprovado e especifica gatilho pela última coleta da fonte vinculada, identificação da fonte afetada, retirada do aviso após coleta bem-sucedida e critérios de aceite para Web/Mobile. A Tarefa 3 permanece pendente de aprovação.
+
 ## [1.0.15] - 2026-10-13
 
 ### Aprovado

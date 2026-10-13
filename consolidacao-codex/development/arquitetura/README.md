@@ -15,6 +15,7 @@ Esta pasta reúne os documentos de arquitetura do projeto.
 - `ESPEC-POLITICA-DE-PUBLICACAO.md`: política aprovada de estados, revisão humana e publicação do catálogo.
 - `PROPOSTA-TRIAGEM-REVISAO.md`: regra aprovada de alocação da revisão e detalhes técnicos de triagem ainda em proposta.
 - `PROPOSTA-AUTORIZACAO-AUDITORIA.md`: especificação aprovada de acesso, credenciais, sessão, correção e auditoria da Tarefa 2; nome histórico do arquivo preservado.
+- `PROPOSTA-AVISO-DESATUALIZACAO.md`: comportamento público do aviso quando uma fonte fica indisponível; detalhes de exibição propostos para validação na Tarefa 3.
 - `CHANGELOG.md`: histórico das versões da documentação de arquitetura.
 
 ## Convenção de versões

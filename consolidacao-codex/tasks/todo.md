@@ -63,6 +63,8 @@
 
 ## Tarefa 3: Aviso de possível desatualização
 
+**Status:** especificação v0.1.0 em proposta para validação; não aprovada
+
 **Descrição:** definir os dados e a linguagem que informarão a indisponibilidade de uma fonte sem retirar a última orientação válida.
 
 **Critérios de aceite:**
@@ -76,6 +78,8 @@
 **Dependências:** Tarefa 1.
 
 **Arquivos previstos:** especificação de publicação e documentação de experiência do usuário.
+
+**Proposta para validação:** `development/arquitetura/PROPOSTA-AVISO-DESATUALIZACAO.md`. O texto do aviso já constava da política aprovada; gatilho, múltiplas fontes e critérios de exibição estão submetidos em conjunto.
 
 **Escopo estimado:** pequeno.
 
