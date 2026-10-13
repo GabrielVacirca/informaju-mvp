@@ -1,7 +1,7 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
-**Versão:** 0.1.9
-**Status:** em andamento — Tarefas 1 e 2 aprovadas; Tarefa 3 pendente
+**Versão:** 0.2.0
+**Status:** Fase 1 aprovada por Gabriel; checkpoint de governança a revisar antes da Fase 2
 **Atualizado em:** 13/10/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
@@ -36,7 +36,7 @@ escolhas técnicas e setup do repositório
 
 - [x] Tarefa 1 — Converter estados e transições em modelo lógico de dados.
 - [x] Tarefa 2 — Definir a autorização mínima e a trilha de auditoria para revisão de conteúdo.
-- [ ] Tarefa 3 — Especificar o aviso público de possível desatualização.
+- [x] Tarefa 3 — Especificar o aviso público de possível desatualização.
 
 ### Checkpoint: Modelo e governança
 
@@ -96,7 +96,8 @@ escolhas técnicas e setup do repositório
 - A área interna de administração, correção e decisão de conteúdo será Web somente no MVP; o Mobile não terá essas telas (ADR-014).
 - Contas internas entram somente por convite de Gabriel; não há cadastro público (ADR-015).
 - Login próprio, sessão no servidor, papéis verificados a cada operação, convite/recuperação, histórico e controle de revisão concorrente foram aprovados no ADR-016. A especificação é `PROPOSTA-AUTORIZACAO-AUDITORIA.md` v1.0.0 e o modelo lógico estendido é v1.1.0.
+- O aviso por falha da fonte foi aprovado no ADR-017; não há limiar em dias para outro aviso por ausência prolongada de verificação, pois faltam dados para essa decisão.
 
 ## Próxima ação
 
-Concluir a Tarefa 3: especificar e validar o aviso público de possível desatualização. A classificação e fila de mudanças ainda exigem validação própria. Nenhuma implementação de software começa antes do checkpoint de arquitetura de referência.
+Revisar o checkpoint de modelo e governança com a equipe e seguir para a Tarefa 4 (limites dos módulos do monólito). O prazo por dias sem verificação bem-sucedida foi adiado no ADR-017 por falta de dados; não bloqueia o aviso por falha. Classificação e fila de mudanças ainda exigem validação. Nenhuma implementação de software começa antes do checkpoint de arquitetura de referência.

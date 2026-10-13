@@ -1,6 +1,6 @@
 # Regras de Negócio e Requisitos de Qualidade - InformAju
 
-**Versão:** 0.1.0  
+**Versão:** 0.1.1
 **Status:** proposta para validação com a equipe  
 **Atualizado em:** 02/10/2026  
 **Base:** Sequenciador aprovado na Lean Inception, `BACKLOG-E-CRITERIOS-DE-ACEITE.md` e decisões de arquitetura.
@@ -60,6 +60,8 @@ As regras acima orientam diretamente o modelo conceitual atual:
 3. Qual prazo torna uma informação potencialmente desatualizada para fins de alerta na interface?
 4. A busca por necessidade e a linguagem simples serão entregues no MVP completo ou em incremento posterior, conforme capacidade da equipe?
 5. Quais indicadores serão usados como linha de base para confirmar a meta de resposta de até 3 segundos?
+
+**Atualização da pergunta 3 (ADR-017):** Gabriel aprovou o aviso quando a última coleta registrada da fonte falha. Um segundo aviso por mera passagem de tempo não terá limiar em dias no MVP enquanto faltarem dados de verificação; esta pergunta permanece para avaliação futura, sem bloquear a Tarefa 3.
 
 ## 6. Próxima evolução
 

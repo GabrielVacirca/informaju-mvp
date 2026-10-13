@@ -434,3 +434,33 @@ A matriz completa de operações, os critérios de aceite e o tratamento de falh
 - O modelo lógico passa a representar múltiplos papéis, convites, correções e auditoria, preservando o núcleo de publicação já aprovado.
 - Implementação ainda depende de escolher provedor de e-mail, banco, parâmetros do hash, retenção/acesso aos logs, proteção adicional da conta administrativa e procedimento de substituição de Gabriel. Nenhum desses pontos concede um segundo administrador por inferência.
 - Esta decisão não implementa software nem aprova a Tarefa 3, a triagem detalhada ou qualquer publicação automática.
+
+## ADR-017 - Aviso público condicionado à falha de fonte, sem prazo arbitrário
+
+**Status:** aprovado por Gabriel para o MVP
+
+**Data:** 13/10/2026
+
+**Especificação:** `arquitetura/PROPOSTA-AVISO-DESATUALIZACAO.md` v1.0.0; o texto do aviso já constava da política de publicação aprovada.
+
+### Contexto
+
+O InformAju deve manter a última orientação publicada quando uma fonte oficial ficar indisponível, sem apresentá-la como certamente atualizada. A proposta da Tarefa 3 também levantou a possibilidade de um aviso diferente após muitos dias sem verificação bem-sucedida. Gabriel informou que a equipe ainda não dispõe de dados trabalhados para escolher um limiar confiável.
+
+### Decisão
+
+O aviso aprovado é exibido quando a última tentativa de coleta registrada de uma fonte vinculada à versão pública falhar. A interface identifica a fonte afetada, preserva conteúdo, data de publicação e acesso à referência oficial; uma coleta posterior bem-sucedida remove o aviso daquela falha sem publicar automaticamente mudanças. Web e Mobile usam o mesmo estado calculado pelo backend. Falha em uma fonte não atribui indisponibilidade às demais.
+
+Não se define agora quantidade de dias sem sucesso de coleta para disparar outro aviso público. Ausência de coleta não será apresentada falsamente como falha. A equipe poderá acompanhar internamente a data da última verificação bem-sucedida e, depois de reunir evidências, propor um limiar e uma mensagem distintos.
+
+### Alternativas consideradas
+
+- **Escolher um prazo em dias agora:** adiado por falta de base empírica; geraria falsa precisão.
+- **Ocultar a última orientação quando a fonte falha:** rejeitado pela política de publicação aprovada.
+- **Tratar toda fonte ou todo serviço como indisponível após falha em uma referência:** rejeitado porque encobriria quais evidências foram realmente afetadas.
+
+### Consequências
+
+- O aviso de falha pode ser implementado e testado sem bloquear a Tarefa 3 por uma métrica ainda desconhecida.
+- Um aviso por envelhecimento da informação continua fora do escopo aprovado. Se a equipe o desejar, precisará estudar frequência de coleta, criticidade das fontes e dados de operação e registrar nova decisão.
+- Esta decisão não altera estados de versão nem concede publicação automática à pipeline.

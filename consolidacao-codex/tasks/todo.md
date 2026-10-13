@@ -1,7 +1,7 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** em andamento — Tarefas 1 e 2 aprovadas; Tarefa 3 pendente
+**Status:** Tarefas 1 a 3 aprovadas por Gabriel; checkpoint de governança a revisar antes da Fase 2
 **Atualizado em:** 13/10/2026
 
 ## Tarefa 1: Modelo lógico de publicação
@@ -63,23 +63,23 @@
 
 ## Tarefa 3: Aviso de possível desatualização
 
-**Status:** especificação v0.1.0 em proposta para validação; não aprovada
+**Status:** aprovada por Gabriel em 13/10/2026; especificação v1.0.0 e ADR-017
 
 **Descrição:** definir os dados e a linguagem que informarão a indisponibilidade de uma fonte sem retirar a última orientação válida.
 
 **Critérios de aceite:**
 
-- [ ] O aviso explica a limitação sem afirmar que o serviço deixou de existir.
-- [ ] A data e a fonte continuam acessíveis.
-- [ ] O cenário é rastreável ao evento de falha.
+- [x] O aviso explica a limitação sem afirmar que o serviço deixou de existir.
+- [x] A data e a fonte continuam acessíveis.
+- [x] O cenário é rastreável ao evento de falha.
 
-**Verificação:** revisão de conteúdo com personas e critérios de aceite MVP-08 e MVP-09.
+**Verificação:** conferência documental contra a política de publicação e o ADR-017. A validação de legibilidade da interface com pessoas 50+ ocorrerá quando Web e Mobile existirem; não foi realizada nesta etapa.
 
 **Dependências:** Tarefa 1.
 
-**Arquivos previstos:** especificação de publicação e documentação de experiência do usuário.
+**Arquivos produzidos:** `development/arquitetura/PROPOSTA-AVISO-DESATUALIZACAO.md` e `development/DECISOES-DE-ARQUITETURA.md` (ADR-017).
 
-**Proposta para validação:** `development/arquitetura/PROPOSTA-AVISO-DESATUALIZACAO.md`. O texto do aviso já constava da política aprovada; gatilho, múltiplas fontes e critérios de exibição estão submetidos em conjunto.
+**Decisão adiada:** não há limiar em dias para um segundo aviso por ausência prolongada de verificação. A equipe não dispõe ainda de dados para defini-lo; isso não bloqueia o aviso por falha de fonte aprovado no ADR-017.
 
 **Escopo estimado:** pequeno.
 
@@ -87,4 +87,4 @@
 
 - [ ] Tarefas 1 a 3 aprovadas pela equipe.
 - [ ] Arquitetura ainda respeita revisão humana obrigatória.
-- [ ] Perguntas abertas resolvidas ou registradas para decisão posterior.
+- [x] Perguntas abertas resolvidas ou registradas para decisão posterior; limiar em dias explicitamente adiado no ADR-017.

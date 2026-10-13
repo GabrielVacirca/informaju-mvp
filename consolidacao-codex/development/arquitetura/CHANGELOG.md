@@ -1,5 +1,17 @@
 # Changelog de Arquitetura
 
+## [1.0.17] - 2026-10-13
+
+### Aprovado
+
+- ADR-017 e especificação do aviso de possível desatualização v1.0.0: Gabriel aprovou o comportamento por falha registrada da fonte, preservando última versão pública, data e referência oficial.
+- Tarefa 3 concluída no nível de arquitetura; checkpoint de governança permanece para revisão da equipe antes da Fase 2.
+- Requisitos e regras v0.1.1 anotam que a pergunta sobre prazo de desatualização foi adiada, sem criar uma métrica arbitrária.
+
+### Adiado conscientemente
+
+- Nenhum limiar em dias ou segundo aviso por ausência prolongada de verificação foi definido. A equipe ainda não dispõe de dados para sustentar essa métrica; futura decisão exigirá evidência e revisão documentada.
+
 ## [1.0.16] - 2026-10-13
 
 ### Proposto para validação

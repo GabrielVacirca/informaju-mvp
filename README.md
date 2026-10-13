@@ -15,7 +15,7 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 - A arquitetura de referência é um monólito modular orientado a eventos, com pipeline assíncrona para atualização de fontes oficiais.
 - A política de publicação foi aprovada: mudança detectada vira versão candidata e só pessoa autorizada publica conteúdo público.
 - O modelo lógico de publicação v1.1.0 foi aprovado por Gabriel em 13/10/2026, incluindo revisão humana da primeira versão e extensão para acesso, correção e auditoria.
-- A Tarefa 2 da arquitetura foi concluída com o ADR-016: login próprio, convites, papéis independentes, sessão, histórico e controle de edições concorrentes. Detalhes de implantação permanecem para etapa técnica. A próxima é a Tarefa 3, aviso público de possível desatualização; critérios detalhados de triagem ainda aguardam validação.
+- As Tarefas 2 e 3 foram concluídas no nível de arquitetura (ADR-016 e ADR-017): acesso interno e aviso por falha de fonte. Não foi definido prazo em dias para um segundo aviso por ausência de verificação, pois faltam dados. O checkpoint de governança antecede a Tarefa 4; triagem detalhada e escolhas de implantação seguem pendentes.
 
 ## Estrutura
 
