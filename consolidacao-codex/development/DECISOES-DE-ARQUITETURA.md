@@ -229,8 +229,33 @@ A revisão de conteúdo terá login próprio de conta interna do InformAju e ser
 
 O login do GitHub não será usado como autenticação da área de conteúdo no MVP. A decisão não define ainda se a interface interna estará na aplicação Web, Mobile ou em ambas, nem se o revisor poderá editar o texto da candidata antes de publicar.
 
+**Evolução posterior:** o ADR-009 resolveu a necessidade de correção da candidata antes da publicação; a plataforma e o perfil de acesso de quem corrige continuam pendentes.
+
 ### Consequências
 
 - A aplicação precisará autenticar contas internas e autorizar ações no backend; a interface sozinha não concede permissão.
 - Credenciais e recuperação de acesso exigem desenho seguro antes da implementação.
 - A área interna de conteúdo é separada do code review no GitHub.
+
+## ADR-009 - Correção especializada da candidata e decisão final de publicação
+
+**Status:** aprovado por Gabriel em princípio para o MVP; perfil de acesso do stakeholder ainda pendente
+
+**Data:** 13/10/2026
+
+### Contexto
+
+A coleta pode produzir uma candidata com texto incompleto ou incorreto. Gabriel quer que a interface permita corrigir e decidir, mas não pretende assumir pessoalmente correções que exijam conhecimento especializado de serviços e documentos públicos.
+
+### Decisão
+
+A área interna permitirá encaminhar uma candidata para correção, além de aprová-la ou rejeitá-la. Quando a correção exigir conhecimento do assunto, um stakeholder qualificado deverá conferir e ajustar a candidata com base em fonte verificável. Essa correção não altera a versão já publicada nem publica automaticamente a candidata. Gabriel continua como único responsável humano pela decisão final de publicação ou rejeição na fase inicial, conforme ADR-007.
+
+A conferência final de Gabriel será curta e baseada em evidências: identificar a fonte oficial, conferir se os campos alterados correspondem à evidência, verificar o registro da correção especializada quando exigido e interromper a publicação se houver contradição ou dúvida. Uma leitura apenas visual, sem essas verificações, não é suficiente para aprovar informação pública.
+
+### Consequências e pendências
+
+- A correção de candidata, a confirmação técnica do stakeholder e a decisão final de Gabriel são atos distintos, rastreáveis e com permissões separadas; o detalhe dessas permissões será definido na Tarefa 2.
+- A correção fica pendente enquanto não houver pessoa qualificada ou evidência adequada; nesse período permanece a última versão publicada.
+- O stakeholder não recebe permissão de publicar por participar da correção.
+- Ainda é preciso decidir se esse stakeholder terá conta interna do InformAju ou se enviará parecer externo, para que uma conta autorizada registre a correção. Não presumir acesso externo ao sistema.

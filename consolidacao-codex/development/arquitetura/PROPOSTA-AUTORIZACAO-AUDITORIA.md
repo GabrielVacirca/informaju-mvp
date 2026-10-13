@@ -1,9 +1,9 @@
 # Proposta: Autorização e Auditoria de Conteúdo no MVP
 
-**Versão:** 0.4.0
+**Versão:** 0.5.0
 **Status:** responsabilidades e login próprio aprovados; controles detalhados em proposta
 **Atualizado em:** 13/10/2026
-**Base:** ADR-004, ADR-005, ADR-006, ADR-007, ADR-008 e modelo lógico de publicação 1.0.2.
+**Base:** ADR-004 a ADR-009 e modelo lógico de publicação 1.0.3.
 
 ## Limites de confiança
 
@@ -19,6 +19,7 @@ O conteúdo público, as credenciais internas e o histórico de decisões são o
 - Só uma conta interna ativa e autorizada pode publicar ou rejeitar conteúdo.
 - Uma nova versão pública sempre exige decisão humana; agente de IA e automação não recebem permissão de publicar.
 - A conta interna usa login próprio do InformAju; revisão e decisão de conteúdo acontecem em uma área interna da aplicação, sem edição operacional de arquivos no GitHub.
+- A área interna contempla encaminhamento para correção especializada, aprovação e rejeição de candidatas. A correção não concede ao stakeholder poder de publicação (ADR-009).
 
 Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabriel deixar de atuar como revisor, sua permissão de gestão permanece. Outros revisores poderão ser autorizados explicitamente por ele no futuro.
 
@@ -32,6 +33,8 @@ Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabri
 6. Se Gabriel estiver indisponível, a equipe define uma substituição de responsabilidade em decisão posterior; nenhuma conta recebe gestão de acesso por inferência.
 7. Representar separadamente as permissões de `GERIR_REVISORES` e `REVISOR_DE_CONTEUDO`. O campo único `USUARIO_INTERNO.papel` no modelo lógico aprovado precisa ser refinado antes de escolher o esquema físico, pois Gabriel poderá ter ambas as capacidades.
 8. O login próprio deverá proteger credenciais, limitar tentativas abusivas e manter sessões controladas. A escolha técnica de armazenamento de senha, recuperação e duração de sessão será especificada antes de implementar.
+9. Separar a capacidade de corrigir candidatas da de publicar/rejeitar. Antes de permitir edição pela interface, conferir a autorização no backend e registrar autor, data, campos anteriores e novos, motivo e fonte utilizada. A forma de guardar o histórico de edições ainda precisa ser modelada.
+10. Na decisão final, apresentar a Gabriel uma lista curta: fonte oficial acessível, correspondência entre campos corrigidos e evidência, registro da confirmação especializada quando exigida e ausência de dúvida relevante. Em caso de dúvida, manter a candidata pendente; não tratar a confirmação do stakeholder como publicação automática.
 
 ## Cenários para verificar quando houver código
 
@@ -43,6 +46,9 @@ Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabri
 | Revisor autorizado rejeita candidata | Rejeição só conclui com justificativa e identificação do revisor. |
 | Agente de IA tenta publicar | Operação recusada; o agente não recebe identidade com esse poder. |
 | Gabriel deixa de revisar, mas continua PO | Sua permissão de revisão é revogada por decisão explícita; a gestão de revisores continua disponível e o histórico de publicações anteriores permanece. |
+| Stakeholder corrige candidata sem permissão de publicação | Correção e evidência são registradas; versão pública não muda e a decisão final continua com Gabriel. |
+| Pessoa sem permissão tenta corrigir candidata pela API | Operação recusada; candidata e histórico não mudam. |
+| Gabriel encontra contradição entre correção e fonte | Publicação não ocorre; candidata permanece pendente de esclarecimento. |
 
 ## Detalhes técnicos ainda não escolhidos
 
@@ -50,6 +56,7 @@ Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabri
 - representação de permissões e concessões no banco;
 - eventual substituto do Product Owner;
 - localização da área interna na Web, no Mobile ou em ambos;
-- possibilidade de corrigir o texto de uma candidata na interface antes de aprová-la.
+- formato da correção de candidata e histórico de edições no modelo lógico;
+- definição do stakeholder qualificado e de seu vínculo: conta interna com permissão restrita ou parecer externo registrado por conta autorizada.
 
 Esses pontos não alteram a responsabilidade aprovada no ADR-006. Serão definidos antes da implementação.

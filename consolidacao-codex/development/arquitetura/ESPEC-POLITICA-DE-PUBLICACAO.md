@@ -1,7 +1,7 @@
 # Especificação: Política de Publicação do Catálogo
 
 **Identificador:** `publication-governance`  
-**Versão:** 0.1.4
+**Versão:** 0.1.5
 **Status:** aprovada pela equipe  
 **Atualizado em:** 13/10/2026
 **Base:** ADR-001, ADR-003, regras RN-02, RN-03, RN-08 e RN-09.
@@ -21,6 +21,7 @@ O objetivo é proteger a confiança da pessoa usuária: uma automação pode det
 5. A autorização do MVP será feita por contas internas da equipe com o papel `REVISOR_DE_CONTEUDO`; não haverá conta de cidadão apenas para esta finalidade.
 6. Rejeitar uma versão exige justificativa obrigatória. Publicar registra automaticamente revisor, data, versão e fonte; comentário adicional de publicação é opcional.
 7. A primeira inclusão de um serviço também gera uma versão candidata a partir de uma coleta válida e exige revisão humana autorizada antes de aparecer publicamente.
+8. A candidata pode ser encaminhada para correção especializada antes da decisão final. Corrigir candidata não equivale a publicar, não altera a versão pública e deve preservar a evidência e a autoria da correção (ADR-009).
 
 ## 3. Escopo
 
@@ -72,6 +73,7 @@ Regras de transição:
 3. Ao publicar uma versão, a versão `PUBLICADA` anterior do mesmo serviço passa para `SUBSTITUIDA`.
 4. Uma versão `REJEITADA` não pode ser publicada; uma nova coleta poderá gerar outra candidata.
 5. Toda transição registra data, estado anterior e novo estado. As transições humanas registram a pessoa responsável e a decisão; a rejeição exige justificativa, enquanto o comentário na publicação é opcional. A criação automática de candidata não tem pessoa responsável.
+6. Encaminhamento e correção ocorrem enquanto a candidata ainda não está publicada; não criam um novo estado público nem dispensam a decisão final de revisor autorizado. A representação detalhada desses atos e do histórico de edição ainda depende de refinamento do modelo lógico.
 
 ## 6. Falhas e fonte indisponível
 
@@ -97,6 +99,8 @@ Texto inicial do aviso ao cidadão:
 | Código enviado ao repositório | Equipe responsável, com auxílio de agente especializado no GitHub | Solicitar correção, aprovar ou reprovar a mudança de código conforme o fluxo do repositório. |
 
 As duas revisões são complementares e independentes: código aprovado não torna automaticamente uma informação pública confiável; conteúdo aprovado não dispensa testes e revisão do código que o apresenta.
+
+Na revisão de conteúdo, a correção especializada da candidata é uma terceira responsabilidade distinta da decisão de publicação. Gabriel faz uma conferência final breve, mas verifica fonte, campos afetados e confirmação especializada quando aplicável. Se faltarem evidências ou houver contradição, não publica. O stakeholder que corrigiu não ganha autoridade de publicação por isso.
 
 Na fase inicial do MVP, Gabriel é o único revisor humano das duas frentes. A IA auxilia a revisão de código e pode preparar evidências para a revisão de conteúdo, sem decidir publicações. Veja ADR-007.
 

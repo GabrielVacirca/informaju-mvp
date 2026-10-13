@@ -1,5 +1,20 @@
 # Changelog de Arquitetura
 
+## [1.0.6] - 2026-10-13
+
+### Aprovado
+
+- ADR-009: a candidata pode passar por correção de stakeholder qualificado antes da decisão final de Gabriel; a correção não altera a versão pública.
+- Conferência final breve baseada em fonte, campos alterados e evidência da correção, sem exigir que Gabriel seja especialista no assunto.
+
+### Pendente
+
+- Vínculo e acesso do stakeholder, registro de edições no modelo lógico e plataforma da área interna.
+
+### Atualizado
+
+- Modelo lógico 1.0.3 registra explicitamente a extensão ainda necessária para encaminhamento e histórico de correções, sem alterar o núcleo já validado.
+
 ## [1.0.5] - 2026-10-13
 
 ### Aprovado

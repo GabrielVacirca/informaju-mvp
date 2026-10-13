@@ -88,6 +88,7 @@ escolhas técnicas e setup do repositório
 - Gabriel também pode revisar e publicar temporariamente; as duas capacidades devem ser independentes para permitir revogar apenas a revisão (ADR-006).
 - Na fase inicial, Gabriel é o único revisor humano de código e de conteúdo; a IA auxilia a análise do código, sem autoridade para publicar conteúdo (ADR-007).
 - A revisão de conteúdo usa login próprio e área interna do InformAju; GitHub continua sendo o ambiente de revisão de código (ADR-008).
+- A candidata pode ser encaminhada para correção por stakeholder qualificado; Gabriel faz conferência final objetiva e decide a publicação no início do MVP (ADR-009). O perfil de acesso do stakeholder está pendente.
 
 ## Próxima ação
 
