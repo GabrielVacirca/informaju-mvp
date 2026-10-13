@@ -39,6 +39,7 @@
 - [x] Gabriel é a única pessoa inicialmente autorizada a revisar e publicar conteúdo; IA não decide publicações.
 - [x] Foi escolhido login próprio do InformAju e revisão de conteúdo pela interface interna do produto.
 - [x] A área interna de conteúdo foi limitada à aplicação Web no MVP.
+- [x] Contas internas serão criadas por convite de Gabriel, sem cadastro público.
 - [x] Foi decidido que a candidata poderá ser encaminhada para correção especializada antes da decisão final de Gabriel.
 - [ ] A equipe define detalhes de credenciais, sessão e representação de permissões.
 - [x] A correção cabe a integrante da equipe com conta interna e acesso restrito no MVP.

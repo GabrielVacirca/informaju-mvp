@@ -1,5 +1,15 @@
 # Changelog de Arquitetura
 
+## [1.0.13] - 2026-10-13
+
+### Aprovado
+
+- ADR-015: contas internas só entram por convite de Gabriel, sem cadastro público ou concessão automática de papéis.
+
+### Pendente
+
+- Detalhar ativação, recuperação e provisionamento inicial de conta, além de esquema de papéis, sessões e auditoria.
+
 ## [1.0.12] - 2026-10-13
 
 ### Aprovado

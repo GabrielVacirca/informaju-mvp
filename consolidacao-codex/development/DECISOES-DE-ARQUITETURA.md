@@ -377,3 +377,24 @@ O backend continua responsável por autenticar e autorizar cada operação; não
 - A equipe implementa um único fluxo de interface interna no MVP, preservando a API protegida.
 - A experiência pública de consulta no Mobile permanece no escopo já definido; esta decisão só limita a operação interna.
 - A eventual área interna no Mobile dependerá de nova decisão após o MVP.
+
+## ADR-015 - Contas internas criadas por convite do administrador
+
+**Status:** aprovado por Gabriel para o MVP
+
+**Data:** 13/10/2026
+
+### Contexto
+
+A área interna é restrita à equipe. Após definir papéis diferentes para administrar, corrigir e publicar, é necessário definir como uma pessoa passa a ter uma conta interna.
+
+### Decisão
+
+No MVP, a entrada de novos integrantes na área interna ocorre somente por convite de Gabriel, como `ADMIN_DE_CONTEUDO`. Não haverá cadastro público nem solicitação de acesso por conta própria. O convite deve identificar a pessoa destinatária e os papéis concedidos explicitamente; aceitar o convite não adiciona papéis além dos autorizados por Gabriel.
+
+### Consequências e limites
+
+- Criação, aceitação e eventual revogação do convite precisam ser rastreáveis; não compartilhar uma conta entre integrantes.
+- Convite não significa acesso até que a conta seja ativada; contas inativas não podem operar conteúdo.
+- O mecanismo de entrega, validade, ativação de credencial e recuperação de acesso permanece para a especificação técnica da Tarefa 2.
+- A conta inicial de Gabriel exigirá um procedimento de provisionamento seguro, sem autoatribuição pública do papel de administrador.
