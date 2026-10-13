@@ -212,3 +212,25 @@ Revisar uma alteração de código enviada ao GitHub e aprovar uma alteração d
 - O custo e a capacidade de revisão humana ficam concentrados em Gabriel no início do MVP; a fila precisa ser medida e priorizada.
 - Revisão de código e revisão de conteúdo mantêm registros, critérios e permissões próprios.
 - A integração do agente de revisão ao GitHub ainda precisa ser configurada e verificada; esta decisão registra responsabilidades, não afirma que a automação já esteja ativa.
+
+## ADR-008 - Login próprio e revisão de conteúdo no InformAju
+
+**Status:** aprovado por Gabriel para o MVP
+
+**Data:** 13/10/2026
+
+### Contexto
+
+O responsável pelo conteúdo precisa conferir alterações de serviços em uma interface compreensível. A forma de entrar nessa interface e o local onde ela aparece são escolhas diferentes do fluxo de revisão de código no GitHub.
+
+### Decisão
+
+A revisão de conteúdo terá login próprio de conta interna do InformAju e será feita em uma área interna da aplicação. O revisor poderá consultar a fonte, comparar a candidata com a versão publicada e tomar a decisão pela interface do produto, sem editar arquivos do repositório para operar o catálogo.
+
+O login do GitHub não será usado como autenticação da área de conteúdo no MVP. A decisão não define ainda se a interface interna estará na aplicação Web, Mobile ou em ambas, nem se o revisor poderá editar o texto da candidata antes de publicar.
+
+### Consequências
+
+- A aplicação precisará autenticar contas internas e autorizar ações no backend; a interface sozinha não concede permissão.
+- Credenciais e recuperação de acesso exigem desenho seguro antes da implementação.
+- A área interna de conteúdo é separada do code review no GitHub.

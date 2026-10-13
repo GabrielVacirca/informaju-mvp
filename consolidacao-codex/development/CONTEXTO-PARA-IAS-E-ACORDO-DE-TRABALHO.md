@@ -1,6 +1,6 @@
 # Contexto para IAs e Acordo de Trabalho da Equipe - InformAju
 
-**Versão:** 0.1.3
+**Versão:** 0.1.4
 **Status:** proposta operacional para validação da equipe  
 **Atualizado em:** 13/10/2026
 **Complementa:** política de governança e planejamento de IA aprovados pela equipe. Não os substitui.
@@ -75,7 +75,7 @@ As skills não substituem este acordo; elas definem o processo adequado em cada 
 | Interface, API, segurança ou fontes externas | Skill específica aplicável | Decisões e validações adequadas ao risco. |
 | Antes de integrar uma mudança | `code-review-and-quality` e `git-workflow-and-versioning` | Revisão, evidência de teste e histórico limpo. |
 
-Na fase inicial, Gabriel é o revisor humano das mudanças de código, com análise auxiliar de IA. Ele também é a única pessoa autorizada a decidir publicações de conteúdo informativo. São fluxos distintos; a IA não recebe autoridade para publicar conteúdo. Consulte ADR-007.
+Na fase inicial, Gabriel é o revisor humano das mudanças de código, com análise auxiliar de IA. Ele também é a única pessoa autorizada a decidir publicações de conteúdo informativo. São fluxos distintos; a IA não recebe autoridade para publicar conteúdo. A revisão informativa ocorre em área interna do InformAju com login próprio, enquanto a revisão do código usa o GitHub. Consulte ADR-007 e ADR-008.
 
 ## 7. Modelo de pedido para a IA
 

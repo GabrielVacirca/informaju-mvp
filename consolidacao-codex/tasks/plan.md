@@ -1,6 +1,6 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
-**Versão:** 0.1.5
+**Versão:** 0.1.6
 **Status:** em andamento — Tarefa 1 aprovada; Tarefa 2 em definição
 **Atualizado em:** 13/10/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
@@ -87,6 +87,7 @@ escolhas técnicas e setup do repositório
 - Gabriel, como PO, concede e revoga o papel `REVISOR_DE_CONTEUDO` nas contas internas do MVP (ADR-006).
 - Gabriel também pode revisar e publicar temporariamente; as duas capacidades devem ser independentes para permitir revogar apenas a revisão (ADR-006).
 - Na fase inicial, Gabriel é o único revisor humano de código e de conteúdo; a IA auxilia a análise do código, sem autoridade para publicar conteúdo (ADR-007).
+- A revisão de conteúdo usa login próprio e área interna do InformAju; GitHub continua sendo o ambiente de revisão de código (ADR-008).
 
 ## Próxima ação
 

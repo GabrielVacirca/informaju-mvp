@@ -1,9 +1,9 @@
 # Proposta: Autorização e Auditoria de Conteúdo no MVP
 
-**Versão:** 0.3.0
-**Status:** responsabilidades de Gabriel aprovadas; representação e controles detalhados em proposta
+**Versão:** 0.4.0
+**Status:** responsabilidades e login próprio aprovados; controles detalhados em proposta
 **Atualizado em:** 13/10/2026
-**Base:** ADR-004, ADR-005, ADR-006 e modelo lógico de publicação 1.0.2.
+**Base:** ADR-004, ADR-005, ADR-006, ADR-007, ADR-008 e modelo lógico de publicação 1.0.2.
 
 ## Limites de confiança
 
@@ -18,6 +18,7 @@ O conteúdo público, as credenciais internas e o histórico de decisões são o
 - No início do MVP, Gabriel é a única conta humana autorizada a decidir publicações e rejeições de conteúdo. Nenhuma outra conta recebe `REVISOR_DE_CONTEUDO` por padrão.
 - Só uma conta interna ativa e autorizada pode publicar ou rejeitar conteúdo.
 - Uma nova versão pública sempre exige decisão humana; agente de IA e automação não recebem permissão de publicar.
+- A conta interna usa login próprio do InformAju; revisão e decisão de conteúdo acontecem em uma área interna da aplicação, sem edição operacional de arquivos no GitHub.
 
 Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabriel deixar de atuar como revisor, sua permissão de gestão permanece. Outros revisores poderão ser autorizados explicitamente por ele no futuro.
 
@@ -30,6 +31,7 @@ Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabri
 5. Tentativas negadas de executar ações protegidas ficam registradas para diagnóstico, sem armazenar credenciais ou conteúdo sensível desnecessário no log.
 6. Se Gabriel estiver indisponível, a equipe define uma substituição de responsabilidade em decisão posterior; nenhuma conta recebe gestão de acesso por inferência.
 7. Representar separadamente as permissões de `GERIR_REVISORES` e `REVISOR_DE_CONTEUDO`. O campo único `USUARIO_INTERNO.papel` no modelo lógico aprovado precisa ser refinado antes de escolher o esquema físico, pois Gabriel poderá ter ambas as capacidades.
+8. O login próprio deverá proteger credenciais, limitar tentativas abusivas e manter sessões controladas. A escolha técnica de armazenamento de senha, recuperação e duração de sessão será especificada antes de implementar.
 
 ## Cenários para verificar quando houver código
 
@@ -44,9 +46,10 @@ Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabri
 
 ## Detalhes técnicos ainda não escolhidos
 
-- forma de login das contas internas;
+- detalhes de credenciais, sessão e recuperação de acesso do login próprio;
 - representação de permissões e concessões no banco;
-- recuperação de acesso e eventual substituto do Product Owner;
-- interface administrativa mínima.
+- eventual substituto do Product Owner;
+- localização da área interna na Web, no Mobile ou em ambos;
+- possibilidade de corrigir o texto de uma candidata na interface antes de aprová-la.
 
 Esses pontos não alteram a responsabilidade aprovada no ADR-006. Serão definidos antes da implementação.

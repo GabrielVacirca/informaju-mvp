@@ -37,7 +37,8 @@
 - [x] Gabriel, como PO, foi definido como responsável por conceder e revogar o papel de revisor.
 - [x] Gabriel pode revisar e publicar temporariamente, sem perder a capacidade de administrar revisores quando encerrar essa atuação.
 - [x] Gabriel é a única pessoa inicialmente autorizada a revisar e publicar conteúdo; IA não decide publicações.
-- [ ] A equipe define como as contas internas se autenticam e como a permissão é representada.
+- [x] Foi escolhido login próprio do InformAju e revisão de conteúdo pela interface interna do produto.
+- [ ] A equipe define detalhes de credenciais, sessão e representação de permissões.
 - [ ] Publicação e rejeição podem ser atribuídas a uma pessoa e data.
 - [ ] A decisão preserva justificativa conforme regra aprovada.
 

@@ -1,5 +1,15 @@
 # Changelog de Arquitetura
 
+## [1.0.5] - 2026-10-13
+
+### Aprovado
+
+- ADR-008: login próprio para contas internas e revisão de conteúdo em área da aplicação InformAju, sem edição operacional de arquivos no GitHub.
+
+### Pendente
+
+- Plataforma da área interna (Web ou Mobile) e alcance da edição de versões candidatas.
+
 ## [1.0.4] - 2026-10-13
 
 ### Aprovado
