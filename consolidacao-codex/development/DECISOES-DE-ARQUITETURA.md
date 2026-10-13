@@ -229,7 +229,7 @@ A revisão de conteúdo terá login próprio de conta interna do InformAju e ser
 
 O login do GitHub não será usado como autenticação da área de conteúdo no MVP. A decisão não define ainda se a interface interna estará na aplicação Web, Mobile ou em ambas, nem se o revisor poderá editar o texto da candidata antes de publicar.
 
-**Evolução posterior:** o ADR-009 resolveu a necessidade de correção da candidata antes da publicação; a plataforma e o perfil de acesso de quem corrige continuam pendentes.
+**Evolução posterior:** o ADR-009 resolveu a necessidade de correção da candidata antes da publicação e definiu acesso interno restrito para integrante da equipe. A plataforma continua pendente.
 
 ### Consequências
 
@@ -239,7 +239,7 @@ O login do GitHub não será usado como autenticação da área de conteúdo no 
 
 ## ADR-009 - Correção especializada da candidata e decisão final de publicação
 
-**Status:** aprovado por Gabriel em princípio para o MVP; perfil de acesso do stakeholder ainda pendente
+**Status:** aprovado por Gabriel para o MVP; detalhes de implementação pendentes
 
 **Data:** 13/10/2026
 
@@ -258,4 +258,6 @@ A conferência final de Gabriel será curta e baseada em evidências: identifica
 - A correção de candidata, a confirmação técnica do stakeholder e a decisão final de Gabriel são atos distintos, rastreáveis e com permissões separadas; o detalhe dessas permissões será definido na Tarefa 2.
 - A correção fica pendente enquanto não houver pessoa qualificada ou evidência adequada; nesse período permanece a última versão publicada.
 - O stakeholder não recebe permissão de publicar por participar da correção.
-- Ainda é preciso decidir se esse stakeholder terá conta interna do InformAju ou se enviará parecer externo, para que uma conta autorizada registre a correção. Não presumir acesso externo ao sistema.
+- Para o MVP, a pessoa designada para corrigir será integrante da equipe, com conta interna e acesso restrito à correção de candidatas. Não será criado acesso externo nem uma estrutura permanente de especialistas por área.
+- A designação será feita conforme cada caso. Ser da equipe, por si só, não comprova domínio de todo serviço: sem evidência oficial suficiente ou conhecimento para resolver uma dúvida sensível, a candidata continua pendente até confirmação pelo órgão ou pessoa competente.
+- A forma de conceder a permissão de correção, representar seu histórico e escolher a plataforma da área interna ainda precisa ser especificada antes da implementação.

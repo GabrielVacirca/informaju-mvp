@@ -1,7 +1,7 @@
 # Proposta: Autorização e Auditoria de Conteúdo no MVP
 
-**Versão:** 0.5.0
-**Status:** responsabilidades e login próprio aprovados; controles detalhados em proposta
+**Versão:** 0.5.1
+**Status:** responsabilidades, login próprio e correção por integrante da equipe aprovados; controles detalhados em proposta
 **Atualizado em:** 13/10/2026
 **Base:** ADR-004 a ADR-009 e modelo lógico de publicação 1.0.3.
 
@@ -20,6 +20,7 @@ O conteúdo público, as credenciais internas e o histórico de decisões são o
 - Uma nova versão pública sempre exige decisão humana; agente de IA e automação não recebem permissão de publicar.
 - A conta interna usa login próprio do InformAju; revisão e decisão de conteúdo acontecem em uma área interna da aplicação, sem edição operacional de arquivos no GitHub.
 - A área interna contempla encaminhamento para correção especializada, aprovação e rejeição de candidatas. A correção não concede ao stakeholder poder de publicação (ADR-009).
+- A correção no MVP cabe a integrante designado da equipe, por conta interna com acesso restrito. Não haverá conta de stakeholder externo nem papel permanente por domínio de serviço.
 
 Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabriel deixar de atuar como revisor, sua permissão de gestão permanece. Outros revisores poderão ser autorizados explicitamente por ele no futuro.
 
@@ -31,7 +32,7 @@ Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabri
 4. Uma revogação impede novas decisões a partir da próxima operação protegida, inclusive se a pessoa ainda estiver com uma sessão aberta.
 5. Tentativas negadas de executar ações protegidas ficam registradas para diagnóstico, sem armazenar credenciais ou conteúdo sensível desnecessário no log.
 6. Se Gabriel estiver indisponível, a equipe define uma substituição de responsabilidade em decisão posterior; nenhuma conta recebe gestão de acesso por inferência.
-7. Representar separadamente as permissões de `GERIR_REVISORES` e `REVISOR_DE_CONTEUDO`. O campo único `USUARIO_INTERNO.papel` no modelo lógico aprovado precisa ser refinado antes de escolher o esquema físico, pois Gabriel poderá ter ambas as capacidades.
+7. Representar separadamente as permissões de `GERIR_REVISORES`, `REVISOR_DE_CONTEUDO` e correção de candidatas. O campo único `USUARIO_INTERNO.papel` no modelo lógico aprovado precisa ser refinado antes de escolher o esquema físico; corrigir não autoriza publicar.
 8. O login próprio deverá proteger credenciais, limitar tentativas abusivas e manter sessões controladas. A escolha técnica de armazenamento de senha, recuperação e duração de sessão será especificada antes de implementar.
 9. Separar a capacidade de corrigir candidatas da de publicar/rejeitar. Antes de permitir edição pela interface, conferir a autorização no backend e registrar autor, data, campos anteriores e novos, motivo e fonte utilizada. A forma de guardar o histórico de edições ainda precisa ser modelada.
 10. Na decisão final, apresentar a Gabriel uma lista curta: fonte oficial acessível, correspondência entre campos corrigidos e evidência, registro da confirmação especializada quando exigida e ausência de dúvida relevante. Em caso de dúvida, manter a candidata pendente; não tratar a confirmação do stakeholder como publicação automática.
@@ -57,6 +58,6 @@ Gerir revisores e revisar conteúdo são capacidades independentes. Quando Gabri
 - eventual substituto do Product Owner;
 - localização da área interna na Web, no Mobile ou em ambos;
 - formato da correção de candidata e histórico de edições no modelo lógico;
-- definição do stakeholder qualificado e de seu vínculo: conta interna com permissão restrita ou parecer externo registrado por conta autorizada.
+- forma de designar o integrante da equipe para cada caso e de conceder/revogar sua permissão restrita de correção.
 
 Esses pontos não alteram a responsabilidade aprovada no ADR-006. Serão definidos antes da implementação.

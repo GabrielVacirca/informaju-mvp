@@ -1,5 +1,16 @@
 # Changelog de Arquitetura
 
+## [1.0.7] - 2026-10-13
+
+### Aprovado
+
+- Correção de candidatas por integrante designado da equipe com conta interna e acesso restrito, sem acesso externo ou estrutura fixa de especialistas no MVP.
+- Gabriel mantém a decisão final; falta de conhecimento ou evidência suficiente mantém a candidata pendente.
+
+### Pendente
+
+- Forma de designação e concessão/revogação da permissão de correção, histórico das edições e plataforma da área interna.
+
 ## [1.0.6] - 2026-10-13
 
 ### Aprovado

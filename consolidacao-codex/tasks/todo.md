@@ -40,7 +40,8 @@
 - [x] Foi escolhido login próprio do InformAju e revisão de conteúdo pela interface interna do produto.
 - [x] Foi decidido que a candidata poderá ser encaminhada para correção especializada antes da decisão final de Gabriel.
 - [ ] A equipe define detalhes de credenciais, sessão e representação de permissões.
-- [ ] Definir se o stakeholder qualificado terá conta interna restrita ou enviará parecer externo registrado por conta autorizada; modelar o histórico das correções.
+- [x] Foi escolhida pessoa designada da equipe, com conta interna e acesso restrito, para corrigir candidatas no MVP.
+- [ ] Definir designação e concessão/revogação da permissão de correção; modelar o histórico das edições.
 - [ ] Publicação e rejeição podem ser atribuídas a uma pessoa e data.
 - [ ] A decisão preserva justificativa conforme regra aprovada.
 

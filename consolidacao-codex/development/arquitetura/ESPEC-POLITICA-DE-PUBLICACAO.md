@@ -1,7 +1,7 @@
 # Especificação: Política de Publicação do Catálogo
 
 **Identificador:** `publication-governance`  
-**Versão:** 0.1.5
+**Versão:** 0.1.6
 **Status:** aprovada pela equipe  
 **Atualizado em:** 13/10/2026
 **Base:** ADR-001, ADR-003, regras RN-02, RN-03, RN-08 e RN-09.
@@ -100,7 +100,7 @@ Texto inicial do aviso ao cidadão:
 
 As duas revisões são complementares e independentes: código aprovado não torna automaticamente uma informação pública confiável; conteúdo aprovado não dispensa testes e revisão do código que o apresenta.
 
-Na revisão de conteúdo, a correção especializada da candidata é uma terceira responsabilidade distinta da decisão de publicação. Gabriel faz uma conferência final breve, mas verifica fonte, campos afetados e confirmação especializada quando aplicável. Se faltarem evidências ou houver contradição, não publica. O stakeholder que corrigiu não ganha autoridade de publicação por isso.
+Na revisão de conteúdo, a correção da candidata é uma terceira responsabilidade distinta da decisão de publicação. No MVP, um integrante designado da equipe usa conta interna com acesso restrito para corrigir; não há acesso externo. Gabriel faz uma conferência final breve, mas verifica fonte, campos afetados e confirmação especializada quando aplicável. Se faltarem evidências ou houver contradição, não publica. Quem corrigiu não ganha autoridade de publicação por isso.
 
 Na fase inicial do MVP, Gabriel é o único revisor humano das duas frentes. A IA auxilia a revisão de código e pode preparar evidências para a revisão de conteúdo, sem decidir publicações. Veja ADR-007.
 
