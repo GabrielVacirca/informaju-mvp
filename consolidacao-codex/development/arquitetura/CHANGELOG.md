@@ -1,5 +1,13 @@
 # Changelog de Arquitetura
 
+## [0.6.1] - 2026-10-13
+
+### Corrigido
+
+- Especificação de publicação alinhada ao ADR-004: justificativa obrigatória apenas na rejeição; comentário opcional na publicação; criação automática de candidata sem pessoa executora.
+- Modelo conceitual alinhado à revisão humana obrigatória, com inclusão inicial de serviço registrada como questão em aberto.
+- Referência ao estado atual do repositório atualizada na especificação.
+
 ## [0.6.0] - 2026-10-03
 
 ### Adicionado

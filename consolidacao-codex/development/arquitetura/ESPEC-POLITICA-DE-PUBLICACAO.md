@@ -1,9 +1,9 @@
 # Especificação: Política de Publicação do Catálogo
 
 **Identificador:** `publication-governance`  
-**Versão:** 0.1.1  
+**Versão:** 0.1.2
 **Status:** aprovada pela equipe  
-**Atualizado em:** 03/10/2026  
+**Atualizado em:** 13/10/2026
 **Base:** ADR-001, ADR-003, regras RN-02, RN-03, RN-08 e RN-09.
 
 ## 1. Objetivo
@@ -70,7 +70,7 @@ Regras de transição:
 2. Apenas integrante autorizado move uma versão de `CANDIDATA` para `EM_REVISAO`, de `EM_REVISAO` para `PUBLICADA` ou de `EM_REVISAO` para `REJEITADA`.
 3. Ao publicar uma versão, a versão `PUBLICADA` anterior do mesmo serviço passa para `SUBSTITUIDA`.
 4. Uma versão `REJEITADA` não pode ser publicada; uma nova coleta poderá gerar outra candidata.
-5. Toda transição registra data, pessoa autorizada responsável, decisão e justificativa.
+5. Toda transição registra data, estado anterior e novo estado. As transições humanas registram a pessoa responsável e a decisão; a rejeição exige justificativa, enquanto o comentário na publicação é opcional. A criação automática de candidata não tem pessoa responsável.
 
 ## 6. Falhas e fonte indisponível
 
@@ -112,7 +112,7 @@ Quando houver código, esta política deverá ser provada por:
 
 ## 9. Convenções e limites de implementação
 
-Ainda não existe repositório de código nem comandos de build, teste ou lint definidos. Quando ele for criado, esta especificação será ligada a testes de unidade, integração e critérios de aceite.
+O repositório do projeto já existe, mas a implementação funcional do MVP e seus comandos de build, teste e lint ainda não foram definidos. Quando forem criados, esta especificação será ligada a testes de unidade, integração e critérios de aceite.
 
 - **Sempre:** preservar histórico, validar autorização e registrar transições.
 - **Perguntar antes:** mudar estados, liberar publicação automática, escolher mecanismo de autorização ou alterar a política de aviso ao cidadão.
