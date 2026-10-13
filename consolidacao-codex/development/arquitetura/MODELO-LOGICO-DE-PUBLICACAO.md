@@ -1,6 +1,6 @@
 # Modelo Lógico de Publicação e Governança de Conteúdo
 
-**Versão:** 1.0.5
+**Versão:** 1.0.6
 **Status:** validado por Gabriel
 **Atualizado em:** 13/10/2026
 **Escopo:** política de publicação aprovada no ADR-004. Este documento ainda não define SQL, tipos físicos ou framework de persistência.
@@ -49,6 +49,8 @@ erDiagram
 **Extensão pendente após ADR-010:** `USUARIO_INTERNO.papel` único também não expressa os três papéis independentes `ADMIN_DE_CONTEUDO`, `EDITOR_DE_CANDIDATA` e `REVISOR_DE_CONTEUDO`. Uma conta pode acumular papéis concedidos explicitamente. O esquema físico e a trilha de concessão/revogação ainda serão definidos na Tarefa 2.
 
 **Limite definido no ADR-011:** a permissão `EDITOR_DE_CANDIDATA` vale para todas as candidatas da fila do MVP; não é necessária relação de atribuição entre editor e candidata. Cada edição continua exigindo registro de autoria, evidência e proteção contra sobrescrita concorrente, ainda a modelar.
+
+**Limite definido no ADR-012:** cada correção salva precisa de referência à fonte oficial que a comprova, inclusive quando reutilizar fonte já associada à candidata. O modelo lógico ainda precisa distinguir a referência da correção da referência geral da versão e registrar os campos alterados e quem editou. Isso não altera a regra de imutabilidade da versão `PUBLICADA`.
 
 ## 4. Estados separados por responsabilidade
 

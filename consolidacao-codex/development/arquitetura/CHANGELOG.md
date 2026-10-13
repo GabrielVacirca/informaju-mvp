@@ -1,5 +1,19 @@
 # Changelog de Arquitetura
 
+## [1.0.10] - 2026-10-13
+
+### Aprovado
+
+- ADR-012: cada correção de candidata precisa indicar fonte oficial comprobatória, inclusive quando reutilizar uma fonte já vinculada à candidata.
+
+### Atualizado
+
+- Modelo lógico 1.0.6 explicita a futura referência de fonte por correção; a versão publicada continua imutável.
+
+### Pendente
+
+- Decidir se a correção exige justificativa textual além da fonte; detalhar histórico e concorrência de edições.
+
 ## [1.0.9] - 2026-10-13
 
 ### Aprovado

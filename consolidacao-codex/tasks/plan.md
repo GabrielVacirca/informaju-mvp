@@ -91,6 +91,7 @@ escolhas técnicas e setup do repositório
 - A candidata pode ser corrigida por integrante da equipe com conta interna e papel restrito; Gabriel faz conferência final objetiva e decide a publicação no início do MVP (ADR-009).
 - Gabriel é o único administrador inicial de conteúdo: concede e revoga os papéis de editor de candidata e revisor de conteúdo. Administrar, corrigir e publicar são capacidades independentes (ADR-010).
 - Qualquer editor autorizado pode corrigir qualquer candidata da fila, sem atribuição individual obrigatória no MVP (ADR-011).
+- Cada correção salva precisa de referência à fonte oficial que sustenta a mudança, para que a revisão final seja verificável (ADR-012).
 
 ## Próxima ação
 

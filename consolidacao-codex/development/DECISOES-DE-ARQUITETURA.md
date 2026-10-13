@@ -308,3 +308,25 @@ Qualquer conta interna ativa com `EDITOR_DE_CANDIDATA` pode consultar e corrigir
 - Não é necessário fluxo de distribuição ou reserva de candidatas por editor no MVP.
 - O backend verifica o papel de editor na operação de correção e preserva a autoria de cada edição.
 - A forma de evitar perda de edições concorrentes e representar o histórico será detalhada antes da implementação.
+
+## ADR-012 - Fonte oficial obrigatória em cada correção de candidata
+
+**Status:** aprovado por Gabriel para o MVP
+
+**Data:** 13/10/2026
+
+### Contexto
+
+Gabriel fará uma conferência final breve e precisa encontrar a evidência da alteração sem refazer toda a pesquisa. Uma correção de texto sem fonte identificada dificultaria a decisão e a auditoria posterior.
+
+### Decisão
+
+Toda correção salva por `EDITOR_DE_CANDIDATA` deve ficar vinculada à fonte oficial que a sustenta. O editor pode reutilizar uma fonte já vinculada à candidata quando ela comprovar a mudança; caso contrário, indica a fonte correta. A interface não conclui o salvamento sem essa referência. A fonte, a autoria, o momento e os campos alterados permanecem associados ao registro da correção.
+
+A presença de uma referência não significa que o conteúdo foi validado automaticamente: o revisor ainda confere se a evidência corresponde ao texto antes de publicar. Se a fonte estiver indisponível ou não comprovar a mudança, a candidata permanece pendente.
+
+### Consequências
+
+- Não é preciso repetir a pesquisa do zero em cada revisão, mas não se aceita edição sem rastreabilidade.
+- A representação do histórico de edições e da referência por correção será refinada no modelo lógico antes do esquema físico.
+- A exigência de uma justificativa textual adicional à fonte ainda não foi decidida.

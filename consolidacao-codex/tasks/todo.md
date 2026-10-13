@@ -43,7 +43,9 @@
 - [x] A correção cabe a integrante da equipe com conta interna e acesso restrito no MVP.
 - [x] Gabriel, como administrador de conteúdo, concede e revoga os papéis de editor de candidata e revisor de conteúdo.
 - [x] Qualquer editor autorizado pode corrigir qualquer candidata; não haverá designação obrigatória por caso.
+- [x] Cada correção salva exige fonte oficial comprobatória vinculada.
 - [ ] Definir esquema de múltiplos papéis e interface para concessão/revogação; modelar histórico e concorrência das edições.
+- [ ] Decidir se é exigida justificativa textual adicional à fonte em cada correção.
 - [ ] Publicação e rejeição podem ser atribuídas a uma pessoa e data.
 - [ ] A decisão preserva justificativa conforme regra aprovada.
 

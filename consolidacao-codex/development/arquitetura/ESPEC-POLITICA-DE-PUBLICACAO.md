@@ -1,7 +1,7 @@
 # Especificação: Política de Publicação do Catálogo
 
 **Identificador:** `publication-governance`  
-**Versão:** 0.1.8
+**Versão:** 0.1.9
 **Status:** aprovada pela equipe  
 **Atualizado em:** 13/10/2026
 **Base:** ADR-001, ADR-003, regras RN-02, RN-03, RN-08 e RN-09.
@@ -22,6 +22,7 @@ O objetivo é proteger a confiança da pessoa usuária: uma automação pode det
 6. Rejeitar uma versão exige justificativa obrigatória. Publicar registra automaticamente revisor, data, versão e fonte; comentário adicional de publicação é opcional.
 7. A primeira inclusão de um serviço também gera uma versão candidata a partir de uma coleta válida e exige revisão humana autorizada antes de aparecer publicamente.
 8. A candidata pode ser encaminhada para correção especializada antes da decisão final. Corrigir candidata não equivale a publicar, não altera a versão pública e deve preservar a evidência e a autoria da correção (ADR-009).
+9. Cada correção salva exige referência à fonte oficial que sustenta o ajuste; não basta alterar o texto e transferir toda a pesquisa ao revisor (ADR-012).
 
 ## 3. Escopo
 
