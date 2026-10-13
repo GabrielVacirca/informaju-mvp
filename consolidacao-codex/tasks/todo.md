@@ -88,3 +88,13 @@
 - [ ] Tarefas 1 a 3 aprovadas pela equipe.
 - [ ] Arquitetura ainda respeita revisão humana obrigatória.
 - [x] Perguntas abertas resolvidas ou registradas para decisão posterior; limiar em dias explicitamente adiado no ADR-017.
+
+**Conferência documental:** `development/arquitetura/CHECKPOINT-MODELO-GOVERNANCA.md` v0.1.0. Há trechos históricos a alinhar; não marcar aprovação coletiva sem registro da equipe.
+
+## Tarefa 4: Limites dos módulos do monólito
+
+**Status:** mapa de capacidades v0.2.0 em proposta; nenhuma fronteira aprovada
+
+**Para validar em lote:** responsabilidades, direção das dependências e exclusividade do fluxo humano de publicação em `development/arquitetura/PROPOSTA-MAPA-DE-MODULOS.md`.
+
+**Próximo avanço permitido:** após validação do mapa, detalhar o primeiro corte vertical e contratos, sem iniciar implementação de software antes do checkpoint de arquitetura de referência.

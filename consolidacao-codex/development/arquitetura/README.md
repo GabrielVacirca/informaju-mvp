@@ -16,6 +16,8 @@ Esta pasta reúne os documentos de arquitetura do projeto.
 - `PROPOSTA-TRIAGEM-REVISAO.md`: regra aprovada de alocação da revisão e detalhes técnicos de triagem ainda em proposta.
 - `PROPOSTA-AUTORIZACAO-AUDITORIA.md`: especificação aprovada de acesso, credenciais, sessão, correção e auditoria da Tarefa 2; nome histórico do arquivo preservado.
 - `PROPOSTA-AVISO-DESATUALIZACAO.md`: especificação aprovada do aviso quando uma fonte fica indisponível (v1.0.0); nome histórico do arquivo preservado. Prazo para aviso diferente por tempo sem verificação foi adiado.
+- `CHECKPOINT-MODELO-GOVERNANCA.md`: conferência documental da Fase 1, com divergências históricas identificadas e aprovação coletiva ainda pendente.
+- `PROPOSTA-MAPA-DE-MODULOS.md`: mapa proposto de capacidades e dependências do monólito para validação na Tarefa 4; não é um ADR aprovado.
 - `CHANGELOG.md`: histórico das versões da documentação de arquitetura.
 
 ## Convenção de versões

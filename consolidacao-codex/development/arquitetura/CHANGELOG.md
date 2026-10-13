@@ -1,5 +1,12 @@
 # Changelog de Arquitetura
 
+## [1.0.18] - 2026-10-13
+
+### Em análise
+
+- Checkpoint documental da Fase 1 v0.1.0: separação de entidades e revisão humana conferidas; aprovação coletiva e alinhamento de redação antiga continuam pendentes.
+- Mapa de capacidades/módulos v0.2.0 proposto para a Tarefa 4. A revisão adversarial e uma segunda opinião explicitaram atomicidade, autorização no comando de publicação, leitura interna separada, identidade de fonte e idempotência; autorrevisão ficou como decisão aberta. Limites entre fontes, catálogo, atualização, acessos, governança e orientação por IA ainda não foram aprovados; não há escolha de endpoints, banco ou fila.
+
 ## [1.0.17] - 2026-10-13
 
 ### Aprovado
