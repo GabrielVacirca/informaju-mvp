@@ -92,6 +92,7 @@ escolhas técnicas e setup do repositório
 - Gabriel é o único administrador inicial de conteúdo: concede e revoga os papéis de editor de candidata e revisor de conteúdo. Administrar, corrigir e publicar são capacidades independentes (ADR-010).
 - Qualquer editor autorizado pode corrigir qualquer candidata da fila, sem atribuição individual obrigatória no MVP (ADR-011).
 - Cada correção salva precisa de referência à fonte oficial que sustenta a mudança, para que a revisão final seja verificável (ADR-012).
+- O comentário textual do editor é opcional, sem dispensar fonte e histórico; a rejeição continua exigindo justificativa (ADR-013).
 
 ## Próxima ação
 

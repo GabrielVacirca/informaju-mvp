@@ -45,7 +45,7 @@
 - [x] Qualquer editor autorizado pode corrigir qualquer candidata; não haverá designação obrigatória por caso.
 - [x] Cada correção salva exige fonte oficial comprobatória vinculada.
 - [ ] Definir esquema de múltiplos papéis e interface para concessão/revogação; modelar histórico e concorrência das edições.
-- [ ] Decidir se é exigida justificativa textual adicional à fonte em cada correção.
+- [x] Comentário textual adicional à fonte é opcional em cada correção.
 - [ ] Publicação e rejeição podem ser atribuídas a uma pessoa e data.
 - [ ] A decisão preserva justificativa conforme regra aprovada.
 

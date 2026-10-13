@@ -1,5 +1,15 @@
 # Changelog de Arquitetura
 
+## [1.0.11] - 2026-10-13
+
+### Aprovado
+
+- ADR-013: comentário textual do editor é opcional na correção; fonte oficial e histórico do antes/depois permanecem obrigatórios.
+
+### Pendente
+
+- Histórico e concorrência de edições, esquema de papéis, credenciais e plataforma da área interna.
+
 ## [1.0.10] - 2026-10-13
 
 ### Aprovado

@@ -330,3 +330,26 @@ A presença de uma referência não significa que o conteúdo foi validado autom
 - Não é preciso repetir a pesquisa do zero em cada revisão, mas não se aceita edição sem rastreabilidade.
 - A representação do histórico de edições e da referência por correção será refinada no modelo lógico antes do esquema físico.
 - A exigência de uma justificativa textual adicional à fonte ainda não foi decidida.
+
+**Evolução posterior:** o ADR-013 tornou opcional o comentário textual do editor; a fonte oficial continua obrigatória.
+
+## ADR-013 - Comentário opcional na correção de candidata
+
+**Status:** aprovado por Gabriel para o MVP
+
+**Data:** 13/10/2026
+
+### Contexto
+
+Cada correção já exige fonte oficial e mantém o antes/depois, a autoria e a data. Exigir também um texto livre em toda edição aumentaria o trabalho da equipe sem acrescentar evidência em correções simples.
+
+### Decisão
+
+O comentário textual do editor é opcional ao salvar uma correção de candidata. Se preenchido, fica no histórico da correção. A ausência de comentário não dispensa a referência obrigatória à fonte oficial nem autoriza publicação automática.
+
+Esta regra não altera a justificativa obrigatória para **rejeitar** uma candidata, nem o comentário opcional de **publicação** já definidos na política.
+
+### Consequências
+
+- A interface não bloqueia uma correção válida por falta de comentário livre.
+- O revisor continua vendo fonte, campos alterados, autoria e data antes da decisão final.
