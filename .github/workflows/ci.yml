@@ -1,0 +1,47 @@
+name: CI - Integracao Continua
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-test:
+    name: Backend Build & Test (Java 21 / Maven)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build with Maven
+        if: hashFiles('backend/pom.xml') != ''
+        run: |
+          cd backend
+          mvn clean test --batch-mode
+
+  frontend-test:
+    name: Frontend Web Build (React 19 / Vite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: 'frontend-web/package-lock.json'
+
+      - name: Install dependencies & Build
+        if: hashFiles('frontend-web/package.json') != ''
+        run: |
+          cd frontend-web
+          npm ci
+          npm run build

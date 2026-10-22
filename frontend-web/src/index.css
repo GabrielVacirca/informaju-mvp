@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Ajustes WCAG 50+ para legibilidade e foco navegável */
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Foco de alta visibilidade para navegação por teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}

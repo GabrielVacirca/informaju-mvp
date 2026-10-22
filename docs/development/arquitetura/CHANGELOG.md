@@ -1,5 +1,21 @@
 # Changelog de Arquitetura
 
+## [1.0.38] - 2026-10-22
+
+### Conclusão das Tarefas 8 e 9 (Setup e Manual da Equipe)
+
+- **Tarefa 8 Concluída:**
+  - Setup do repositório no GitHub (`GabrielVacirca/informaju-mvp`), criação de 12 labels semânticas, 6 Milestones (Setup + Ondas 1 a 5) e Issues #1 a #12 correspondentes às fatias verticais da Onda 1 e infraestrutura.
+  - Estruturação do Backend Monólito Modular (Java 21 / Spring Boot / Maven) com pacotes dos 6 módulos aprovados (ADR-018: `catalogo`, `fontes`, `atualizacao`, `governanca`, `acessos`, `orientacaoia`) e endpoint operacional `/api/v1/health`.
+  - Estruturação do Frontend Web (React 19 / TypeScript / Vite / Tailwind CSS) com foco em acessibilidade 50+ (ADR-030).
+  - Estruturação do Frontend Mobile (Flutter 3.29+ / Dart 3.7+) com arquitetura em camadas (`ui/`, `logic/`, `data/`) e testes de widget passando.
+  - Criação do `docker-compose.yml` com PostgreSQL 18.6, script de inicialização ativando a extensão oficial `pg_trgm` e Adminer na porta 8081.
+  - Pipeline de CI inicial configurada em `.github/workflows/ci.yml` para compilar e testar backend e web no GitHub Actions.
+  - Catálogo de Agent Skills documentado em `.agent/skills/README.md` com seleção de Superpowers (TDD, planning, debugging, PR reviews), Vercel React Best Practices, Postgres Code Review e Trail of Bits.
+- **Tarefa 9 Concluída:**
+  - Manual de Desenvolvimento do InformAju criado em `docs/development/MANUAL-DE-DESENVOLVIMENTO.md` v1.0.0, com linguagem acessível para desenvolvedores iniciantes ("régua baixa / iniciantes se desafiando"), prevenção diária de branch drift, resolução de merge conflicts passo a passo no VS Code, receitas de bolo para backend/web/mobile e checklist de Pull Request.
+- **Próximo passo:** Submissão do Checkpoint "Pronto para Desenvolver" para aprovação de Gabriel, liberando a equipe para iniciar a implementação da Onda 1.
+
 ## [1.0.37] - 2026-10-20
 
 ### Aprovado por Gabriel, decidindo pela equipe

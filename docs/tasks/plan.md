@@ -102,4 +102,8 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 20/10/2026:** Gabriel aprovou pela equipe o encerramento da Tarefa 7 (ADR-022 a ADR-031), registrado em `ESCOLHAS-TECNICAS-MVP.md` v1.0.0. Próxima ação: **Tarefa 8** (estruturação de diretórios do monólito modular conforme mapa de módulos v1.0.2 e setup do ambiente) e **Tarefa 9** (Manual de Desenvolvimento da equipe), antes do checkpoint final "Pronto para Desenvolver". Implementação de código do produto permanece bloqueada até a conclusão desse checkpoint.
+**Atualização de 22/10/2026:**
+- **Tarefa 8 Concluída:** Repositório GitHub (`GabrielVacirca/informaju-mvp`) estruturado com labels, milestones e issues #1 a #12; monólito modular Spring Boot (Java 21 / Maven); projeto Web (React 19 / TypeScript / Vite / Tailwind); projeto Mobile (Flutter 3.29+ / Dart 3.7+); `docker-compose.yml` (PostgreSQL 18.6 com extensão `pg_trgm` + Adminer); pipeline CI no GitHub Actions; e catálogo de Agent Skills em `.agent/skills/`.
+- **Tarefa 9 Concluída:** Manual de Desenvolvimento do InformAju criado em `docs/development/MANUAL-DE-DESENVOLVIMENTO.md` v1.0.0, com didática simplificada para iniciantes, prevenção de branch drift, resolução de merge conflicts passo a passo no VS Code, receitas de bolo e uso de IA com Superpowers.
+- **Checkpoint "Pronto para Desenvolver":** Aguardando validação formal de Gabriel para liberar a implementação das issues da Onda 1 (Primeiro Corte Vertical) pela equipe.
+

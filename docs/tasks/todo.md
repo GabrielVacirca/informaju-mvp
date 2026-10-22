@@ -149,12 +149,34 @@
 
 ## Tarefa 8: Setup do repositório e infraestrutura inicial
 
-**Status:** próxima tarefa da Fase 3
+**Status:** concluída em 22/10/2026
 
-**Descrição:** preparar o repositório, esqueleto de pastas do monólito modular conforme mapa aprovado (ADR-018), configuração do build Maven/Gradle, `docker-compose.yml` e fluxo inicial de CI.
+**Descrição:** preparar o repositório, esqueleto de pastas do monólito modular conforme mapa aprovado (ADR-018), configuração do build Maven, projeto Web (React 19 / TypeScript / Vite / Tailwind), projeto Mobile (Flutter 3.29+ / Dart 3.7+), `docker-compose.yml` (PostgreSQL 18.6 com `pg_trgm` + Adminer), pipeline CI básico no GitHub Actions e catálogo de Agent Skills.
+
+**Critérios de aceite:**
+- [x] Repositório oficial estruturado no GitHub (`GabrielVacirca/informaju-mvp`).
+- [x] Labels, Milestones (Ondas 1 a 5) e Issues (#1 a #12) criados e organizados.
+- [x] Backend Monólito Modular estruturado com Maven, Java 21, Spring Boot e subpacotes dos 6 módulos aprovados (ADR-018) + endpoint `/api/v1/health`.
+- [x] Frontend Web inicializado com React 19, Vite, TypeScript, Tailwind CSS e acessibilidade 50+ (ADR-030).
+- [x] Frontend Mobile estruturado com Flutter 3.29+ / Dart 3.7+, arquitetura em camadas (UI, Logic, Data) e testes de fumaça passando.
+- [x] `docker-compose.yml` configurado com PostgreSQL 18.6, extensão `pg_trgm` ativada via script e Adminer na porta 8081.
+- [x] Pipeline de CI (`.github/workflows/ci.yml`) configurado para compilar e testar backend e web.
+- [x] Catálogo de Agent Skills documentado em `.agent/skills/README.md`.
 
 ## Tarefa 9: Manual de desenvolvimento da equipe
 
-**Status:** pendente
+**Status:** concluída em 22/10/2026
 
-**Descrição:** consolidar convenções de código, padrões de commit, arquitetura em camadas e práticas de teste no Manual de Desenvolvimento do InformAju antes do início da codificação.
+**Descrição:** consolidar convenções de código, prevenção de branch drift, resolução de merge conflicts passo a passo no VS Code, fluxo de Git diário, receitas de bolo para backend/web/mobile, uso de Superpowers de IA e checklist de Pull Request no Manual de Desenvolvimento do InformAju.
+
+**Arquivos produzidos:** `docs/development/MANUAL-DE-DESENVOLVIMENTO.md` v1.0.0.
+
+## Checkpoint: Pronto para Desenvolver
+
+**Status:** submetido para validação de Gabriel
+
+**Objetivo:** Confirmar que a infraestrutura, módulos, documentação, issues e manual estão prontos para que a equipe inicie a implementação da Onda 1 (Primeiro Corte Vertical) de forma segura, mastigada e sem ambiguidades.
+- [x] Tarefa 8 concluída (Repositório, monólito, web, mobile, docker-compose, CI).
+- [x] Tarefa 9 concluída (Manual de Desenvolvimento didático e detalhado).
+- [ ] Aprovação formal do Checkpoint por Gabriel para autorizar o início do desenvolvimento de código de produto nas issues da Onda 1.
+

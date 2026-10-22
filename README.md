@@ -11,18 +11,18 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 
 ## Estado atual
 
-- **Atualização de 20/10/2026:** Tarefas 1 a 7 concluídas no nível documental (ADR-001 a ADR-031). Fila técnica durável no PostgreSQL (ADR-027), especificação do conector CRAS (ADR-028), Google Gemini API (ADR-029), React 19/Vite/Tailwind e Flutter/Maven (ADR-030) e pg_trgm + AWS Student para o piloto (ADR-031) aprovados por Gabriel pela equipe. Registro em `docs/development/arquitetura/ESCOLHAS-TECNICAS-MVP.md` v1.0.0. Próxima etapa: **Tarefa 8** (setup de repositório, esqueleto de pastas e CI) e **Tarefa 9** (Manual da equipe) antes do checkpoint "Pronto para Desenvolver".
+- **Atualização de 22/10/2026:** Tarefas 8 (Setup do Repositório/Módulos) e 9 (Manual de Desenvolvimento) concluídas. Repositório oficial estruturado no GitHub (`GabrielVacirca/informaju-mvp`) com Milestones, Labels e Issues #1 a #12 organizadas. Monólito modular backend estruturado (Java 21 / Spring Boot 3.4+ / Maven), Frontend Web (React 19 / Vite / Tailwind) e Mobile (Flutter 3.29+ / Dart 3.7+), além de `docker-compose.yml` (PostgreSQL 18.6 com `pg_trgm` + Adminer). Manual didático da equipe disponível em `docs/development/MANUAL-DE-DESENVOLVIMENTO.md`. Próximo passo: validação do Checkpoint "Pronto para Desenvolver" para início da Onda 1.
 
-- Lean Inception, MVP Canvas, sequenciador, público, escopo e métricas foram definidos.
-- A arquitetura de referência é um monólito modular orientado a eventos, com pipeline assíncrona para atualização de fontes oficiais.
-- A política de publicação foi aprovada: mudança detectada vira versão candidata e só pessoa autorizada publica conteúdo público.
-- O modelo lógico de publicação v1.2.0 foi aprovado por Gabriel em 13/10/2026: preserva revisão humana, acesso/correção/auditoria e incorpora os refinamentos de evento para vários serviços, base pública esperada e bloqueio por classificação ausente/inválida do ADR-020.
+## Estrutura do Projeto
 
-## Estrutura
-
-- `fontes-originais/`: cópia preservada dos documentos, vídeos e materiais que estavam em `Projeto MVP 4 Período`.
-- `docs/`: documentação de desenvolvimento, arquitetura, backlog, apresentação e handoff produzidos pela equipe.
-- Arquivos na raiz: mapa de contexto e instruções de retomada para humanos e IAs.
+- `backend/`: Monólito modular em Java 21 / Spring Boot com Maven e pacotes dos 6 módulos aprovados (ADR-018).
+- `frontend-web/`: Aplicação Web em React 19 + TypeScript + Vite + Tailwind CSS com foco em acessibilidade 50+ (ADR-030).
+- `mobile/`: Aplicativo Mobile em Flutter 3.29+ / Dart 3.7+ estruturado em camadas (UI, Logic, Data).
+- `docker-compose.yml`: Ambiente local com PostgreSQL 18.6 (`pg_trgm`) e Adminer (porta 8081).
+- `.github/`: Pipeline de CI (`ci.yml`) e templates padronizados de issues para o time.
+- `.agent/skills/`: Catálogo e guia de Agent Skills recomendadas (Superpowers, React best practices, etc.).
+- `docs/`: Documentação oficial, ADRs, decisões de arquitetura e manual da equipe.
+- `fontes-originais/`: Cópia preservada dos materiais iniciais do projeto.
 
 ## Privacidade
 
