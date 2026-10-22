@@ -6,16 +6,16 @@
 | Contexto mestre e pesquisas | `fontes-originais/Projeto MVP 4 Periodo/Docs/02-Contexto-e-Pesquisas/` |
 | Registros de Lean Inception | `fontes-originais/Projeto MVP 4 Periodo/Lean Inception/` |
 | Roadmap, IA e governança originais | `fontes-originais/Projeto MVP 4 Periodo/Docs/` |
-| Visão funcional consolidada | `consolidacao-codex/development/BASELINE-DE-DESENVOLVIMENTO.md` |
-| Requisitos e regras de negócio | `consolidacao-codex/development/REQUISITOS-DE-QUALIDADE-E-REGRAS-DE-NEGOCIO.md` |
-| Restrições e tecnologias | `consolidacao-codex/development/RESTRICOES-DE-NEGOCIO-E-TECNICAS.md` |
-| Decisões arquiteturais | `consolidacao-codex/development/DECISOES-DE-ARQUITETURA.md` |
-| Modelo de domínio e publicação | `consolidacao-codex/development/arquitetura/` |
-| Backlog e critérios de aceite | `consolidacao-codex/development/BACKLOG-E-CRITERIOS-DE-ACEITE.md` |
-| Estado das tarefas | `consolidacao-codex/tasks/` |
-| Regras para uso de IA pela equipe | `consolidacao-codex/development/CONTEXTO-PARA-IAS-E-ACORDO-DE-TRABALHO.md` |
-| Identidade e handoff visual | `consolidacao-codex/entrega/InformAju-handoff/` |
-| Pitch do MVP Canvas | `consolidacao-codex/apresentacao/` |
+| Visão funcional consolidada | `docs/development/BASELINE-DE-DESENVOLVIMENTO.md` |
+| Requisitos e regras de negócio | `docs/development/REQUISITOS-DE-QUALIDADE-E-REGRAS-DE-NEGOCIO.md` |
+| Restrições e tecnologias | `docs/development/RESTRICOES-DE-NEGOCIO-E-TECNICAS.md` |
+| Decisões arquiteturais | `docs/development/DECISOES-DE-ARQUITETURA.md` |
+| Modelo de domínio e publicação | `docs/development/arquitetura/` |
+| Backlog e critérios de aceite | `docs/development/BACKLOG-E-CRITERIOS-DE-ACEITE.md` |
+| Estado das tarefas | `docs/tasks/` |
+| Regras para uso de IA pela equipe | `docs/development/CONTEXTO-PARA-IAS-E-ACORDO-DE-TRABALHO.md` |
+| Identidade e handoff visual | `docs/entrega/InformAju-handoff/` |
+| Pitch do MVP Canvas | `docs/apresentacao/` |
 | Landing page e código React | `fontes-originais/Projeto MVP 4 Periodo/Docs/Landing Page InformAju/Projeto/InformAju-Landing-Page/` |
 
 ## Conversas locais consultadas

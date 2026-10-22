@@ -1,8 +1,8 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
-**Versão:** 0.2.0
-**Status:** Fase 1 aprovada por Gabriel; checkpoint de governança a revisar antes da Fase 2
-**Atualizado em:** 13/10/2026
+**Versão:** 0.2.11
+**Status:** Tarefas 1 a 6 e checkpoints aprovados; Tarefa 7 parcial, com escolhas dos ADR-022 a 026, incluindo priorização CRAS; especificações, validação e demais escolhas pendentes
+**Atualizado em:** 20/10/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
 ## Visão geral
@@ -40,25 +40,27 @@ escolhas técnicas e setup do repositório
 
 ### Checkpoint: Modelo e governança
 
-- [ ] O modelo diferencia versão, evento de mudança, decisão de revisão e pessoa autorizada.
-- [ ] Nenhuma regra permite publicação automática no MVP.
-- [ ] A equipe aprovou as decisões abertas da especificação.
+- [x] O modelo diferencia versão, evento de mudança, decisão de revisão e pessoa autorizada.
+- [x] Nenhuma regra permite publicação automática no MVP.
+- [x] Gabriel, decidindo pela equipe, aprovou o encerramento com as pendências explicitamente registradas, sem aprovar triagem detalhada ou tecnologias.
 
 ### Fase 2: Componentes e primeiro corte vertical
 
-- [ ] Tarefa 4 — Delimitar módulos do monólito e responsabilidades entre catálogo, pipeline, IA e governança.
-- [ ] Tarefa 5 — Especificar o primeiro corte vertical: pesquisar serviço, abrir detalhes e consultar fonte oficial.
-- [ ] Tarefa 6 — Definir os contratos de dados necessários entre back-end, Web e Mobile para esse corte.
+- [x] Tarefa 4 — Delimitar módulos do monólito e responsabilidades entre catálogo, pipeline, IA e governança (aprovada por Gabriel, decidindo pela equipe).
+- [x] Tarefa 5 — Especificar o primeiro corte vertical: pesquisar serviço, abrir detalhes e consultar fonte oficial (pacote aprovado por Gabriel, decidindo pela equipe; especificação v1.0.0).
+- [x] Tarefa 6 — Definir os contratos de dados necessários entre back-end, Web e Mobile para esse corte (v0.3.1 aprovada por Gabriel, registrada como v1.0.0; ADR-021; pendências preservadas).
 
 ### Checkpoint: Arquitetura de referência
 
-- [ ] O fluxo de uma mudança de fonte até a publicação está compreensível e rastreável.
-- [ ] O primeiro corte vertical possui critérios de aceite e dependências claras.
-- [ ] A equipe aprovou a arquitetura de referência antes de escolher detalhes de implementação.
+**Aprovação própria:** `development/arquitetura/CHECKPOINT-ARQUITETURA-DE-REFERENCIA.md` v1.0.0, encerramento documental aprovado explicitamente por Gabriel em 14/10/2026, mantendo pendências/gates. Não equivale a autorização de implementação.
+
+- [x] O fluxo de uma mudança de fonte até a publicação está compreensível e rastreável no desenho documental aprovado.
+- [x] O primeiro corte vertical possui critérios de aceite e dependências claras no desenho documental aprovado.
+- [x] A equipe aprovou a arquitetura de referência por decisão explícita de Gabriel, mantendo pendências antes das escolhas técnicas.
 
 ### Fase 3: Preparação técnica
 
-- [ ] Tarefa 7 — Escolher tecnologias ainda abertas: banco, framework Mobile, abordagem de IA e primeiro conector de fonte.
+- [x] Tarefa 7 — Escolher tecnologias: banco (PostgreSQL 18.6 / pg_trgm), framework Mobile (Flutter), backend (Java 21 / Spring Boot 4.1.1 / Maven), IA (Gemini API), conector (CRAS), fila interna e nuvem do piloto (AWS Student / Docker) aprovados (ADR-022 a ADR-031).
 - [ ] Tarefa 8 — Preparar repositório, estrutura de projetos, ambiente, Git, testes e fluxo de revisão.
 - [ ] Tarefa 9 — Elaborar o Manual de Desenvolvimento do InformAju antes do início da implementação pela equipe.
 
@@ -100,4 +102,4 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-Revisar o checkpoint de modelo e governança com a equipe e seguir para a Tarefa 4 (limites dos módulos do monólito). O prazo por dias sem verificação bem-sucedida foi adiado no ADR-017 por falta de dados; não bloqueia o aviso por falha. Classificação e fila de mudanças ainda exigem validação. Nenhuma implementação de software começa antes do checkpoint de arquitetura de referência.
+**Atualização de 20/10/2026:** Gabriel aprovou pela equipe o encerramento da Tarefa 7 (ADR-022 a ADR-031), registrado em `ESCOLHAS-TECNICAS-MVP.md` v1.0.0. Próxima ação: **Tarefa 8** (estruturação de diretórios do monólito modular conforme mapa de módulos v1.0.2 e setup do ambiente) e **Tarefa 9** (Manual de Desenvolvimento da equipe), antes do checkpoint final "Pronto para Desenvolver". Implementação de código do produto permanece bloqueada até a conclusão desse checkpoint.

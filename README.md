@@ -6,21 +6,22 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 
 1. Leia [AI-START-HERE.md](AI-START-HERE.md) para entender o estado atual e como continuar.
 2. Leia [CONTEXT-MAP.md](CONTEXT-MAP.md) para localizar cada artefato.
-3. Para desenvolvimento, use `consolidacao-codex/development/BASELINE-DE-DESENVOLVIMENTO.md` como referência funcional principal.
+3. Para desenvolvimento, use `docs/development/BASELINE-DE-DESENVOLVIMENTO.md` como referência funcional principal.
 4. Para o contexto original do projeto, consulte `fontes-originais/Projeto MVP 4 Periodo/Docs/02-Contexto-e-Pesquisas/CONTEXTO_MASTER_PROJETO_MVP_SILVER_ECONOMY_2026_2.md`.
 
 ## Estado atual
 
+- **Atualização de 20/10/2026:** Tarefas 1 a 7 concluídas no nível documental (ADR-001 a ADR-031). Fila técnica durável no PostgreSQL (ADR-027), especificação do conector CRAS (ADR-028), Google Gemini API (ADR-029), React 19/Vite/Tailwind e Flutter/Maven (ADR-030) e pg_trgm + AWS Student para o piloto (ADR-031) aprovados por Gabriel pela equipe. Registro em `docs/development/arquitetura/ESCOLHAS-TECNICAS-MVP.md` v1.0.0. Próxima etapa: **Tarefa 8** (setup de repositório, esqueleto de pastas e CI) e **Tarefa 9** (Manual da equipe) antes do checkpoint "Pronto para Desenvolver".
+
 - Lean Inception, MVP Canvas, sequenciador, público, escopo e métricas foram definidos.
 - A arquitetura de referência é um monólito modular orientado a eventos, com pipeline assíncrona para atualização de fontes oficiais.
 - A política de publicação foi aprovada: mudança detectada vira versão candidata e só pessoa autorizada publica conteúdo público.
-- O modelo lógico de publicação v1.1.0 foi aprovado por Gabriel em 13/10/2026, incluindo revisão humana da primeira versão e extensão para acesso, correção e auditoria.
-- As Tarefas 2 e 3 foram concluídas no nível de arquitetura (ADR-016 e ADR-017): acesso interno e aviso por falha de fonte. Não foi definido prazo em dias para um segundo aviso por ausência de verificação, pois faltam dados. O checkpoint de governança antecede a Tarefa 4; triagem detalhada e escolhas de implantação seguem pendentes.
+- O modelo lógico de publicação v1.2.0 foi aprovado por Gabriel em 13/10/2026: preserva revisão humana, acesso/correção/auditoria e incorpora os refinamentos de evento para vários serviços, base pública esperada e bloqueio por classificação ausente/inválida do ADR-020.
 
 ## Estrutura
 
 - `fontes-originais/`: cópia preservada dos documentos, vídeos e materiais que estavam em `Projeto MVP 4 Período`.
-- `consolidacao-codex/`: documentação de desenvolvimento, arquitetura, backlog, apresentação e handoff produzidos durante a consolidação no Codex.
+- `docs/`: documentação de desenvolvimento, arquitetura, backlog, apresentação e handoff produzidos pela equipe.
 - Arquivos na raiz: mapa de contexto e instruções de retomada para humanos e IAs.
 
 ## Privacidade

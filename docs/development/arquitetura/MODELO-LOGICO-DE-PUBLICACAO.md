@@ -1,7 +1,7 @@
 # Modelo Lógico de Publicação e Governança de Conteúdo
 
-**Versão:** 1.1.0
-**Status:** núcleo validado por Gabriel; extensão de autorização e auditoria aprovada no ADR-016
+**Versão:** 1.2.0
+**Status:** modelo aprovado por Gabriel; autorização/auditoria no ADR-016 e refinamentos de cardinalidade e publicação no ADR-020
 **Atualizado em:** 13/10/2026
 **Escopo:** política de publicação aprovada no ADR-004. Este documento ainda não define SQL, tipos físicos ou framework de persistência.
 
@@ -17,7 +17,7 @@ erDiagram
     VERSAO_SERVICO ||--o{ REFERENCIA_FONTE : comprova
     FONTE_OFICIAL ||--o{ REFERENCIA_FONTE : sustenta
     FONTE_OFICIAL ||--o{ EVENTO_MUDANCA : origina
-    EVENTO_MUDANCA ||--o| VERSAO_SERVICO : gera_candidata
+    EVENTO_MUDANCA ||--o{ VERSAO_SERVICO : gera_candidatas
 
     USUARIO_INTERNO ||--o{ REVISAO_CONTEUDO : realiza
     USUARIO_INTERNO ||--o{ CONCESSAO_PAPEL : recebe
@@ -57,6 +57,8 @@ erDiagram
 `USUARIO_INTERNO.papel` singular foi substituído logicamente por `CONCESSAO_PAPEL`: os três papéis são independentes e podem coexistir. `CONVITE_INTERNO` registra a entrada autorizada; os papéis só podem ser exercidos depois da ativação e enquanto a conta e a concessão estiverem ativas. O token é guardado somente como hash. A representação de recuperação de senha e sessão será detalhada no modelo físico/segurança sem criar novos poderes de conteúdo.
 
 `EDICAO_CANDIDATA` é distinta da decisão final `REVISAO_CONTEUDO`. Cada edição tem ao menos uma `REFERENCIA_EDICAO` oficial, inclusive quando reutiliza fonte da candidata. Não há relação de designação editor–candidata no MVP. A confirmação especializada de caso sensível/ambíguo continua exigida pelo ADR-005; seu registro operacional será detalhado na especificação de triagem, sem inferir aprovação automática.
+
+**Refinamento aprovado no ADR-020:** o mesmo evento de fonte pode gerar candidatas para serviços distintos; no mesmo par evento/serviço há no máximo uma candidata originada daquele evento. Várias candidatas do mesmo serviço, originadas de eventos diferentes, não autorizam sobrescrever uma publicação nova sem reanálise. O diagrama v1.1.0 limitava cada evento a no máximo uma candidata; essa cardinalidade foi alterada explicitamente, não por inferência do contrato. A representação física da unicidade permanece pendente.
 
 ## 4. Estados separados por responsabilidade
 
@@ -98,6 +100,9 @@ O estado de uma versão não representa erro da fonte. Assim, uma falha não tra
 12. Uma correção só altera candidata, exige editor com papel vigente e referência à fonte oficial. O número `revisao_atual` deve corresponder ao número lido pelo editor; conflito impede sobrescrita e a edição bem-sucedida aumenta o número.
 13. A decisão registra `revisao_candidata` e só promove a candidata se essa revisão ainda for a atual; revisão e promoção pública são transacionais. Rejeição exige justificativa; publicação admite comentário opcional.
 14. Convite, ativação, concessão/revogação e desativação mantêm trilha de auditoria. Revogação/desativação impedem a próxima operação protegida sem apagar autoria e decisões anteriores. Eventos de auditoria não guardam senha, token nem cookie de sessão.
+15. Publicação compara também a versão pública que serviu de base à análise; base diferente, inclusive primeira publicação concorrente, bloqueia a promoção e exige nova conferência. Base esperada, revisão exata e autorização são verificadas na mesma confirmação transacional.
+16. Classificação ausente ou não válida para a revisão impede publicação; correção autorizada e rejeição motivada continuam possíveis. Alteração que afete fundamentos invalida classificação/confirmação. Representação detalhada da triagem continua pendente.
+17. Um evento pode originar candidatas de serviços distintos, mas reentrega não duplica candidata para o mesmo evento/serviço. Isso não cria publicação automática nem permite versão com vários serviços.
 
 ## 6. Fluxos representados pelo modelo
 
@@ -146,5 +151,7 @@ primeira COLETA_FONTE válida
 O núcleo do modelo lógico e a inclusão inicial sob revisão humana foram aprovados por Gabriel em 13/10/2026. A extensão de autorização, correção e auditoria reflete o pacote técnico aprovado em 13/10/2026 e registrado no ADR-016. Estas aprovações não escolhem SQL, índices, migrations, provedor de e-mail ou biblioteca concreta de autenticação.
 
 A alocação das revisões foi definida no ADR-005: um revisor autorizado pode decidir mudanças rotineiras com evidência clara; casos sensíveis ou ambíguos exigem confirmação antes de publicar. Os critérios de triagem e o desenho da fila permanecem em proposta separada: `PROPOSTA-TRIAGEM-REVISAO.md`.
+
+A v1.2.0 registra os refinamentos expressamente aprovados no ADR-020 após o parecer trazido por Gabriel: cardinalidade evento/serviços, conferência da base pública e bloqueio por classificação ausente/inválida. Não aprova o pacote integral de contratos v0.2.0 ou seu detalhamento técnico.
 
 **Registro de revisão:** a revisão adversarial independente planejada para esta modelagem não foi concluída porque o ambiente do revisor atingiu limite de uso. A aprovação humana não equivale a uma revisão adversarial independente.

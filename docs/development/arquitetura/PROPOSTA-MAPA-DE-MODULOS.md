@@ -1,15 +1,15 @@
-# Proposta: Mapa de capacidades e módulos do monólito
+# Mapa de capacidades e módulos do monólito
 
-**Versão:** 0.2.0
-**Status:** proposta da Tarefa 4 para validação de Gabriel e da equipe; nenhum limite de módulo aprovado ainda
+**Versão:** 1.0.2
+**Status:** divisão e dependências aprovadas por Gabriel, decidindo pela equipe, em 13/10/2026 (ADR-018)
 **Atualizado em:** 13/10/2026
 **Base:** Baseline, ADR-001/003/004/010/016/017, modelo lógico v1.1.0 e `CHECKPOINT-MODELO-GOVERNANCA.md`.
 
 ## Objetivo e premissas
 
-Dividir o único backend Java/Spring do MVP por responsabilidades de negócio, para que coleta de fontes, publicação e consulta não se misturem. Esta é uma **proposta de fronteiras**, não criação de microserviços, pastas, endpoints, tabelas ou ferramentas de mensageria. React Web e Mobile são clientes do backend, não módulos internos dele. A revisão do código no GitHub é outro fluxo, fora do runtime do InformAju.
+Dividir o único backend Java/Spring do MVP por responsabilidades de negócio, para que coleta de fontes, publicação e consulta não se misturem. Estas são **fronteiras aprovadas por Gabriel, decidindo pela equipe**, não criação de microserviços, pastas, endpoints, tabelas ou ferramentas de mensageria. React Web e Mobile são clientes do backend, não módulos internos dele. A revisão do código no GitHub é outro fluxo, fora do runtime do InformAju. O nome histórico do arquivo é preservado. A versão 1.0.1 registra a confirmação explícita de que Gabriel decide pela equipe; não exige validação adicional dos integrantes para este mapa, mas não libera implementação nem encerra os checkpoints pendentes.
 
-## Mapa proposto
+## Mapa aprovado por Gabriel, decidindo pela equipe
 
 | ID estável | Responsabilidade e dados sob seu controle | Depende de | Não pode fazer |
 |---|---|---|---|
@@ -37,14 +37,14 @@ Dividir o único backend Java/Spring do MVP por responsabilidades de negócio, p
 - Uma falha da fonte não altera a versão publicada; `catalogo` e `orientacao-ia` continuam servindo a última orientação publicada com o aviso aplicável.
 - Não há módulo separado de “auditoria” ou “busca” no MVP: são responsabilidades de `governanca`/`acessos` e `catalogo`, respectivamente. A necessidade de separação futura depende de evidência de complexidade ou escala.
 
-## Ordem de detalhamento e pontos a validar em conjunto
+## Validação e ordem de detalhamento
 
-1. Validar **os seis limites e a direção das dependências** deste mapa. Se um módulo precisar depender de si mesmo por outro caminho, corrigir o mapa antes de detalhar interfaces.
-2. Confirmar que `catalogo` é o único dono da versão/estado publicado e do conteúdo corrigido da candidata, enquanto `governanca` é o único fluxo que pode solicitar correção ou publicação humana. Esta separação precisa ter um controle verificável, não apenas uma convenção verbal.
+1. Gabriel aprovou **os seis limites e a direção das dependências** deste mapa, decidindo pela equipe. Não há validação coletiva adicional pendente para o conjunto. Se o detalhamento revelar um ciclo, propor ajuste explícito antes de fechar interfaces.
+2. Gabriel confirmou que `catalogo` é o único dono da versão/estado publicado e do conteúdo corrigido da candidata, enquanto `governanca` é o único fluxo que pode solicitar correção ou publicação humana. Esta separação precisa ter um controle verificável, não apenas uma convenção verbal.
 3. Decidir posteriormente, junto da triagem, quais diferenças de fonte não chegam a criar candidata e como a decisão técnica fica auditável. Não há autorização para publicação automática.
-4. Definir a política de separação de deveres: os ADRs permitem acumular papéis, mas ainda não afirmam se um revisor pode aprovar uma candidata que ele próprio editou. Até decisão explícita, isso é uma questão aberta, não uma proibição ou permissão presumida.
-5. Depois de aprovado o mapa, especificar o primeiro corte vertical (Tarefa 5) e os contratos públicos/internos necessários (Tarefa 6). O banco, a fila, o primeiro conector, o provedor de IA e a estrutura de pastas permanecem abertos.
+4. Gabriel aprovou a revisão de edição própria no MVP para mudanças rotineiras com evidência oficial clara e auditoria, desde que editor e revisor sejam papéis explicitamente concedidos e vigentes. Casos sensíveis ou ambíguos continuam exigindo confirmação qualificada; sem ela, permanecem pendentes. Isso não concede papel de editor automaticamente nem dispensa a revisão exata e os controles de publicação (ADR-019).
+5. O checkpoint de governança foi encerrado por aprovação posterior de Gabriel, decidindo pela equipe, em `CHECKPOINT-MODELO-GOVERNANCA.md` v1.0.0; nenhuma reunião é registrada como realizada. Próximo passo: especificar o primeiro corte vertical (Tarefa 5), seguido dos contratos públicos/internos necessários (Tarefa 6). O banco, a fila, o primeiro conector, o provedor de IA e a estrutura de pastas permanecem abertos. Nenhuma implementação começa antes do checkpoint de arquitetura de referência.
 
-## Critério para aprovar esta proposta
+## Critério de compreensão e conferência
 
 Uma pessoa da equipe consegue apontar, para cada etapa dos dois fluxos acima, **um módulo responsável por gravar o dado** e **quem pode solicitar a operação**. Busca e IA nunca leem candidata; coleta e IA nunca publicam; edição não altera versão pública; publicação exige decisão humana vigente e revisão exata da candidata. O mapa pode ser explicado sem supor microserviços nem tecnologias ainda não escolhidas.

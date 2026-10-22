@@ -1,8 +1,13 @@
 # Validação de candidatos para o catálogo inicial
 
+**Versão:** 0.2.0 (priorização CRAS; demais candidatos não revalidados)
+**Atualizado em:** 20/10/2026
+
 **Status:** pesquisa inicial em fontes oficiais - candidatos a curadoria
 
-**Objetivo:** verificar se existem fontes oficiais, orientações e canais suficientes para compor um catálogo regional de serviços. Esta pesquisa não transforma automaticamente um candidato em conteúdo publicado no InformAju. A inclusão exige uma pipeline de coleta e validação, com revisão apenas para exceções e mudanças relevantes.
+**Atualização aprovada em 20/10/2026:** Gabriel priorizou **Acessar o CRAS** como primeiro recorte de conector (ADR-026), com a ficha GOV.BR/MDS como fonte primária de estudo. Pesquisa de 19/20 de outubro preservada em `arquitetura/PESQUISA-PRIMEIRO-CONECTOR-CRAS.md` v0.1.0. A escolha não publica serviço nem aprova automaticamente seus dados; especificação, coleta/reuso/atribuição e confirmação de unidades/horários/regras de Aracaju seguem pendentes. Cadastro Único não é aprovado implicitamente com CRAS. A matriz histórica abaixo permanece como levantamento anterior, sem revalidação em lote.
+
+**Objetivo:** verificar se existem fontes oficiais, orientações e canais suficientes para compor um catálogo regional de serviços. Esta pesquisa não transforma automaticamente um candidato em conteúdo publicado no InformAju. A inclusão exige uma pipeline de coleta e validação, com revisão humana autorizada antes de toda publicação, inclusive a primeira (ADR-004). A triagem pode reduzir ruído técnico, mas seus critérios detalhados continuam pendentes e não permitem publicação automática.
 
 ## Como ler esta matriz
 

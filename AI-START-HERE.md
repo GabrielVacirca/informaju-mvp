@@ -9,19 +9,31 @@ O produto organiza o caminho até a fonte oficial. Ele não substitui órgãos p
 ## Leitura obrigatória antes de agir
 
 1. `README.md`
-2. `consolidacao-codex/development/BASELINE-DE-DESENVOLVIMENTO.md`
-3. `consolidacao-codex/development/CONTEXTO-PARA-IAS-E-ACORDO-DE-TRABALHO.md`
-4. `consolidacao-codex/development/RESTRICOES-DE-NEGOCIO-E-TECNICAS.md`
-5. `consolidacao-codex/development/arquitetura/README.md`
-6. `consolidacao-codex/tasks/todo.md`
+2. `docs/development/BASELINE-DE-DESENVOLVIMENTO.md`
+3. `docs/development/CONTEXTO-PARA-IAS-E-ACORDO-DE-TRABALHO.md`
+4. `docs/development/RESTRICOES-DE-NEGOCIO-E-TECNICAS.md`
+5. `docs/development/arquitetura/README.md`
+6. `docs/tasks/todo.md`
 
 Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Edital/EDITAL Nº 02 - MVP SILVER ECONOMY 2026.2.pdf` sempre que houver dúvida sobre uma obrigação acadêmica ou tecnológica.
 
 ## Onde o projeto parou
 
+**Ponto de parada atualizado — 20/10/2026:** Gabriel aprovou pela equipe o encerramento da **Tarefa 7 (Escolhas Técnicas)** no nível documental, registrado em `docs/development/arquitetura/ESCOLHAS-TECNICAS-MVP.md` v1.0.0 e nos ADR-022 a ADR-031. Foram aprovados: fila técnica durável no PostgreSQL (ADR-025/027), especificação técnica do conector CRAS (ADR-026/028), Google Gemini API para Ondas 4 e 5 (ADR-029), React 19 + TypeScript + Vite + Tailwind / Flutter 3.29+ / Maven (ADR-030) e PostgreSQL 18.6 com `pg_trgm` + AWS Student para o piloto (ADR-031). Próximo passo: **Tarefa 8** (setup de repositório, esqueleto de pastas e CI) e **Tarefa 9** (Manual de Desenvolvimento da equipe), antes do checkpoint final "Pronto para Desenvolver". Não implementar código do produto antes da aprovação do checkpoint.
+
 O trabalho está na consolidação da arquitetura, antes do desenvolvimento do produto.
 
-O modelo lógico de publicação v1.1.0 está em `consolidacao-codex/development/arquitetura/MODELO-LOGICO-DE-PUBLICACAO.md`. Seu núcleo e a extensão de autorização/auditoria foram aprovados por Gabriel em 13/10/2026. Os ADR-005 a ADR-016 registram a revisão humana, Gabriel como administrador e único revisor inicial, papéis independentes, login próprio, correção de candidata com fonte oficial, área interna somente Web, convites, credenciais e auditoria. O ADR-017 aprova o aviso público por falha de fonte em `consolidacao-codex/development/arquitetura/PROPOSTA-AVISO-DESATUALIZACAO.md` v1.0.0. Não há limiar em dias nem segundo aviso por tempo sem verificação: Gabriel adiou essa decisão por falta de dados. Tarefas 1 a 3 estão aprovadas por Gabriel no nível de arquitetura. `consolidacao-codex/development/arquitetura/CHECKPOINT-MODELO-GOVERNANCA.md` registra a conferência documental, mas a aprovação coletiva continua pendente. Para a Tarefa 4 existe apenas o mapa `consolidacao-codex/development/arquitetura/PROPOSTA-MAPA-DE-MODULOS.md` v0.2.0, ainda não aprovado. Triagem e fila detalhadas seguem em proposta em `consolidacao-codex/development/arquitetura/PROPOSTA-TRIAGEM-REVISAO.md`. Não iniciar implementação antes do checkpoint de arquitetura de referência.
+O modelo lógico de publicação v1.2.0 está em `docs/development/arquitetura/MODELO-LOGICO-DE-PUBLICACAO.md`. Seu núcleo e a extensão de autorização/auditoria foram aprovados por Gabriel em 13/10/2026; o ADR-020 aprova o refinamento de cardinalidade evento/serviços e as salvaguardas de base pública e classificação. Os ADR-005 a ADR-016 registram a revisão humana, Gabriel como administrador e único revisor inicial, papéis independentes, login próprio, correção de candidata com fonte oficial, área interna somente Web, convites, credenciais e auditoria. O ADR-017 aprova o aviso público por falha de fonte em `docs/development/arquitetura/PROPOSTA-AVISO-DESATUALIZACAO.md` v1.0.0. Não há limiar em dias nem segundo aviso por tempo sem verificação: Gabriel adiou essa decisão por falta de dados. Tarefas 1 a 3 estão aprovadas no nível de arquitetura. `docs/development/arquitetura/CHECKPOINT-MODELO-GOVERNANCA.md` v1.0.0 registra o encerramento aprovado por Gabriel, decidindo pela equipe, com triagem detalhada e tecnologias mantidas como pendências. Redações históricas foram alinhadas; nenhuma reunião é afirmada como realizada.
+
+Para a Tarefa 4, Gabriel aprovou a divisão e as dependências do mapa v0.2.0, registrado agora em `docs/development/arquitetura/PROPOSTA-MAPA-DE-MODULOS.md` v1.0.2 e ADR-018; o nome histórico foi preservado. O ADR-019 permite que um revisor aprove candidata que ele próprio editou em mudanças rotineiras com evidência oficial clara, auditoria e ambos os papéis explicitamente concedidos e vigentes; casos sensíveis ou ambíguos continuam exigindo confirmação qualificada. Isso não concede papel de editor automaticamente. Gabriel esclareceu explicitamente que decide pela equipe e confirmou a aprovação do mapa e dos ADR-018/019; não há validação coletiva adicional pendente para esses documentos. A Tarefa 4 está concluída no nível de arquitetura. Triagem e fila detalhadas seguem em proposta em `docs/development/arquitetura/PROPOSTA-TRIAGEM-REVISAO.md`. Não iniciar implementação antes do checkpoint de arquitetura de referência.
+
+**Tarefa 5 aprovada:** Gabriel aprovou explicitamente o pacote funcional v0.1.0, agora registrado em `docs/development/arquitetura/PROPOSTA-PRIMEIRO-CORTE-VERTICAL.md` v1.0.0. Consulta sem login, busca em nome/explicação, blocos adicionais já publicados, navegação e critérios CV-01 a CV-12 estão aprovados pela equipe por decisão dele. IA continua prevista nas ondas 4/5 dentro do MVP; contratos, tecnologias e implementação não foram antecipados.
+
+**Tarefa 6 aprovada:** Gabriel aprovou explicitamente os contratos v0.3.1 em 14/10/2026, mantendo as pendências; registrados como `docs/development/arquitetura/PROPOSTA-CONTRATOS-PRIMEIRO-CORTE.md` v1.0.0 e ADR-021. Tarefas 1 a 6 concluídas no nível documental, com tipos/limites/mecanismos lógicos e critérios CT-01 a CT-24 aprovados, sem afirmar implementação/testes. Reconciliação dos pareceres em `docs/development/arquitetura/REVISAO-CONTRATOS-PRIMEIRO-CORTE.md` v0.2.2; terceiro ciclo encerrado, sem quarto automático. IA real continua nas cinco ondas do MVP; triagem completa, confirmação qualificada e tecnologias não são aprovadas por inferência.
+
+**Checkpoint de arquitetura aprovado:** Gabriel respondeu explicitamente “aprovo” ao encerramento documental, mantendo pendências/gates, em 14/10/2026. Registrado em `docs/development/arquitetura/CHECKPOINT-ARQUITETURA-DE-REFERENCIA.md` v1.0.0; Fases 1/2 e Tarefas 1 a 6 concluídas documentalmente, sem inferir implementação ou testes.
+
+**Etapa atual: Tarefa 7 concluída — Tarefa 8 em andamento.** Flutter/Dart (ADR-022), PostgreSQL (ADR-023), pacote-base (ADR-024), fila durável (ADR-025/027), conector CRAS (ADR-026/028), IA Gemini (ADR-029), React 19/Vite/Tailwind (ADR-030) e pg_trgm + AWS Student (ADR-031) aprovados por Gabriel pela equipe. Registro final em `docs/development/arquitetura/ESCOLHAS-TECNICAS-MVP.md` v1.0.0.
 
 ## Decisões aprovadas
 
@@ -45,8 +57,8 @@ O modelo lógico de publicação v1.1.0 está em `consolidacao-codex/development
 
 ## Entregas já preservadas
 
-- Documentação de produto, arquitetura, backlog e regras: `consolidacao-codex/development/`.
-- Apresentação MVP Canvas e roteiros: `consolidacao-codex/apresentacao/`.
-- Handoff visual e identidade: `consolidacao-codex/entrega/`.
+- Documentação de produto, arquitetura, backlog e regras: `docs/development/`.
+- Apresentação MVP Canvas e roteiros: `docs/apresentacao/`.
+- Handoff visual e identidade: `docs/entrega/`.
 - Edital, vídeos e registros originais da Lean Inception: `fontes-originais/`.
 - Landing page e seus materiais: `fontes-originais/Projeto MVP 4 Periodo/Docs/Landing Page InformAju/`.

@@ -1,6 +1,6 @@
 # Modelo de Domínio - InformAju
 
-**Versão:** 0.1.2
+**Versão:** 0.1.3
 
 **Status:** em consolidação com a equipe
 
@@ -10,7 +10,7 @@
 
 ## 1. Como ler este documento
 
-Este é um modelo conceitual. Uma entidade representa algo importante para o negócio; ela poderá virar uma ou mais tabelas no PostgreSQL e classes no Spring Boot, mas ainda não define campos físicos, tipos de coluna ou código.
+Este é um modelo conceitual. Uma entidade representa algo importante para o negócio; ela poderá virar uma ou mais tabelas no banco relacional e classes no Spring Boot, mas ainda não define campos físicos, tipos de coluna ou código. A escolha entre PostgreSQL, MySQL e MariaDB continua pendente (RT-04).
 
 O modelo tem dois grupos de responsabilidade dentro do mesmo back-end:
 
