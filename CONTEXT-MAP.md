@@ -10,6 +10,7 @@
 | Requisitos e regras de negócio | `docs/development/REQUISITOS-DE-QUALIDADE-E-REGRAS-DE-NEGOCIO.md` |
 | Restrições e tecnologias | `docs/development/RESTRICOES-DE-NEGOCIO-E-TECNICAS.md` |
 | Decisões arquiteturais | `docs/development/DECISOES-DE-ARQUITETURA.md` |
+| Manual de desenvolvimento da equipe | `docs/development/MANUAL-DE-DESENVOLVIMENTO.md` |
 | Modelo de domínio e publicação | `docs/development/arquitetura/` |
 | Backlog e critérios de aceite | `docs/development/BACKLOG-E-CRITERIOS-DE-ACEITE.md` |
 | Estado das tarefas | `docs/tasks/` |

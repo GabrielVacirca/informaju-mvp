@@ -87,6 +87,13 @@ No terminal, na raiz do repositório (`informaju-mvp`):
 docker compose up -d
 ```
 > **Como saber que deu certo:** Abra no navegador `http://localhost:8081` (Adminer). O banco `informaju_db` já terá a extensão `pg_trgm` ativada!
+> 
+> **Dados de login no Adminer:**
+> - **Sistema:** `PostgreSQL`
+> - **Servidor:** `postgres`
+> - **Usuário:** `informaju_user`
+> - **Senha:** `informaju_password`
+> - **Base de dados:** `informaju_db`
 
 ---
 
@@ -96,7 +103,10 @@ Abra um terminal na pasta `backend/`:
 # No Windows PowerShell:
 .\mvnw.cmd spring-boot:run
 
-# Se tiver o maven instalado no PATH:
+# No Linux, macOS ou Git Bash:
+./mvnw spring-boot:run
+
+# Se tiver o maven instalado globalmente no PATH:
 mvn spring-boot:run
 ```
 > **Como saber que deu certo:** Abra no navegador `http://localhost:8080/api/v1/health`. Você deve ver:
@@ -129,14 +139,19 @@ flutter run
 Trabalhamos com o fluxo de **Feature Branches**. Você nunca faz commit diretamente na branch `main`.
 
 ```mermaid
-gitGraph
-   commit id: "Setup Inicial"
-   branch feature/issue-7-backend-busca
-   checkout feature/issue-7-backend-busca
-   commit id: "TDD: teste de busca"
-   commit id: "Implementa busca pg_trgm"
-   checkout main
-   merge feature/issue-7-backend-busca id: "PR #13 Aprovado"
+flowchart LR
+    A["Branch main (Estável)"] -->|git checkout -b| B["Branch feature/issue-7-busca"]
+    B -->|TDD: commit teste| C["Branch com Teste (Red)"]
+    C -->|Implementa: commit código| D["Branch com Código (Green)"]
+    D -->|Pull Request no GitHub| E["Code Review com Gabriel"]
+    E -->|Aprovado| F["Merge na branch main"]
+
+    classDef mainBranch fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px;
+    classDef featureBranch fill:#fef3c7,stroke:#d97706,stroke-width:2px;
+    classDef review fill:#dcfce7,stroke:#16a34a,stroke-width:2px;
+    class A,F mainBranch;
+    class B,C,D featureBranch;
+    class E review;
 ```
 
 ### O Ritual da Manhã (Começar o dia de trabalho):
@@ -215,6 +230,53 @@ Quando o Git disser `CONFLICT (content): Merge conflict in...`:
 
 Uma **fatia vertical** significa entregar uma funcionalidade ponta a ponta, em vez de passar semanas fazendo só o banco ou só telas sem conexão.
 
+### Mapa de Dependências e Ordem de Prioridade (Onda 1)
+
+Para evitar que desenvolvedores fiquem bloqueados esperando uns aos outros, as 6 issues da **Onda 1 - Primeiro Corte Vertical** devem ser executadas nesta ordem exata:
+
+```mermaid
+flowchart TD
+    subgraph Bloco1["Fase A: Busca de Serviços (Começar por aqui)"]
+        I7["Issue #7: Backend DDL & Busca<br/>GET /api/v1/servicos"]
+        I8["Issue #8: Web Busca<br/>(React 19)"]
+        I9["Issue #9: Mobile Busca<br/>(Flutter)"]
+    end
+
+    subgraph Bloco2["Fase B: Detalhes de Serviços (Segunda Etapa)"]
+        I10["Issue #10: Backend Detalhes<br/>GET /api/v1/servicos/{id}"]
+        I11["Issue #11: Web Detalhes<br/>(React 19)"]
+        I12["Issue #12: Mobile Detalhes<br/>(Flutter)"]
+    end
+
+    I7 -->|Libera endpoint de busca| I8
+    I7 -->|Libera endpoint de busca| I9
+    I7 -->|Aproveita tabela e entidade| I10
+    I10 -->|Libera endpoint de detalhes| I11
+    I10 -->|Libera endpoint de detalhes| I12
+    I8 -.->|Conecta navegação| I11
+    I9 -.->|Conecta navegação| I12
+
+    classDef backend fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px;
+    classDef web fill:#fef3c7,stroke:#d97706,stroke-width:2px;
+    classDef mobile fill:#e0e7ff,stroke:#4338ca,stroke-width:2px;
+    class I7,I10 backend;
+    class I8,I11 web;
+    class I9,I12 mobile;
+```
+
+#### Guia de Priorização para o Time:
+
+| Prioridade | Issue | Camada | Depende de quem? | Pode rodar em paralelo com? | Por que essa ordem? |
+| :---: | :--- | :---: | :--- | :--- | :--- |
+| **1ª (Obrigatória)** | **#7** Backend Busca | Backend / DB | Ninguém | Ninguém | **Marco Zero:** Cria a tabela `servicos`, o índice `pg_trgm` e o endpoint `GET /api/v1/servicos`. Sem ela, o frontend não tem dados reais para consumir. |
+| **2ª (Paralela)** | **#8** Web Busca | Web | **Issue #7** | Issue #9 e #10 | Desenvolve a tela de busca no React consumindo o endpoint pronto da #7. |
+| **2ª (Paralela)** | **#9** Mobile Busca | Mobile | **Issue #7** | Issue #8 e #10 | Desenvolve a tela de busca no Flutter consumindo o endpoint pronto da #7. |
+| **2ª (Paralela)** | **#10** Backend Detalhes | Backend | **Issue #7** | Issue #8 e #9 | Cria o endpoint `GET /api/v1/servicos/{id}`. Como a entidade já existe na #7, pode ser feita logo em seguida. |
+| **3ª (Finalização)** | **#11** Web Detalhes | Web | **Issue #10** e **#8** | Issue #12 | Cria a tela de detalhes no React e conecta o clique do card de busca (#8) para abrir o serviço. |
+| **3ª (Finalização)** | **#12** Mobile Detalhes | Mobile | **Issue #10** e **#9** | Issue #11 | Cria a tela de detalhes no Flutter e conecta o toque do card de busca (#9) para abrir o serviço. |
+
+---
+
 ### O Ciclo de 5 Passos de Cada Tarefa:
 1. **Entenda o Contrato:** Leia a issue correspondente no GitHub Projects e veja a especificação dos campos em `docs/development/arquitetura/PROPOSTA-CONTRATOS-PRIMEIRO-CORTE.md`.
 2. **Escreva o Teste Primeiro (TDD):** Comece criando o teste com o resultado esperado. O teste vai falhar (Vermelho).
@@ -229,18 +291,19 @@ Uma **fatia vertical** significa entregar uma funcionalidade ponta a ponta, em v
 Ao criar um novo endpoint, siga esta sequência exata de camadas:
 
 ```text
-1. DTO (Objeto de Transferência) ──> 2. Repository (Banco de Dados)
-                                            │
-                                            ▼
-4. Controller (HTTP REST) <── 3. Service (Regra de Negócio)
+1. Entity (Modelo JPA) ──> 2. DTO (Transferência) ──> 3. Repository (Banco de Dados)
+                                                              │
+                                                              ▼
+5. Controller (HTTP REST) <── 4. Service (Regra de Negócio)
 ```
 
 ### Exemplo Mastigado: Busca de Serviços
-1. **DTO:** Crie o `ServicoResumoDto.java` com os campos que o frontend precisa ver.
-2. **Repository:** Crie o `ServicoRepository.java` estendendo `JpaRepository<Servico, UUID>`.
-3. **Service:** Crie o `ServicoService.java` com a lógica de negócio e validação de parâmetros (ex: termo de busca não vazio, tamanho da página).
-4. **Controller:** Crie o `ServicoController.java` mapeando `@GetMapping("/api/v1/servicos")`.
-5. **Teste:** Crie o `ServicoControllerTest.java` com `MockMvc` garantindo resposta 200 e campos JSON corretos.
+1. **Entidade (Modelo JPA):** Crie a entidade `Servico.java` em `domain/` ou `model/` com as anotações `@Entity` e `@Table(name = "servicos")`.
+2. **DTO:** Crie o `ServicoResumoDto.java` com os campos que o frontend precisa ver (nunca exponha a entidade de banco diretamente).
+3. **Repository:** Crie o `ServicoRepository.java` estendendo `JpaRepository<Servico, UUID>`.
+4. **Service:** Crie o `ServicoService.java` com a lógica de negócio e validação de parâmetros (ex: termo de busca não vazio, tamanho da página).
+5. **Controller:** Crie o `ServicoController.java` mapeando `@GetMapping("/api/v1/servicos")`.
+6. **Teste:** Crie o `ServicoControllerTest.java` com `MockMvc` garantindo resposta 200 e campos JSON corretos.
 
 ---
 

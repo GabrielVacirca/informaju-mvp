@@ -10,18 +10,19 @@ O produto organiza o caminho até a fonte oficial. Ele não substitui órgãos p
 
 1. `README.md`
 2. `docs/development/BASELINE-DE-DESENVOLVIMENTO.md`
-3. `docs/development/CONTEXTO-PARA-IAS-E-ACORDO-DE-TRABALHO.md`
-4. `docs/development/RESTRICOES-DE-NEGOCIO-E-TECNICAS.md`
-5. `docs/development/arquitetura/README.md`
-6. `docs/tasks/todo.md`
+3. `docs/development/MANUAL-DE-DESENVOLVIMENTO.md`
+4. `docs/development/CONTEXTO-PARA-IAS-E-ACORDO-DE-TRABALHO.md`
+5. `docs/development/RESTRICOES-DE-NEGOCIO-E-TECNICAS.md`
+6. `docs/development/arquitetura/README.md`
+7. `docs/tasks/todo.md`
 
 Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Edital/EDITAL Nº 02 - MVP SILVER ECONOMY 2026.2.pdf` sempre que houver dúvida sobre uma obrigação acadêmica ou tecnológica.
 
 ## Onde o projeto parou
 
-**Ponto de parada atualizado — 20/10/2026:** Gabriel aprovou pela equipe o encerramento da **Tarefa 7 (Escolhas Técnicas)** no nível documental, registrado em `docs/development/arquitetura/ESCOLHAS-TECNICAS-MVP.md` v1.0.0 e nos ADR-022 a ADR-031. Foram aprovados: fila técnica durável no PostgreSQL (ADR-025/027), especificação técnica do conector CRAS (ADR-026/028), Google Gemini API para Ondas 4 e 5 (ADR-029), React 19 + TypeScript + Vite + Tailwind / Flutter 3.29+ / Maven (ADR-030) e PostgreSQL 18.6 com `pg_trgm` + AWS Student para o piloto (ADR-031). Próximo passo: **Tarefa 8** (setup de repositório, esqueleto de pastas e CI) e **Tarefa 9** (Manual de Desenvolvimento da equipe), antes do checkpoint final "Pronto para Desenvolver". Não implementar código do produto antes da aprovação do checkpoint.
+**Ponto de parada atualizado — 22/10/2026:** Conclusão das **Tarefas 8 (Setup do Repositório/Módulos)** e **9 (Manual de Desenvolvimento da Equipe)**. Repositório oficial estruturado no GitHub (`GabrielVacirca/informaju-mvp`) com 12 labels, 6 milestones e issues #1 a #12 organizadas. Monólito modular backend estruturado (Java 21 / Spring Boot 3.4+ / Maven), Frontend Web (React 19 / TypeScript / Vite / Tailwind) e Frontend Mobile (Flutter 3.29+ / Dart 3.7+), além de `docker-compose.yml` (PostgreSQL 18.6 com `pg_trgm` + Adminer) e pipeline CI no GitHub Actions. Manual didático da equipe concluído em `docs/development/MANUAL-DE-DESENVOLVIMENTO.md` v1.0.0.
 
-O trabalho está na consolidação da arquitetura, antes do desenvolvimento do produto.
+O trabalho concluiu as Fases 1, 2 e 3 (Tarefas 1 a 9) e está no **Checkpoint "Pronto para Desenvolver"**. Implementação de código do produto (regras de negócio da Onda 1) permanece aguardando a aprovação formal desse checkpoint por Gabriel.
 
 O modelo lógico de publicação v1.2.0 está em `docs/development/arquitetura/MODELO-LOGICO-DE-PUBLICACAO.md`. Seu núcleo e a extensão de autorização/auditoria foram aprovados por Gabriel em 13/10/2026; o ADR-020 aprova o refinamento de cardinalidade evento/serviços e as salvaguardas de base pública e classificação. Os ADR-005 a ADR-016 registram a revisão humana, Gabriel como administrador e único revisor inicial, papéis independentes, login próprio, correção de candidata com fonte oficial, área interna somente Web, convites, credenciais e auditoria. O ADR-017 aprova o aviso público por falha de fonte em `docs/development/arquitetura/PROPOSTA-AVISO-DESATUALIZACAO.md` v1.0.0. Não há limiar em dias nem segundo aviso por tempo sem verificação: Gabriel adiou essa decisão por falta de dados. Tarefas 1 a 3 estão aprovadas no nível de arquitetura. `docs/development/arquitetura/CHECKPOINT-MODELO-GOVERNANCA.md` v1.0.0 registra o encerramento aprovado por Gabriel, decidindo pela equipe, com triagem detalhada e tecnologias mantidas como pendências. Redações históricas foram alinhadas; nenhuma reunião é afirmada como realizada.
 
@@ -33,7 +34,9 @@ Para a Tarefa 4, Gabriel aprovou a divisão e as dependências do mapa v0.2.0, r
 
 **Checkpoint de arquitetura aprovado:** Gabriel respondeu explicitamente “aprovo” ao encerramento documental, mantendo pendências/gates, em 14/10/2026. Registrado em `docs/development/arquitetura/CHECKPOINT-ARQUITETURA-DE-REFERENCIA.md` v1.0.0; Fases 1/2 e Tarefas 1 a 6 concluídas documentalmente, sem inferir implementação ou testes.
 
-**Etapa atual: Tarefa 7 concluída — Tarefa 8 em andamento.** Flutter/Dart (ADR-022), PostgreSQL (ADR-023), pacote-base (ADR-024), fila durável (ADR-025/027), conector CRAS (ADR-026/028), IA Gemini (ADR-029), React 19/Vite/Tailwind (ADR-030) e pg_trgm + AWS Student (ADR-031) aprovados por Gabriel pela equipe. Registro final em `docs/development/arquitetura/ESCOLHAS-TECNICAS-MVP.md` v1.0.0.
+**Tarefa 7 concluída:** Flutter/Dart (ADR-022), PostgreSQL (ADR-023), pacote-base (ADR-024), fila durável (ADR-025/027), conector CRAS (ADR-026/028), IA Gemini (ADR-029), React 19/Vite/Tailwind (ADR-030) e pg_trgm + AWS Student (ADR-031) aprovados por Gabriel pela equipe. Registro em `docs/development/arquitetura/ESCOLHAS-TECNICAS-MVP.md` v1.0.0.
+
+**Etapa atual: Checkpoint "Pronto para Desenvolver" aguardando aprovação.** Tarefas 8 e 9 concluídas. Issues #1 a #6 fechadas. Issues #7 a #12 abertas no GitHub para a Onda 1.
 
 ## Decisões aprovadas
 
