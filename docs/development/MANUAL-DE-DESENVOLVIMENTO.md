@@ -154,6 +154,37 @@ flowchart LR
     class E review;
 ```
 
+### O Ciclo de Vida no Quadro Kanban (GitHub Projects)
+
+O quadro do projeto em [**GitHub Projects - InformAju**](https://github.com/users/GabrielVacirca/projects/2) reflete fielmente o fluxo de governança e desenvolvimento da nossa equipe:
+
+```mermaid
+flowchart LR
+    C1["1. Backlog<br/>(Cinza)"] --> C2["2. A Fazer - Todo<br/>(Azul)"]
+    C2 --> C3["3. Em Andamento<br/>(Amarelo)"]
+    C3 --> C4["4. Em Revisão - In Review<br/>(Roxo)"]
+    C4 --> C5["5. Concluído - Done<br/>(Verde)"]
+
+    classDef col1 fill:#f3f4f6,stroke:#9ca3af,stroke-width:2px;
+    classDef col2 fill:#dbeafe,stroke:#3b82f6,stroke-width:2px;
+    classDef col3 fill:#fef9c3,stroke:#eab308,stroke-width:2px;
+    classDef col4 fill:#f3e8ff,stroke:#a855f7,stroke-width:2px;
+    classDef col5 fill:#dcfce7,stroke:#22c55e,stroke-width:2px;
+    class C1 col1;
+    class C2 col2;
+    class C3 col3;
+    class C4 col4;
+    class C5 col5;
+```
+
+| Coluna | O que representa? | Ação do Desenvolvedor |
+| :--- | :--- | :--- |
+| **1. Backlog** | Demandas mapeadas das próximas ondas (Ondas 2 a 5). | Apenas consulta e planejamento. Ninguém puxa itens daqui sem autorização. |
+| **2. A Fazer (Todo)** | Tarefas priorizadas e prontas para desenvolvimento (ex: fatias da Onda 1). | Escolha a tarefa prioritária da sua trilha e atribua a você no GitHub. |
+| **3. Em Andamento** | Você está codificando ativamente na branch `feature/issue-<num>-<nome>`. | Mova o card para cá assim que criar sua branch local. |
+| **4. Em Revisão (In Review)** | O código está pronto, os testes locais passaram e o **Pull Request foi aberto**. | Mova o card para cá e marque **Gabriel Vacirca** para o Code Review. **Ninguém mergeia sem essa revisão!** |
+| **5. Concluído (Done)** | O Pull Request foi revisado, aprovado e mesclado na branch `main`. | O card é movido para cá automaticamente após o merge. |
+
 ### O Ritual da Manhã (Começar o dia de trabalho):
 Antes de escrever qualquer linha de código:
 ```bash
