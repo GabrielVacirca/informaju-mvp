@@ -18,9 +18,13 @@ async function getAvailableModel(apiKey) {
       const data = await res.json();
       const models = data.models || [];
       console.log('Modelos disponíveis para a chave:', models.map(m => m.name.replace('models/', '')).join(', '));
-      // Prioridade: Pro -> Flash
-      const preferred = models.find(m => m.name.includes('gemini-1.5-pro') || m.name.includes('gemini-2.5-pro') || m.name.includes('pro'))
-        || models.find(m => m.name.includes('gemini-2.0-flash') || m.name.includes('gemini-1.5-flash') || m.name.includes('flash'));
+      // Prioridade: Gemini 3.1 Pro -> Gemini 3 Pro -> Gemini 2.0 Flash
+      const activeModels = models.filter(m => !m.name.includes('2.5'));
+      const preferred = activeModels.find(m => m.name.includes('gemini-3.1-pro'))
+        || activeModels.find(m => m.name.includes('gemini-3.0-pro'))
+        || activeModels.find(m => m.name.includes('gemini-2.0-flash'))
+        || activeModels.find(m => m.name.includes('pro'))
+        || activeModels.find(m => m.name.includes('flash'));
       if (preferred) {
         return preferred.name.replace('models/', '');
       }
@@ -30,7 +34,7 @@ async function getAvailableModel(apiKey) {
   } catch (e) {
     console.warn('Erro ao consultar catálogo de modelos:', e.message);
   }
-  return 'gemini-1.5-flash';
+  return 'gemini-3.1-pro-preview';
 }
 
 async function callGemini(diff) {
