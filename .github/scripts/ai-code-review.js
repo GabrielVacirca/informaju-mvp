@@ -11,30 +11,33 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const PR_NUMBER = process.env.PR_NUMBER;
 const REPO = process.env.GITHUB_REPOSITORY;
 
-async function getAvailableModel(apiKey) {
+async function getCandidateModels(apiKey) {
+  const fallbackList = ['gemini-3.1-pro-preview', 'gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
     if (res.ok) {
       const data = await res.json();
       const models = data.models || [];
-      console.log('Modelos disponíveis para a chave:', models.map(m => m.name.replace('models/', '')).join(', '));
-      // Prioridade: Gemini 3.1 Pro -> Gemini 3 Pro -> Gemini 2.0 Flash
-      const activeModels = models.filter(m => !m.name.includes('2.5'));
-      const preferred = activeModels.find(m => m.name.includes('gemini-3.1-pro'))
-        || activeModels.find(m => m.name.includes('gemini-3.0-pro'))
-        || activeModels.find(m => m.name.includes('gemini-2.0-flash'))
-        || activeModels.find(m => m.name.includes('pro'))
-        || activeModels.find(m => m.name.includes('flash'));
-      if (preferred) {
-        return preferred.name.replace('models/', '');
+      const modelNames = models.map(m => m.name.replace('models/', ''));
+      console.log('Modelos disponíveis no catálogo da chave:', modelNames.join(', '));
+      
+      const candidates = [];
+      // Prioridade 1: Modelos Pro (se a conta tiver cota ou billing ativo)
+      for (const m of ['gemini-3.1-pro-preview', 'gemini-pro-latest']) {
+        if (modelNames.includes(m)) candidates.push(m);
       }
+      // Prioridade 2: Modelos Flash (rápidos, gratuitos, alta cota na Free Tier)
+      for (const m of ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-3.1-flash-lite-preview', 'gemini-flash-lite-latest']) {
+        if (modelNames.includes(m) && !candidates.includes(m)) candidates.push(m);
+      }
+      if (candidates.length > 0) return candidates;
     } else {
       console.warn(`Falha ao listar modelos (Status ${res.status}): ${await res.text()}`);
     }
   } catch (e) {
     console.warn('Erro ao consultar catálogo de modelos:', e.message);
   }
-  return 'gemini-3.1-pro-preview';
+  return fallbackList;
 }
 
 async function callGemini(diff) {
@@ -68,30 +71,37 @@ Formate sua resposta em Markdown didático, com:
 - Um veredito final claro: Aprovado para revisão de Gabriel Vacirca OU Sugestões de ajuste antes do merge.
 `;
 
-    const model = await getAvailableModel(GEMINI_API_KEY);
-    console.log(`Utilizando modelo selecionado: ${model}`);
+    const candidates = await getCandidateModels(GEMINI_API_KEY);
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': GEMINI_API_KEY
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }]
-      })
-    });
+    for (const model of candidates) {
+      console.log(`Tentando análise com o modelo: ${model}...`);
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': GEMINI_API_KEY
+          },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }]
+          })
+        });
 
-    if (response.ok) {
-      const data = await response.json();
-      const reviewText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (reviewText) {
-        console.log(`Análise concluída com sucesso usando ${model}!`);
-        return `### 🧠 Parecer Aprofundado (Google Gemini - ${model})\n\n${reviewText}`;
+        if (response.ok) {
+          const data = await response.json();
+          const reviewText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reviewText) {
+            console.log(`Análise concluída com sucesso usando ${model}!`);
+            return `### 🧠 Parecer Aprofundado (Google Gemini - ${model})\n\n${reviewText}`;
+          }
+        } else {
+          const errText = await response.text();
+          console.warn(`Modelo ${model} retornou status ${response.status}: ${errText.slice(0, 200)}... Tentando próximo modelo...`);
+        }
+      } catch (err) {
+        console.warn(`Erro na chamada ao modelo ${model}: ${err.message}. Tentando próximo modelo...`);
       }
-    } else {
-      console.warn(`Erro na API Gemini (${response.status}): ${await response.text()}`);
     }
   } catch (error) {
     console.error('Erro ao consultar Gemini API:', error.message);
