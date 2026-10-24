@@ -43,24 +43,34 @@ Formate sua resposta em Markdown didático, com:
 - Um veredito final claro: Aprovado para revisão de Gabriel Vacirca OU Sugestões de ajuste antes do merge.
 `;
 
-    const model = 'gemini-2.5-flash';
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+    const candidateModels = ['gemini-2.5-pro', 'gemini-1.5-pro', 'gemini-2.5-flash', 'gemini-1.5-flash'];
+    for (const model of candidateModels) {
+      try {
+        console.log(`Tentando análise com o modelo ${model}...`);
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }]
+          })
+        });
 
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }]
-      })
-    });
-
-    if (!response.ok) {
-      console.warn(`Gemini API retornou status ${response.status}: ${await response.text()}`);
-      return null;
+        if (response.ok) {
+          const data = await response.json();
+          const reviewText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reviewText) {
+            console.log(`Análise concluída com sucesso usando ${model}!`);
+            return `### 🧠 Análise Profunda com ${model}\n\n${reviewText}`;
+          }
+        } else {
+          console.warn(`Modelo ${model} retornou status ${response.status}. Tentando próximo...`);
+        }
+      } catch (err) {
+        console.warn(`Erro com modelo ${model}:`, err.message);
+      }
     }
-
-    const data = await response.json();
-    return data.candidates?.[0]?.content?.parts?.[0]?.text || null;
+    return null;
   } catch (error) {
     console.error('Erro ao consultar Gemini API:', error.message);
     return null;
