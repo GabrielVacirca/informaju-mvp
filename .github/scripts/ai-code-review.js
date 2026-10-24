@@ -11,12 +11,33 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const PR_NUMBER = process.env.PR_NUMBER;
 const REPO = process.env.GITHUB_REPOSITORY;
 
+async function getAvailableModel(apiKey) {
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+    if (res.ok) {
+      const data = await res.json();
+      const models = data.models || [];
+      console.log('Modelos disponíveis para a chave:', models.map(m => m.name.replace('models/', '')).join(', '));
+      // Prioridade: Pro -> Flash
+      const preferred = models.find(m => m.name.includes('gemini-1.5-pro') || m.name.includes('gemini-2.5-pro') || m.name.includes('pro'))
+        || models.find(m => m.name.includes('gemini-2.0-flash') || m.name.includes('gemini-1.5-flash') || m.name.includes('flash'));
+      if (preferred) {
+        return preferred.name.replace('models/', '');
+      }
+    } else {
+      console.warn(`Falha ao listar modelos (Status ${res.status}): ${await res.text()}`);
+    }
+  } catch (e) {
+    console.warn('Erro ao consultar catálogo de modelos:', e.message);
+  }
+  return 'gemini-1.5-flash';
+}
+
 async function callGemini(diff) {
   if (!GEMINI_API_KEY) return null;
 
   console.log('Chave GEMINI_API_KEY detectada! Solicitando parecer ao Google Gemini...');
   try {
-    // Limita o diff enviado para não exceder limites de payload (máximo ~50.000 caracteres)
     const truncatedDiff = diff.slice(0, 50000);
 
     const prompt = `
@@ -43,38 +64,35 @@ Formate sua resposta em Markdown didático, com:
 - Um veredito final claro: Aprovado para revisão de Gabriel Vacirca OU Sugestões de ajuste antes do merge.
 `;
 
-    const candidateModels = ['gemini-2.5-pro', 'gemini-1.5-pro', 'gemini-2.5-flash', 'gemini-1.5-flash'];
-    for (const model of candidateModels) {
-      try {
-        console.log(`Tentando análise com o modelo ${model}...`);
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
-        const response = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }]
-          })
-        });
+    const model = await getAvailableModel(GEMINI_API_KEY);
+    console.log(`Utilizando modelo selecionado: ${model}`);
 
-        if (response.ok) {
-          const data = await response.json();
-          const reviewText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (reviewText) {
-            console.log(`Análise concluída com sucesso usando ${model}!`);
-            return `### 🧠 Análise Profunda com ${model}\n\n${reviewText}`;
-          }
-        } else {
-          console.warn(`Modelo ${model} retornou status ${response.status}. Tentando próximo...`);
-        }
-      } catch (err) {
-        console.warn(`Erro com modelo ${model}:`, err.message);
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': GEMINI_API_KEY
+      },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }]
+      })
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      const reviewText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (reviewText) {
+        console.log(`Análise concluída com sucesso usando ${model}!`);
+        return `### 🧠 Parecer Aprofundado (Google Gemini - ${model})\n\n${reviewText}`;
       }
+    } else {
+      console.warn(`Erro na API Gemini (${response.status}): ${await response.text()}`);
     }
-    return null;
   } catch (error) {
     console.error('Erro ao consultar Gemini API:', error.message);
-    return null;
   }
+  return null;
 }
 
 async function runReview() {
@@ -141,7 +159,7 @@ async function runReview() {
 
   if (geminiAnalysis) {
     reviewBody += geminiAnalysis;
-    reviewBody += `\n\n---\n### 🔍 Verificações Heurísticas Automáticas:\n`;
+    reviewBody += `\n\n---\n### 🔍 Verificações Heurísticas de Conformidade:\n`;
     for (const item of feedbackItems) {
       reviewBody += `- **${item.nivel}:** ${item.mensagem}\n`;
     }
