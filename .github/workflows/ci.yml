@@ -20,14 +20,14 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Build with Maven
+      - name: Build and Test with Maven
         if: hashFiles('backend/pom.xml') != ''
         run: |
           cd backend
           mvn clean test --batch-mode
 
   frontend-test:
-    name: Frontend Web Build (React 19 / Vite)
+    name: Frontend Web Build & Test (React 19 / Vite / Vitest)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,9 +39,39 @@ jobs:
           cache: 'npm'
           cache-dependency-path: 'frontend-web/package-lock.json'
 
-      - name: Install dependencies & Build
+      - name: Install dependencies
         if: hashFiles('frontend-web/package.json') != ''
         run: |
           cd frontend-web
           npm ci
+
+      - name: Run Unit Tests
+        if: hashFiles('frontend-web/package.json') != ''
+        run: |
+          cd frontend-web
+          npm test
+
+      - name: Run Build
+        if: hashFiles('frontend-web/package.json') != ''
+        run: |
+          cd frontend-web
           npm run build
+
+  mobile-test:
+    name: Mobile Build & Test (Flutter / Dart)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies & Run tests
+        if: hashFiles('mobile/pubspec.yaml') != ''
+        run: |
+          cd mobile
+          flutter pub get
+          flutter test
