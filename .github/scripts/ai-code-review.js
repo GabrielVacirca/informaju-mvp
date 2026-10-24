@@ -1,6 +1,7 @@
 /**
  * Script de Code Review Pedagógico Automatizado - InformAju
  * Executado pelo GitHub Actions em cada Pull Request.
+ * Suporta análise heurística e análise profunda via Google Gemini API.
  */
 
 import { execSync } from 'child_process';
@@ -9,6 +10,62 @@ const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const PR_NUMBER = process.env.PR_NUMBER;
 const REPO = process.env.GITHUB_REPOSITORY;
+
+async function callGemini(diff) {
+  if (!GEMINI_API_KEY) return null;
+
+  console.log('Chave GEMINI_API_KEY detectada! Solicitando parecer ao Google Gemini...');
+  try {
+    // Limita o diff enviado para não exceder limites de payload (máximo ~50.000 caracteres)
+    const truncatedDiff = diff.slice(0, 50000);
+
+    const prompt = `
+Você é o Senior Code Reviewer e Mentor de uma equipe de pessoas desenvolvedoras iniciantes no projeto InformAju (guia de serviços públicos em Aracaju para o público 50+).
+Sua missão é fazer um code review pedagógico, construtivo e rigoroso sobre o seguinte diff de Pull Request.
+
+Diretrizes e Regras Inegociáveis do InformAju:
+1. Arquitetura (Monólito Modular): Controller apenas roteia HTTP, Service tem a regra de negócio, Repository acessa o banco (ADR-018). Proibido Controller chamar Repository diretamente.
+2. Contratos & Imutabilidade: DTOs em Java 21 devem usar records. Não retornar a @Entity JPA do banco no Controller. No TypeScript, proibido usar 'any' (criar interfaces em types/service.ts).
+3. Acessibilidade 50+ (WCAG AA): Alvos de clique mínimos de 48x48px, alto contraste, HTML semântico (nada de <div onClick>).
+4. Dados Oficiais (Anti-alucinação): Proibido inventar dados de serviços públicos, telefones ou regras sem base nas fontes oficiais (CRAS / GOV.BR).
+5. TDD: Deve haver arquivos de teste unitário/integrado acompanhando o código.
+6. Linguagens Modernas: Java 21 (records, injeção por construtor sem @Autowired privado), React 19 (hooks limpos, sem useEffect desnecessário), Flutter/Dart (const constructors).
+
+Diff do Pull Request:
+\`\`\`diff
+${truncatedDiff}
+\`\`\`
+
+Formate sua resposta em Markdown didático, com:
+- Um resumo geral da qualidade da entrega.
+- Pontos positivos observados (elogiar boas práticas aplicadas).
+- Pontos de melhoria com exemplos de código "Antes vs Depois" quando aplicável.
+- Um veredito final claro: Aprovado para revisão de Gabriel Vacirca OU Sugestões de ajuste antes do merge.
+`;
+
+    const model = 'gemini-2.5-flash';
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }]
+      })
+    });
+
+    if (!response.ok) {
+      console.warn(`Gemini API retornou status ${response.status}: ${await response.text()}`);
+      return null;
+    }
+
+    const data = await response.json();
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || null;
+  } catch (error) {
+    console.error('Erro ao consultar Gemini API:', error.message);
+    return null;
+  }
+}
 
 async function runReview() {
   console.log(`Iniciando Code Review para o PR #${PR_NUMBER} em ${REPO}...`);
@@ -25,7 +82,6 @@ async function runReview() {
   // 2. Análise Heurística Rápida (Sempre executada)
   const feedbackItems = [];
 
-  // Checagem: Presença de testes (TDD)
   const hasTests = diff.includes('Test.java') || diff.includes('.test.tsx') || diff.includes('.test.ts') || diff.includes('test.dart');
   if (!hasTests) {
     feedbackItems.push({
@@ -39,7 +95,6 @@ async function runReview() {
     });
   }
 
-  // Checagem: Banimento de 'any' no TypeScript
   if (diff.includes(': any') || diff.includes('<any>')) {
     feedbackItems.push({
       nivel: '💡 Prática de Linguagem (TypeScript)',
@@ -47,15 +102,13 @@ async function runReview() {
     });
   }
 
-  // Checagem: Injeção por campo no Spring (@Autowired privado)
   if (diff.includes('@Autowired\n    private') || diff.includes('@Autowired private')) {
     feedbackItems.push({
       nivel: '💡 Conceito Spring Boot (DIP)',
-      mensagem: 'Evite injetar dependências diretamente em atributos com `@Autowired`. Prefira **injeção via construtor** (ou Lombok `@RequiredArgsConstructor`), o que facilita testes unitários e reforça a imutabilidade.'
+      mensagem: 'Evite injetar dependências diretamente em atributos com `@Autowired`. Prefira **injeção via construtor**, o que facilita testes unitários e reforça a imutabilidade.'
     });
   }
 
-  // Checagem: Acessibilidade e Alvos de Toque (50+)
   if (diff.includes('onClick') && diff.includes('<div')) {
     feedbackItems.push({
       nivel: '♿ Acessibilidade 50+ (WCAG AA)',
@@ -63,7 +116,6 @@ async function runReview() {
     });
   }
 
-  // Checagem: Flutter const constructors
   if (diff.includes('class ') && diff.includes('extends StatelessWidget') && !diff.includes('const ')) {
     feedbackItems.push({
       nivel: '📱 Prática Flutter / Dart',
@@ -71,19 +123,30 @@ async function runReview() {
     });
   }
 
-  // 3. Montar Comentário de Parecer
-  let reviewBody = `## 🤖 Parecer do Bot de Code Review Pedagógico - InformAju\n\n`;
-  reviewBody += `Olá! Analisei as alterações propostas neste Pull Request com foco em **arquitetura, conceitos de engenharia e acessibilidade 50+**.\n\n`;
-  reviewBody += `### 📋 Checklist de Qualidade:\n\n`;
+  // 3. Tentar obter a análise profunda do Gemini
+  const geminiAnalysis = await callGemini(diff);
 
-  for (const item of feedbackItems) {
-    reviewBody += `- **${item.nivel}:** ${item.mensagem}\n`;
+  // 4. Montar Comentário de Parecer
+  let reviewBody = `## 🤖 Parecer do Bot de Code Review Pedagógico - InformAju\n\n`;
+
+  if (geminiAnalysis) {
+    reviewBody += geminiAnalysis;
+    reviewBody += `\n\n---\n### 🔍 Verificações Heurísticas Automáticas:\n`;
+    for (const item of feedbackItems) {
+      reviewBody += `- **${item.nivel}:** ${item.mensagem}\n`;
+    }
+  } else {
+    reviewBody += `Olá! Analisei as alterações propostas neste Pull Request com foco em **arquitetura, conceitos de engenharia e acessibilidade 50+**.\n\n`;
+    reviewBody += `### 📋 Checklist de Qualidade:\n\n`;
+    for (const item of feedbackItems) {
+      reviewBody += `- **${item.nivel}:** ${item.mensagem}\n`;
+    }
   }
 
   reviewBody += `\n---\n`;
   reviewBody += `> 📌 **Próximo Passo:** Após verificar os pontos acima e garantir que o CI está verde, o PR está pronto para a avaliação final e aprovação de **Gabriel Vacirca**!\n`;
 
-  // 4. Publicar Comentário no Pull Request via GitHub API
+  // 5. Publicar Comentário no Pull Request via GitHub API
   if (GITHUB_TOKEN && PR_NUMBER && REPO) {
     try {
       const url = `https://api.github.com/repos/${REPO}/issues/${PR_NUMBER}/comments`;
