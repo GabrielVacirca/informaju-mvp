@@ -143,15 +143,18 @@ flowchart LR
     A["Branch main (Estável)"] -->|git checkout -b| B["Branch feature/issue-7-busca"]
     B -->|TDD: commit teste| C["Branch com Teste (Red)"]
     C -->|Implementa: commit código| D["Branch com Código (Green)"]
-    D -->|Pull Request no GitHub| E["Code Review com Gabriel"]
-    E -->|Aprovado| F["Merge na branch main"]
+    D -->|Pull Request no GitHub| E["CI Automático & Bot de IA<br/>(Testes + Parecer Pedagógico)"]
+    E -->|Revisão Humana| F["Aprovação de Gabriel"]
+    F -->|Merge| G["Branch main atualizada"]
 
     classDef mainBranch fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px;
     classDef featureBranch fill:#fef3c7,stroke:#d97706,stroke-width:2px;
+    classDef ciBot fill:#f3e8ff,stroke:#a855f7,stroke-width:2px;
     classDef review fill:#dcfce7,stroke:#16a34a,stroke-width:2px;
-    class A,F mainBranch;
+    class A,G mainBranch;
     class B,C,D featureBranch;
-    class E review;
+    class E ciBot;
+    class F review;
 ```
 
 ### O Ciclo de Vida no Quadro Kanban (GitHub Projects)
@@ -182,7 +185,7 @@ flowchart LR
 | **1. Backlog** | Demandas mapeadas das próximas ondas (Ondas 2 a 5). | Apenas consulta e planejamento. Ninguém puxa itens daqui sem autorização. |
 | **2. A Fazer (Todo)** | Tarefas priorizadas e prontas para desenvolvimento (ex: fatias da Onda 1). | Escolha a tarefa prioritária da sua trilha e atribua a você no GitHub. |
 | **3. Em Andamento** | Você está codificando ativamente na branch `feature/issue-<num>-<nome>`. | Mova o card para cá assim que criar sua branch local. |
-| **4. Em Revisão (In Review)** | O código está pronto, os testes locais passaram e o **Pull Request foi aberto**. | Mova o card para cá e marque **Gabriel Vacirca** para o Code Review. **Ninguém mergeia sem essa revisão!** |
+| **4. Em Revisão (In Review)** | O código está pronto, os testes locais passaram e o **Pull Request foi aberto**. | Mova o card para cá. O CI roda os testes e o Bot de IA posta um parecer pedagógico em ~30s. Marque **Gabriel Vacirca** para a revisão humana final. **Ninguém mergeia sem essa revisão!** |
 | **5. Concluído (Done)** | O Pull Request foi revisado, aprovado e mesclado na branch `main`. | O card é movido para cá automaticamente após o merge. |
 
 ### O Ritual da Manhã (Começar o dia de trabalho):
@@ -393,9 +396,11 @@ Antes de abrir seu Pull Request no GitHub, marque mentalmente todos estes itens:
   - Frontend: `npm test` sem erros.
   - Mobile: `flutter test` sem erros.
 - [ ] O código não tem comentários com dados fictícios ou "TODO" esquecidos.
-- [ ] Acessibilidade verificada (fontes legíveis, contraste nítido, navegação por teclado).
+- [ ] Acessibilidade verificada (fontes legíveis, contraste nítido, botões com pelo menos 48x48px).
 - [ ] O Pull Request foi aberto apontando para a branch `main`.
 - [ ] A Issue correspondente foi vinculada na descrição (ex: `Closes #7`).
-- [ ] **Gabriel Vacirca** foi marcado como revisor (Reviewer).
+- [ ] O card no GitHub Projects foi movido para a coluna **Em Revisão (In Review)**.
+- [ ] O Bot de IA comentou no PR e os 4 checks do CI (Backend, Web, Mobile, Code Review) ficaram verdes.
+- [ ] **Gabriel Vacirca** foi marcado como revisor (Reviewer) para a avaliação humana final.
 
 Bom trabalho a toda a equipe! Juntos vamos entregar uma plataforma exemplar para a população de Aracaju. 🚀
