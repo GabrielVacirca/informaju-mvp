@@ -6,8 +6,12 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 
 1. Leia [AI-START-HERE.md](AI-START-HERE.md) para entender o estado atual e como continuar.
 2. Leia [CONTEXT-MAP.md](CONTEXT-MAP.md) para localizar cada artefato.
-3. Para desenvolvimento, use `docs/development/BASELINE-DE-DESENVOLVIMENTO.md` como referência funcional principal.
-4. Para o contexto original do projeto, consulte `fontes-originais/Projeto MVP 4 Periodo/Docs/02-Contexto-e-Pesquisas/CONTEXTO_MASTER_PROJETO_MVP_SILVER_ECONOMY_2026_2.md`.
+3. Para o guia prático de desenvolvimento e fluxo do time, consulte [MANUAL-DE-DESENVOLVIMENTO.md](docs/development/MANUAL-DE-DESENVOLVIMENTO.md).
+4. Para os playbooks específicos da Onda 1, consulte os guias em `docs/features/`:
+   - [Guia da Feature 01: Busca de Serviços](docs/features/GUIA-FEATURE-01-BUSCA-DE-SERVICOS.md)
+   - [Guia da Feature 02: Detalhes do Serviço](docs/features/GUIA-FEATURE-02-DETALHES-DO-SERVICO.md)
+5. Para desenvolvimento, use `docs/development/BASELINE-DE-DESENVOLVIMENTO.md` como referência funcional principal.
+6. Para o contexto original do projeto, consulte `fontes-originais/Projeto MVP 4 Periodo/Docs/02-Contexto-e-Pesquisas/CONTEXTO_MASTER_PROJETO_MVP_SILVER_ECONOMY_2026_2.md`.
 
 ## Estado atual
 

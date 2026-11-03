@@ -268,6 +268,11 @@ Uma **fatia vertical** significa entregar uma funcionalidade ponta a ponta, em v
 
 Para evitar que desenvolvedores fiquem bloqueados esperando uns aos outros, as 6 issues da **Onda 1 - Primeiro Corte Vertical** devem ser executadas nesta ordem exata:
 
+> 📖 **Manuais Práticos por Feature (Playbooks Detalhados da Onda 1):**  
+> Para não precisar consultar múltiplos documentos técnicos enquanto coda, use o manual específico da sua fatia:  
+> - 🔍 **Fase A (Busca de Serviços — Issues #7, #8 e #9):** [GUIA-FEATURE-01-BUSCA-DE-SERVICOS.md](../features/GUIA-FEATURE-01-BUSCA-DE-SERVICOS.md)  
+> - 📄 **Fase B (Detalhes do Serviço — Issues #10, #11 e #12):** [GUIA-FEATURE-02-DETALHES-DO-SERVICO.md](../features/GUIA-FEATURE-02-DETALHES-DO-SERVICO.md)
+
 ```mermaid
 flowchart TD
     subgraph Bloco1["Fase A: Busca de Serviços (Começar por aqui)"]
