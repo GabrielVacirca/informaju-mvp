@@ -1,0 +1,92 @@
+package com.informaju.catalogo.controller;
+
+import com.informaju.catalogo.dto.BuscaServicosResponse;
+import com.informaju.catalogo.service.ServicoService;
+import com.informaju.common.exception.ContratoException;
+import com.informaju.common.exception.ContratoException.DetalheErro;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Controller REST público para busca e consulta ao catálogo de serviços (ADR-021).
+ */
+@RestController
+@RequestMapping("/api/v1/servicos")
+public class ServicoController {
+
+    private static final Set<String> PARAMETROS_PERMITIDOS = Set.of("termo", "pagina", "tamanhoPagina");
+
+    private final ServicoService servicoService;
+
+    public ServicoController(ServicoService servicoService) {
+        this.servicoService = servicoService;
+    }
+
+    /**
+     * Endpoint público de busca de serviços: GET /api/v1/servicos
+     */
+    @GetMapping
+    public ResponseEntity<BuscaServicosResponse> buscarServicos(
+        @RequestParam(name = "termo", required = false) String termo,
+        @RequestParam(name = "pagina", required = false, defaultValue = "1") Integer pagina,
+        @RequestParam(name = "tamanhoPagina", required = false, defaultValue = "20") Integer tamanhoPagina,
+        HttpServletRequest request
+    ) {
+        // Validação de parâmetros desconhecidos (Seção 3 e 4 do Contrato do Primeiro Corte)
+        if (request != null && request.getParameterMap() != null) {
+            for (String paramName : request.getParameterMap().keySet()) {
+                if (!PARAMETROS_PERMITIDOS.contains(paramName)) {
+                    throw new ContratoException(
+                        HttpStatus.BAD_REQUEST,
+                        "PARAMETRO_DESCONHECIDO",
+                        "Parâmetro não reconhecido na requisição pública: " + paramName,
+                        List.of(new DetalheErro(paramName, "DESCONHECIDO"))
+                    );
+                }
+            }
+        }
+
+        // Validação de presença obrigatória do termo
+        if (termo == null) {
+            throw new ContratoException(
+                HttpStatus.UNPROCESSABLE_ENTITY,
+                "TERMO_OBRIGATORIO",
+                "Informe ao menos uma palavra ou nome para realizar a pesquisa.",
+                List.of(new DetalheErro("termo", "VAZIO"))
+            );
+        }
+
+        String requestId = obterOuGerarRequestId(request);
+        if (request != null) {
+            request.setAttribute("requestId", requestId);
+        }
+
+        BuscaServicosResponse response = servicoService.buscarServicos(termo, pagina, tamanhoPagina, requestId);
+
+        return ResponseEntity.ok()
+            .header(HttpHeaders.CACHE_CONTROL, "no-store")
+            .body(response);
+    }
+
+    private String obterOuGerarRequestId(HttpServletRequest request) {
+        if (request != null) {
+            String headerId = request.getHeader("X-Request-Id");
+            if (headerId != null && !headerId.isBlank()) {
+                return headerId;
+            }
+        }
+        return "req-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+}
+
