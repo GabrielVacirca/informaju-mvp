@@ -1,0 +1,176 @@
+package com.informaju.catalogo.controller;
+
+import com.informaju.catalogo.TestCatalogoConfig.InMemServicoRepository;
+import com.informaju.catalogo.domain.EsferaGoverno;
+import com.informaju.catalogo.domain.Servico;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+
+import java.time.Instant;
+
+import static org.hamcrest.Matchers.empty;
+import static org.hamcrest.Matchers.hasSize;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+class ServicoControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private InMemServicoRepository repository;
+
+    @BeforeEach
+    void setUp() {
+        repository.reset();
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos com termo válido retorna 200 OK, dados mapeados e header no-store")
+    void deveRetornarResultadosParaTermoValido() throws Exception {
+        Servico s = new Servico(
+            "srv-cras-aracaju-01",
+            "ver-pub-2026-001",
+            "Atendimento Social no CRAS",
+            "atendimento social no cras",
+            "Apoio e acolhimento para famílias em vulnerabilidade...",
+            "apoio e acolhimento para familias em vulnerabilidade...",
+            "org-semfas-aju",
+            "Secretaria Municipal da Assistência Social (SEMFAS)",
+            EsferaGoverno.MUNICIPAL,
+            Instant.parse("2026-10-14T10:00:00Z"),
+            Instant.now()
+        );
+        repository.adicionar(s);
+
+        mockMvc.perform(get("/api/v1/servicos")
+                .param("termo", "CRAS")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Cache-Control", "no-store"))
+            .andExpect(jsonPath("$.data", hasSize(1)))
+            .andExpect(jsonPath("$.data[0].servicoId").value("srv-cras-aracaju-01"))
+            .andExpect(jsonPath("$.data[0].versaoPublicadaId").value("ver-pub-2026-001"))
+            .andExpect(jsonPath("$.data[0].nome").value("Atendimento Social no CRAS"))
+            .andExpect(jsonPath("$.data[0].orgao.orgaoId").value("org-semfas-aju"))
+            .andExpect(jsonPath("$.data[0].orgao.esfera").value("MUNICIPAL"))
+            .andExpect(jsonPath("$.meta.pagina").value(1))
+            .andExpect(jsonPath("$.meta.tamanhoPagina").value(20))
+            .andExpect(jsonPath("$.meta.totalItens").value(1))
+            .andExpect(jsonPath("$.meta.totalPaginas").value(1))
+            .andExpect(jsonPath("$.meta.maxPagina").value(1000))
+            .andExpect(jsonPath("$.meta.hasLimiteNavegacao").value(false))
+            .andExpect(jsonPath("$.meta.hasProxima").value(false))
+            .andExpect(jsonPath("$.meta.situacao").value("RESULTADOS"));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos para termo sem correspondência retorna 200 OK com data vazia e SEM_CORRESPONDENCIA")
+    void deveRetornarSemCorrespondenciaParaTermoNaoEncontrado() throws Exception {
+        Servico s = new Servico(
+            "srv-cras-01", "ver-01", "CRAS", "cras",
+            "Descricao", "descricao", "org-01", "Org", EsferaGoverno.MUNICIPAL, Instant.now(), Instant.now()
+        );
+        repository.adicionar(s);
+
+        mockMvc.perform(get("/api/v1/servicos")
+                .param("termo", "palavraqueinexiste")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data", empty()))
+            .andExpect(jsonPath("$.meta.totalItens").value(0))
+            .andExpect(jsonPath("$.meta.totalPaginas").value(0))
+            .andExpect(jsonPath("$.meta.situacao").value("SEM_CORRESPONDENCIA"));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos sem termo retorna 422 Unprocessable Entity com TERMO_OBRIGATORIO")
+    void deveRetornar422QuandoTermoAusente() throws Exception {
+        mockMvc.perform(get("/api/v1/servicos")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isUnprocessableEntity())
+            .andExpect(jsonPath("$.error.code").value("TERMO_OBRIGATORIO"))
+            .andExpect(jsonPath("$.error.message").value("Informe ao menos uma palavra ou nome para realizar a pesquisa."))
+            .andExpect(jsonPath("$.error.details[0].field").value("termo"))
+            .andExpect(jsonPath("$.error.details[0].code").value("VAZIO"));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos com termo em branco retorna 422 Unprocessable Entity")
+    void deveRetornar422QuandoTermoEmBranco() throws Exception {
+        mockMvc.perform(get("/api/v1/servicos")
+                .param("termo", "   ")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isUnprocessableEntity())
+            .andExpect(jsonPath("$.error.code").value("TERMO_OBRIGATORIO"))
+            .andExpect(jsonPath("$.error.details[0].field").value("termo"));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos com pagina fora do limite (0 ou >1000) retorna 422 VALOR_FORA_DO_LIMITE")
+    void deveRetornar422ParaPaginaInvalida() throws Exception {
+        mockMvc.perform(get("/api/v1/servicos")
+                .param("termo", "cras")
+                .param("pagina", "0")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isUnprocessableEntity())
+            .andExpect(jsonPath("$.error.code").value("VALOR_FORA_DO_LIMITE"))
+            .andExpect(jsonPath("$.error.details[0].field").value("pagina"));
+
+        mockMvc.perform(get("/api/v1/servicos")
+                .param("termo", "cras")
+                .param("pagina", "1001")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isUnprocessableEntity())
+            .andExpect(jsonPath("$.error.code").value("VALOR_FORA_DO_LIMITE"));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos com tamanhoPagina fora do limite (>50) retorna 422 VALOR_FORA_DO_LIMITE")
+    void deveRetornar422ParaTamanhoPaginaInvalido() throws Exception {
+        mockMvc.perform(get("/api/v1/servicos")
+                .param("termo", "cras")
+                .param("tamanhoPagina", "51")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isUnprocessableEntity())
+            .andExpect(jsonPath("$.error.code").value("VALOR_FORA_DO_LIMITE"))
+            .andExpect(jsonPath("$.error.details[0].field").value("tamanhoPagina"));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos com formato de página alfanumérico retorna 400 REQUISICAO_INVALIDA")
+    void deveRetornar400ParaFormatoInvalido() throws Exception {
+        mockMvc.perform(get("/api/v1/servicos")
+                .param("termo", "cras")
+                .param("pagina", "abc")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.error.code").value("REQUISICAO_INVALIDA"))
+            .andExpect(jsonPath("$.error.details[0].field").value("pagina"));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos com parâmetro desconhecido retorna 400 PARAMETRO_DESCONHECIDO")
+    void deveRetornar400ParaParametroDesconhecido() throws Exception {
+        mockMvc.perform(get("/api/v1/servicos")
+                .param("termo", "cras")
+                .param("parametroInvalido", "teste")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.error.code").value("PARAMETRO_DESCONHECIDO"))
+            .andExpect(jsonPath("$.error.details[0].field").value("parametroInvalido"));
+    }
+}
