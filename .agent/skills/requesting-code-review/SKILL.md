@@ -1,30 +1,95 @@
 ---
 name: requesting-code-review
-description: Checklist e auto-avaliação do diff antes de abrir um Pull Request para Gabriel Vacirca. Garante que o código atende aos padrões do InformAju antes de ser submetido à revisão humana.
+description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
 ---
 
-# Auto-Revisão Pré-PR (Requesting Code Review)
+# Requesting Code Review
 
-Antes de abrir um Pull Request ou solicitar revisão humana de Gabriel Vacirca, o desenvolvedor (ou agente de IA) deve inspecionar o próprio `git diff` contra este checklist rigoroso.
+Dispatch a code reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history.
 
-## 1. Integridade Arquitetural
-- [ ] O Controller apenas recebe HTTP e chama o Service (proibido Controller chamar Repository diretamente).
-- [ ] O retorno do Controller usa DTOs imutáveis (`records` em Java). Nenhuma `@Entity` JPA de banco é exposta na API.
-- [ ] No Frontend Web, não há nenhum uso de `any` no TypeScript.
+**Core principle:** Review early, review often.
 
-## 2. Testes (TDD)
-- [ ] Cada nova regra de negócio ou endpoint possui arquivo de teste correspondente.
-- [ ] Todos os testes locais rodam 100% verdes:
-  - Backend: `.\mvnw.cmd test`
-  - Web: `npm test`
-  - Mobile: `flutter test`
+## When to Request Review
 
-## 3. Acessibilidade 50+ & Ergonomia
-- [ ] Alvos de toque e botões têm no mínimo `48x48px` (ou `48dp`).
-- [ ] Cores seguem a paleta oficial (`#0B6B6B`, `#1F2933`, `#F6F9F8`).
-- [ ] Mensagens de erro e telas vazias usam linguagem acolhedora, sem códigos técnicos expostos ao cidadão.
+**Mandatory:**
+- After each task in subagent-driven development
+- After completing major feature
+- Before merge to main
 
-## 4. Limpeza de Código & Segurança
-- [ ] Sem `console.log`, `System.out.println` ou blocos de código comentados deixados para trás.
-- [ ] Nenhuma credencial, senha ou chave de API foi commitada.
-- [ ] A mensagem do commit segue o padrão semântico (`feat:`, `test:`, `fix:`).
+**Optional but valuable:**
+- When stuck (fresh perspective)
+- Before refactoring (baseline check)
+- After fixing complex bug
+
+## How to Request
+
+**1. Get git SHAs:**
+```bash
+BASE_SHA=$(git rev-parse HEAD~1)  # or: git merge-base origin/main HEAD
+HEAD_SHA=$(git rev-parse HEAD)
+```
+
+**2. Dispatch code reviewer subagent:**
+
+Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md)
+
+**Placeholders:**
+- `{DESCRIPTION}` - Brief summary of what you built
+- `{PLAN_OR_REQUIREMENTS}` - What it should do
+- `{BASE_SHA}` - Starting commit
+- `{HEAD_SHA}` - Ending commit
+
+**3. Act on feedback:**
+- Fix Critical issues immediately
+- Fix Important issues before proceeding
+- Note Minor issues for later
+- Push back if reviewer is wrong (with reasoning)
+
+## Example
+
+```
+[Just completed Task 2: Add verification function]
+
+You: Let me request code review before proceeding.
+
+BASE_SHA=$(git log --oneline | grep "Task 1" | head -1 | cut -d' ' -f1)
+HEAD_SHA=$(git rev-parse HEAD)
+
+[Dispatch code reviewer subagent]
+  DESCRIPTION: Added verifyIndex() and repairIndex() with 4 issue types
+  PLAN_OR_REQUIREMENTS: Task 2 from docs/superpowers/plans/deployment-plan.md
+  BASE_SHA: a7981ec
+  HEAD_SHA: 3df7661
+
+[Subagent returns]:
+  Strengths: Clean architecture, real tests
+  Issues:
+    Important: Missing progress indicators
+    Minor: Magic number (100) for reporting interval
+  Assessment: Ready to proceed
+
+You: [Fix progress indicators]
+[Continue to Task 3]
+```
+
+## Common Rationalizations
+
+| Excuse | Reality |
+|--------|---------|
+| "I'll just review the diff myself instead of dispatching a reviewer" | You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you. |
+| "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process. |
+
+## Red Flags
+
+**Never:**
+- Skip review because "it's simple"
+- Ignore Critical issues
+- Proceed with unfixed Important issues
+- Argue with valid technical feedback
+
+**If reviewer wrong:**
+- Push back with technical reasoning
+- Show code/tests that prove it works
+- Request clarification
+
+See template at: [code-reviewer.md](code-reviewer.md)
