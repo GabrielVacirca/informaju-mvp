@@ -372,21 +372,57 @@ Ao criar um novo endpoint, siga esta sequência exata de camadas:
 
 ---
 
-## 10. Como Usar IA com Responsabilidade (Agent Skills e Superpowers)
+## 10. Como Usar as Agent Skills Oficiais no Dia a Dia
 
-Nós encorajamos o uso de ferramentas de IA (como Antigravity, Copilot, ChatGPT, Claude Code) para acelerar seu aprendizado e tirar dúvidas. No entanto, siga o protocolo de segurança:
+O repositório do InformAju conta com a suíte oficial de **Agent Skills** (instalada na pasta `.agent/skills/`), reunindo os protocolos de engenharia de ponta de repositórios oficiais mundiais: [**obra/superpowers**](https://github.com/obra/superpowers), [**vercel-labs/agent-skills**](https://github.com/vercel-labs/agent-skills) e [**agent-skills**](https://github.com/agent-skills).
 
-### O Pacote "Superpowers" de Boas Práticas:
-1. **Peça um Plano Primeiro (`writing-plans`):**  
-   *Exemplo de prompt:* `"Antes de escrever qualquer código, leia a issue #7 e me mostre um plano passo a passo das classes que precisamos criar."*
-2. **Exija TDD (`test-driven-development`):**  
-   *Exemplo de prompt:* `"Agora escreva o teste unitário para o método buscarPorNome no ServicoService antes de implementar o método."*
-3. **Debug Sistemático (`systematic-debugging`):**  
-   *Exemplo de prompt:* `"O teste falhou com o erro X. Explique a causa raiz antes de sugerir uma alteração."*
-4. **Auto-avaliação de Código (`requesting-code-review`):**  
-   *Exemplo de prompt:* `"Revise este diff contra as regras de acessibilidade WCAG e me aponte qualquer melhoria antes de eu commitar."*
+Ao rodar `git pull origin main`, essas skills já ficam disponíveis localmente no computador de cada desenvolvedor e são carregadas automaticamente por agentes como Antigravity, GitHub Copilot, Cursor ou Claude Code.
 
-> ⚠️ **Atenção:** Nunca peça para a IA inventar telefones, horários de funcionamento ou regras de atendimento do CRAS. Use os dados estritos do catálogo oficial!
+---
+
+### Catálogo de Skills Oficiais Disponíveis no Projeto
+
+| Categoria | Skill Oficial no Projeto | Origem Oficial | Quando o Desenvolvedor deve Usar? |
+| :--- | :--- | :--- | :--- |
+| **Planejamento** | [`writing-plans`](../../.agent/skills/writing-plans/SKILL.md) | `obra/superpowers` | **Sempre no início de uma Issue.** Obriga a IA a listar arquivos, assinaturas e passos antes de codar. |
+| **Execução de Tarefas** | [`executing-plans`](../../.agent/skills/executing-plans/SKILL.md) | `obra/superpowers` | Para executar planos grandes tarefa por tarefa com controle de progresso. |
+| **TDD Estrito** | [`test-driven-development`](../../.agent/skills/test-driven-development/SKILL.md) | `obra/superpowers` | **Obrigatório para todo código novo.** Aplica a *Lei de Ferro*: nenhum código de produção sem teste antes. |
+| **Depuração / Debug** | [`systematic-debugging`](../../.agent/skills/systematic-debugging/SKILL.md) | `obra/superpowers` | Quando um teste falhar ou um erro ocorrer. Investiga causa-raiz por logs em vez de chutar soluções. |
+| **Revisão de Código** | [`requesting-code-review`](../../.agent/skills/requesting-code-review/SKILL.md) | `obra/superpowers` | **Antes de abrir o Pull Request.** Roda o checklist de auto-avaliação do diff. |
+| **Padrões Web (React)** | [`react-best-practices`](../../.agent/skills/react-best-practices/SKILL.md) | `vercel-labs` | **Para a Trilha Web.** Guia oficial da Vercel com 70 regras (eliminação de waterfalls, renderização, etc.). |
+| **Engenharia de UI** | [`frontend-ui-engineering`](../../.agent/skills/frontend-ui-engineering/SKILL.md) | `agent-skills` | Padrões de interfaces acessíveis, semânticas e componentes resilientes. |
+| **Acessibilidade 50+** | [`acessibilidade-50-mais`](../../.agent/skills/acessibilidade-50-mais/SKILL.md) | `InformAju (Domínio)` | Regras inegociáveis para o idoso de Aracaju (toques de 48px, alto contraste, sem jargões). |
+| **PostgreSQL & Busca** | [`postgresql-review`](../../.agent/skills/postgresql-review/SKILL.md) | `InformAju (Domínio)` | Otimização de queries com extensão `pg_trgm`, índices GIN e paginação obrigatória. |
+| **Segurança & Hardening**| [`security-and-hardening`](../../.agent/skills/security-and-hardening/SKILL.md) | `agent-skills` | Proteção contra injeção de SQL, validação `@Valid` e proteção de credenciais. |
+| **Design de APIs** | [`api-and-interface-design`](../../.agent/skills/api-and-interface-design/SKILL.md) | `agent-skills` | Estabilidade de contratos, imutabilidade com DTO records e desacoplamento. |
+| **Validação de Entrega** | [`verification-before-completion`](../../.agent/skills/verification-before-completion/SKILL.md) | `obra/superpowers` | Exige evidências reais no terminal antes de declarar que uma tarefa está pronta. |
+
+---
+
+### Como Usar as Skills na Prática (Receitas de Prompts Prontos)
+
+O desenvolvedor pode ativar qualquer uma dessas skills conversando diretamente com a IA no chat. Abaixo estão os prompts recomendados para copiar e colar em cada etapa:
+
+#### 1. Para iniciar uma tarefa com planejamento:
+> *"Use a skill `writing-plans` para criar o plano de implementação passo a passo da Issue #7 antes de escrever qualquer código. Leia o contrato em docs/features/GUIA-FEATURE-01-BUSCA-DE-SERVICOS.md."*
+
+#### 2. Para implementar uma funcionalidade com TDD:
+> *"Siga a skill `test-driven-development`. Escreva primeiro o teste unitário que falha (RED) para o endpoint de busca. Não gere o código de implementação ainda."*
+
+#### 3. Para desenvolver componentes React na Web:
+> *"Siga as diretrizes da skill `react-best-practices` da Vercel e as regras da skill `acessibilidade-50-mais` para construir o componente de busca com botões de no mínimo 48x48px."*
+
+#### 4. Para resolver um bug ou teste que quebrou:
+> *"Ocorreu este erro no terminal: [colar erro]. Siga o protocolo da skill `systematic-debugging` para investigar a causa-raiz a partir dos logs antes de propor qualquer alteração."*
+
+#### 5. Antes de abrir o Pull Request:
+> *"Analise o meu git diff usando a skill `requesting-code-review` e verifique se há violações de arquitetura, testes ausentes ou tipos 'any' antes de eu enviar o PR para Gabriel Vacirca."*
+
+---
+
+### ⚠️ Regras Inegociáveis de Governança com IA:
+1. **Anti-alucinação:** Nenhuma IA tem autorização para inventar endereços, telefones, requisitos ou horários do CRAS. Use estritamente as fontes oficiais cadastradas.
+2. **Autoridade Humana:** Nenhuma IA publica conteúdo no catálogo público ou aprova código na branch `main`. Todo Pull Request exige a aprovação manual de **Gabriel Vacirca**.
 
 ---
 
