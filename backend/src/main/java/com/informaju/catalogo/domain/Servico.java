@@ -52,6 +52,18 @@ public class Servico {
     @Column(name = "criado_em")
     private Instant criadoEm;
 
+    @Column(name = "explicacao", columnDefinition = "TEXT")
+    private String explicacao;
+
+    @Column(name = "aplicabilidade_descricao", columnDefinition = "TEXT")
+    private String aplicabilidadeDescricao;
+
+    @Column(name = "limites_orientacao", columnDefinition = "TEXT")
+    private String limitesOrientacao;
+
+    @Column(name = "conteudo_detalhes_json", columnDefinition = "TEXT")
+    private String conteudoDetalhesJson;
+
     public Servico() {
     }
 
@@ -69,6 +81,19 @@ public class Servico {
         this.orgaoEsfera = orgaoEsfera;
         this.publicadaEm = publicadaEm;
         this.criadoEm = criadoEm;
+    }
+
+    public Servico(String id, String versaoPublicadaId, String nome, String nomeNormalizado,
+                   String explicacaoBreve, String explicacaoNormalizada, String orgaoId,
+                   String orgaoNome, EsferaGoverno orgaoEsfera, Instant publicadaEm, Instant criadoEm,
+                   String explicacao, String aplicabilidadeDescricao, String limitesOrientacao,
+                   String conteudoDetalhesJson) {
+        this(id, versaoPublicadaId, nome, nomeNormalizado, explicacaoBreve, explicacaoNormalizada,
+                orgaoId, orgaoNome, orgaoEsfera, publicadaEm, criadoEm);
+        this.explicacao = explicacao;
+        this.aplicabilidadeDescricao = aplicabilidadeDescricao;
+        this.limitesOrientacao = limitesOrientacao;
+        this.conteudoDetalhesJson = conteudoDetalhesJson;
     }
 
     public String getId() {
@@ -159,6 +184,38 @@ public class Servico {
         this.criadoEm = criadoEm;
     }
 
+    public String getExplicacao() {
+        return explicacao;
+    }
+
+    public void setExplicacao(String explicacao) {
+        this.explicacao = explicacao;
+    }
+
+    public String getAplicabilidadeDescricao() {
+        return aplicabilidadeDescricao;
+    }
+
+    public void setAplicabilidadeDescricao(String aplicabilidadeDescricao) {
+        this.aplicabilidadeDescricao = aplicabilidadeDescricao;
+    }
+
+    public String getLimitesOrientacao() {
+        return limitesOrientacao;
+    }
+
+    public void setLimitesOrientacao(String limitesOrientacao) {
+        this.limitesOrientacao = limitesOrientacao;
+    }
+
+    public String getConteudoDetalhesJson() {
+        return conteudoDetalhesJson;
+    }
+
+    public void setConteudoDetalhesJson(String conteudoDetalhesJson) {
+        this.conteudoDetalhesJson = conteudoDetalhesJson;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -172,4 +229,3 @@ public class Servico {
         return Objects.hash(id);
     }
 }
-
