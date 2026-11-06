@@ -1,8 +1,12 @@
 package com.informaju.catalogo.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.informaju.catalogo.domain.EsferaGoverno;
 import com.informaju.catalogo.domain.Servico;
+import com.informaju.catalogo.domain.TipoBlocoPublicado;
 import com.informaju.catalogo.dto.BuscaServicosResponse;
+import com.informaju.catalogo.dto.DetalheServicoResponse;
 import com.informaju.catalogo.dto.SituacaoBusca;
 import com.informaju.catalogo.repository.ServicoRepository;
 import com.informaju.common.exception.ContratoException;
@@ -28,6 +32,7 @@ import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -35,13 +40,16 @@ class ServicoServiceTest {
 
     private TestableServicoRepository fakeRepository;
     private TermoNormalizador termoNormalizador;
+    private ConteudoDetalheParser conteudoDetalheParser;
     private ServicoService servicoService;
 
     @BeforeEach
     void setUp() {
         fakeRepository = new TestableServicoRepository();
         termoNormalizador = new TermoNormalizador();
-        servicoService = new ServicoService(fakeRepository, termoNormalizador);
+        ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
+        conteudoDetalheParser = new ConteudoDetalheParser(objectMapper);
+        servicoService = new ServicoService(fakeRepository, termoNormalizador, conteudoDetalheParser);
     }
 
     @ParameterizedTest
@@ -161,10 +169,135 @@ class ServicoServiceTest {
         assertTrue(response.meta().hasProxima());
     }
 
+    // --- Testes de Detalhes do Serviço (Feature 02 - Issue #10) ---
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "   ", "srv cras!", "srv@123", "id com espaços", "servico#1", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"})
+    @DisplayName("Lança 400 REQUISICAO_INVALIDA com ID_INVALIDO quando servicoId tem formato incorreto")
+    void deveLancar400QuandoServicoIdForInvalido(String idInvalido) {
+        ContratoException ex = assertThrows(
+            ContratoException.class,
+            () -> servicoService.buscarDetalhePorId(idInvalido, "req-test")
+        );
+        assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
+        assertEquals("REQUISICAO_INVALIDA", ex.getCode());
+        assertNotNull(ex.getDetails());
+        assertFalse(ex.getDetails().isEmpty());
+        assertEquals("servicoId", ex.getDetails().get(0).field());
+        assertEquals("ID_INVALIDO", ex.getDetails().get(0).code());
+    }
+
+    @Test
+    @DisplayName("Lança 400 REQUISICAO_INVALIDA quando servicoId for nulo")
+    void deveLancar400QuandoServicoIdForNulo() {
+        ContratoException ex = assertThrows(
+            ContratoException.class,
+            () -> servicoService.buscarDetalhePorId(null, "req-test")
+        );
+        assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
+        assertEquals("REQUISICAO_INVALIDA", ex.getCode());
+    }
+
+    @Test
+    @DisplayName("Lança 404 SERVICO_NAO_DISPONIVEL quando servicoId não existe ou não está publicado")
+    void deveLancar404QuandoServicoNaoForEncontrado() {
+        fakeRepository.servicoExistente = null;
+
+        ContratoException ex = assertThrows(
+            ContratoException.class,
+            () -> servicoService.buscarDetalhePorId("srv-cras-inexistente", "req-test")
+        );
+        assertEquals(HttpStatus.NOT_FOUND, ex.getStatus());
+        assertEquals("SERVICO_NAO_DISPONIVEL", ex.getCode());
+        assertEquals("As informações deste serviço não estão disponíveis para consulta no momento.", ex.getMessage());
+    }
+
+    @Test
+    @DisplayName("Retorna detalhes completos do serviço com blocos e referências quando ID existe")
+    void deveRetornarDetalhesCompletosParaServicoExistente() {
+        Instant agora = Instant.now();
+        String jsonDetalhes = """
+            {
+              "referencias": [
+                {
+                  "referenciaId": "ref-semfas-01",
+                  "fonteId": "fonte-semfas-portal",
+                  "nome": "Portal da Assistência Social de Aracaju",
+                  "orgaoNome": "Prefeitura Municipal de Aracaju",
+                  "url": "https://www.aracaju.se.gov.br/assistenciasocial",
+                  "trechoOuSecao": "Serviços CRAS",
+                  "dataNaFonte": "2026-10-01",
+                  "camposSustentados": ["nome", "explicacao", "blocos"],
+                  "verificacao": {
+                    "estado": "ULTIMA_TENTATIVA_SUCESSO",
+                    "tentativaRegistradaEm": "2026-10-14T08:00:00Z",
+                    "ultimaVerificacaoBemSucedidaEm": "2026-10-14T08:00:00Z",
+                    "aviso": null
+                  }
+                }
+              ],
+              "blocos": [
+                {
+                  "tipo": "DOCUMENTOS_REQUISITOS",
+                  "itens": [
+                    {
+                      "itemId": "item-doc-01",
+                      "ordem": 1,
+                      "texto": "Documento de identidade com foto (RG ou CNH).",
+                      "referenciaIds": ["ref-semfas-01"],
+                      "urlOficial": null
+                    }
+                  ]
+                }
+              ]
+            }
+            """;
+
+        Servico s = new Servico(
+            "srv-cras-aracaju-01",
+            "ver-pub-2026-001",
+            "Atendimento Social no CRAS",
+            "atendimento social no cras",
+            "Apoio e acolhimento para famílias...",
+            "apoio e acolhimento para familias...",
+            "org-semfas-aju",
+            "Secretaria Municipal da Assistência Social",
+            EsferaGoverno.MUNICIPAL,
+            agora,
+            agora,
+            "Explicação detalhada do CRAS para o cidadão.",
+            "Disponível para residentes de Aracaju/SE.",
+            "Informações orientativas baseadas em fontes oficiais.",
+            jsonDetalhes
+        );
+
+        fakeRepository.servicoExistente = s;
+
+        DetalheServicoResponse response = servicoService.buscarDetalhePorId("srv-cras-aracaju-01", "req-detalhe-123");
+
+        assertNotNull(response);
+        assertEquals("req-detalhe-123", response.meta().requestId());
+        assertEquals("srv-cras-aracaju-01", response.data().servicoId());
+        assertEquals("ver-pub-2026-001", response.data().versaoPublicadaId());
+        assertEquals("Atendimento Social no CRAS", response.data().nome());
+        assertEquals("Explicação detalhada do CRAS para o cidadão.", response.data().explicacao());
+        assertEquals("Aracaju", response.data().aplicabilidade().municipio());
+        assertEquals("SE", response.data().aplicabilidade().uf());
+        assertEquals("Disponível para residentes de Aracaju/SE.", response.data().aplicabilidade().descricao());
+        assertEquals("Informações orientativas baseadas em fontes oficiais.", response.data().limitesOrientacao());
+        assertEquals(1, response.data().referencias().size());
+        assertEquals("ref-semfas-01", response.data().referencias().get(0).referenciaId());
+        assertEquals(1, response.data().blocos().size());
+        assertEquals(TipoBlocoPublicado.DOCUMENTOS_REQUISITOS, response.data().blocos().get(0).tipo());
+        assertEquals(1, response.data().blocos().get(0).itens().size());
+        assertEquals("item-doc-01", response.data().blocos().get(0).itens().get(0).itemId());
+    }
+
     private static class TestableServicoRepository implements ServicoRepository {
         long totalCount = 0L;
         Page<Servico> resultadoBusca = new PageImpl<>(Collections.emptyList());
         boolean buscarPorTermoChamado = false;
+        Servico servicoExistente = null;
 
         @Override
         public long count() {
@@ -175,6 +308,14 @@ class ServicoServiceTest {
         public Page<Servico> buscarPorTermo(String termo, Pageable pageable) {
             this.buscarPorTermoChamado = true;
             return resultadoBusca;
+        }
+
+        @Override
+        public Optional<Servico> findById(String s) {
+            if (servicoExistente != null && servicoExistente.getId().equals(s)) {
+                return Optional.of(servicoExistente);
+            }
+            return Optional.empty();
         }
 
         @Override public void flush() {}
@@ -195,7 +336,6 @@ class ServicoServiceTest {
         @Override public <S extends Servico, R> R findBy(Example<S> example, Function<FluentQuery.FetchableFluentQuery<S>, R> queryFunction) { return null; }
         @Override public <S extends Servico> S save(S entity) { return entity; }
         @Override public <S extends Servico> List<S> saveAll(Iterable<S> entities) { return Collections.emptyList(); }
-        @Override public Optional<Servico> findById(String s) { return Optional.empty(); }
         @Override public boolean existsById(String s) { return false; }
         @Override public List<Servico> findAll() { return Collections.emptyList(); }
         @Override public List<Servico> findAllById(Iterable<String> strings) { return Collections.emptyList(); }

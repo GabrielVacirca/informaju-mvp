@@ -1,12 +1,17 @@
 package com.informaju.catalogo.service;
 
 import com.informaju.catalogo.domain.Servico;
+import com.informaju.catalogo.dto.AplicabilidadeDto;
 import com.informaju.catalogo.dto.BuscaServicosResponse;
+import com.informaju.catalogo.dto.DetalheServicoDto;
+import com.informaju.catalogo.dto.DetalheServicoResponse;
 import com.informaju.catalogo.dto.MetaBuscaDto;
+import com.informaju.catalogo.dto.MetaDetalheDto;
 import com.informaju.catalogo.dto.OrgaoDto;
 import com.informaju.catalogo.dto.ResumoServicoDto;
 import com.informaju.catalogo.dto.SituacaoBusca;
 import com.informaju.catalogo.repository.ServicoRepository;
+import com.informaju.catalogo.service.ConteudoDetalheParser.ConteudoDetalhes;
 import com.informaju.common.exception.ContratoException;
 import com.informaju.common.exception.ContratoException.DetalheErro;
 import org.springframework.data.domain.Page;
@@ -17,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * Serviço de aplicação para busca e consulta ao catálogo de serviços públicos.
@@ -29,22 +35,22 @@ public class ServicoService {
     private static final int MIN_TAMANHO_PAGINA = 1;
     private static final int MAX_TAMANHO_PAGINA = 50;
 
+    private static final Pattern SERVICO_ID_PATTERN = Pattern.compile("^[a-zA-Z0-9_-]{1,128}$");
+
     private final ServicoRepository servicoRepository;
     private final TermoNormalizador termoNormalizador;
+    private final ConteudoDetalheParser conteudoDetalheParser;
 
-    public ServicoService(ServicoRepository servicoRepository, TermoNormalizador termoNormalizador) {
+    public ServicoService(ServicoRepository servicoRepository,
+                          TermoNormalizador termoNormalizador,
+                          ConteudoDetalheParser conteudoDetalheParser) {
         this.servicoRepository = servicoRepository;
         this.termoNormalizador = termoNormalizador;
+        this.conteudoDetalheParser = conteudoDetalheParser;
     }
 
     /**
      * Executa a busca paginada no catálogo público aplicando normalização, ranking e validações contratuais.
-     *
-     * @param termo termo de busca digitado pelo usuário
-     * @param pagina número da página (base 1, 1 a 1000)
-     * @param tamanhoPagina quantidade de itens por página (1 a 50)
-     * @param requestId identificador da requisição para rastreabilidade
-     * @return resposta com envelope data e meta
      */
     @Transactional(readOnly = true)
     public BuscaServicosResponse buscarServicos(String termo, int pagina, int tamanhoPagina, String requestId) {
@@ -88,7 +94,6 @@ public class ServicoService {
         }
 
         // 4. Execução da busca paginada com ranking contratual
-        // Spring Data PageRequest usa base 0
         Page<Servico> pageResult = servicoRepository.buscarPorTermo(
             termoNormalizado,
             PageRequest.of(pagina - 1, tamanhoPagina)
@@ -108,14 +113,7 @@ public class ServicoService {
         }
 
         boolean hasLimiteNavegacao = totalPaginas > MAX_PAGINA_CONTRATUAL;
-        boolean hasProxima = pagina < totalPaginas && pagina < MAX_PAGINA_CONTRATUAL;
-
-        // 6. Mapeamento de entidades para DTOs públicos
-        List<ResumoServicoDto> dtos = (situacao == SituacaoBusca.PAGINA_FORA_DO_RESULTADO)
-            ? Collections.emptyList()
-            : pageResult.getContent().stream()
-                .map(this::converterParaDto)
-                .toList();
+        boolean hasProxima = (pagina < totalPaginas) && (pagina < MAX_PAGINA_CONTRATUAL);
 
         MetaBuscaDto meta = new MetaBuscaDto(
             requestId,
@@ -129,24 +127,87 @@ public class ServicoService {
             situacao
         );
 
+        List<ResumoServicoDto> dtos = (situacao == SituacaoBusca.PAGINA_FORA_DO_RESULTADO)
+            ? Collections.emptyList()
+            : pageResult.getContent().stream()
+                .map(this::mapearParaResumoDto)
+                .toList();
+
         return new BuscaServicosResponse(dtos, meta);
     }
 
-    private ResumoServicoDto converterParaDto(Servico servico) {
+    /**
+     * Busca os detalhes completos da versão publicada de um serviço público pelo seu identificador único.
+     *
+     * @param servicoId identificador único do serviço
+     * @param requestId identificador da requisição para rastreabilidade
+     * @return payload envelope com dados detalhados e metadados
+     */
+    @Transactional(readOnly = true)
+    public DetalheServicoResponse buscarDetalhePorId(String servicoId, String requestId) {
+        // 1. Validação estrita do formato do servicoId
+        if (servicoId == null || !SERVICO_ID_PATTERN.matcher(servicoId).matches()) {
+            throw new ContratoException(
+                HttpStatus.BAD_REQUEST,
+                "REQUISICAO_INVALIDA",
+                "O identificador do serviço informado é inválido.",
+                List.of(new DetalheErro("servicoId", "ID_INVALIDO"))
+            );
+        }
+
+        // 2. Consulta ao repositório
+        Servico servico = servicoRepository.findById(servicoId)
+            .orElseThrow(() -> new ContratoException(
+                HttpStatus.NOT_FOUND,
+                "SERVICO_NAO_DISPONIVEL",
+                "As informações deste serviço não estão disponíveis para consulta no momento."
+            ));
+
+        // 3. Deserialização resiliente de blocos e referências oficiais
+        ConteudoDetalhes conteudo = conteudoDetalheParser.parse(servico.getConteudoDetalhesJson());
+
+        // 4. Mapeamento para DTO imutável de detalhes
         OrgaoDto orgaoDto = new OrgaoDto(
             servico.getOrgaoId(),
             servico.getOrgaoNome(),
             servico.getOrgaoEsfera()
         );
 
-        return new ResumoServicoDto(
+        AplicabilidadeDto aplicabilidadeDto = new AplicabilidadeDto(
+            "Aracaju",
+            "SE",
+            servico.getAplicabilidadeDescricao() != null ? servico.getAplicabilidadeDescricao() : ""
+        );
+
+        DetalheServicoDto detalheDto = new DetalheServicoDto(
             servico.getId(),
             servico.getVersaoPublicadaId(),
             servico.getNome(),
-            servico.getExplicacaoBreve(),
+            servico.getExplicacao(),
             orgaoDto,
-            servico.getPublicadaEm()
+            aplicabilidadeDto,
+            servico.getPublicadaEm(),
+            servico.getLimitesOrientacao(),
+            conteudo.referencias(),
+            conteudo.blocos()
+        );
+
+        return new DetalheServicoResponse(detalheDto, new MetaDetalheDto(requestId));
+    }
+
+    private ResumoServicoDto mapearParaResumoDto(Servico s) {
+        OrgaoDto orgao = new OrgaoDto(
+            s.getOrgaoId(),
+            s.getOrgaoNome(),
+            s.getOrgaoEsfera()
+        );
+        return new ResumoServicoDto(
+            s.getId(),
+            s.getVersaoPublicadaId(),
+            s.getNome(),
+            s.getExplicacaoBreve(),
+            orgao,
+            s.getPublicadaEm()
         );
     }
 }
-
