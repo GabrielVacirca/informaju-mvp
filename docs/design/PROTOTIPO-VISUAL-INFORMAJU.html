@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InformAju — Protótipo de Design Interativo (Onda 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+  
+  <style>
+    /* === TOKENS OFICIAIS INFORMAJU === */
+    :root {
+      --teal-escuro: #084F4F;
+      --teal-principal: #0B6B6B;
+      --teal-claro: #3BB3AD;
+      --teal-suave: #E6F3F1;
+      --coral: #FF7A5C;
+      --coral-hover: #E86548;
+      --neutro-escuro: #1F2933;
+      --neutro-medio: #53616B;
+      --neutro-claro: #F6F9F8;
+      --superficie: #F7FAF9;
+      --branco: #FFFFFF;
+      --borda: #CFE3E0;
+      --focus-ring: #0B6B6B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Source Sans 3', system-ui, sans-serif; }
+    body { background-color: #1A202C; color: var(--neutro-escuro); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Barra Superior de Controle do Protótipo (Para Gabriel testar) */
+    .prototype-bar {
+      background: #111827;
+      color: #F3F4F6;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 2px solid #374151;
+      z-index: 1000;
+    }
+    .prototype-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .prototype-badge {
+      background: var(--teal-principal);
+      color: white;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .control-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-toggle {
+      background: #1F2937;
+      border: 1px solid #4B5563;
+      color: #E5E7EB;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-toggle:hover { background: #374151; color: white; }
+    .btn-toggle.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: white;
+    }
+
+    /* Container do Palco de Visualização */
+    .stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 32px 16px;
+      overflow-y: auto;
+    }
+
+    /* Modos de Exibição */
+    .viewport-desktop {
+      width: 100%;
+      max-width: 1100px;
+      background: var(--superficie);
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      min-height: 850px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .viewport-mobile {
+      width: 390px;
+      height: 844px;
+      background: var(--superficie);
+      border-radius: 44px;
+      border: 10px solid #2D3748;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    /* Notch do Mobile */
+    .mobile-notch {
+      display: none;
+      width: 160px;
+      height: 24px;
+      background: #2D3748;
+      border-radius: 0 0 16px 16px;
+      position: sticky;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99;
+    }
+    .viewport-mobile .mobile-notch { display: block; }
+
+    /* ======================================================== */
+    /* UI DO INFORMAJU (DESIGN REAL)                            */
+    /* ======================================================== */
+
+    /* Cabeçalho */
+    header.informaju-header {
+      background: var(--teal-escuro);
+      color: var(--branco);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--teal-claro);
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-symbol {
+      width: 38px;
+      height: 38px;
+    }
+    .logo-text {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: white;
+      line-height: 1;
+    }
+    .logo-sub {
+      font-size: 13px;
+      color: #D2EEEB;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .header-badge {
+      background: rgba(59, 179, 173, 0.25);
+      border: 1px solid var(--teal-claro);
+      color: #D5EEEB;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* Conteúdo Principal */
+    main.informaju-main {
+      flex: 1;
+      padding: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Banner Acolhedor de Busca */
+    .search-hero {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(8, 79, 79, 0.05);
+    }
+    .search-hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--teal-escuro);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .search-hero p {
+      font-size: 17px;
+      color: var(--neutro-medio);
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+
+    /* Campo de Busca Acessível (>= 56px de altura) */
+    .search-form {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-input-wrapper {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      height: 56px;
+      padding: 0 20px 0 48px;
+      font-size: 18px;
+      font-weight: 500;
+      border: 2px solid var(--borda);
+      border-radius: 12px;
+      background: var(--branco);
+      color: var(--neutro-escuro);
+      transition: all 0.2s;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--teal-principal);
+      box-shadow: 0 0 0 4px var(--teal-suave);
+    }
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      fill: var(--neutro-medio);
+    }
+    .btn-search {
+      height: 56px;
+      min-width: 130px;
+      background: var(--coral);
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      padding: 0 28px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(255, 122, 92, 0.3);
+      transition: all 0.2s;
+    }
+    .btn-search:hover { background: var(--coral-hover); }
+
+    /* Chips de Busca Rápida (Acolhimento ao Idoso) */
+    .quick-chips {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chips-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--neutro-medio);
+    }
+    .chip {
+      background: var(--teal-suave);
+      color: var(--teal-escuro);
+      border: 1px solid var(--teal-claro);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chip:hover {
+      background: var(--teal-principal);
+      color: white;
+    }
+
+    /* Cabeçalho da Lista de Resultados */
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+    .results-count {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--teal-escuro);
+    }
+
+    /* Cartão do Serviço Público (Acessível e Confortável) */
+    .service-card {
+      background: var(--branco);
+      border: 1.5px solid var(--borda);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: all 0.2s;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(8, 79, 79, 0.04);
+    }
+    .service-card:hover {
+      border-color: var(--teal-principal);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(8, 79, 79, 0.08);
+    }
+    .service-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .service-badge-esfera {
+      background: #F1F5F9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+    .service-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--teal-escuro);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .service-orgao {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--teal-principal);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .service-desc {
+      font-size: 16px;
+      color: var(--neutro-escuro);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .service-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #EDF2F1;
+      padding-top: 16px;
+    }
+    .verified-tag {
+      font-size: 13px;
+      color: #059669;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-action-card {
+      min-height: 48px;
+      padding: 0 20px;
+      background: var(--teal-principal);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-action-card:hover { background: var(--teal-escuro); }
+
+    /* Estado Vazio */
+    .empty-state {
+      background: white;
+      border: 1px dashed var(--borda);
+      border-radius: 20px;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .empty-state h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--teal-escuro);
+      margin-bottom: 8px;
+    }
+    .empty-state p {
+      font-size: 16px;
+      color: var(--neutro-medio);
+      max-width: 460px;
+      margin: 0 auto 20px;
+    }
+
+    /* Estado de Erro */
+    .error-state {
+      background: #FEF2F2;
+      border: 2px solid #FCA5A5;
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .error-state h3 { color: #991B1B; font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .error-state p { color: #7F1D1D; font-size: 16px; margin-bottom: 18px; }
+
+    /* Skeleton Loading */
+    .skeleton-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      border: 1px solid var(--borda);
+    }
+    .skeleton-line {
+      height: 18px;
+      background: linear-gradient(90deg, #E6F3F1 25%, #F7FAF9 50%, #E6F3F1 75%);
+      background-size: 200% 100%;
+      animation: pulse 1.5s infinite;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    @keyframes pulse {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Tela de Detalhes Completa (Feature 02) */
+    .details-view {
+      display: none;
+    }
+    .btn-back {
+      min-height: 48px;
+      background: none;
+      border: 2px solid var(--teal-principal);
+      color: var(--teal-principal);
+      padding: 8px 20px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .btn-back:hover { background: var(--teal-suave); }
+    .detail-section {
+      background: white;
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .detail-section h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--teal-escuro);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #EDF2F1;
+    }
+    .document-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      background: var(--superficie);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .check-icon {
+      color: #059669;
+      font-weight: 900;
+    }
+
+    /* Paginação Acessível */
+    .pagination-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--borda);
+    }
+    .btn-page {
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid var(--borda);
+      background: white;
+      color: var(--teal-escuro);
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-page:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Rodapé */
+    footer.informaju-footer {
+      background: var(--teal-suave);
+      border-top: 1px solid var(--borda);
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--neutro-medio);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE CONTROLE PARA GABRIEL TESTAR O DESIGN -->
+  <div class="prototype-bar">
+    <div class="prototype-title">
+      <span>🎨 InformAju — Design System & Protótipo Interativo</span>
+      <span class="prototype-badge">Onda 1 (MVP)</span>
+    </div>
+
+    <!-- Controle de Viewport (Desktop vs Mobile) -->
+    <div class="control-group">
+      <span style="font-size: 13px; color: #9CA3AF;">Visualização:</span>
+      <button class="btn-toggle active" id="btn-desktop" onclick="setViewport('desktop')">🖥️ Web Desktop</button>
+      <button class="btn-toggle" id="btn-mobile" onclick="setViewport('mobile')">📱 Mobile (Flutter)</button>
+    </div>
+
+    <!-- Controle de Estados de Busca -->
+    <div class="control-group">
+      <span style="font-size: 13px; color: #9CA3AF;">Estados da Tela:</span>
+      <button class="btn-toggle active" id="btn-state-results" onclick="setState('results')">1. Com Resultados</button>
+      <button class="btn-toggle" id="btn-state-loading" onclick="setState('loading')">2. Carregando</button>
+      <button class="btn-toggle" id="btn-state-empty" onclick="setState('empty')">3. Sem Resultado</button>
+      <button class="btn-toggle" id="btn-state-error" onclick="setState('error')">4. Erro</button>
+      <button class="btn-toggle" id="btn-state-detail" onclick="setState('detail')">5. Detalhes (Feature 02)</button>
+    </div>
+  </div>
+
+  <!-- PALCO PRINCIPAL DE RENDERIZAÇÃO -->
+  <div class="stage">
+    <div class="viewport-desktop" id="viewport-frame">
+      <div class="mobile-notch"></div>
+
+      <!-- CABEÇALHO OFICIAL INFORMAJU -->
+      <header class="informaju-header">
+        <div class="logo-container">
+          <!-- Símbolo Vetorial Oficial InformAju -->
+          <svg class="logo-symbol" viewBox="0 0 65 57" fill="#FFFFFF">
+            <path fill-rule="evenodd" d="M0.667,51.000 Q0.000,51.667 0.000,52.833 Q0.000,54.000 1.000,54.417 Q2.000,54.833 5.917,54.833 Q9.833,54.833 11.250,54.167 Q12.667,53.500 14.583,52.083 Q16.500,50.667 20.667,44.500 Q24.833,38.333 26.000,37.250 Q27.167,36.167 28.500,36.000 Q29.833,35.833 31.167,36.500 Q32.500,37.167 33.583,38.667 Q34.667,40.167 37.000,44.917 Q39.333,49.667 40.750,51.583 Q42.167,53.500 45.167,54.750 Q48.167,56.000 48.417,56.417 Q48.667,56.833 56.417,56.833 Q64.167,56.833 64.500,56.500 Q64.833,56.167 64.833,55.417 Q64.833,54.667 64.417,54.417 Q64.000,54.167 61.750,48.750 Q59.500,43.333 58.750,43.167 Q58.000,43.000 56.917,43.500 Q55.833,44.000 51.667,43.917 Q47.500,43.833 45.333,42.750 Q43.167,41.667 37.417,35.500 Q31.667,29.333 28.250,27.667 Q24.833,26.000 22.667,26.583 Q20.500,27.167 16.333,29.250 Q12.167,31.333 10.250,33.250 Q8.333,35.167 4.833,42.750 Q1.333,50.333 0.667,51.000 Z M28.917,1.167 Q27.167,2.333 26.250,3.250 Q25.333,4.167 23.833,6.667 Q22.333,9.167 18.500,16.750 Q14.667,24.333 15.167,24.417 Q15.667,24.500 20.833,22.167 Q26.000,19.833 27.917,19.833 Q29.833,19.833 31.583,20.417 Q33.333,21.000 36.000,23.583 Q38.667,26.167 40.500,29.917 Q42.333,33.667 44.250,35.583 Q46.167,37.500 48.083,38.167 Q50.000,38.833 53.250,38.667 Q56.500,38.500 56.583,37.500 Q56.667,36.500 50.083,20.833 Q43.500,5.167 40.833,2.583 Q38.167,0.000 34.417,0.000 Q30.667,0.000 28.917,1.167 Z"/>
+          </svg>
+          <div>
+            <div class="logo-text">InformAju</div>
+            <div class="logo-sub">Serviços públicos simples e verificados</div>
+          </div>
+        </div>
+        <div class="header-badge">Aracaju • 50+</div>
+      </header>
+
+      <!-- CONTEÚDO PRINCIPAL (TELA DE BUSCA) -->
+      <main class="informaju-main" id="search-view">
+        <!-- Banner de Busca Acessível -->
+        <section class="search-hero">
+          <h1>Encontre serviços públicos em Aracaju</h1>
+          <p>Digite o que você precisa ou selecione um dos temas mais procurados abaixo:</p>
+
+          <form class="search-form" onsubmit="event.preventDefault(); setState('results');">
+            <div class="search-input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input type="text" class="search-input" id="search-input-text" value="CRAS" placeholder="Ex: CRAS, CadÚnico, Aluguel Social...">
+            </div>
+            <button type="submit" class="btn-search">
+              Buscar
+            </button>
+          </form>
+
+          <!-- Chips de Acesso Rápido -->
+          <div class="quick-chips">
+            <span class="chips-label">Mais buscados:</span>
+            <button class="chip" onclick="searchFor('CRAS')">CRAS</button>
+            <button class="chip" onclick="searchFor('Cadastro Único')">CadÚnico</button>
+            <button class="chip" onclick="searchFor('Carteira do Idoso')">Carteira do Idoso</button>
+            <button class="chip" onclick="searchFor('Aluguel Social')">Aluguel Social</button>
+          </div>
+        </section>
+
+        <!-- ÁREA DINÂMICA: ESTADO 1 (RESULTADOS) -->
+        <div id="content-results">
+          <div class="results-header">
+            <span class="results-count">2 serviços encontrados para "CRAS":</span>
+          </div>
+
+          <!-- Card 1 -->
+          <article class="service-card" onclick="setState('detail')">
+            <div class="service-card-top">
+              <span class="service-badge-esfera">Municipal</span>
+            </div>
+            <h2 class="service-title">Atendimento Social no CRAS</h2>
+            <div class="service-orgao">
+              🏛️ Secretaria Municipal da Assistência Social (SEMFAS)
+            </div>
+            <p class="service-desc">
+              Porta de entrada para os serviços sociais de Aracaju. Atendimento para inscrição no Cadastro Único, solicitação de cestas básicas, carteira do idoso e apoio familiar com assistente social.
+            </p>
+            <div class="service-card-footer">
+              <span class="verified-tag">✓ Verificado oficialmente pela Prefeitura</span>
+              <button class="btn-action-card">
+                Ver detalhes e onde ir →
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="service-card" onclick="setState('detail')">
+            <div class="service-card-top">
+              <span class="service-badge-esfera">Municipal</span>
+            </div>
+            <h2 class="service-title">Inscrição e Atualização do Cadastro Único (CadÚnico)</h2>
+            <div class="service-orgao">
+              🏛️ Secretaria Municipal da Assistência Social (SEMFAS)
+            </div>
+            <p class="service-desc">
+              Inscrição obrigatória para ter acesso ao Bolsa Família, Tarifa Social de Energia Elétrica e benefícios sociais do Governo Federal e do Município de Aracaju.
+            </p>
+            <div class="service-card-footer">
+              <span class="verified-tag">✓ Verificado oficialmente</span>
+              <button class="btn-action-card">
+                Ver detalhes e onde ir →
+              </button>
+            </div>
+          </article>
+
+          <!-- Paginação Acessível -->
+          <div class="pagination-bar">
+            <button class="btn-page" disabled>← Página Anterior</button>
+            <span style="font-weight: 700; color: var(--teal-escuro);">Página 1 de 1</span>
+            <button class="btn-page" disabled>Próxima Página →</button>
+          </div>
+        </div>
+
+        <!-- ÁREA DINÂMICA: ESTADO 2 (CARREGANDO SKELETON) -->
+        <div id="content-loading" style="display: none;">
+          <div style="font-size: 18px; font-weight: 700; color: var(--teal-principal); margin-bottom: 16px;">
+            Buscando serviços em Aracaju, por favor aguarde...
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line" style="width: 25%;"></div>
+            <div class="skeleton-line" style="width: 65%; height: 26px;"></div>
+            <div class="skeleton-line" style="width: 40%;"></div>
+            <div class="skeleton-line" style="width: 90%;"></div>
+            <div class="skeleton-line" style="width: 30%; height: 44px; margin-top: 16px;"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line" style="width: 25%;"></div>
+            <div class="skeleton-line" style="width: 60%; height: 26px;"></div>
+            <div class="skeleton-line" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <!-- ÁREA DINÂMICA: ESTADO 3 (SEM RESULTADOS) -->
+        <div id="content-empty" style="display: none;">
+          <div class="empty-state">
+            <span class="empty-state-icon">🔍</span>
+            <h3>Nenhum serviço encontrado</h3>
+            <p>Não encontramos nenhum serviço oficial com esse termo em Aracaju. Tente usar palavras mais simples, como <b>"CRAS"</b>, <b>"idoso"</b> ou <b>"aluguel"</b>.</p>
+            <button class="btn-search" style="margin: 0 auto;" onclick="searchFor('CRAS')">
+              Ver serviços disponíveis
+            </button>
+          </div>
+        </div>
+
+        <!-- ÁREA DINÂMICA: ESTADO 4 (ERRO) -->
+        <div id="content-error" style="display: none;">
+          <div class="error-state">
+            <h3>⚠️ Não foi possível carregar os serviços</h3>
+            <p>Ocorreu uma instabilidade na conexão com a rede pública. Verifique sua internet e tente novamente.</p>
+            <button class="btn-search" style="background: #DC2626; margin: 0 auto;" onclick="setState('results')">
+              🔄 Tentar Novamente
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- CONTEÚDO PRINCIPAL (TELA DE DETALHES - FEATURE 02) -->
+      <main class="informaju-main details-view" id="detail-view">
+        <button class="btn-back" onclick="setState('results')">
+          ← Voltar para a lista de busca
+        </button>
+
+        <section class="detail-section">
+          <span class="service-badge-esfera">Serviço Municipal</span>
+          <h1 style="font-size: 28px; font-weight: 800; color: var(--teal-escuro); margin: 8px 0;">
+            Atendimento Social no CRAS
+          </h1>
+          <div class="service-orgao">
+            🏛️ Secretaria Municipal da Assistência Social (SEMFAS) • Aracaju/SE
+          </div>
+        </section>
+
+        <!-- Bloco 1: O que é? -->
+        <section class="detail-section">
+          <h2>ℹ️ O que é este serviço?</h2>
+          <p style="font-size: 17px; line-height: 1.6; color: var(--neutro-escuro);">
+            O Centro de Referência de Assistência Social (CRAS) é o ponto de acolhimento do bairro para famílias e pessoas em situação de vulnerabilidade. Nele, você pode resolver questões de benefícios sociais, solicitar auxílio emergencial e receber acompanhamento gratuito com assistentes sociais e psicólogos.
+          </p>
+        </section>
+
+        <!-- Bloco 2: O que levar? -->
+        <section class="detail-section">
+          <h2>📄 Documentos necessários (O que levar):</h2>
+          <div class="document-item">
+            <span class="check-icon">✓</span>
+            <span>Documento de identidade oficial com foto (RG ou CNH) de quem mora na casa</span>
+          </div>
+          <div class="document-item">
+            <span class="check-icon">✓</span>
+            <span>CPF de todos os membros da família</span>
+          </div>
+          <div class="document-item">
+            <span class="check-icon">✓</span>
+            <span>Comprovante de residência atualizado em Aracaju (conta de luz ou água)</span>
+          </div>
+          <div class="document-item">
+            <span class="check-icon">✓</span>
+            <span>Comprovante de renda ou carteira de trabalho (se tiver)</span>
+          </div>
+        </section>
+
+        <!-- Bloco 3: Onde ir? -->
+        <section class="detail-section">
+          <h2>📍 Onde sou atendido?</h2>
+          <p style="font-size: 16px; margin-bottom: 12px; color: var(--neutro-escuro);">
+            Procure o CRAS mais próximo da sua residência em Aracaju. Atendimento de <b>segunda a sexta-feira, das 08h às 16h</b>.
+          </p>
+          <div style="background: var(--teal-suave); padding: 16px; border-radius: 12px; border: 1px solid var(--teal-claro); margin-bottom: 16px;">
+            <div style="font-weight: 800; color: var(--teal-escuro); margin-bottom: 4px;">CRAS Enedina Bomfim (Bairro América)</div>
+            <div style="font-size: 15px; color: var(--neutro-escuro);">Rua Maria da Glória, nº 220 - Bairro América, Aracaju/SE</div>
+            <div style="font-size: 15px; font-weight: 700; color: var(--teal-principal); margin-top: 8px;">Telefone: (79) 3179-1450</div>
+          </div>
+          <button class="btn-search" style="background: var(--teal-principal);" onclick="alert('Ligando para (79) 3179-1450...')">
+            📞 Ligar para o CRAS
+          </button>
+        </section>
+
+        <!-- Bloco 4: Fonte Oficial -->
+        <section class="detail-section" style="background: #F8FAFC; border: 1px solid #E2E8F0;">
+          <h2 style="font-size: 17px;">🔒 Fonte Oficial Verificada</h2>
+          <p style="font-size: 14px; color: var(--neutro-medio); margin-bottom: 8px;">
+            Informações coletadas e verificadas no portal oficial da Prefeitura de Aracaju em 14/10/2026.
+          </p>
+          <a href="https://www.aracaju.se.gov.br" target="_blank" style="color: var(--teal-principal); font-weight: 700; text-decoration: underline;">
+            Acessar Portal da Prefeitura de Aracaju ↗
+          </a>
+        </section>
+      </main>
+
+      <!-- RODAPÉ -->
+      <footer class="informaju-footer">
+        InformAju • Informações públicas claras e verificadas para a população de Aracaju.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Alternância de Viewport (Desktop vs Mobile)
+    function setViewport(mode) {
+      const frame = document.getElementById('viewport-frame');
+      const btnDesktop = document.getElementById('btn-desktop');
+      const btnMobile = document.getElementById('btn-mobile');
+
+      if (mode === 'mobile') {
+        frame.className = 'viewport-mobile';
+        btnMobile.classList.add('active');
+        btnDesktop.classList.remove('active');
+      } else {
+        frame.className = 'viewport-desktop';
+        btnDesktop.classList.add('active');
+        btnMobile.classList.remove('active');
+      }
+    }
+
+    // Alternância de Estados da Tela
+    function setState(state) {
+      const searchView = document.getElementById('search-view');
+      const detailView = document.getElementById('detail-view');
+      
+      const res = document.getElementById('content-results');
+      const load = document.getElementById('content-loading');
+      const emp = document.getElementById('content-empty');
+      const err = document.getElementById('content-error');
+
+      // Botões de estado
+      const btnRes = document.getElementById('btn-state-results');
+      const btnLoad = document.getElementById('btn-state-loading');
+      const btnEmp = document.getElementById('btn-state-empty');
+      const btnErr = document.getElementById('btn-state-error');
+      const btnDet = document.getElementById('btn-state-detail');
+
+      [btnRes, btnLoad, btnEmp, btnErr, btnDet].forEach(b => b.classList.remove('active'));
+
+      if (state === 'detail') {
+        searchView.style.display = 'none';
+        detailView.style.display = 'block';
+        btnDet.classList.add('active');
+        return;
+      }
+
+      searchView.style.display = 'block';
+      detailView.style.display = 'none';
+      [res, load, emp, err].forEach(el => el.style.display = 'none');
+
+      if (state === 'results') {
+        res.style.display = 'block';
+        btnRes.classList.add('active');
+      } else if (state === 'loading') {
+        load.style.display = 'block';
+        btnLoad.classList.add('active');
+      } else if (state === 'empty') {
+        emp.style.display = 'block';
+        btnEmp.classList.add('active');
+      } else if (state === 'error') {
+        err.style.display = 'block';
+        btnErr.classList.add('active');
+      }
+    }
+
+    function searchFor(term) {
+      document.getElementById('search-input-text').value = term;
+      setState('results');
+    }
+  </script>
+</body>
+</html>
