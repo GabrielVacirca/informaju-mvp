@@ -1,53 +1,121 @@
 import 'package:flutter/material.dart';
 
+/// Design tokens oficiais e tema acessível do InformAju
+/// Baseado na identidade visual Acesso v1.1.0 e diretrizes de acessibilidade 50+ (WCAG AA).
 class AppTheme {
-  // Cores de alto contraste em conformidade com WCAG AA
-  static const Color primaryBlue = Color(0xFF1E3A8A); // Blue 900
-  static const Color accentBlue = Color(0xFF2563EB);  // Blue 600
-  static const Color backgroundLight = Color(0xFFF8FAFC);
-  static const Color textDark = Color(0xFF0F172A);
+  // Paleta oficial Acesso v1.1.0 (tokens-onda-1.json)
+  static const Color primaryTeal = Color(0xFF0B6B6B);
+  static const Color primaryDark = Color(0xFF084F4F);
+  static const Color primarySoft = Color(0xFFE6F3F1);
+  static const Color coral = Color(0xFFFF7A5C);
+  static const Color textDark = Color(0xFF1F2933);
+  static const Color textSecondary = Color(0xFF46534F);
+  static const Color surface = Color(0xFFF7FAF9);
+  static const Color paper = Color(0xFFFFFFFF);
+  static const Color divider = Color(0xFFD7DEDC);
+  static const Color fieldBorder = Color(0xFF7B8985);
+  static const Color neutralSurface = Color(0xFFF0F3F2);
+  static const Color sourceWarningSurface = Color(0xFFFFF0EB);
 
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: primaryBlue,
-        primary: primaryBlue,
-        secondary: accentBlue,
-        background: backgroundLight,
+      scaffoldBackgroundColor: surface,
+      colorScheme: const ColorScheme(
+        brightness: Brightness.light,
+        primary: primaryTeal,
+        onPrimary: paper,
+        secondary: primaryDark,
+        onSecondary: paper,
+        error: coral,
+        onError: paper,
+        surface: surface,
+        onSurface: textDark,
       ),
+      fontFamily: 'Source Sans 3',
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
-          fontSize: 26.0,
+          fontSize: 28.0,
           fontWeight: FontWeight.bold,
           color: textDark,
-          height: 1.3,
+          height: 1.2,
         ),
         headlineMedium: TextStyle(
-          fontSize: 22.0,
-          fontWeight: FontWeight.bold,
+          fontSize: 24.0,
+          fontWeight: FontWeight.w600,
           color: textDark,
-          height: 1.3,
+          height: 1.35,
         ),
         bodyLarge: TextStyle(
           fontSize: 18.0,
+          fontWeight: FontWeight.normal,
           color: textDark,
-          height: 1.5,
+          height: 1.6,
         ),
         bodyMedium: TextStyle(
           fontSize: 16.0,
-          color: textDark,
+          fontWeight: FontWeight.normal,
+          color: textSecondary,
           height: 1.5,
         ),
       ),
-      // Alvos de toque acessíveis (mínimo 48x48)
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          minimumSize: const Size(double.infinity, 52),
-          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+          minimumSize: const Size(double.infinity, 56),
+          backgroundColor: primaryTeal,
+          foregroundColor: paper,
+          textStyle: const TextStyle(
+            fontSize: 18.0,
+            fontWeight: FontWeight.w600,
           ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(6.0),
+          ),
+          elevation: 0,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(double.infinity, 48),
+          foregroundColor: primaryDark,
+          side: const BorderSide(color: fieldBorder, width: 1.5),
+          textStyle: const TextStyle(
+            fontSize: 16.0,
+            fontWeight: FontWeight.w600,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(6.0),
+          ),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: paper,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(6.0),
+          borderSide: const BorderSide(color: fieldBorder, width: 1.5),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(6.0),
+          borderSide: const BorderSide(color: fieldBorder, width: 1.5),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(6.0),
+          borderSide: const BorderSide(color: primaryDark, width: 2.0),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(6.0),
+          borderSide: const BorderSide(color: coral, width: 2.0),
+        ),
+        labelStyle: const TextStyle(
+          fontSize: 20.0,
+          fontWeight: FontWeight.w600,
+          color: textDark,
+        ),
+        hintStyle: const TextStyle(
+          fontSize: 18.0,
+          color: textSecondary,
         ),
       ),
     );
