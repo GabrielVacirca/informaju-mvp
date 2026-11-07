@@ -1,0 +1,202 @@
+[
+ {
+  "file": "informaju-horizontal.svg",
+  "bytes": 6536,
+  "viewBox": [
+   0.0,
+   0.0,
+   1100.0,
+   256.0
+  ],
+  "aspect": 4.297,
+  "aspect_class": "horizontal",
+  "colors": [
+   "#0b6b6b",
+   "#084f4f"
+  ],
+  "gradients": 0,
+  "anchors": 184,
+  "library_anchor_percentiles": {
+   "p10": 23.0,
+   "p25": 37.0,
+   "median": 75.0,
+   "p75": 155.0,
+   "p90": 257.8,
+   "p95": 379.45
+  },
+  "content_bbox": [
+   23.8,
+   35.65,
+   1054.0,
+   230.66
+  ],
+  "margins": {
+   "left": 23.8,
+   "right": 46.0,
+   "top": 35.7,
+   "bottom": 25.3
+  },
+  "bbox_fill_ratio": 0.713,
+  "score": 98,
+  "findings": [
+   {
+    "level": "INFO",
+    "code": "precision",
+    "message": "Coordinates with 4+ decimals: round to 0–2 decimals to reduce size and reveal misalignments."
+   },
+   {
+    "level": "INFO",
+    "code": "complexity",
+    "message": "184 anchor points (library median 75.0, p75 155.0). Check every point earns its place."
+   }
+  ]
+ },
+ {
+  "file": "informaju-simbolo.svg",
+  "bytes": 536,
+  "viewBox": [
+   0.0,
+   0.0,
+   256.0,
+   256.0
+  ],
+  "aspect": 1.0,
+  "aspect_class": "square",
+  "colors": [
+   "#0b6b6b"
+  ],
+  "gradients": 0,
+  "anchors": 20,
+  "library_anchor_percentiles": {
+   "p10": 21.0,
+   "p25": 31.0,
+   "median": 53.0,
+   "p75": 95.5,
+   "p90": 194.0,
+   "p95": 274.0
+  },
+  "content_bbox": [
+   26.45,
+   28.5,
+   231.08,
+   222.0
+  ],
+  "margins": {
+   "left": 26.4,
+   "right": 24.9,
+   "top": 28.5,
+   "bottom": 34.0
+  },
+  "bbox_fill_ratio": 0.604,
+  "score": 100,
+  "findings": []
+ },
+ {
+  "file": "informaju-vertical.svg",
+  "bytes": 6536,
+  "viewBox": [
+   0.0,
+   0.0,
+   900.0,
+   620.0
+  ],
+  "aspect": 1.452,
+  "aspect_class": "wide",
+  "colors": [
+   "#0b6b6b",
+   "#084f4f"
+  ],
+  "gradients": 0,
+  "anchors": 184,
+  "library_anchor_percentiles": {
+   "p10": 23.0,
+   "p25": 37.0,
+   "median": 75.0,
+   "p75": 155.0,
+   "p90": 257.8,
+   "p95": 379.45
+  },
+  "content_bbox": [
+   106.0,
+   59.9,
+   794.0,
+   564.37
+  ],
+  "margins": {
+   "left": 106.0,
+   "right": 106.0,
+   "top": 59.9,
+   "bottom": 55.6
+  },
+  "bbox_fill_ratio": 0.622,
+  "score": 98,
+  "findings": [
+   {
+    "level": "INFO",
+    "code": "precision",
+    "message": "Coordinates with 4+ decimals: round to 0–2 decimals to reduce size and reveal misalignments."
+   },
+   {
+    "level": "INFO",
+    "code": "complexity",
+    "message": "184 anchor points (library median 75.0, p75 155.0). Check every point earns its place."
+   }
+  ]
+ },
+ {
+  "file": "informaju-nome.svg",
+  "bytes": 6107,
+  "viewBox": [
+   0.0,
+   0.0,
+   860.0,
+   256.0
+  ],
+  "aspect": 3.359,
+  "aspect_class": "horizontal",
+  "colors": [
+   "#084f4f"
+  ],
+  "gradients": 0,
+  "anchors": 164,
+  "library_anchor_percentiles": {
+   "p10": 23.0,
+   "p25": 37.0,
+   "median": 75.0,
+   "p75": 155.0,
+   "p90": 257.8,
+   "p95": 379.45
+  },
+  "content_bbox": [
+   43.0,
+   48.0,
+   817.0,
+   230.66
+  ],
+  "margins": {
+   "left": 43.0,
+   "right": 43.0,
+   "top": 48.0,
+   "bottom": 25.3
+  },
+  "bbox_fill_ratio": 0.642,
+  "score": 90,
+  "findings": [
+   {
+    "level": "INFO",
+    "code": "precision",
+    "message": "Coordinates with 4+ decimals: round to 0–2 decimals to reduce size and reveal misalignments."
+   },
+   {
+    "level": "INFO",
+    "code": "complexity",
+    "message": "164 anchor points (library median 75.0, p75 155.0). Check every point earns its place."
+   },
+   {
+    "level": "WARN",
+    "code": "near-miss-angle",
+    "message": "2 straight edge(s) are 0.3–3° off a clean angle — they read as mistakes. Snap them: 72.8° (→75°) len 39.8 at (658,189); 107.5° (→105°) len 39.9 at (603,151). (Expected — and fine — for type set on a curve or deliberately rotated elements.)"
+   }
+  ]
+ }
+]

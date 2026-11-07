@@ -1,0 +1,54 @@
+{
+  "brand": "InformAju",
+  "brief": "Informações oficiais de serviços públicos para pessoas 50+ de Aracaju e familiares. Acolhimento com sobriedade, leitura e proximidade.",
+  "adjectives": [
+    "acolhedor",
+    "sóbrio",
+    "claro",
+    "próximo"
+  ],
+  "criteria": "Acesso selecionado por Gabriel. Preservar o A e a passagem, com formas sólidas e leitura em tamanho reduzido.",
+  "industry": "consumer-app",
+  "mockups": [
+    "website",
+    "app-icon",
+    "favicon-tab",
+    "social",
+    "signage",
+    "badge"
+  ],
+  "nav": [
+    "Buscar serviços",
+    "Fonte oficial"
+  ],
+  "brand_color": "#0B6B6B",
+  "greyscale": false,
+  "designer": "InformAju — direção de Gabriel Vacirca",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Acesso",
+      "symbol": "mestres/informaju-simbolo.svg",
+      "lockup": "mestres/informaju-horizontal.svg",
+      "idea": "O A mantém uma passagem aberta entre informação e cidadão.",
+      "rationale": [
+        "Continuidade com o símbolo escolhido no projeto",
+        "Contornos preenchidos, sem máscara ou dependência de fonte",
+        "Paleta teal preservada e nome em Source Sans 3"
+      ],
+      "symbol_on_tile": "variantes/simbolo-white.svg",
+      "lockup_on_dark": "variantes/horizontal-white.svg",
+      "tile_color": "#0B6B6B",
+      "stacked": "mestres/informaju-vertical.svg"
+    }
+  ],
+  "recommendation": "Usar a composição horizontal nos cabeçalhos e o símbolo nos contextos compactos. As aplicações são ilustrações, não novas funcionalidades.",
+  "next_steps": [
+    "Kit preparado para revisão de aplicação",
+    "Conteúdo público e implementação seguem suas autorizações próprias"
+  ],
+  "final": true,
+  "deck_title": "Identidade Acesso",
+  "label": "Logo escolhida por Gabriel",
+  "date": "2026-11-06"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checks": [
+    "Blocos ausentes omitidos; falha de fonte mantém orientação; ausência de coleta sem alerta falso; link ausente sem ação quebrada; erro de leitura sem detalhes parciais.",
+    "Abertura por teclado com foco no título e retorno ao card de origem.",
+    "36 combinações de estado, largura e texto normal/200%: sem rolagem horizontal, ações de pelo menos 48×48 e sem erros JavaScript."
+  ],
+  "limitations": [
+    "Protótipo Web; não é teste do aplicativo Flutter.",
+    "TalkBack, VoiceOver e pessoas 50+ continuam pendentes.",
+    "Ampliação de texto pela fonte raiz; não zoom nativo em todos os navegadores."
+  ]
+}

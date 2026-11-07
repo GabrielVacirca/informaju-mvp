@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "direction": "Acesso",
+  "selectedBy": "Gabriel Vacirca",
+  "date": "2026-11-06",
+  "colors": {
+    "teal": {
+      "hex": "#0B6B6B",
+      "rgb": [
+        11,
+        107,
+        107
+      ],
+      "cmykApprox": [
+        90,
+        0,
+        0,
+        58
+      ]
+    },
+    "tealDark": {
+      "hex": "#084F4F",
+      "rgb": [
+        8,
+        79,
+        79
+      ],
+      "cmykApprox": [
+        90,
+        0,
+        0,
+        69
+      ]
+    },
+    "coral": {
+      "hex": "#FF7A5C",
+      "rgb": [
+        255,
+        122,
+        92
+      ],
+      "cmykApprox": [
+        0,
+        52,
+        64,
+        0
+      ]
+    }
+  },
+  "printNote": "CMYK calculado sem perfil ICC; Pantone não especificado e reprodução impressa não validada.",
+  "logoUse": "Símbolo teal e nome teal escuro em fundo claro; branco em fundo escuro. Coral continua como acento da interface, não precisa aparecer no símbolo."
+}

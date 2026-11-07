@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-06",
+  "svgFiles": [
+    "icones\\favicon.svg",
+    "icones\\informaju-app-icon.svg",
+    "icones\\informaju-black.svg",
+    "icones\\informaju-favicon.svg",
+    "icones\\informaju-mono-0b6b6b.svg",
+    "icones\\informaju-square.svg",
+    "icones\\informaju-white.svg",
+    "mestres\\informaju-horizontal.svg",
+    "mestres\\informaju-nome.svg",
+    "mestres\\informaju-simbolo.svg",
+    "mestres\\informaju-vertical.svg",
+    "variantes\\horizontal-black.svg",
+    "variantes\\horizontal-mono-0b6b6b.svg",
+    "variantes\\horizontal-white.svg",
+    "variantes\\nome-black.svg",
+    "variantes\\nome-mono-0b6b6b.svg",
+    "variantes\\nome-white.svg",
+    "variantes\\simbolo-black.svg",
+    "variantes\\simbolo-mono-0b6b6b.svg",
+    "variantes\\simbolo-white.svg",
+    "variantes\\vertical-black.svg",
+    "variantes\\vertical-mono-0b6b6b.svg",
+    "variantes\\vertical-white.svg"
+  ],
+  "pngFiles": [
+    {
+      "file": "png\\informaju-horizontal.png",
+      "width": 1650,
+      "height": 384,
+      "colorType": 6
+    },
+    {
+      "file": "png\\informaju-nome.png",
+      "width": 860,
+      "height": 256,
+      "colorType": 6
+    },
+    {
+      "file": "png\\informaju-simbolo.png",
+      "width": 512,
+      "height": 512,
+      "colorType": 6
+    },
+    {
+      "file": "png\\informaju-vertical.png",
+      "width": 900,
+      "height": 620,
+      "colorType": 6
+    }
+  ],
+  "selectedGeometryUnchanged": true,
+  "originalSnapshotsUnchanged": true,
+  "iconManifestPathsExist": true,
+  "status": "passed"
+}

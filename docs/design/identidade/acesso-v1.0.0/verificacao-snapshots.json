@@ -1,0 +1,14 @@
+[
+  {
+    "original": "docs\\design\\prototipos\\BUSCA-WEB-MOBILE-v1.0.0.fragment.html",
+    "sha256": "e6f77efda11094581ba864c82c20bb0ed15ace3e9a1ea3256c7500f1b19b6b83",
+    "updated": "docs\\design\\prototipos\\BUSCA-WEB-MOBILE-v1.1.0.fragment.html",
+    "onlyChange": "Duas imagens da logo substituídas; texto, estilos e scripts preservados."
+  },
+  {
+    "original": "docs\\design\\prototipos\\DETALHES-WEB-MOBILE-v1.0.0.fragment.html",
+    "sha256": "9bc5d1d43d26438beb12fa7c21cd939e02e62f32e7cf585389febe85d07bb9f1",
+    "updated": "docs\\design\\prototipos\\DETALHES-WEB-MOBILE-v1.1.0.fragment.html",
+    "onlyChange": "Duas imagens da logo substituídas; texto, estilos e scripts preservados."
+  }
+]

@@ -1,0 +1,2851 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>InformAju — Busca e resultados aprovados</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="InformAju — Busca e resultados aprovados" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;InformAju — Busca e resultados aprovados&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--foreground));
+  background: light-dark(var(--foreground), var(--popover));
+  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host&#x27;s proportional text-sm scale at every text preference. */
+  .tooltip,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const connectorGlobals = {};
+  if (mockElement != null) {
+    const values = new Map(Object.entries(parse(mockElement.textContent)));
+    mockElement.remove();
+    connectorGlobals.visualizationData = {
+      updates: Array.from(values, ([name, value]) =&gt; ({
+        name,
+        revision: 1,
+        state: &quot;ready&quot;,
+        value: { type: &quot;json&quot;, value },
+      })),
+    };
+    connectorGlobals.visualization = {
+      /** @param {string} name @param {(value: unknown) =&gt; void} callback */
+      onData(name, callback) {
+        if (typeof callback !== &quot;function&quot;) {
+          throw new TypeError(&quot;onData requires a callback&quot;);
+        }
+        try {
+          callback(values.get(name));
+        } catch (error) {
+          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
+          console.error(&quot;Live visualization data callback failed&quot;, error);
+        }
+        // A static preview delivers the current fixture once per subscription.
+        return () =&gt; {};
+      },
+    };
+  }
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      ...connectorGlobals,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap&quot;&gt;
+&lt;div id=&quot;iaju-revisao&quot; lang=&quot;pt-BR&quot;&gt;
+  &lt;div class=&quot;ir-controls&quot;&gt;&lt;label for=&quot;ir-scene&quot;&gt;Tela para avaliar&lt;/label&gt;&lt;select id=&quot;ir-scene&quot;&gt;&lt;option value=&quot;resultados&quot;&gt;Busca com resultado&lt;/option&gt;&lt;option value=&quot;inicial&quot;&gt;Busca inicial&lt;/option&gt;&lt;option value=&quot;detalhes&quot;&gt;Detalhes do serviço&lt;/option&gt;&lt;option value=&quot;carregando&quot;&gt;Carregando&lt;/option&gt;&lt;option value=&quot;vazio&quot;&gt;Sem correspondência&lt;/option&gt;&lt;option value=&quot;catalogo&quot;&gt;Catálogo sem publicação&lt;/option&gt;&lt;option value=&quot;pagina&quot;&gt;Página fora do resultado&lt;/option&gt;&lt;option value=&quot;erro&quot;&gt;Erro na busca&lt;/option&gt;&lt;option value=&quot;indisponivel&quot;&gt;Detalhes indisponíveis&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+  &lt;div class=&quot;ir-compare&quot;&gt;
+    &lt;section aria-label=&quot;Proposta Web&quot;&gt;&lt;p class=&quot;ir-caption&quot;&gt;Web&lt;/p&gt;&lt;div class=&quot;ir-screen ir-web&quot;&gt;&lt;header&gt;&lt;img class=&quot;ir-logo&quot; src=&quot;data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20294%2072%22%3E%3Cg%20transform%3D%22translate%280%207%29%20scale%28.65%29%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3Cmask%20id%3D%22passagem%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%22%20height%3D%2290%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22100%22%20height%3D%2290%22%20fill%3D%22white%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M5%2048%20C22%2048%2026%2029%2040%2036%20C54%2043%2064%2068%2096%2056%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%228.4%22%2F%3E%0A%20%20%20%20%3C%2Fmask%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20fill%3D%22%230B6B6B%22%20mask%3D%22url%28%23passagem%29%22%20d%3D%22M38%2012%20C44%20-1%2056%20-1%2062%2012%20L92%2077%20C94.4%2082.2%2092%2086%2086%2086%20L76%2086%20C71%2086%2069%2081.81818%2066%2078%20L55%2064%20C52%2060.18182%2048%2060.18182%2045%2064%20L34%2078%20C31%2081.81818%2029%2086%2024%2086%20L14%2086%20C8%2086%205.6%2082.2%208%2077%20Z%22%2F%3E%0A%3C%2Fg%3E%3Cpath%20fill%3D%22%23084F4F%22%20transform%3D%22translate%2877%2012%29%22%20d%3D%22M-0%2039.2708%20L-0%203.5941%20L5.444%203.5941%20L5.444%2039.2708%20Z%20M13.97792%2039.2708%20L13.97792%2012.57934%20L18.5779%2012.57934%20L18.94788%2016.27915%20L18.39043%2016.27915%20C19.54167%2015.12791%2020.83839%2014.11776%2022.2806%2013.24869%20C23.7228%2012.37962%2025.37739%2011.94509%2027.24436%2011.94509%20C30.14034%2011.94509%2032.25616%2012.85738%2033.59184%2014.68195%20C34.92752%2016.50653%2035.59535%2019.10025%2035.59535%2022.46311%20L35.59535%2039.2708%20L30.20421%2039.2708%20L30.20421%2023.04451%20C30.20421%2020.77232%2029.85721%2019.14719%2029.16323%2018.1691%20C28.46923%2017.19102%2027.37154%2016.70198%2025.87015%2016.70198%20C24.66826%2016.70198%2023.58062%2017.01539%2022.60722%2017.64221%20C21.63382%2018.26903%2020.55443%2019.17513%2019.36906%2020.3605%20L19.36906%2039.2708%20Z%20M44.11296%2039.2708%20L44.11296%2017.12481%20L40.30745%2017.12481%20L40.30745%2012.8849%20L44.11296%2012.62063%20L44.11296%208.98524%20C44.11296%206.27481%2044.76318%204.09966%2046.06362%202.45979%20C47.36405%200.81993%2049.39179%20-0%2052.14682%20-0%20C52.98258%20-0%2053.79233%200.08396%2054.57606%200.25188%20C55.35979%200.41981%2056.15329%200.69371%2056.95657%201.0736%20L55.82846%205.02116%20C54.46912%204.70404%2053.38284%204.54548%2052.56966%204.54548%20C50.52595%204.54548%2049.5041%206.0254%2049.5041%208.98524%20L49.5041%2012.57934%20L54.9481%2012.57934%20L54.9481%2017.12481%20L49.5041%2017.12481%20L49.5041%2039.2708%20Z%20M69.29827%2039.90505%20C67.11308%2039.90505%2065.07364%2039.35338%2063.17997%2038.25005%20C61.28629%2037.14671%2059.76247%2035.55103%2058.60847%2033.46301%20C57.45449%2031.37499%2056.87749%2028.87115%2056.87749%2025.9515%20C56.87749%2022.98339%2057.4516%2020.46042%2058.59981%2018.38259%20C59.74801%2016.30475%2061.27212%2014.71237%2063.17212%2013.60546%20C65.07213%2012.49855%2067.11417%2011.94509%2069.29827%2011.94509%20C71.51265%2011.94509%2073.5609%2012.49868%2075.44301%2013.60587%20C77.32512%2014.71306%2078.84165%2016.30791%2079.99261%2018.39043%20C81.14357%2020.47295%2081.71906%2022.99331%2081.71906%2025.9515%20C81.71906%2028.86124%2081.14082%2031.36246%2079.98435%2033.45517%20C78.82789%2035.54787%2077.31162%2037.14603%2075.43558%2038.24963%20C73.55952%2039.35324%2071.51376%2039.90505%2069.29827%2039.90505%20Z%20M69.29827%2035.30672%20C71.32821%2035.30672%2072.98087%2034.45362%2074.25626%2032.74741%20C75.53165%2031.04121%2076.16934%2028.7759%2076.16934%2025.9515%20C76.16934%2023.11718%2075.53302%2020.84059%2074.26039%2019.12172%20C72.98775%2017.40285%2071.33372%2016.54342%2069.29827%2016.54342%20C67.29091%2016.54342%2065.64389%2017.4012%2064.35722%2019.11677%20C63.07054%2020.83233%2062.4272%2023.11057%2062.4272%2025.9515%20C62.4272%2028.78251%2063.07206%2031.04947%2064.36176%2032.75237%20C65.65146%2034.45527%2067.29697%2035.30672%2069.29827%2035.30672%20Z%20M87.91726%2039.2708%20L87.91726%2012.57934%20L92.52551%2012.57934%20L92.89548%2017.23052%20L92.23315%2017.23052%20C93.01826%2015.72638%2094.08374%2014.46944%2095.4296%2013.45969%20C96.77546%2012.44996%2098.25304%2011.94509%2099.86235%2011.94509%20C100.9536%2011.94509%20102.0459%2012.19395%20103.1393%2012.69166%20L102.0302%2017.17767%20C101.3453%2017.07196%20100.8341%2016.99268%20100.4966%2016.93983%20C100.1591%2016.88697%2099.75388%2016.86054%2099.28095%2016.86054%20C98.3092%2016.86054%2097.27441%2017.27017%2096.17658%2018.08941%20C95.07875%2018.90865%2094.1227%2020.32829%2093.3084%2022.34831%20L93.3084%2039.2708%20Z%20M106.7569%2039.2708%20L106.7569%2012.57934%20L111.3569%2012.57934%20L111.7269%2016.27915%20L111.1546%2016.27915%20C112.2018%2015.13397%20113.4305%2014.12533%20114.8408%2013.25323%20C116.2511%2012.38113%20117.7672%2011.94509%20119.3891%2011.94509%20C121.4879%2011.94509%20123.1366%2012.41114%20124.3352%2013.34325%20C125.5337%2014.27536%20126.3175%2015.43017%20126.6863%2016.80769%20C127.6449%2015.47862%20128.8414%2014.33592%20130.2759%2013.37959%20C131.7104%2012.42325%20133.2612%2011.94509%20134.9283%2011.94509%20C137.7549%2011.94509%20139.8534%2012.85559%20141.2238%2014.67659%20C142.5941%2016.49758%20143.2793%2019.09309%20143.2793%2022.46311%20L143.2793%2039.2708%20L137.8882%2039.2708%20L137.8882%2023.04451%20C137.8882%2020.77232%20137.5412%2019.14719%20136.8472%2018.1691%20C136.1532%2017.19102%20135.0907%2016.70198%20133.6598%2016.70198%20C131.9112%2016.70198%20129.938%2017.91405%20127.7401%2020.3382%20L127.7401%2039.2708%20L122.349%2039.2708%20L122.349%2023.04451%20C122.349%2020.77232%20122.002%2019.14719%20121.308%2018.1691%20C120.614%2017.19102%20119.5339%2016.70198%20118.0678%2016.70198%20C116.3192%2016.70198%20114.3459%2017.91405%20112.1481%2020.3382%20L112.1481%2039.2708%20Z%20M158.5214%2019.16797%20L156.8829%2024.15445%20L166.2381%2024.15445%20L164.5997%2019.17623%20C163.9654%2017.34064%20163.3781%2015.52198%20162.8377%2013.72025%20C162.2973%2011.91853%20161.7629%2010.07592%20161.2343%208.19243%20L161.8298%208.19243%20C161.3431%2010.04398%20160.8286%2011.88012%20160.2863%2013.70085%20C159.7439%2015.52157%20159.1557%2017.34394%20158.5214%2019.16797%20Z%20M146.8934%2039.2708%20L158.7626%203.5941%20L164.5088%203.5941%20L176.3862%2039.2708%20L170.7572%2039.2708%20L167.4794%2028.69992%20L155.6334%2028.69992%20L152.3036%2039.2708%20Z%20M178.195%2050.74019%20C177.3681%2050.74019%20176.6112%2050.66601%20175.9243%2050.51763%20C175.2375%2050.36925%20174.5497%2050.12026%20173.8609%2049.77065%20L174.9156%2045.71903%20C175.5845%2045.87759%20176.1174%2045.99652%20176.5144%2046.0758%20C176.9113%2046.15508%20177.313%2046.19472%20177.7193%2046.19472%20C178.7549%2046.19472%20179.4543%2045.80891%20179.8174%2045.03729%20C180.1805%2044.26567%20180.362%2043.13633%20180.362%2041.64924%20L180.362%2012.57934%20L185.7532%2012.57934%20L185.7532%2041.64924%20C185.7532%2044.36354%20185.1828%2046.55727%20184.042%2048.23044%20C182.9012%2049.90361%20180.9522%2050.74019%20178.195%2050.74019%20Z%20M183.0047%208.29814%20C182.017%208.29814%20181.1975%207.99354%20180.5462%207.38433%20C179.8949%206.77513%20179.5692%205.95218%20179.5692%204.91546%20C179.5692%203.94811%20179.8928%203.15131%20180.54%202.52503%20C181.1872%201.89877%20182.0088%201.58563%20183.0047%201.58563%20C183.9952%201.58563%20184.8154%201.90014%20185.4654%202.52917%20C186.1153%203.15819%20186.4403%203.95362%20186.4403%204.91546%20C186.4403%205.94722%20186.1133%206.76894%20185.4592%207.38062%20C184.8051%207.9923%20183.987%208.29814%20183.0047%208.29814%20Z%20M201.8922%2039.90505%20C198.9951%2039.90505%20196.8701%2038.99386%20195.5174%2037.17149%20C194.1647%2035.34911%20193.4883%2032.73668%20193.4883%2029.33418%20L193.4883%2012.57934%20L198.9323%2012.57934%20L198.9323%2028.75278%20C198.9323%2031.06571%20199.2705%2032.70984%20199.9469%2033.68517%20C200.6232%2034.66049%20201.7121%2035.14816%20203.2135%2035.14816%20C204.4369%2035.14816%20205.5332%2034.82773%20206.5024%2034.18687%20C207.4717%2033.54601%20208.5072%2032.52884%20209.6089%2031.13535%20L209.6089%2012.57934%20L215%2012.57934%20L215%2039.2708%20L210.3926%2039.2708%20L210.0226%2035.25386%20L210.5908%2035.25386%20C209.4533%2036.59174%20208.1869%2037.70141%20206.7915%2038.58287%20C205.3961%2039.46432%20203.763%2039.90505%20201.8922%2039.90505%20Z%22%2F%3E%3C%2Fsvg%3E&quot; alt=&quot;InformAju&quot; width=&quot;188&quot; height=&quot;46&quot;&gt;&lt;span&gt;Aracaju · SE&lt;/span&gt;&lt;/header&gt;&lt;main id=&quot;ir-web-main&quot;&gt;&lt;/main&gt;&lt;footer&gt;O InformAju reúne orientações. O atendimento é feito pelo órgão responsável.&lt;/footer&gt;&lt;/div&gt;&lt;/section&gt;
+    &lt;section aria-label=&quot;Proposta Mobile&quot;&gt;&lt;p class=&quot;ir-caption&quot;&gt;Mobile&lt;/p&gt;&lt;div class=&quot;ir-screen ir-mobile&quot;&gt;&lt;header&gt;&lt;img class=&quot;ir-logo&quot; src=&quot;data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20294%2072%22%3E%3Cg%20transform%3D%22translate%280%207%29%20scale%28.65%29%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3Cmask%20id%3D%22passagem%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%22%20height%3D%2290%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22100%22%20height%3D%2290%22%20fill%3D%22white%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M5%2048%20C22%2048%2026%2029%2040%2036%20C54%2043%2064%2068%2096%2056%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%228.4%22%2F%3E%0A%20%20%20%20%3C%2Fmask%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20fill%3D%22%230B6B6B%22%20mask%3D%22url%28%23passagem%29%22%20d%3D%22M38%2012%20C44%20-1%2056%20-1%2062%2012%20L92%2077%20C94.4%2082.2%2092%2086%2086%2086%20L76%2086%20C71%2086%2069%2081.81818%2066%2078%20L55%2064%20C52%2060.18182%2048%2060.18182%2045%2064%20L34%2078%20C31%2081.81818%2029%2086%2024%2086%20L14%2086%20C8%2086%205.6%2082.2%208%2077%20Z%22%2F%3E%0A%3C%2Fg%3E%3Cpath%20fill%3D%22%23084F4F%22%20transform%3D%22translate%2877%2012%29%22%20d%3D%22M-0%2039.2708%20L-0%203.5941%20L5.444%203.5941%20L5.444%2039.2708%20Z%20M13.97792%2039.2708%20L13.97792%2012.57934%20L18.5779%2012.57934%20L18.94788%2016.27915%20L18.39043%2016.27915%20C19.54167%2015.12791%2020.83839%2014.11776%2022.2806%2013.24869%20C23.7228%2012.37962%2025.37739%2011.94509%2027.24436%2011.94509%20C30.14034%2011.94509%2032.25616%2012.85738%2033.59184%2014.68195%20C34.92752%2016.50653%2035.59535%2019.10025%2035.59535%2022.46311%20L35.59535%2039.2708%20L30.20421%2039.2708%20L30.20421%2023.04451%20C30.20421%2020.77232%2029.85721%2019.14719%2029.16323%2018.1691%20C28.46923%2017.19102%2027.37154%2016.70198%2025.87015%2016.70198%20C24.66826%2016.70198%2023.58062%2017.01539%2022.60722%2017.64221%20C21.63382%2018.26903%2020.55443%2019.17513%2019.36906%2020.3605%20L19.36906%2039.2708%20Z%20M44.11296%2039.2708%20L44.11296%2017.12481%20L40.30745%2017.12481%20L40.30745%2012.8849%20L44.11296%2012.62063%20L44.11296%208.98524%20C44.11296%206.27481%2044.76318%204.09966%2046.06362%202.45979%20C47.36405%200.81993%2049.39179%20-0%2052.14682%20-0%20C52.98258%20-0%2053.79233%200.08396%2054.57606%200.25188%20C55.35979%200.41981%2056.15329%200.69371%2056.95657%201.0736%20L55.82846%205.02116%20C54.46912%204.70404%2053.38284%204.54548%2052.56966%204.54548%20C50.52595%204.54548%2049.5041%206.0254%2049.5041%208.98524%20L49.5041%2012.57934%20L54.9481%2012.57934%20L54.9481%2017.12481%20L49.5041%2017.12481%20L49.5041%2039.2708%20Z%20M69.29827%2039.90505%20C67.11308%2039.90505%2065.07364%2039.35338%2063.17997%2038.25005%20C61.28629%2037.14671%2059.76247%2035.55103%2058.60847%2033.46301%20C57.45449%2031.37499%2056.87749%2028.87115%2056.87749%2025.9515%20C56.87749%2022.98339%2057.4516%2020.46042%2058.59981%2018.38259%20C59.74801%2016.30475%2061.27212%2014.71237%2063.17212%2013.60546%20C65.07213%2012.49855%2067.11417%2011.94509%2069.29827%2011.94509%20C71.51265%2011.94509%2073.5609%2012.49868%2075.44301%2013.60587%20C77.32512%2014.71306%2078.84165%2016.30791%2079.99261%2018.39043%20C81.14357%2020.47295%2081.71906%2022.99331%2081.71906%2025.9515%20C81.71906%2028.86124%2081.14082%2031.36246%2079.98435%2033.45517%20C78.82789%2035.54787%2077.31162%2037.14603%2075.43558%2038.24963%20C73.55952%2039.35324%2071.51376%2039.90505%2069.29827%2039.90505%20Z%20M69.29827%2035.30672%20C71.32821%2035.30672%2072.98087%2034.45362%2074.25626%2032.74741%20C75.53165%2031.04121%2076.16934%2028.7759%2076.16934%2025.9515%20C76.16934%2023.11718%2075.53302%2020.84059%2074.26039%2019.12172%20C72.98775%2017.40285%2071.33372%2016.54342%2069.29827%2016.54342%20C67.29091%2016.54342%2065.64389%2017.4012%2064.35722%2019.11677%20C63.07054%2020.83233%2062.4272%2023.11057%2062.4272%2025.9515%20C62.4272%2028.78251%2063.07206%2031.04947%2064.36176%2032.75237%20C65.65146%2034.45527%2067.29697%2035.30672%2069.29827%2035.30672%20Z%20M87.91726%2039.2708%20L87.91726%2012.57934%20L92.52551%2012.57934%20L92.89548%2017.23052%20L92.23315%2017.23052%20C93.01826%2015.72638%2094.08374%2014.46944%2095.4296%2013.45969%20C96.77546%2012.44996%2098.25304%2011.94509%2099.86235%2011.94509%20C100.9536%2011.94509%20102.0459%2012.19395%20103.1393%2012.69166%20L102.0302%2017.17767%20C101.3453%2017.07196%20100.8341%2016.99268%20100.4966%2016.93983%20C100.1591%2016.88697%2099.75388%2016.86054%2099.28095%2016.86054%20C98.3092%2016.86054%2097.27441%2017.27017%2096.17658%2018.08941%20C95.07875%2018.90865%2094.1227%2020.32829%2093.3084%2022.34831%20L93.3084%2039.2708%20Z%20M106.7569%2039.2708%20L106.7569%2012.57934%20L111.3569%2012.57934%20L111.7269%2016.27915%20L111.1546%2016.27915%20C112.2018%2015.13397%20113.4305%2014.12533%20114.8408%2013.25323%20C116.2511%2012.38113%20117.7672%2011.94509%20119.3891%2011.94509%20C121.4879%2011.94509%20123.1366%2012.41114%20124.3352%2013.34325%20C125.5337%2014.27536%20126.3175%2015.43017%20126.6863%2016.80769%20C127.6449%2015.47862%20128.8414%2014.33592%20130.2759%2013.37959%20C131.7104%2012.42325%20133.2612%2011.94509%20134.9283%2011.94509%20C137.7549%2011.94509%20139.8534%2012.85559%20141.2238%2014.67659%20C142.5941%2016.49758%20143.2793%2019.09309%20143.2793%2022.46311%20L143.2793%2039.2708%20L137.8882%2039.2708%20L137.8882%2023.04451%20C137.8882%2020.77232%20137.5412%2019.14719%20136.8472%2018.1691%20C136.1532%2017.19102%20135.0907%2016.70198%20133.6598%2016.70198%20C131.9112%2016.70198%20129.938%2017.91405%20127.7401%2020.3382%20L127.7401%2039.2708%20L122.349%2039.2708%20L122.349%2023.04451%20C122.349%2020.77232%20122.002%2019.14719%20121.308%2018.1691%20C120.614%2017.19102%20119.5339%2016.70198%20118.0678%2016.70198%20C116.3192%2016.70198%20114.3459%2017.91405%20112.1481%2020.3382%20L112.1481%2039.2708%20Z%20M158.5214%2019.16797%20L156.8829%2024.15445%20L166.2381%2024.15445%20L164.5997%2019.17623%20C163.9654%2017.34064%20163.3781%2015.52198%20162.8377%2013.72025%20C162.2973%2011.91853%20161.7629%2010.07592%20161.2343%208.19243%20L161.8298%208.19243%20C161.3431%2010.04398%20160.8286%2011.88012%20160.2863%2013.70085%20C159.7439%2015.52157%20159.1557%2017.34394%20158.5214%2019.16797%20Z%20M146.8934%2039.2708%20L158.7626%203.5941%20L164.5088%203.5941%20L176.3862%2039.2708%20L170.7572%2039.2708%20L167.4794%2028.69992%20L155.6334%2028.69992%20L152.3036%2039.2708%20Z%20M178.195%2050.74019%20C177.3681%2050.74019%20176.6112%2050.66601%20175.9243%2050.51763%20C175.2375%2050.36925%20174.5497%2050.12026%20173.8609%2049.77065%20L174.9156%2045.71903%20C175.5845%2045.87759%20176.1174%2045.99652%20176.5144%2046.0758%20C176.9113%2046.15508%20177.313%2046.19472%20177.7193%2046.19472%20C178.7549%2046.19472%20179.4543%2045.80891%20179.8174%2045.03729%20C180.1805%2044.26567%20180.362%2043.13633%20180.362%2041.64924%20L180.362%2012.57934%20L185.7532%2012.57934%20L185.7532%2041.64924%20C185.7532%2044.36354%20185.1828%2046.55727%20184.042%2048.23044%20C182.9012%2049.90361%20180.9522%2050.74019%20178.195%2050.74019%20Z%20M183.0047%208.29814%20C182.017%208.29814%20181.1975%207.99354%20180.5462%207.38433%20C179.8949%206.77513%20179.5692%205.95218%20179.5692%204.91546%20C179.5692%203.94811%20179.8928%203.15131%20180.54%202.52503%20C181.1872%201.89877%20182.0088%201.58563%20183.0047%201.58563%20C183.9952%201.58563%20184.8154%201.90014%20185.4654%202.52917%20C186.1153%203.15819%20186.4403%203.95362%20186.4403%204.91546%20C186.4403%205.94722%20186.1133%206.76894%20185.4592%207.38062%20C184.8051%207.9923%20183.987%208.29814%20183.0047%208.29814%20Z%20M201.8922%2039.90505%20C198.9951%2039.90505%20196.8701%2038.99386%20195.5174%2037.17149%20C194.1647%2035.34911%20193.4883%2032.73668%20193.4883%2029.33418%20L193.4883%2012.57934%20L198.9323%2012.57934%20L198.9323%2028.75278%20C198.9323%2031.06571%20199.2705%2032.70984%20199.9469%2033.68517%20C200.6232%2034.66049%20201.7121%2035.14816%20203.2135%2035.14816%20C204.4369%2035.14816%20205.5332%2034.82773%20206.5024%2034.18687%20C207.4717%2033.54601%20208.5072%2032.52884%20209.6089%2031.13535%20L209.6089%2012.57934%20L215%2012.57934%20L215%2039.2708%20L210.3926%2039.2708%20L210.0226%2035.25386%20L210.5908%2035.25386%20C209.4533%2036.59174%20208.1869%2037.70141%20206.7915%2038.58287%20C205.3961%2039.46432%20203.763%2039.90505%20201.8922%2039.90505%20Z%22%2F%3E%3C%2Fsvg%3E&quot; alt=&quot;InformAju&quot; width=&quot;164&quot; height=&quot;40&quot;&gt;&lt;span&gt;Aracaju · SE&lt;/span&gt;&lt;/header&gt;&lt;main id=&quot;ir-mobile-main&quot;&gt;&lt;/main&gt;&lt;footer&gt;O InformAju reúne orientações. O atendimento é feito pelo órgão responsável.&lt;/footer&gt;&lt;/div&gt;&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;style&gt;
+#iaju-revisao{--ir-primary:#0B6B6B;--ir-deep:#084F4F;--ir-soft:#E6F3F1;--ir-text:#1F2933;--ir-muted:#46534F;--ir-surface:#F7FAF9;--ir-paper:#fff;--ir-line:#D7DEDC;--ir-field:#7B8985;--ir-note:#F0F3F2;font-family:&quot;Source Sans 3&quot;,sans-serif;}
+#iaju-revisao *{box-sizing:border-box;}
+#iaju-revisao .ir-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:24px;font-size:1.125rem;}
+#iaju-revisao select{font:inherit;min-height:48px;padding:8px 12px;max-width:100%;}
+#iaju-revisao .ir-compare{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:28px;align-items:start;}
+#iaju-revisao .ir-caption{font-size:1.125rem;margin:0 0 12px;}
+#iaju-revisao .ir-screen{background:var(--ir-surface);color:var(--ir-text);border:1px solid var(--ir-line);border-radius:8px;overflow:hidden;font-size:1.125rem;line-height:1.6;}
+#iaju-revisao header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:22px 24px;background:var(--ir-paper);border-bottom:1px solid var(--ir-line);}
+#iaju-revisao .ir-logo{display:block;width:188px;max-width:100%;height:auto;}
+#iaju-revisao header span{font-size:1.0rem;color:var(--ir-muted);}
+#iaju-revisao main{padding:36px 28px;min-height:420px;}
+#iaju-revisao h1{font-size:2.0rem;line-height:1.2;letter-spacing:-.35px;margin:0 0 14px;font-weight:700;text-wrap:balance;}
+#iaju-revisao h2{font-size:1.5rem;line-height:1.35;margin:0 0 12px;font-weight:600;}
+#iaju-revisao h3{font-size:1.5rem;line-height:1.35;margin:0 0 12px;font-weight:600;}
+#iaju-revisao p{margin:0;overflow-wrap:anywhere;}
+#iaju-revisao .ir-intro{margin-bottom:28px;max-width:48ch;}
+#iaju-revisao .ir-intro{margin-bottom:10px;}
+#iaju-revisao .ir-no-account{margin-bottom:28px;color:var(--ir-muted);}
+#iaju-revisao .ir-term-explanation{margin-top:16px;}
+#iaju-revisao .ir-screen :is(button,a){white-space:normal;overflow-wrap:anywhere;}
+#iaju-revisao .ir-screen :is(h1,h2,h3){overflow-wrap:anywhere;}
+#iaju-revisao [tabindex=&quot;-1&quot;]:focus{outline:3px solid var(--ir-deep);outline-offset:5px;}
+#iaju-revisao .ir-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+#iaju-revisao form label{display:block;font-size:1.25rem;font-weight:600;margin:0 0 10px;}
+#iaju-revisao .ir-search-row{display:flex;gap:12px;}
+#iaju-revisao input{min-height:56px;min-width:0;width:100%;font:inherit;font-size:1.25rem;background:var(--ir-paper);color:var(--ir-text);border:1px solid var(--ir-field);border-radius:6px;padding:12px;}
+#iaju-revisao input::placeholder{color:var(--ir-muted);opacity:1;}
+#iaju-revisao button,#iaju-revisao .ir-source-link{font:inherit;font-weight:600;min-height:56px;min-width:48px;padding:12px 18px;border:1px solid var(--ir-primary);border-radius:6px;background:var(--ir-primary);color:var(--ir-paper);cursor:pointer;}
+#iaju-revisao .ir-search-row&gt;button{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:112px;line-height:1.2;text-align:center;}
+#iaju-revisao button:hover{background:var(--ir-deep);}
+#iaju-revisao button:disabled{background:var(--ir-note);color:var(--ir-muted);border-color:var(--ir-field);cursor:wait;}
+#iaju-revisao :is(input,button,select,a):focus-visible{outline:3px solid var(--ir-deep);outline-offset:3px;}
+#iaju-revisao .ir-hint{margin-top:10px;color:var(--ir-muted);}
+#iaju-revisao .ir-validation{margin-top:10px;font-weight:600;}
+#iaju-revisao .ir-validation:empty{display:none;}
+#iaju-revisao .ir-feedback{margin-top:32px;}
+#iaju-revisao .ir-feedback:empty{display:none;}
+#iaju-revisao .ir-result{padding:24px;margin-top:16px;background:var(--ir-paper);border:1px solid var(--ir-line);border-radius:8px;}
+#iaju-revisao .ir-result p{margin-bottom:16px;}
+#iaju-revisao .ir-org{color:var(--ir-muted);}
+#iaju-revisao .ir-result button{display:block;width:100%;text-align:left;color:var(--ir-deep);background:var(--ir-soft);border-color:transparent;}
+#iaju-revisao .ir-result button:hover{background:var(--ir-note);border-color:var(--ir-primary);}
+#iaju-revisao .ir-back{background:transparent;color:var(--ir-primary);border-color:transparent;text-decoration:underline;text-underline-offset:4px;text-align:left;margin:0 0 24px;padding:8px 0;min-height:48px;}
+#iaju-revisao .ir-back:hover{background:var(--ir-soft);}
+#iaju-revisao .ir-page{font-size:1.125rem;color:var(--ir-muted);margin-top:20px;}
+#iaju-revisao .ir-pagination{margin-top:24px;}
+#iaju-revisao .ir-pagination .ir-page{margin:0 0 12px;}
+#iaju-revisao .ir-page-actions{display:flex;flex-wrap:wrap;gap:12px;}
+#iaju-revisao .ir-page-actions button{flex:1 1 160px;color:var(--ir-primary);background:var(--ir-paper);border-color:var(--ir-field);}
+#iaju-revisao .ir-page-actions button:hover{background:var(--ir-soft);}
+#iaju-revisao .ir-page-actions button:disabled{background:var(--ir-note);color:var(--ir-muted);border-color:var(--ir-line);cursor:default;}
+#iaju-revisao .ir-notice{padding:20px;background:var(--ir-note);border-left:4px solid var(--ir-field);}
+#iaju-revisao .ir-notice button{margin-top:16px;}
+#iaju-revisao .ir-notice h2{display:flex;gap:10px;align-items:flex-start;}
+#iaju-revisao .ir-notice h2 i{flex-shrink:0;margin-top:4px;}
+#iaju-revisao .ir-sections{margin-top:30px;}
+#iaju-revisao .ir-section{padding:24px 0;border-top:1px solid var(--ir-line);}
+#iaju-revisao .ir-section h2{margin-bottom:12px;}
+#iaju-revisao .ir-placeholder{color:var(--ir-muted);font-style:italic;}
+#iaju-revisao .ir-source{padding:24px;background:var(--ir-soft);border-radius:8px;}
+#iaju-revisao .ir-source p{margin-bottom:16px;}
+#iaju-revisao .ir-source-link{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:underline;text-underline-offset:4px;text-align:center;}
+#iaju-revisao .ir-source-link:hover{background:var(--ir-deep);}
+#iaju-revisao .ir-source small{display:block;font:inherit;margin-top:12px;}
+#iaju-revisao .ir-limits{margin-top:24px;}
+#iaju-revisao footer{padding:22px 24px;background:var(--ir-note);border-top:1px solid var(--ir-line);font-size:1.125rem;}
+#iaju-revisao .ir-mobile main{padding:28px 20px;}
+#iaju-revisao .ir-mobile header{padding:20px;}
+#iaju-revisao .ir-mobile .ir-logo{width:164px;}
+#iaju-revisao .ir-mobile h1{font-size:1.75rem;}
+#iaju-revisao .ir-mobile .ir-search-row{flex-direction:column;}
+#iaju-revisao .ir-mobile .ir-result,#iaju-revisao .ir-mobile .ir-source{padding:20px;}
+#iaju-revisao .ir-mobile footer{padding:20px;}
+@media(max-width:780px){#iaju-revisao .ir-compare{grid-template-columns:1fr;}#iaju-revisao .ir-mobile{max-width:390px;}#iaju-revisao main{padding:28px 20px;}}
+@media(max-width:430px){#iaju-revisao .ir-search-row{flex-direction:column;}#iaju-revisao header{padding:20px;}#iaju-revisao .ir-result{padding:20px;}}
+&lt;/style&gt;
+&lt;script&gt;
+(() =&gt; {
+const root=document.getElementById(&#x27;iaju-revisao&#x27;);
+const picker=root.querySelector(&#x27;#ir-scene&#x27;);
+let scene=&#x27;resultados&#x27;;
+let term=&#x27;CRAS&#x27;;
+let previous=&#x27;resultados&#x27;;
+let chosenTerm=term;
+let returnPoint=null;
+let pageNumber=1;
+let serviceIndex=0;
+const demoServices=[
+{name:&#x27;Atendimento no CRAS&#x27;,summary:&#x27;Apoio e orientação para famílias, com acesso aos serviços da assistência social.&#x27;},
+{name:&#x27;Inscrição no Cadastro Único&#x27;,summary:&#x27;No CRAS, as pessoas podem receber orientação e fazer a inscrição no Cadastro Único para programas sociais.&#x27;},
+{name:&#x27;Serviço de Proteção e Atendimento Integral à Família&#x27;,summary:&#x27;Trabalho social com famílias, oferecido no CRAS para fortalecer os vínculos familiares e comunitários.&#x27;},
+{name:&#x27;Serviço de Convivência e Fortalecimento de Vínculos&#x27;,summary:&#x27;Atividades em grupo que fortalecem a convivência com a família e com a comunidade, oferecidas no CRAS.&#x27;}
+];
+const mains=[root.querySelector(&#x27;#ir-web-main&#x27;),root.querySelector(&#x27;#ir-mobile-main&#x27;)];
+const esc=value=&gt;String(value).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
+const result=()=&gt;`&lt;h2&gt;4 serviços encontrados&lt;/h2&gt;&lt;p&gt;Resultados para “${esc(chosenTerm)}”&lt;/p&gt;&lt;div class=&quot;ir-result-list&quot;&gt;${demoServices.slice((pageNumber-1)*2,pageNumber*2).map((service,index)=&gt;{const id=(pageNumber-1)*2+index;return `&lt;article class=&quot;ir-result&quot;&gt;&lt;h3&gt;${esc(service.name)}&lt;/h3&gt;&lt;p&gt;${esc(service.summary)}&lt;/p&gt;&lt;p class=&quot;ir-org&quot;&gt;Prefeitura de Aracaju · SEMFAS&lt;/p&gt;&lt;button type=&quot;button&quot; data-open=&quot;${id}&quot; aria-label=&quot;Ver detalhes: ${esc(service.name)}&quot;&gt;Ver detalhes do serviço&lt;/button&gt;&lt;/article&gt;`;}).join(&#x27;&#x27;)}&lt;/div&gt;&lt;nav class=&quot;ir-pagination&quot; aria-label=&quot;Páginas dos resultados&quot;&gt;&lt;p class=&quot;ir-page&quot;&gt;Página ${pageNumber} de 2&lt;/p&gt;&lt;div class=&quot;ir-page-actions&quot;&gt;&lt;button type=&quot;button&quot; data-page=&quot;previous&quot; ${pageNumber===1?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;Página anterior&lt;/button&gt;&lt;button type=&quot;button&quot; data-page=&quot;next&quot; ${pageNumber===2?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;Próxima página&lt;/button&gt;&lt;/div&gt;&lt;/nav&gt;`;
+const notice=(title,body,action=&#x27;&#x27;)=&gt;`&lt;div class=&quot;ir-notice&quot;&gt;&lt;h2&gt;&lt;i data-lucide=&quot;info&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;span&gt;${title}&lt;/span&gt;&lt;/h2&gt;&lt;p&gt;${body}&lt;/p&gt;${action}&lt;/div&gt;`;
+function search(platform){
+let feedback=&#x27;&#x27;;
+if(scene===&#x27;resultados&#x27;)feedback=result();
+if(scene===&#x27;carregando&#x27;)feedback=&#x27;&lt;p&gt;Buscando serviços. Aguarde um instante…&lt;/p&gt;&#x27;;
+if(scene===&#x27;vazio&#x27;)feedback=notice(&#x27;Não encontramos esse serviço&#x27;,&#x27;Confira a palavra digitada ou tente uma palavra mais curta.&#x27;);
+if(scene===&#x27;catalogo&#x27;)feedback=notice(&#x27;Ainda não há serviços publicados&#x27;,&#x27;Você pode tentar novamente mais tarde.&#x27;);
+if(scene===&#x27;pagina&#x27;)feedback=notice(&#x27;Esta página não tem mais resultados&#x27;,&#x27;Os resultados podem ter mudado. Volte à primeira página para continuar.&#x27;, &#x27;&lt;button type=&quot;button&quot; data-first&gt;Voltar à primeira página&lt;/button&gt;&#x27;);
+if(scene===&#x27;erro&#x27;)feedback=notice(&#x27;Não foi possível buscar agora&#x27;,&#x27;Tente novamente em alguns instantes. Sua busca foi mantida.&#x27;, &#x27;&lt;button type=&quot;button&quot; data-retry&gt;Tentar novamente&lt;/button&gt;&#x27;);
+return `&lt;h1&gt;Encontre um serviço público&lt;/h1&gt;&lt;p class=&quot;ir-intro&quot;&gt;Encontre informações sobre serviços em Aracaju.&lt;/p&gt;&lt;p class=&quot;ir-no-account&quot;&gt;Não precisa de cadastro.&lt;/p&gt;&lt;form novalidate&gt;&lt;label for=&quot;ir-search-${platform}&quot;&gt;Qual serviço você procura?&lt;/label&gt;&lt;div class=&quot;ir-search-row&quot;&gt;&lt;input id=&quot;ir-search-${platform}&quot; name=&quot;termo&quot; type=&quot;search&quot; value=&quot;${esc(term)}&quot; placeholder=&quot;Ex.: CRAS…&quot; autocomplete=&quot;off&quot; aria-describedby=&quot;ir-hint-${platform} ir-error-${platform}&quot;&gt;&lt;button type=&quot;button&quot; data-search ${scene===&#x27;carregando&#x27;?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;${scene===&#x27;carregando&#x27;?&#x27;Buscando…&#x27;:&#x27;Buscar&#x27;}&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;ir-hint&quot; id=&quot;ir-hint-${platform}&quot;&gt;Digite o nome ou uma palavra sobre o serviço.&lt;/p&gt;&lt;p class=&quot;ir-validation&quot; id=&quot;ir-error-${platform}&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;div class=&quot;ir-feedback&quot;&gt;${feedback}&lt;/div&gt;&lt;p class=&quot;ir-sr-only ir-announcement&quot; role=&quot;status&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;&lt;/p&gt;`;
+}
+function detail(){return `&lt;button type=&quot;button&quot; class=&quot;ir-back&quot; data-back&gt;Voltar aos resultados&lt;/button&gt;&lt;h1&gt;Atendimento no CRAS&lt;/h1&gt;&lt;p class=&quot;ir-org&quot;&gt;Prefeitura de Aracaju · SEMFAS&lt;/p&gt;&lt;div class=&quot;ir-sections&quot;&gt;&lt;section class=&quot;ir-section&quot;&gt;&lt;h2&gt;O que é?&lt;/h2&gt;&lt;p&gt;O CRAS é uma unidade pública de assistência social. Oferece orientação e apoio às famílias.&lt;/p&gt;&lt;/section&gt;&lt;section class=&quot;ir-section&quot;&gt;&lt;h2&gt;Para quem é?&lt;/h2&gt;&lt;p&gt;Famílias e pessoas em situação de vulnerabilidade social.&lt;/p&gt;&lt;p class=&quot;ir-term-explanation&quot;&gt;Em palavras simples: dificuldades para ter acesso a recursos básicos e oportunidades, como moradia, saúde, educação ou trabalho.&lt;/p&gt;&lt;/section&gt;&lt;section class=&quot;ir-section&quot;&gt;&lt;h2&gt;O que levar?&lt;/h2&gt;&lt;p class=&quot;ir-placeholder&quot;&gt;[Documentos e requisitos confirmados na fonte oficial]&lt;/p&gt;&lt;/section&gt;&lt;section class=&quot;ir-section&quot;&gt;&lt;h2&gt;Onde buscar atendimento?&lt;/h2&gt;&lt;p&gt;Aracaju · SE&lt;/p&gt;&lt;p class=&quot;ir-placeholder&quot;&gt;[Unidade, endereço e horários confirmados na fonte oficial]&lt;/p&gt;&lt;/section&gt;&lt;/div&gt;&lt;section class=&quot;ir-source&quot;&gt;&lt;h2&gt;Fonte oficial&lt;/h2&gt;&lt;p&gt;Consulte a explicação sobre o CRAS no portal do Governo Federal.&lt;/p&gt;&lt;a class=&quot;ir-source-link&quot; href=&quot;https://www.gov.br/pt-br/servicos/acessar-o-cras-centro-de-referencia-da-assistencia-social&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Abrir fonte oficial&lt;i data-lucide=&quot;external-link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;small&gt;Abre outro site em uma nova aba.&lt;/small&gt;&lt;/section&gt;&lt;p class=&quot;ir-limits&quot;&gt;As orientações ajudam você a se informar. O órgão responsável confirma as condições de atendimento.&lt;/p&gt;`;}
+function render(){picker.value=scene;mains.forEach((main,index)=&gt;{const selected=demoServices[serviceIndex];const detailContent=serviceIndex===0?detail():`&lt;button type=&quot;button&quot; class=&quot;ir-back&quot; data-back&gt;Voltar aos resultados&lt;/button&gt;&lt;h1&gt;${esc(selected.name)}&lt;/h1&gt;&lt;p&gt;${esc(selected.summary)}&lt;/p&gt;&lt;p class=&quot;ir-placeholder ir-limits&quot;&gt;[A organização dos detalhes deste serviço será revisada na próxima etapa.]&lt;/p&gt;`;main.innerHTML=scene===&#x27;detalhes&#x27;?detailContent:scene===&#x27;indisponivel&#x27;?`&lt;button type=&quot;button&quot; class=&quot;ir-back&quot; data-back&gt;Voltar aos resultados&lt;/button&gt;${notice(&#x27;As informações deste serviço não estão disponíveis agora&#x27;,&#x27;Você pode voltar à busca e consultar outro serviço.&#x27;)}`:search(index?&#x27;mobile&#x27;:&#x27;web&#x27;);});if(globalThis.lucide)lucide.createIcons();}
+picker.addEventListener(&#x27;change&#x27;,()=&gt;{scene=picker.value;if(scene===&#x27;inicial&#x27;)term=&#x27;&#x27;;if(scene===&#x27;resultados&#x27;&amp;&amp;!term)term=&#x27;CRAS&#x27;;chosenTerm=term||&#x27;CRAS&#x27;;render();});
+root.addEventListener(&#x27;input&#x27;,event=&gt;{if(!event.target.matches(&#x27;input[type=&quot;search&quot;]&#x27;))return;term=event.target.value;root.querySelectorAll(&#x27;input[type=&quot;search&quot;]&#x27;).forEach(input=&gt;{input.value=term;input.removeAttribute(&#x27;aria-invalid&#x27;);});root.querySelectorAll(&#x27;.ir-validation&#x27;).forEach(el=&gt;el.textContent=&#x27;&#x27;);});
+function focusIn(main,selector,preventScroll=false){const target=main.querySelector(selector);if(!target)return;if(target.matches(&#x27;h1,h2&#x27;))target.setAttribute(&#x27;tabindex&#x27;,&#x27;-1&#x27;);target.focus({preventScroll});}
+function performSearch(form){const main=form.closest(&#x27;main&#x27;);const input=form.querySelector(&#x27;input&#x27;);if(!term.trim()||Array.from(term).length&gt;200){input.setAttribute(&#x27;aria-invalid&#x27;,&#x27;true&#x27;);form.querySelector(&#x27;.ir-validation&#x27;).textContent=!term.trim()?&#x27;Digite uma palavra para buscar.&#x27;:&#x27;Use uma busca mais curta, com até 200 caracteres.&#x27;;input.focus();return;}chosenTerm=term.trim();pageNumber=1;scene=&#x27;resultados&#x27;;render();focusIn(main,&#x27;.ir-feedback h2&#x27;);}
+root.addEventListener(&#x27;submit&#x27;,event=&gt;{event.preventDefault();performSearch(event.target);});
+root.addEventListener(&#x27;keydown&#x27;,event=&gt;{if(event.key===&#x27;Enter&#x27;&amp;&amp;event.target.matches(&#x27;input[type=&quot;search&quot;]&#x27;)&amp;&amp;!event.isComposing){event.preventDefault();const form=event.target.closest(&#x27;form&#x27;);if(!form.querySelector(&#x27;[data-search]&#x27;).disabled)performSearch(form);}});
+root.addEventListener(&#x27;click&#x27;,event=&gt;{
+const open=event.target.closest(&#x27;[data-open]&#x27;);
+const back=event.target.closest(&#x27;[data-back]&#x27;);
+if(event.target.closest(&#x27;[data-search]&#x27;)){performSearch(event.target.closest(&#x27;form&#x27;));return;}
+if(open){previous=scene;serviceIndex=Number(open.dataset.open);returnPoint={mainId:open.closest(&#x27;main&#x27;).id,serviceIndex,x:window.scrollX,y:window.scrollY};scene=&#x27;detalhes&#x27;;render();focusIn(root.querySelector(&#x27;#&#x27;+returnPoint.mainId),&#x27;h1&#x27;);}
+else if(back){const origin=returnPoint;const mainId=origin?.mainId||back.closest(&#x27;main&#x27;).id;scene=previous;render();focusIn(root.querySelector(&#x27;#&#x27;+mainId),`[data-open=&quot;${origin?.serviceIndex??0}&quot;]`,true);if(origin)requestAnimationFrame(()=&gt;window.scrollTo({left:origin.x,top:origin.y,behavior:&#x27;instant&#x27;}));}
+else if(event.target.closest(&#x27;[data-page]&#x27;)){const button=event.target.closest(&#x27;[data-page]&#x27;);const main=button.closest(&#x27;main&#x27;);pageNumber=button.dataset.page===&#x27;next&#x27;?2:1;render();focusIn(main,&#x27;.ir-feedback h2&#x27;);}
+else if(event.target.closest(&#x27;[data-retry],[data-first]&#x27;)){const main=event.target.closest(&#x27;main&#x27;);if(event.target.closest(&#x27;[data-first]&#x27;))pageNumber=1;scene=&#x27;resultados&#x27;;render();focusIn(main,&#x27;.ir-feedback h2&#x27;);}
+});
+render();
+})();
+&lt;/script&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.shadowRoot) listen(node.shadowRoot);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) {
+      if (element.shadowRoot) listen(element.shadowRoot);
+    }
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  }, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(
+        &quot;pagehide&quot;,
+        () =&gt; {
+          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+          document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+          document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+          window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+          window.removeEventListener(&quot;resize&quot;, sizePicker);
+        },
+        { once: true },
+      );
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  const initialGlobals = {
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>

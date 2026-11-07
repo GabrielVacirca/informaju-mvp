@@ -20,7 +20,9 @@ Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Ed
 
 ## Onde o projeto parou
 
-**Ponto de parada atualizado — 05/11/2026:** Início e primeira entrega da **Onda 1 (Primeiro Corte Vertical)** concluída com sucesso!
+**Ponto de parada atualizado — 06/11/2026:** Gabriel aprovou o design de busca/listagem e detalhes Web/Mobile da Onda 1. O pacote consolidado está em [`docs/design/HANDOFF-ONDA-1.md`](docs/design/HANDOFF-ONDA-1.md), com visualizações para navegador, snapshots aprovados, logo Acesso (opção A escolhida por Gabriel), medidas e verificações. O kit está em `docs/design/identidade/acesso-v1.0.0/README.md`; as telas v1.1.0 trocam somente a logo e preservam os snapshots anteriores. Os exemplos não são catálogo publicado. Conteúdo real e testes com TalkBack/VoiceOver/pessoas 50+ continuam pendentes; a aprovação visual e a preparação do handoff não autorizam iniciar implementação. Aguardar a definição de Gabriel sobre a próxima fatia. O layout antigo da landing não rege estas telas; seus materiais permanecem preservados.
+
+**Registro anterior — 05/11/2026:** Início e primeira entrega da **Onda 1 (Primeiro Corte Vertical)** concluída com sucesso!
 - **Issue #7 ([Onda 1 - Backend] DDL inicial e endpoint GET /api/v1/servicos):** Implementada, aprovada pelo bot pedagógico no PR #14 e mesclada na `main` por Gabriel Vacirca via *Squash and Merge*. A API pública agora conta com o endpoint `GET /api/v1/servicos`, tabela `servicos` com índices GIN (`pg_trgm`), DTOs records imutáveis em Java 21, `TermoNormalizador` Unicode (NFD + Case Folding) e 100% de cobertura com testes MockMvc (TDD).
 - **Suíte Oficial de Agent Skills:** Materializada integralmente na pasta `.agent/skills/` com os protocolos originais e completos de `obra/superpowers`, `vercel-labs` e `agent-skills`, além do guia de uso detalhado na Seção 10 do `MANUAL-DE-DESENVOLVIMENTO.md`.
 - **Desbloqueio de Tarefas no Kanban:**

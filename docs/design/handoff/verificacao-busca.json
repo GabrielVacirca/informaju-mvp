@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "checks": [
+    "Paginação operável por teclado; limites desativados; retorno ao card e à página de origem.",
+    "Nova busca retorna à primeira página.",
+    "Estados de busca em 1120 e 320 px, com texto normal e 200%: sem rolagem horizontal e alvos de pelo menos 48×48."
+  ]
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "file": "acesso-v2-simbolo.svg",
+  "bytes": 547,
+  "viewBox": [
+   0.0,
+   0.0,
+   256.0,
+   256.0
+  ],
+  "aspect": 1.0,
+  "aspect_class": "square",
+  "colors": [
+   "#000000"
+  ],
+  "gradients": 0,
+  "anchors": 20,
+  "library_anchor_percentiles": {
+   "p10": 21.0,
+   "p25": 31.0,
+   "median": 53.0,
+   "p75": 95.5,
+   "p90": 194.0,
+   "p95": 274.0
+  },
+  "content_bbox": [
+   26.45,
+   28.5,
+   231.08,
+   222.0
+  ],
+  "margins": {
+   "left": 26.4,
+   "right": 24.9,
+   "top": 28.5,
+   "bottom": 34.0
+  },
+  "bbox_fill_ratio": 0.604,
+  "score": 100,
+  "findings": []
+ },
+ {
+  "file": "encontro-v2-simbolo.svg",
+  "bytes": 372,
+  "viewBox": [
+   0.0,
+   0.0,
+   256.0,
+   256.0
+  ],
+  "aspect": 1.0,
+  "aspect_class": "square",
+  "colors": [
+   "#000000"
+  ],
+  "gradients": 0,
+  "anchors": 18,
+  "library_anchor_percentiles": {
+   "p10": 21.0,
+   "p25": 31.0,
+   "median": 53.0,
+   "p75": 95.5,
+   "p90": 194.0,
+   "p95": 274.0
+  },
+  "content_bbox": [
+   32.0,
+   32.0,
+   224.0,
+   224.0
+  ],
+  "margins": {
+   "left": 32.0,
+   "right": 32.0,
+   "top": 32.0,
+   "bottom": 32.0
+  },
+  "bbox_fill_ratio": 0.562,
+  "score": 100,
+  "findings": []
+ },
+ {
+  "file": "proximo-v2-simbolo.svg",
+  "bytes": 690,
+  "viewBox": [
+   0.0,
+   0.0,
+   256.0,
+   256.0
+  ],
+  "aspect": 1.0,
+  "aspect_class": "square",
+  "colors": [
+   "#000000"
+  ],
+  "gradients": 0,
+  "anchors": 29,
+  "library_anchor_percentiles": {
+   "p10": 21.0,
+   "p25": 31.0,
+   "median": 53.0,
+   "p75": 95.5,
+   "p90": 194.0,
+   "p95": 274.0
+  },
+  "content_bbox": [
+   22.0,
+   36.0,
+   228.0,
+   230.0
+  ],
+  "margins": {
+   "left": 22.0,
+   "right": 28.0,
+   "top": 36.0,
+   "bottom": 26.0
+  },
+  "bbox_fill_ratio": 0.61,
+  "score": 99,
+  "findings": [
+   {
+    "level": "INFO",
+    "code": "off-centre-y",
+    "message": "Vertical margins differ (top 36.0, bottom 26.0). Remember the optical centre sits slightly above the geometric centre."
+   }
+  ]
+ }
+]

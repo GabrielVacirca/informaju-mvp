@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-06",
+  "scope": "Empacotamento das visualizações aprovadas para abertura no navegador; não é teste da API ou do aplicativo Flutter.",
+  "checks": [
+    {
+      "file": "docs/design/prototipos/BUSCA-WEB-MOBILE-v1.1.0.html",
+      "status": "passed",
+      "logoLoaded": true,
+      "interactionChecked": true
+    },
+    {
+      "file": "docs/design/prototipos/DETALHES-WEB-MOBILE-v1.1.0.html",
+      "status": "passed",
+      "logoLoaded": true,
+      "interactionChecked": true
+    }
+  ],
+  "status": "passed"
+}

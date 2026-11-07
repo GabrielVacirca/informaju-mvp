@@ -1,0 +1,71 @@
+{
+  "version": "1.1.0",
+  "date": "2026-11-06",
+  "purpose": "Referências extraídas dos estudos visuais aprovados. Não são configuração de produção nem substituem o contrato.",
+  "colors": {
+    "primary": "#0B6B6B",
+    "primaryDark": "#084F4F",
+    "primarySoft": "#E6F3F1",
+    "coral": "#FF7A5C",
+    "text": "#1F2933",
+    "textSecondary": "#46534F",
+    "surface": "#F7FAF9",
+    "paper": "#FFFFFF",
+    "divider": "#D7DEDC",
+    "fieldBorder": "#7B8985",
+    "neutralSurface": "#F0F3F2",
+    "sourceWarningSurface": "#FFF0EB"
+  },
+  "typography": {
+    "family": "Source Sans 3",
+    "fallback": "sans-serif",
+    "bodyPxAtDefaultScale": 18,
+    "bodyLineHeight": 1.6,
+    "bodyWeight": 400,
+    "actionWeight": 600,
+    "searchInputAndLabelPxAtDefaultScale": 20,
+    "titleWebPxAtDefaultScale": 32,
+    "titleMobilePxAtDefaultScale": 28,
+    "titleWeight": 700,
+    "titleLineHeight": 1.2,
+    "sectionAndCardTitlePxAtDefaultScale": 24,
+    "sectionTitleWeight": 600,
+    "sectionTitleLineHeight": 1.35,
+    "locationLabelPxAtDefaultScale": 16
+  },
+  "geometry": {
+    "minimumInteractiveTarget": {
+      "webCssPx": 48,
+      "mobileDp": 48
+    },
+    "mainControlMinimumHeight": 56,
+    "searchButtonReferenceMinimumWidthWeb": 112,
+    "buttonPaddingVertical": 12,
+    "buttonPaddingHorizontal": 18,
+    "webContentPaddingVertical": 36,
+    "webContentPaddingHorizontal": 28,
+    "mobileContentPaddingVertical": 28,
+    "mobileContentPaddingHorizontal": 20,
+    "webCardPadding": 24,
+    "mobileCardPadding": 20,
+    "searchControlGap": 12,
+    "detailSectionPaddingVertical": 24,
+    "controlRadius": 6,
+    "cardAndSourceRadius": 8,
+    "logoReferenceWidthWeb": 188,
+    "logoReferenceWidthMobile": 164
+  },
+  "scopeNotes": [
+    "Textos e alturas devem crescer com a escala de acessibilidade; números não autorizam dimensões fixas que cortem conteúdo.",
+    "A grade comparativa Web/Mobile e seus breakpoints não são tokens de layout do produto.",
+    "A largura máxima desktop não foi congelada na aprovação.",
+    "Dois cards por página são demonstração; a API mantém o padrão aprovado de 20 itens.",
+    "Preservar os contornos e a proporção dos SVGs mestres Acesso; não utilizam máscara."
+  ],
+  "logo": {
+    "name": "Acesso",
+    "selectedBy": "Gabriel Vacirca",
+    "horizontal": "../identidade/acesso-v1.0.0/mestres/informaju-horizontal.svg",
+    "symbol": "../identidade/acesso-v1.0.0/mestres/informaju-simbolo.svg"
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "checks": [
+    "Web: Tab, Enter, Espaço e Shift+Tab; foco no título dos detalhes; retorno ao botão original, termo e posição preservados.",
+    "Representação Mobile: abertura e retorno mantêm o foco no canal de origem.",
+    "Enter no campo de busca funciona; entrada vazia mantém o foco no campo e apresenta erro textual associado.",
+    "36 combinações de largura, ampliação de texto e estado: sem rolagem horizontal; alvos de interação com pelo menos 48×48.",
+    "Sem erros JavaScript durante a verificação."
+  ],
+  "limitations": [
+    "TalkBack e VoiceOver não executados: sem sessão Android/iOS/macOS conectada.",
+    "Árvore de acessibilidade não equivale a teste com leitor de tela.",
+    "Ampliação: fonte raiz 200% e viewport equivalente; não é medição de zoom nativo do navegador."
+  ],
+  "layoutChecks": [
+    {
+      "width": 1120,
+      "scale": 1,
+      "scene": "resultados",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "scale": 1,
+      "scene": "detalhes",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "scale": 1,
+      "scene": "erro",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "scale": 1,
+      "scene": "vazio",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "scale": 1,
+      "scene": "pagina",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "scale": 1,
+      "scene": "indisponivel",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "scale": 2,
+      "scene": "resultados",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "scale": 2,
+      "scene": "detalhes",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "scale": 2,
+      "scene": "erro",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "scale": 2,
+      "scene": "vazio",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "scale": 2,
+      "scene": "pagina",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 1120,
+      "scale": 2,
+      "scene": "indisponivel",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 1,
+      "scene": "resultados",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 1,
+      "scene": "detalhes",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 1,
+      "scene": "erro",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 1,
+      "scene": "vazio",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 1,
+      "scene": "pagina",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 1,
+      "scene": "indisponivel",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 2,
+      "scene": "resultados",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 2,
+      "scene": "detalhes",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 2,
+      "scene": "erro",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 2,
+      "scene": "vazio",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 2,
+      "scene": "pagina",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "scale": 2,
+      "scene": "indisponivel",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 1,
+      "scene": "resultados",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 1,
+      "scene": "detalhes",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 1,
+      "scene": "erro",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 1,
+      "scene": "vazio",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 1,
+      "scene": "pagina",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 1,
+      "scene": "indisponivel",
+      "font": "18px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 2,
+      "scene": "resultados",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 2,
+      "scene": "detalhes",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 2,
+      "scene": "erro",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 2,
+      "scene": "vazio",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 2,
+      "scene": "pagina",
+      "font": "36px",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "scale": 2,
+      "scene": "indisponivel",
+      "font": "36px",
+      "overflow": false
+    }
+  ],
+  "accessibilityTree": "- main:\n  - button \"Voltar aos resultados\"\n  - heading \"Atendimento no CRAS\" [level=1]\n  - paragraph: Prefeitura de Aracaju · SEMFAS\n  - heading \"O que é?\" [level=2]\n  - paragraph: O CRAS é uma unidade pública de assistência social. Oferece orientação e apoio às famílias.\n  - heading \"Para quem é?\" [level=2]\n  - paragraph: Famílias e pessoas em situação de vulnerabilidade social.\n  - paragraph: \"Em palavras simples: dificuldades para ter acesso a recursos básicos e oportunidades, como moradia, saúde, educação ou trabalho.\"\n  - heading \"O que levar?\" [level=2]\n  - paragraph: \"[Documentos e requisitos confirmados na fonte oficial]\"\n  - heading \"Onde buscar atendimento?\" [level=2]\n  - paragraph: Aracaju · SE\n  - paragraph: \"[Unidade, endereço e horários confirmados na fonte oficial]\"\n  - heading \"Fonte oficial\" [level=2]\n  - paragraph: Consulte a explicação sobre o CRAS no portal do Governo Federal.\n  - link \"Abrir fonte oficial\":\n    - /url: https://www.gov.br/pt-br/servicos/acessar-o-cras-centro-de-referencia-da-assistencia-social\n  - text: Abre outro site em uma nova aba.\n  - paragraph: As orientações ajudam você a se informar. O órgão responsável confirma as condições de atendimento.",
+  "status": "passed"
+}
