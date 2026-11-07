@@ -17,6 +17,7 @@ import java.time.Instant;
 
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.notNullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -172,5 +173,122 @@ class ServicoControllerTest {
             .andExpect(status().isBadRequest())
             .andExpect(jsonPath("$.error.code").value("PARAMETRO_DESCONHECIDO"))
             .andExpect(jsonPath("$.error.details[0].field").value("parametroInvalido"));
+    }
+
+    // --- Novos Testes de Detalhes do Serviço (Feature 02 - Issue #10) ---
+
+    @Test
+    @DisplayName("GET /api/v1/servicos/{id} existente retorna 200 OK com dados completos e Cache-Control no-store")
+    void deveRetornarDetalhesDoServicoQuandoIdExiste() throws Exception {
+        String jsonDetalhes = """
+            {
+              "referencias": [
+                {
+                  "referenciaId": "ref-semfas-01",
+                  "fonteId": "fonte-semfas-portal",
+                  "nome": "Portal da Assistência Social de Aracaju",
+                  "orgaoNome": "Prefeitura Municipal de Aracaju",
+                  "url": "https://www.aracaju.se.gov.br/assistenciasocial",
+                  "trechoOuSecao": "Serviços CRAS",
+                  "dataNaFonte": "2026-10-01",
+                  "camposSustentados": ["nome", "explicacao", "blocos"],
+                  "verificacao": {
+                    "estado": "ULTIMA_TENTATIVA_SUCESSO",
+                    "tentativaRegistradaEm": "2026-10-14T08:00:00Z",
+                    "ultimaVerificacaoBemSucedidaEm": "2026-10-14T08:00:00Z",
+                    "aviso": null
+                  }
+                }
+              ],
+              "blocos": [
+                {
+                  "tipo": "DOCUMENTOS_REQUISITOS",
+                  "itens": [
+                    {
+                      "itemId": "item-doc-01",
+                      "ordem": 1,
+                      "texto": "Documento de identidade com foto (RG ou CNH).",
+                      "referenciaIds": ["ref-semfas-01"],
+                      "urlOficial": null
+                    }
+                  ]
+                }
+              ]
+            }
+            """;
+
+        Servico s = new Servico(
+            "srv-cras-aracaju-01",
+            "ver-pub-2026-001",
+            "Atendimento Social no CRAS",
+            "atendimento social no cras",
+            "Apoio e acolhimento para famílias em vulnerabilidade...",
+            "apoio e acolhimento para familias em vulnerabilidade...",
+            "org-semfas-aju",
+            "Secretaria Municipal da Assistência Social (SEMFAS)",
+            EsferaGoverno.MUNICIPAL,
+            Instant.parse("2026-10-14T10:00:00Z"),
+            Instant.now(),
+            "O Centro de Referência de Assistência Social (CRAS) é a porta de entrada para os serviços sociais.",
+            "Disponível para residentes de Aracaju/SE.",
+            "Informações orientativas baseadas em fontes oficiais.",
+            jsonDetalhes
+        );
+        repository.adicionar(s);
+
+        mockMvc.perform(get("/api/v1/servicos/srv-cras-aracaju-01")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Cache-Control", "no-store"))
+            .andExpect(jsonPath("$.data.servicoId").value("srv-cras-aracaju-01"))
+            .andExpect(jsonPath("$.data.versaoPublicadaId").value("ver-pub-2026-001"))
+            .andExpect(jsonPath("$.data.nome").value("Atendimento Social no CRAS"))
+            .andExpect(jsonPath("$.data.explicacao").value("O Centro de Referência de Assistência Social (CRAS) é a porta de entrada para os serviços sociais."))
+            .andExpect(jsonPath("$.data.orgao.orgaoId").value("org-semfas-aju"))
+            .andExpect(jsonPath("$.data.orgao.nome").value("Secretaria Municipal da Assistência Social (SEMFAS)"))
+            .andExpect(jsonPath("$.data.orgao.esfera").value("MUNICIPAL"))
+            .andExpect(jsonPath("$.data.aplicabilidade.municipio").value("Aracaju"))
+            .andExpect(jsonPath("$.data.aplicabilidade.uf").value("SE"))
+            .andExpect(jsonPath("$.data.aplicabilidade.descricao").value("Disponível para residentes de Aracaju/SE."))
+            .andExpect(jsonPath("$.data.limitesOrientacao").value("Informações orientativas baseadas em fontes oficiais."))
+            .andExpect(jsonPath("$.data.referencias", hasSize(1)))
+            .andExpect(jsonPath("$.data.referencias[0].referenciaId").value("ref-semfas-01"))
+            .andExpect(jsonPath("$.data.blocos", hasSize(1)))
+            .andExpect(jsonPath("$.data.blocos[0].tipo").value("DOCUMENTOS_REQUISITOS"))
+            .andExpect(jsonPath("$.data.blocos[0].itens", hasSize(1)))
+            .andExpect(jsonPath("$.data.blocos[0].itens[0].itemId").value("item-doc-01"))
+            .andExpect(jsonPath("$.meta.requestId", notNullValue()));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos/{id} para ID inexistente retorna 404 SERVICO_NAO_DISPONIVEL")
+    void deveRetornar404QuandoServicoNaoExisteOuNaoPublicado() throws Exception {
+        mockMvc.perform(get("/api/v1/servicos/srv-inexistente")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isNotFound())
+            .andExpect(jsonPath("$.error.code").value("SERVICO_NAO_DISPONIVEL"))
+            .andExpect(jsonPath("$.error.message").value("As informações deste serviço não estão disponíveis para consulta no momento."));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos/{id} com formato inválido retorna 400 REQUISICAO_INVALIDA com ID_INVALIDO")
+    void deveRetornar400QuandoServicoIdForInvalido() throws Exception {
+        mockMvc.perform(get("/api/v1/servicos/@invalido!")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.error.code").value("REQUISICAO_INVALIDA"))
+            .andExpect(jsonPath("$.error.details[0].field").value("servicoId"))
+            .andExpect(jsonPath("$.error.details[0].code").value("ID_INVALIDO"));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos/{id} com parâmetro de query retorna 400 PARAMETRO_DESCONHECIDO")
+    void deveRetornar400QuandoHouverParametroDeQueryNaUrlDeDetalhes() throws Exception {
+        mockMvc.perform(get("/api/v1/servicos/srv-cras-aracaju-01")
+                .param("filtro", "cras")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.error.code").value("PARAMETRO_DESCONHECIDO"))
+            .andExpect(jsonPath("$.error.details[0].field").value("filtro"));
     }
 }

@@ -1,6 +1,7 @@
 package com.informaju.catalogo.controller;
 
 import com.informaju.catalogo.dto.BuscaServicosResponse;
+import com.informaju.catalogo.dto.DetalheServicoResponse;
 import com.informaju.catalogo.service.ServicoService;
 import com.informaju.common.exception.ContratoException;
 import com.informaju.common.exception.ContratoException.DetalheErro;
@@ -9,11 +10,11 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -25,7 +26,7 @@ import java.util.UUID;
 @RequestMapping("/api/v1/servicos")
 public class ServicoController {
 
-    private static final Set<String> PARAMETROS_PERMITIDOS = Set.of("termo", "pagina", "tamanhoPagina");
+    private static final Set<String> PARAMETROS_PERMITIDOS_BUSCA = Set.of("termo", "pagina", "tamanhoPagina");
 
     private final ServicoService servicoService;
 
@@ -43,21 +44,8 @@ public class ServicoController {
         @RequestParam(name = "tamanhoPagina", required = false, defaultValue = "20") Integer tamanhoPagina,
         HttpServletRequest request
     ) {
-        // Validação de parâmetros desconhecidos (Seção 3 e 4 do Contrato do Primeiro Corte)
-        if (request != null && request.getParameterMap() != null) {
-            for (String paramName : request.getParameterMap().keySet()) {
-                if (!PARAMETROS_PERMITIDOS.contains(paramName)) {
-                    throw new ContratoException(
-                        HttpStatus.BAD_REQUEST,
-                        "PARAMETRO_DESCONHECIDO",
-                        "Parâmetro não reconhecido na requisição pública: " + paramName,
-                        List.of(new DetalheErro(paramName, "DESCONHECIDO"))
-                    );
-                }
-            }
-        }
+        validarParametrosPermitidos(request, PARAMETROS_PERMITIDOS_BUSCA);
 
-        // Validação de presença obrigatória do termo
         if (termo == null) {
             throw new ContratoException(
                 HttpStatus.UNPROCESSABLE_ENTITY,
@@ -67,16 +55,61 @@ public class ServicoController {
             );
         }
 
+        String requestId = resolverRequestId(request);
+        BuscaServicosResponse response = servicoService.buscarServicos(termo, pagina, tamanhoPagina, requestId);
+
+        return responderSemCache(response);
+    }
+
+    /**
+     * Endpoint público de detalhes do serviço: GET /api/v1/servicos/{servicoId}
+     */
+    @GetMapping("/{servicoId}")
+    public ResponseEntity<DetalheServicoResponse> buscarDetalhePorId(
+        @PathVariable("servicoId") String servicoId,
+        HttpServletRequest request
+    ) {
+        validarSemParametrosQuery(request);
+
+        String requestId = resolverRequestId(request);
+        DetalheServicoResponse response = servicoService.buscarDetalhePorId(servicoId, requestId);
+
+        return responderSemCache(response);
+    }
+
+    private void validarParametrosPermitidos(HttpServletRequest request, Set<String> permitidos) {
+        if (request != null && request.getParameterMap() != null) {
+            for (String paramName : request.getParameterMap().keySet()) {
+                if (!permitidos.contains(paramName)) {
+                    throw new ContratoException(
+                        HttpStatus.BAD_REQUEST,
+                        "PARAMETRO_DESCONHECIDO",
+                        "Parâmetro não reconhecido na requisição pública: " + paramName,
+                        List.of(new DetalheErro(paramName, "DESCONHECIDO"))
+                    );
+                }
+            }
+        }
+    }
+
+    private void validarSemParametrosQuery(HttpServletRequest request) {
+        if (request != null && request.getParameterMap() != null && !request.getParameterMap().isEmpty()) {
+            String paramDesconhecido = request.getParameterMap().keySet().iterator().next();
+            throw new ContratoException(
+                HttpStatus.BAD_REQUEST,
+                "PARAMETRO_DESCONHECIDO",
+                "A rota de detalhes não aceita parâmetros de query: " + paramDesconhecido,
+                List.of(new DetalheErro(paramDesconhecido, "DESCONHECIDO"))
+            );
+        }
+    }
+
+    private String resolverRequestId(HttpServletRequest request) {
         String requestId = obterOuGerarRequestId(request);
         if (request != null) {
             request.setAttribute("requestId", requestId);
         }
-
-        BuscaServicosResponse response = servicoService.buscarServicos(termo, pagina, tamanhoPagina, requestId);
-
-        return ResponseEntity.ok()
-            .header(HttpHeaders.CACHE_CONTROL, "no-store")
-            .body(response);
+        return requestId;
     }
 
     private String obterOuGerarRequestId(HttpServletRequest request) {
@@ -88,5 +121,10 @@ public class ServicoController {
         }
         return "req-" + UUID.randomUUID().toString().substring(0, 8);
     }
-}
 
+    private <T> ResponseEntity<T> responderSemCache(T body) {
+        return ResponseEntity.ok()
+            .header(HttpHeaders.CACHE_CONTROL, "no-store")
+            .body(body);
+    }
+}

@@ -15,6 +15,7 @@ import org.springframework.data.repository.query.FluentQuery;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Function;
@@ -63,6 +64,13 @@ public class TestCatalogoConfig {
             return new PageImpl<>(filtrados.subList(start, end), pageable, filtrados.size());
         }
 
+        @Override
+        public Optional<Servico> findById(String s) {
+            return servicos.stream()
+                .filter(servico -> Objects.equals(servico.getId(), s))
+                .findFirst();
+        }
+
         @Override public void flush() {}
         @Override public <S extends Servico> S saveAndFlush(S entity) { return entity; }
         @Override public <S extends Servico> List<S> saveAllAndFlush(Iterable<S> entities) { return Collections.emptyList(); }
@@ -81,7 +89,6 @@ public class TestCatalogoConfig {
         @Override public <S extends Servico, R> R findBy(Example<S> example, Function<FluentQuery.FetchableFluentQuery<S>, R> queryFunction) { return null; }
         @Override public <S extends Servico> S save(S entity) { return entity; }
         @Override public <S extends Servico> List<S> saveAll(Iterable<S> entities) { return Collections.emptyList(); }
-        @Override public Optional<Servico> findById(String s) { return Optional.empty(); }
         @Override public boolean existsById(String s) { return false; }
         @Override public List<Servico> findAll() { return Collections.emptyList(); }
         @Override public List<Servico> findAllById(Iterable<String> strings) { return Collections.emptyList(); }
@@ -94,4 +101,3 @@ public class TestCatalogoConfig {
         @Override public Page<Servico> findAll(Pageable pageable) { return Page.empty(); }
     }
 }
-
