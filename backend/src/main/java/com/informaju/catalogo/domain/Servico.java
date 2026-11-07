@@ -96,6 +96,15 @@ public class Servico {
         this.conteudoDetalhesJson = conteudoDetalhesJson;
     }
 
+    public Servico comDetalhes(String explicacao, String aplicabilidadeDescricao,
+                               String limitesOrientacao, String conteudoDetalhesJson) {
+        this.explicacao = explicacao;
+        this.aplicabilidadeDescricao = aplicabilidadeDescricao;
+        this.limitesOrientacao = limitesOrientacao;
+        this.conteudoDetalhesJson = conteudoDetalhesJson;
+        return this;
+    }
+
     public String getId() {
         return id;
     }

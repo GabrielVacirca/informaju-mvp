@@ -1,6 +1,6 @@
 package com.informaju.catalogo.service;
 
-import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.informaju.catalogo.dto.BlocoPublicadoDto;
 import com.informaju.catalogo.dto.ReferenciaPublicaDto;
@@ -44,8 +44,8 @@ public class ConteudoDetalheParser {
                 ? deserializado.blocos()
                 : Collections.emptyList();
             return new ConteudoDetalhes(referencias, blocos);
-        } catch (Exception e) {
-            // Em caso de falha de deserialização, preserva resiliência sem propagar erro 500
+        } catch (JacksonException e) {
+            // Em caso de falha de deserialização de JSON, preserva resiliência sem mascarar outros erros de runtime
             log.error("Erro ao processar JSON de detalhes do serviço. Payload malformado no banco.", e);
             return new ConteudoDetalhes(Collections.emptyList(), Collections.emptyList());
         }

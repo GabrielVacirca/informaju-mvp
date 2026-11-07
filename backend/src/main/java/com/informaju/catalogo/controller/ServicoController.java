@@ -44,21 +44,8 @@ public class ServicoController {
         @RequestParam(name = "tamanhoPagina", required = false, defaultValue = "20") Integer tamanhoPagina,
         HttpServletRequest request
     ) {
-        // Validação de parâmetros desconhecidos (Seção 3 e 4 do Contrato do Primeiro Corte)
-        if (request != null && request.getParameterMap() != null) {
-            for (String paramName : request.getParameterMap().keySet()) {
-                if (!PARAMETROS_PERMITIDOS_BUSCA.contains(paramName)) {
-                    throw new ContratoException(
-                        HttpStatus.BAD_REQUEST,
-                        "PARAMETRO_DESCONHECIDO",
-                        "Parâmetro não reconhecido na requisição pública: " + paramName,
-                        List.of(new DetalheErro(paramName, "DESCONHECIDO"))
-                    );
-                }
-            }
-        }
+        validarParametrosPermitidos(request, PARAMETROS_PERMITIDOS_BUSCA);
 
-        // Validação de presença obrigatória do termo
         if (termo == null) {
             throw new ContratoException(
                 HttpStatus.UNPROCESSABLE_ENTITY,
@@ -68,16 +55,10 @@ public class ServicoController {
             );
         }
 
-        String requestId = obterOuGerarRequestId(request);
-        if (request != null) {
-            request.setAttribute("requestId", requestId);
-        }
-
+        String requestId = resolverRequestId(request);
         BuscaServicosResponse response = servicoService.buscarServicos(termo, pagina, tamanhoPagina, requestId);
 
-        return ResponseEntity.ok()
-            .header(HttpHeaders.CACHE_CONTROL, "no-store")
-            .body(response);
+        return responderSemCache(response);
     }
 
     /**
@@ -88,7 +69,30 @@ public class ServicoController {
         @PathVariable("servicoId") String servicoId,
         HttpServletRequest request
     ) {
-        // Validação estrita: a rota de detalhes não aceita nenhum parâmetro de query
+        validarSemParametrosQuery(request);
+
+        String requestId = resolverRequestId(request);
+        DetalheServicoResponse response = servicoService.buscarDetalhePorId(servicoId, requestId);
+
+        return responderSemCache(response);
+    }
+
+    private void validarParametrosPermitidos(HttpServletRequest request, Set<String> permitidos) {
+        if (request != null && request.getParameterMap() != null) {
+            for (String paramName : request.getParameterMap().keySet()) {
+                if (!permitidos.contains(paramName)) {
+                    throw new ContratoException(
+                        HttpStatus.BAD_REQUEST,
+                        "PARAMETRO_DESCONHECIDO",
+                        "Parâmetro não reconhecido na requisição pública: " + paramName,
+                        List.of(new DetalheErro(paramName, "DESCONHECIDO"))
+                    );
+                }
+            }
+        }
+    }
+
+    private void validarSemParametrosQuery(HttpServletRequest request) {
         if (request != null && request.getParameterMap() != null && !request.getParameterMap().isEmpty()) {
             String paramDesconhecido = request.getParameterMap().keySet().iterator().next();
             throw new ContratoException(
@@ -98,17 +102,14 @@ public class ServicoController {
                 List.of(new DetalheErro(paramDesconhecido, "DESCONHECIDO"))
             );
         }
+    }
 
+    private String resolverRequestId(HttpServletRequest request) {
         String requestId = obterOuGerarRequestId(request);
         if (request != null) {
             request.setAttribute("requestId", requestId);
         }
-
-        DetalheServicoResponse response = servicoService.buscarDetalhePorId(servicoId, requestId);
-
-        return ResponseEntity.ok()
-            .header(HttpHeaders.CACHE_CONTROL, "no-store")
-            .body(response);
+        return requestId;
     }
 
     private String obterOuGerarRequestId(HttpServletRequest request) {
@@ -119,5 +120,11 @@ public class ServicoController {
             }
         }
         return "req-" + UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    private <T> ResponseEntity<T> responderSemCache(T body) {
+        return ResponseEntity.ok()
+            .header(HttpHeaders.CACHE_CONTROL, "no-store")
+            .body(body);
     }
 }
