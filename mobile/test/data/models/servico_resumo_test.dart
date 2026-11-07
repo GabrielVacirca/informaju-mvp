@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:informaju_mobile/data/models/resultado_busca.dart';
-import 'package:informaju_mobile/data/models/servico_resumo.dart';
 
 void main() {
   test('Deve deserializar payload de sucesso com serviços e meta', () {
