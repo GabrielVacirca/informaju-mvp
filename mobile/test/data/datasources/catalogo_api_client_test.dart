@@ -1,0 +1,65 @@
+import 'dart:convert';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:informaju_mobile/data/datasources/catalogo_api_client.dart';
+
+void main() {
+  test('buscarServicos deve retornar ResultadoBusca quando HTTP 200', () async {
+    final mockClient = MockClient((request) async {
+      expect(request.url.path, '/api/v1/servicos');
+      expect(request.url.queryParameters['termo'], 'cras');
+      expect(request.url.queryParameters['pagina'], '1');
+      return http.Response(
+        jsonEncode({
+          "data": [
+            {
+              "servicoId": "srv-01",
+              "versaoPublicadaId": "ver-01",
+              "nome": "CRAS Centro",
+              "explicacaoBreve": "Atendimento social.",
+              "orgao": {"orgaoId": "semfas", "nome": "SEMFAS", "esfera": "MUNICIPAL"},
+              "publicadaEm": "2026-10-14T10:00:00Z"
+            }
+          ],
+          "meta": {
+            "requestId": "req-1",
+            "pagina": 1,
+            "tamanhoPagina": 20,
+            "totalItens": 1,
+            "totalPaginas": 1,
+            "maxPagina": 1000,
+            "hasLimiteNavegacao": false,
+            "hasProxima": false,
+            "situacao": "RESULTADOS"
+          }
+        }),
+        200,
+        headers: {'content-type': 'application/json'},
+      );
+    });
+
+    final client = CatalogoApiClient(client: mockClient, baseUrl: 'http://localhost:8080/api/v1');
+    final resultado = await client.buscarServicos(termo: 'cras');
+
+    expect(resultado.data.length, 1);
+    expect(resultado.data.first.nome, 'CRAS Centro');
+    expect(resultado.meta.situacao, 'RESULTADOS');
+  });
+
+  test('buscarServicos deve lançar CatalogoApiException em caso de erro 422 ou de rede', () async {
+    final mockClient = MockClient((request) async {
+      return http.Response(
+        jsonEncode({"error": {"code": "PARAMETRO_INVALIDO", "message": "Termo de busca vazio"}}),
+        422,
+        headers: {'content-type': 'application/json'},
+      );
+    });
+
+    final client = CatalogoApiClient(client: mockClient, baseUrl: 'http://localhost:8080/api/v1');
+    expect(
+      () => client.buscarServicos(termo: ''),
+      throwsA(isA<CatalogoApiException>()),
+    );
+  });
+}
