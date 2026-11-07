@@ -37,6 +37,9 @@ public class ServicoService {
 
     private static final Pattern SERVICO_ID_PATTERN = Pattern.compile("^[a-zA-Z0-9_-]{1,128}$");
 
+    private static final String MUNICIPIO_PADRAO = "Aracaju";
+    private static final String UF_PADRAO = "SE";
+
     private final ServicoRepository servicoRepository;
     private final TermoNormalizador termoNormalizador;
     private final ConteudoDetalheParser conteudoDetalheParser;
@@ -174,8 +177,8 @@ public class ServicoService {
         );
 
         AplicabilidadeDto aplicabilidadeDto = new AplicabilidadeDto(
-            "Aracaju",
-            "SE",
+            MUNICIPIO_PADRAO,
+            UF_PADRAO,
             servico.getAplicabilidadeDescricao() != null ? servico.getAplicabilidadeDescricao() : ""
         );
 
