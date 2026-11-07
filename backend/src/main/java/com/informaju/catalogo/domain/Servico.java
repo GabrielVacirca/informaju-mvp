@@ -61,6 +61,11 @@ public class Servico {
     @Column(name = "limites_orientacao", columnDefinition = "TEXT")
     private String limitesOrientacao;
 
+    /**
+     * Snapshot imutável da versão publicada contendo os blocos adicionais e referências oficiais.
+     * Em arquiteturas evolutivas, a persistência de blocos complexos em snapshots adota o modelo de documentos;
+     * o schema deste JSON é estritamente governado pelos DTOs de saída do contrato (ADR-021) para prevenir quebras.
+     */
     @Column(name = "conteudo_detalhes_json", columnDefinition = "TEXT")
     private String conteudoDetalhesJson;
 

@@ -170,11 +170,7 @@ public class ServicoService {
         ConteudoDetalhes conteudo = conteudoDetalheParser.parse(servico.getConteudoDetalhesJson());
 
         // 4. Mapeamento para DTO imutável de detalhes
-        OrgaoDto orgaoDto = new OrgaoDto(
-            servico.getOrgaoId(),
-            servico.getOrgaoNome(),
-            servico.getOrgaoEsfera()
-        );
+        OrgaoDto orgaoDto = mapearOrgao(servico);
 
         AplicabilidadeDto aplicabilidadeDto = new AplicabilidadeDto(
             MUNICIPIO_PADRAO,
@@ -199,18 +195,21 @@ public class ServicoService {
     }
 
     private ResumoServicoDto mapearParaResumoDto(Servico s) {
-        OrgaoDto orgao = new OrgaoDto(
-            s.getOrgaoId(),
-            s.getOrgaoNome(),
-            s.getOrgaoEsfera()
-        );
         return new ResumoServicoDto(
             s.getId(),
             s.getVersaoPublicadaId(),
             s.getNome(),
             s.getExplicacaoBreve(),
-            orgao,
+            mapearOrgao(s),
             s.getPublicadaEm()
+        );
+    }
+
+    private OrgaoDto mapearOrgao(Servico s) {
+        return new OrgaoDto(
+            s.getOrgaoId(),
+            s.getOrgaoNome(),
+            s.getOrgaoEsfera()
         );
     }
 }

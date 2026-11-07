@@ -573,6 +573,7 @@ Adotar os contratos v0.3.1, registrados como v1.0.0 em `arquitetura/PROPOSTA-CON
 - REST/JSON, consultas públicas de pesquisa/detalhes e projeções somente de conteúdo publicado; mesma interface de negócio para Web/Mobile.
 - Busca por trecho de nome/explicação, prioridade ao nome, equivalência textual e validação Unicode antes/depois de normalizar. Limites aprovados: 2048 pontos de código na entrada original, 200 normalizados; 20 itens por página por padrão, máximo 50 por pedido e página máxima 1000. São limites de contrato, não resultados de medição.
 - Formatos de conteúdo, referências, datas, transparência de coleta e erros; fonte oficial indisponível difere de falha interna do InformAju.
+- Semântica de persistência de snapshot: a persistência de blocos complexos e referências em snapshots da versão publicada (campo textual/documento `conteudo_detalhes_json`) adota o modelo de documentos por snapshot; o schema desse JSON é estritamente governado e versionado pelos DTOs de saída deste contrato (`BlocoPublicado`, `ItemPublicado`, `ReferenciaPublica`), prevenindo quebras de contrato retrocompatíveis.
 - Operações CI-01 a CI-14, incluindo classificação vigente, comparação vinculada à análise, confirmação transacional protegida de decisão/correção, evidências/IDs locais e retomada de evento por destino.
 - Cenários CT-01 a CT-24 como obrigações de verificação futura, não como testes já executados.
 
