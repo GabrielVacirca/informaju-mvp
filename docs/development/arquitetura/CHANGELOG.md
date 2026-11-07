@@ -1,5 +1,28 @@
 # Changelog de Arquitetura
 
+## [1.0.39] - 2026-11-07
+
+### Conclusão do Backend da Onda 1 e Consolidação de Design
+
+- **Issue #7 Concluída ([Onda 1 - Backend] Busca de Serviços):**
+  - Implementado o endpoint público `GET /api/v1/servicos` com ranking por relevância textual via trigramas PostgreSQL (`pg_trgm`), `TermoNormalizador` Unicode (NFD + Case Folding), paginação contratual (máx. 1000 páginas, 50 itens) e envelopes de metadados.
+  - Pull Request #14 aprovado e mesclado na branch `main` por Gabriel Vacirca via *Squash and Merge*.
+- **Issue #10 Concluída ([Onda 1 - Backend] Detalhes de Serviços):**
+  - Implementado o endpoint público `GET /api/v1/servicos/{servicoId}` com projeção imutável de detalhes de serviços publicados, deserialização resiliente de blocos adicionais (requisitos, etapas, atendimento) e fontes oficiais via `ConteudoDetalheParser`.
+  - Tratamento estrito de erros 400 (`REQUISICAO_INVALIDA` com parâmetros query proibidos), 404 (`SERVICO_NAO_DISPONIVEL`) e 500.
+  - Implementada verificação de integridade de fontes oficiais conforme ADR-017 / ADR-021.
+  - Refatorações de Code Review aplicadas: captura de exceção específica `JacksonException`, métodos fluentes na entidade `Servico` (`comDetalhes`), eliminação de duplicações de código (DRY) no controller (`validarParametrosPermitidos`, `validarSemParametrosQuery`, `resolverRequestId`, `responderSemCache`) e no service (`mapearOrgao`).
+  - Formalizada na documentação técnica (ADR-021) a governança de schema dos snapshots JSON pelos DTOs de saída do contrato.
+  - Pull Request #15 aprovado e mesclado na branch `main` por Gabriel Vacirca via *Squash and Merge*.
+  - 100% dos 47 testes unitários e de integração passando verde no Maven Wrapper.
+- **Pacote de Design & Handoff Consolidado:**
+  - Handoff consolidado em `docs/design/HANDOFF-ONDA-1.md` com especificações visuais, contraste WCAG AAA para público 50+, touch targets >= 48px e fluxos completos de Busca e Detalhes.
+  - Identidade visual Acesso (Opção A aprovada por Gabriel) documentada em `docs/design/identidade/acesso-v1.0.0/`.
+  - Protótipo interativo web/mobile publicado em `docs/design/prototipo-interativo/`.
+  - Guia de prompts por skill registrado em `docs/development/PROMPTS-AGENT-SKILLS.md`.
+- **Próximas etapas:**
+  - Desenvolvimento Frontend da Onda 1: Web React (Issues #8 e #11) e Mobile Flutter (Issues #9 e #12).
+
 ## [1.0.38] - 2026-10-22
 
 ### Conclusão das Tarefas 8 e 9 (Setup e Manual da Equipe)

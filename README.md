@@ -15,7 +15,7 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 
 ## Estado atual
 
-- **Atualização de 22/10/2026:** Tarefas 8 (Setup do Repositório/Módulos) e 9 (Manual de Desenvolvimento) concluídas. Repositório oficial estruturado no GitHub (`GabrielVacirca/informaju-mvp`) com Milestones, Labels e Issues #1 a #12 organizadas. Monólito modular backend estruturado (Java 21 / Spring Boot 3.4+ / Maven), Frontend Web (React 19 / Vite / Tailwind) e Mobile (Flutter 3.29+ / Dart 3.7+), além de `docker-compose.yml` (PostgreSQL 18.6 com `pg_trgm` + Adminer). Manual didático da equipe disponível em `docs/development/MANUAL-DE-DESENVOLVIMENTO.md`. Próximo passo: validação do Checkpoint "Pronto para Desenvolver" para início da Onda 1.
+- **Atualização de 07/11/2026:** Backend da Onda 1 (Primeiro Corte Vertical) concluído com sucesso e mesclado na branch `main`. Endpoints públicos `GET /api/v1/servicos` (Issue #7 / PR #14) e `GET /api/v1/servicos/{servicoId}` (Issue #10 / PR #15) 100% implementados, testados (47 testes unitários e de integração MockMvc) e validados. O pacote de design da Onda 1 está consolidado em `docs/design/HANDOFF-ONDA-1.md` com protótipo interativo e identidade visual Acesso. Próxima etapa: desenvolvimento das telas acessíveis de Busca e Detalhes no Frontend Web (React 19 / Issues #8 e #11) e Mobile (Flutter / Issues #9 e #12).
 
 ## Estrutura do Projeto
 

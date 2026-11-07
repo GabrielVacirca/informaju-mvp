@@ -1,8 +1,8 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 6 e checkpoints de governança/arquitetura aprovados por Gabriel, decidindo pela equipe; próxima etapa: Tarefa 7
-**Atualizado em:** 16/10/2026
+**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Backend da Onda 1 (Issues #7 e #10) 100% concluído; Próxima etapa: Frontend Web e Mobile da Onda 1 (Issues #8, #9, #11, #12).  
+**Atualizado em:** 07/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
 
@@ -173,10 +173,27 @@
 
 ## Checkpoint: Pronto para Desenvolver
 
-**Status:** submetido para validação de Gabriel
+**Status:** aprovado por Gabriel em 05/11/2026
 
 **Objetivo:** Confirmar que a infraestrutura, módulos, documentação, issues e manual estão prontos para que a equipe inicie a implementação da Onda 1 (Primeiro Corte Vertical) de forma segura, mastigada e sem ambiguidades.
 - [x] Tarefa 8 concluída (Repositório, monólito, web, mobile, docker-compose, CI).
 - [x] Tarefa 9 concluída (Manual de Desenvolvimento didático e detalhado).
-- [ ] Aprovação formal do Checkpoint por Gabriel para autorizar o início do desenvolvimento de código de produto nas issues da Onda 1.
+- [x] Aprovação formal do Checkpoint por Gabriel para autorizar o início do desenvolvimento de código de produto nas issues da Onda 1.
+
+## Onda 1: Primeiro Corte Vertical (Implementação)
+
+**Status:** Backend concluído; Frontend pronto para execução.
+
+### Entregas Backend:
+- [x] **Issue #7 ([Onda 1 - Backend] Endpoint GET /api/v1/servicos):** Implementado com `pg_trgm`, busca normalizada, paginação e metadados. PR #14 aprovado e mesclado na `main` em 05/11/2026.
+- [x] **Issue #10 ([Onda 1 - Backend] Endpoint GET /api/v1/servicos/{servicoId}):** Implementado com blocos imutáveis, referências a fontes oficiais, verificação de fontes (ADR-017) e tratamento estrito de contratos (ADR-021). PR #15 aprovado e mesclado na `main` em 07/11/2026.
+
+### Entregas Design & Handoff:
+- [x] Pacote de handoff visual consolidado em `docs/design/HANDOFF-ONDA-1.md` com protótipo interativo e identidade visual Acesso aprovada por Gabriel em 06/11/2026.
+
+### Próximas Entregas Frontend:
+- [ ] **Issue #8 ([Onda 1 - Web] Implementar tela de busca acessível com consumo da API):** React 19 / TypeScript / Tailwind CSS / Acessibilidade 50+.
+- [ ] **Issue #9 ([Onda 1 - Mobile] Implementar tela de busca em Flutter consumindo a API):** Flutter 3.29+ / Dart 3.7+ / Camadas UI-Logic-Data.
+- [ ] **Issue #11 ([Onda 1 - Web] Implementar tela de detalhes do serviço com blocos e fontes):** React 19 / Componentes de blocos e fontes oficiais.
+- [ ] **Issue #12 ([Onda 1 - Mobile] Implementar tela de detalhes do serviço em Flutter):** Flutter 3.29+ / Componentes de blocos e fontes oficiais.
 
