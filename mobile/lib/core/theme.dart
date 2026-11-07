@@ -76,7 +76,7 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size(double.infinity, 48),
+          minimumSize: const Size(88, 48),
           foregroundColor: primaryDark,
           side: const BorderSide(color: fieldBorder, width: 1.5),
           textStyle: const TextStyle(
