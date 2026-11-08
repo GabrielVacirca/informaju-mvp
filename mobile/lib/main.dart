@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'core/theme.dart';
-import 'ui/screens/home_screen.dart';
+import 'ui/screens/busca_servicos_screen.dart';
 
 void main() {
   runApp(const InformAjuApp());
@@ -14,7 +14,7 @@ class InformAjuApp extends StatelessWidget {
     return MaterialApp(
       title: 'InformAju',
       theme: AppTheme.lightTheme,
-      home: const HomeScreen(),
+      home: const BuscaServicosScreen(),
       debugShowCheckedModeBanner: false,
     );
   }
