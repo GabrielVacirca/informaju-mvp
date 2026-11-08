@@ -104,11 +104,15 @@ class CatalogoApiClient {
       throw const CatalogoApiException(
         message: 'Não foi possível conectar ao servidor. Verifique sua internet.',
       );
+    } on http.ClientException {
+      throw const CatalogoApiException(
+        message: 'Não foi possível conectar ao servidor. Verifique se o servidor está ativo e tente novamente.',
+      );
     } on CatalogoApiException {
       rethrow;
-    } catch (e) {
-      throw CatalogoApiException(
-        message: 'Ocorreu um erro ao carregar os serviços: ${e.toString()}',
+    } catch (_) {
+      throw const CatalogoApiException(
+        message: 'Ocorreu um erro ao carregar as informações. Por favor, tente novamente.',
       );
     }
   }
