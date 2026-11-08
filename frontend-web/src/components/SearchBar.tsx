@@ -59,7 +59,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         Não precisa de cadastro.
       </p>
 
-      <form noValidate onSubmit={handleSubmit} className="w-full">
+      <form role="search" noValidate onSubmit={handleSubmit} className="w-full">
         <label
           htmlFor="ir-search-web"
           className="block text-xl font-semibold text-[#1F2933] mb-2"

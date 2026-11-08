@@ -2,6 +2,13 @@
  * Contratos oficiais do Catálogo de Serviços (ADR-021 / Feature 01)
  */
 
+export type SituacaoBusca =
+  | 'RESULTADOS'
+  | 'SEM_CORRESPONDENCIA'
+  | 'CATALOGO_VAZIO'
+  | 'PAGINA_INVALIDA'
+  | 'ERRO';
+
 export interface OrgaoResumo {
   orgaoId: string;
   nome: string;
@@ -26,7 +33,7 @@ export interface MetaBusca {
   maxPagina: number;
   hasLimiteNavegacao: boolean;
   hasProxima: boolean;
-  situacao: 'RESULTADOS' | 'SEM_CORRESPONDENCIA' | string;
+  situacao: SituacaoBusca | string;
 }
 
 export interface ApiRespostaBusca {

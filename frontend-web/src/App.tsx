@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { SearchBar } from './components/SearchBar';
 import { SearchFeedback, type StatusBusca } from './components/SearchFeedback';
@@ -13,6 +13,13 @@ export const App: React.FC = () => {
   const [status, setStatus] = useState<StatusBusca>('INICIAL');
   const [resultado, setResultado] = useState<ApiRespostaBusca | null>(null);
   const [anuncioAcessivel, setAnuncioAcessivel] = useState<string>('');
+
+  useEffect(() => {
+    if (status === 'RESULTADOS') {
+      const resultsHeading = document.getElementById('ir-results-title');
+      resultsHeading?.focus();
+    }
+  }, [status, resultado]);
 
   const executarBusca = async (termo: string, pagina = 1) => {
     setTermoAtivo(termo);
@@ -31,11 +38,6 @@ export const App: React.FC = () => {
             ? '1 serviço encontrado'
             : `${resp.meta.totalItens} serviços encontrados`;
         setAnuncioAcessivel(`${contagem} para ${termo}.`);
-
-        requestAnimationFrame(() => {
-          const resultsHeading = document.getElementById('ir-results-title');
-          resultsHeading?.focus();
-        });
       } else {
         if (resp.meta.situacao === 'SEM_CORRESPONDENCIA') {
           setStatus('VAZIO');
@@ -67,7 +69,7 @@ export const App: React.FC = () => {
       <Header />
 
       <main
-        className="flex-1 max-w-4xl mx-auto px-4 sm:px-7 py-9 w-full"
+        className="flex-1 min-h-[420px] max-w-4xl mx-auto px-4 sm:px-7 py-9 w-full"
         id="conteudo-principal"
       >
         <SearchBar

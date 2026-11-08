@@ -50,12 +50,12 @@ describe('App - Integração da Tela de Busca', () => {
     await user.click(btnBuscar);
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 2, name: '1 serviço encontrado' })).toBeInTheDocument();
+      const heading = screen.getByRole('heading', { level: 2, name: '1 serviço encontrado' });
+      expect(heading).toBeInTheDocument();
+      expect(heading).toHaveFocus();
     });
 
     expect(screen.getByText('Atendimento Social no CRAS')).toBeInTheDocument();
-    // Foco movido para o título de resultados
-    expect(screen.getByRole('heading', { level: 2, name: '1 serviço encontrado' })).toHaveFocus();
   });
 
   it('deve exibir mensagem de sem correspondência quando API retornar lista vazia', async () => {
