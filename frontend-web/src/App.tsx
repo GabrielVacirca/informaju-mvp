@@ -1,65 +1,106 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
-import { fetchHealth } from './services/api';
+import { SearchBar } from './components/SearchBar';
+import { SearchFeedback, type StatusBusca } from './components/SearchFeedback';
+import { ServiceList } from './components/ServiceList';
+import { Footer } from './components/Footer';
+import { buscarServicos } from './services/servicoService';
+import type { ApiRespostaBusca } from './types/service';
 
 export const App: React.FC = () => {
-  const [backendStatus, setBackendStatus] = useState<string>('Verificando conexão...');
-  const [isOnline, setIsOnline] = useState<boolean | null>(null);
+  const [termoAtivo, setTermoAtivo] = useState<string>('');
+  const [paginaAtual, setPaginaAtual] = useState<number>(1);
+  const [status, setStatus] = useState<StatusBusca>('INICIAL');
+  const [resultado, setResultado] = useState<ApiRespostaBusca | null>(null);
+  const [anuncioAcessivel, setAnuncioAcessivel] = useState<string>('');
 
   useEffect(() => {
-    fetchHealth()
-      .then((data) => {
-        if (data.success && data.data?.status === 'UP') {
-          setBackendStatus(`Conectado ao backend (v${data.data.version})`);
-          setIsOnline(true);
+    if (status === 'RESULTADOS') {
+      const resultsHeading = document.getElementById('ir-results-title');
+      resultsHeading?.focus();
+    }
+  }, [status, resultado]);
+
+  const executarBusca = async (termo: string, pagina = 1) => {
+    setTermoAtivo(termo);
+    setPaginaAtual(pagina);
+    setStatus('CARREGANDO');
+    setAnuncioAcessivel(`Buscando serviços para ${termo}. Por favor aguarde.`);
+
+    try {
+      const resp = await buscarServicos(termo, pagina);
+      setResultado(resp);
+
+      if (resp.data.length > 0) {
+        setStatus('RESULTADOS');
+        const contagem =
+          resp.meta.totalItens === 1
+            ? '1 serviço encontrado'
+            : `${resp.meta.totalItens} serviços encontrados`;
+        setAnuncioAcessivel(`${contagem} para ${termo}.`);
+      } else {
+        if (resp.meta.situacao === 'SEM_CORRESPONDENCIA') {
+          setStatus('VAZIO');
+          setAnuncioAcessivel(`Não encontramos nenhum serviço para ${termo}.`);
+        } else if (resp.meta.totalItens === 0 && !termo) {
+          setStatus('CATALOGO_VAZIO');
+          setAnuncioAcessivel('Ainda não há serviços publicados no catálogo.');
+        } else if (pagina > 1) {
+          setStatus('PAGINA_INVALIDA');
+          setAnuncioAcessivel('Esta página não tem mais resultados.');
         } else {
-          setBackendStatus('Backend respondeu com aviso');
-          setIsOnline(false);
+          setStatus('VAZIO');
+          setAnuncioAcessivel(`Não encontramos nenhum serviço para ${termo}.`);
         }
-      })
-      .catch(() => {
-        setBackendStatus('Aguardando inicialização do backend local');
-        setIsOnline(false);
-      });
-  }, []);
+      }
+    } catch {
+      setStatus('ERRO');
+      setAnuncioAcessivel('Não foi possível buscar os serviços agora. Sua busca foi mantida.');
+    }
+  };
+
+  const handleSelectService = (servicoId: string) => {
+    // Integração futura com Issue #11 (Detalhes do Serviço)
+    console.info(`Serviço selecionado: ${servicoId}`);
+  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50 text-gray-900">
+    <div className="min-h-screen flex flex-col bg-[#F7FAF9] text-[#1F2933]">
       <Header />
 
-      <main className="flex-1 max-w-4xl mx-auto px-4 py-8 w-full" id="conteudo-principal">
-        <section aria-labelledby="titulo-boas-vindas" className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8">
-          <h2 id="titulo-boas-vindas" className="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
-            Bem-vindo ao InformAju
-          </h2>
-          <p className="text-base sm:text-lg text-gray-700 leading-relaxed mb-6">
-            Este portal reúne informações verificadas sobre serviços essenciais em Aracaju,
-            com linguagem direta e passos simples para facilitar o seu dia a dia.
-          </p>
+      <main
+        className="flex-1 min-h-[420px] max-w-4xl mx-auto px-4 sm:px-7 py-9 w-full"
+        id="conteudo-principal"
+      >
+        <SearchBar
+          onSearch={(t) => executarBusca(t, 1)}
+          isLoading={status === 'CARREGANDO'}
+          initialTerm={termoAtivo}
+        />
 
-          <div
-            role="status"
-            aria-live="polite"
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border ${
-              isOnline
-                ? 'bg-green-50 text-green-800 border-green-200'
-                : 'bg-amber-50 text-amber-800 border-amber-200'
-            }`}
-          >
-            <span
-              className={`w-3 h-3 rounded-full ${
-                isOnline ? 'bg-green-600' : 'bg-amber-500 animate-pulse'
-              }`}
-              aria-hidden="true"
-            />
-            <span>{backendStatus}</span>
-          </div>
-        </section>
+        <SearchFeedback
+          status={status}
+          termo={termoAtivo}
+          onRetry={() => executarBusca(termoAtivo, paginaAtual)}
+          onGoFirstPage={() => executarBusca(termoAtivo, 1)}
+        />
+
+        {status === 'RESULTADOS' && resultado && (
+          <ServiceList
+            servicos={resultado.data}
+            meta={resultado.meta}
+            termo={termoAtivo}
+            onPageChange={(novaPagina) => executarBusca(termoAtivo, novaPagina)}
+            onSelectService={handleSelectService}
+          />
+        )}
+
+        <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {anuncioAcessivel}
+        </div>
       </main>
 
-      <footer className="bg-gray-100 border-t border-gray-200 py-6 text-center text-sm text-gray-600">
-        <p>InformAju &bull; Projeto Acadêmico &bull; Informações oficiais e verificadas</p>
-      </footer>
+      <Footer />
     </div>
   );
 };

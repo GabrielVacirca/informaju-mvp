@@ -1,24 +1,26 @@
 import React from 'react';
+import logoUrl from '../assets/informaju-horizontal.svg';
 
 export const Header: React.FC = () => {
   return (
-    <header className="bg-blue-800 text-white shadow-md" role="banner">
-      <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
-        <div className="text-center sm:text-left">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            InformAju
-          </h1>
-          <p className="text-blue-100 text-sm sm:text-base mt-1">
-            Guia claro e acessível de serviços públicos em Aracaju
-          </p>
-        </div>
+    <header className="bg-white border-b border-[#D7DEDC] w-full" role="banner">
+      <div className="max-w-4xl mx-auto px-4 sm:px-7 py-5 flex justify-between items-center flex-wrap gap-3">
+        <a href="/" className="inline-block focus:outline-none focus:ring-3 focus:ring-[#084F4F] rounded">
+          <img
+            src={logoUrl}
+            alt="InformAju"
+            width="188"
+            height="46"
+            className="block max-w-full h-auto"
+          />
+        </a>
 
-        <nav aria-label="Navegação de acessibilidade e ajuda" className="flex items-center gap-2">
-          <span className="text-xs bg-blue-900 text-blue-200 px-3 py-1.5 rounded-full font-medium">
-            Público 50+ &bull; Aracaju
-          </span>
-        </nav>
+        <span className="text-base text-[#46534F] font-normal">
+          Aracaju · SE
+        </span>
       </div>
     </header>
   );
 };
+
+export default Header;
