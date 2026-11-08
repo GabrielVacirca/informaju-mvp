@@ -18,8 +18,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @DisplayName("WebCorsConfig - Testes de CORS para API pública")
 class WebCorsConfigTest {
 
+    private final MockMvc mockMvc;
+
     @Autowired
-    private MockMvc mockMvc;
+    WebCorsConfigTest(MockMvc mockMvc) {
+        this.mockMvc = mockMvc;
+    }
 
     @Test
     @DisplayName("Deve responder a requisição preflight OPTIONS com headers CORS permitidos")
