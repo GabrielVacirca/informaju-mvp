@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+@import "tailwindcss";
 
 /* Design Tokens Oficiais Acesso - Handoff Onda 1 v1.1.0 */
 :root {
@@ -19,8 +19,15 @@
   font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   font-weight: 400;
-  color: var(--iaju-text);
-  background-color: var(--iaju-surface);
+  color: #1F2933;
+  background-color: #F7FAF9;
+}
+
+body {
+  font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  color: #1F2933;
+  background-color: #F7FAF9;
+  margin: 0;
 }
 
 /* Foco de alta visibilidade para navegação por teclado (Handoff v1.1.0) */
