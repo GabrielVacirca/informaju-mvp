@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../models/resultado_busca.dart';
 
@@ -27,8 +28,28 @@ class CatalogoApiClient {
 
   CatalogoApiClient({
     http.Client? client,
-    this.baseUrl = 'http://10.0.2.2:8080/api/v1',
-  }) : _client = client ?? http.Client();
+    String? baseUrl,
+  })  : baseUrl = baseUrl ?? resolverBaseUrlPadrao(),
+        _client = client ?? http.Client();
+
+  /// Resolve a URL padrão de acordo com a plataforma de execução
+  /// - Emulador Android: 10.0.2.2:8080
+  /// - Windows Desktop, Web, iOS Simulator, macOS, Linux: localhost:8080
+  static String resolverBaseUrlPadrao() {
+    if (kIsWeb) {
+      return 'http://localhost:8080/api/v1';
+    }
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        return 'http://10.0.2.2:8080/api/v1';
+      case TargetPlatform.iOS:
+      case TargetPlatform.windows:
+      case TargetPlatform.macOS:
+      case TargetPlatform.linux:
+      case TargetPlatform.fuchsia:
+        return 'http://localhost:8080/api/v1';
+    }
+  }
 
   /// Realiza busca textual no catálogo publicado de serviços
   Future<ResultadoBusca> buscarServicos({

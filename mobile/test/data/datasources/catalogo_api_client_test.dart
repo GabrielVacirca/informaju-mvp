@@ -1,10 +1,20 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:informaju_mobile/data/datasources/catalogo_api_client.dart';
 
 void main() {
+  test('resolverBaseUrlPadrao deve retornar URL adequada para a plataforma', () {
+    final urlPadrao = CatalogoApiClient.resolverBaseUrlPadrao();
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
+      expect(urlPadrao, 'http://localhost:8080/api/v1');
+    } else {
+      expect(urlPadrao, 'http://10.0.2.2:8080/api/v1');
+    }
+  });
+
   test('buscarServicos deve retornar ResultadoBusca quando HTTP 200', () async {
     final mockClient = MockClient((request) async {
       expect(request.url.path, '/api/v1/servicos');
