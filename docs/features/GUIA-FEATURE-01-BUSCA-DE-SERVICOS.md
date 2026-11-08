@@ -248,15 +248,15 @@ mobile/lib/
 
 Antes de abrir o Pull Request da sua trilha, garanta que você testou e atendeu aos seguintes pontos:
 
-- [ ] **Contrato Respeitado:** Os nomes dos campos JSON seguem estritamente `servicoId`, `explicacaoBreve`, `orgao`, etc.
-- [ ] **Tratamento de Espaços e Acentos:** A busca por *"cras"* e *"CRAS"* ou *"saude"* e *"saúde"* retorna os mesmos resultados.
-- [ ] **Sem Telas Quebradas:** Se o usuário buscar com campo vazio, a interface avisa educadamente antes de dar erro.
-- [ ] **Acessibilidade 50+ Testada:** Todos os botões e áreas de toque têm pelo menos 48x48px e as cores têm contraste nítido.
-- [ ] **Testes Automatizados Passando:**
-  - Backend: `mvn test` (ou `./mvnw test`) está 100% verde.
-  - Web: `npm test` está 100% verde.
-  - Mobile: `flutter test` está 100% verde.
-- [ ] **CI & Bot de IA:** O Pull Request foi aberto, os 4 checks do GitHub Actions passaram e o bot comentou positivamente.
-- [ ] **Revisão Humana:** **Gabriel Vacirca** foi marcado como revisor.
+- [x] **Contrato Respeitado:** Os nomes dos campos JSON seguem estritamente `servicoId`, `explicacaoBreve`, `orgao`, etc. (Aprovado no Backend, Web e Mobile).
+- [x] **Tratamento de Espaços e Acentos:** A busca por *"cras"* e *"CRAS"* ou *"saude"* e *"saúde"* retorna os mesmos resultados (PostgreSQL `pg_trgm` e normalização Unicode).
+- [x] **Sem Telas Quebradas:** Se o usuário buscar com campo vazio ou excedendo o limite, a interface avisa educadamente com `role="alert"` sem crash ou jargão técnico.
+- [x] **Acessibilidade 50+ Testada:** Todos os botões e áreas de toque têm pelo menos 48x48px (56px nos principais) e cores com contraste superior a 10:1 (Teal/Coral/Neutro Acesso).
+- [x] **Testes Automatizados Passando:**
+  - Backend: `mvn test` está 100% verde (47 testes MockMvc/unitários).
+  - Web: `npm test` está 100% verde (25 testes Vitest/Testing Library).
+  - Mobile: `flutter test` está 100% verde (10 arquivos de testes).
+- [x] **CI & Bot de IA:** Pull Requests (#14, #15, #16, #17) com 100% dos checks do GitHub Actions aprovados.
+- [x] **Revisão Humana:** **Gabriel Vacirca** revisou e mesclou com sucesso as frentes de Backend e Busca (PRs #14, #15, #16 e #17) na branch `main`.
 
 Bom desenvolvimento a todas as pessoas da equipe! 🚀

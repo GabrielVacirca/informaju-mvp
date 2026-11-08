@@ -1,6 +1,6 @@
 # Regras para agentes e ferramentas de IA
 
-**Atualização em 07/11/2026:** Backend da **Onda 1 (Primeiro Corte Vertical)** concluído e mesclado na `main`. Os endpoints `GET /api/v1/servicos` (Issue #7 / PR #14) e `GET /api/v1/servicos/{servicoId}` (Issue #10 / PR #15) estão 100% implementados, testados (47 testes unitários/integração) e aprovados por Gabriel. O pacote de design da Onda 1 está consolidado em `docs/design/HANDOFF-ONDA-1.md` com protótipo interativo e identidade visual Acesso. Issues #7 e #10 fechadas no GitHub. O trabalho na Onda 1 agora está direcionado às implementações frontend: Issues #8 e #11 (Web React) e Issues #9 e #12 (Mobile Flutter).
+**Atualização em 08/11/2026:** Concluídas e mescladas na `main` as implementações de busca da Onda 1: Frontend Web em React 19 (Issue #8 / PR #17) e Frontend Mobile em Flutter (Issue #9 / PR #16). Ambas as aplicações contam com cobertura de testes (25 testes Vitest e testes de widget/unitários em Dart), conformidade estrita com a ADR-021 e acessibilidade 50+ (identidade visual Acesso v1.1.0). Anteriormente, o Backend da Onda 1 foi concluído com os endpoints `GET /api/v1/servicos` (Issue #7 / PR #14) e `GET /api/v1/servicos/{servicoId}` (Issue #10 / PR #15). Issues #7, #8, #9 e #10 fechadas no GitHub. Próximas frentes da Onda 1: Issue #11 (Web Detalhes) e Issue #12 (Mobile Detalhes).
 
 Antes de executar qualquer trabalho, leia `AI-START-HERE.md` e siga a ordem de precedência definida na Baseline. Nunca substitua uma decisão aprovada por inferência de chat.
 

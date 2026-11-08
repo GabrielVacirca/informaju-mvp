@@ -87,7 +87,7 @@ frontend-web/
 - Consumes: Nenhuma
 - Produces: Ambiente Vitest com `jsdom`, `@testing-library/react` e `@testing-library/jest-dom` configurados para testes de componentes React.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Criar `frontend-web/src/setupTests.test.ts` testando a disponibilidade do DOM e matchers do jest-dom:
 
@@ -106,12 +106,12 @@ describe('Configuração do Ambiente de Testes Web', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/setupTests.test.ts`  
 Resultado esperado: FAIL com erro indicando que `document` não está definido ou matcher `toBeInTheDocument` não existe.
 
-- [ ] **Step 3: Implement dependencies and configuration**
+- [x] **Step 3: Implement dependencies and configuration**
 
 1. Adicionar dependências de desenvolvimento no `frontend-web/package.json`:
    - `@testing-library/react`: `^16.2.0`
@@ -148,12 +148,12 @@ Resultado esperado: FAIL com erro indicando que `document` não está definido o
    ```
 4. Executar `cd frontend-web; npm install` para atualizar `package-lock.json`.
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/setupTests.test.ts`  
 Resultado esperado: PASS com 1 teste verde.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/package.json frontend-web/package-lock.json frontend-web/vite.config.ts frontend-web/src/setupTests.ts frontend-web/src/setupTests.test.ts
@@ -175,7 +175,7 @@ git commit -m "chore(web): configure jsdom and testing-library in vitest"
 - Consumes: `docs/design/identidade/acesso-v1.0.0/mestres/informaju-horizontal.svg`, `docs/design/handoff/tokens-onda-1.json`
 - Produces: `<Header />` acessível com a identidade visual Acesso, variáveis de cores semânticas e tipografia `Source Sans 3`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Criar `frontend-web/src/components/Header.test.tsx`:
 
@@ -199,12 +199,12 @@ describe('Header', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/components/Header.test.tsx`  
 Resultado esperado: FAIL (Header atual usa título de texto antigo sem atributos da logo Acesso).
 
-- [ ] **Step 3: Implement Design Tokens and Header component**
+- [x] **Step 3: Implement Design Tokens and Header component**
 
 1. Copiar `docs/design/identidade/acesso-v1.0.0/mestres/informaju-horizontal.svg` para `frontend-web/public/assets/informaju-horizontal.svg` e `frontend-web/src/assets/informaju-horizontal.svg`.
 2. Atualizar `frontend-web/src/index.css` importando `Source Sans 3` e definindo os tokens CSS oficiais aprovados no Handoff v1.1.0:
@@ -219,12 +219,12 @@ Resultado esperado: FAIL (Header atual usa título de texto antigo sem atributos
    - Imagem da logo: `<img src="/assets/informaju-horizontal.svg" alt="InformAju" width="188" height="46" className="block max-w-full h-auto" />`
    - Contexto local: `<span className="text-base font-normal text-[#46534F]">Aracaju · SE</span>`
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/components/Header.test.tsx`  
 Resultado esperado: PASS com 1 teste verde.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/public/assets/informaju-horizontal.svg frontend-web/src/assets/informaju-horizontal.svg frontend-web/src/index.css frontend-web/src/components/Header.tsx frontend-web/src/components/Header.test.tsx
@@ -246,7 +246,7 @@ git commit -m "feat(web): apply acesso design tokens and header component"
   - Tipos: `OrgaoResumo`, `ResumoServico`, `MetaBusca`, `ApiRespostaBusca`, `ApiErroResponse`
   - Função: `buscarServicos(termo: string, pagina?: number, tamanhoPagina?: number): Promise<ApiRespostaBusca>`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Criar `frontend-web/src/services/servicoService.test.ts` testando chamadas à API com mock global de `fetch`:
 
@@ -358,12 +358,12 @@ describe('servicoService.buscarServicos', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/services/servicoService.test.ts`  
 Resultado esperado: FAIL (arquivo `servicoService.ts` ainda não existe).
 
-- [ ] **Step 3: Implement contracts and API client**
+- [x] **Step 3: Implement contracts and API client**
 
 1. Atualizar `frontend-web/src/types/service.ts`:
    ```typescript
@@ -423,12 +423,12 @@ Resultado esperado: FAIL (arquivo `servicoService.ts` ainda não existe).
    - Se status 422: extrai mensagem amigável do JSON de erro ou fallback
    - Se status >= 500 ou falha de rede: lança erro com mensagem amigável ("Não foi possível conectar ao serviço de busca no momento.")
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/services/servicoService.test.ts`  
 Resultado esperado: PASS com 4 testes verdes.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/types/service.ts frontend-web/src/services/servicoService.ts frontend-web/src/services/servicoService.test.ts
@@ -447,7 +447,7 @@ git commit -m "feat(web): implement search api contracts and service client"
 - Consumes: Handoff v1.1.0 (textos aprovados e medidas de controle)
 - Produces: Componente `<SearchBar onSearch={handleSearch} isLoading={boolean} initialTerm={string} />`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Criar `frontend-web/src/components/SearchBar.test.tsx`:
 
@@ -534,12 +534,12 @@ describe('SearchBar', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/components/SearchBar.test.tsx`  
 Resultado esperado: FAIL (`SearchBar.tsx` não existe).
 
-- [ ] **Step 3: Implement SearchBar component**
+- [x] **Step 3: Implement SearchBar component**
 
 Criar `frontend-web/src/components/SearchBar.tsx`:
 - Renderiza título `<h1>Encontre um serviço público</h1>` (text-3xl font-bold text-[#1F2933])
@@ -554,12 +554,12 @@ Criar `frontend-web/src/components/SearchBar.tsx`:
 - Texto de validação: `<p id="ir-error-web" role="alert" className="text-base font-semibold text-[#FF7A5C] mt-2 min-h-[24px]">{validationError}</p>`
 - Limpeza automática de erro durante o evento `onChange`.
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/components/SearchBar.test.tsx`  
 Resultado esperado: PASS com 5 testes verdes.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/components/SearchBar.tsx frontend-web/src/components/SearchBar.test.tsx
@@ -582,7 +582,7 @@ git commit -m "feat(web): implement accessible SearchBar component"
   - `<ServiceCard service={ResumoServico} onSelectService={(id) => void} />`
   - `<Pagination pagina={number} totalPaginas={number} hasProxima={boolean} onPageChange={(page) => void} />`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 1. Criar `frontend-web/src/components/ServiceCard.test.tsx`:
 ```typescript
@@ -662,12 +662,12 @@ describe('Pagination', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Executar: `cd frontend-web; npm test src/components/ServiceCard.test.tsx src/components/Pagination.test.tsx`  
 Resultado esperado: FAIL (arquivos não existem).
 
-- [ ] **Step 3: Implement ServiceCard and Pagination components**
+- [x] **Step 3: Implement ServiceCard and Pagination components**
 
 1. Criar `frontend-web/src/components/ServiceCard.tsx`:
    - `<article className="p-6 mt-4 bg-white border border-[#D7DEDC] rounded-[8px] text-[#1F2933]">`
@@ -681,12 +681,12 @@ Resultado esperado: FAIL (arquivos não existem).
    - Botões com classes: `min-h-[48px] px-5 py-3 border border-[#7B8985] rounded-[6px] font-semibold text-lg text-[#0B6B6B] bg-white hover:bg-[#E6F3F1] disabled:bg-[#F0F3F2] disabled:text-[#46534F] disabled:border-[#D7DEDC]`
    - Anterior dispara `onPageChange(pagina - 1)`; Próxima dispara `onPageChange(pagina + 1)`.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Executar: `cd frontend-web; npm test src/components/ServiceCard.test.tsx src/components/Pagination.test.tsx`  
 Resultado esperado: PASS com todos os testes verdes.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/components/ServiceCard.tsx frontend-web/src/components/ServiceCard.test.tsx frontend-web/src/components/Pagination.tsx frontend-web/src/components/Pagination.test.tsx
@@ -705,7 +705,7 @@ git commit -m "feat(web): implement ServiceCard and Pagination components"
 - Consumes: Estados de interface aprovados em `HANDOFF-ONDA-1.md`
 - Produces: `<SearchFeedback status={StatusBusca} termo={string} onRetry={() => void} onGoFirstPage={() => void} />`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Criar `frontend-web/src/components/SearchFeedback.test.tsx`:
 
@@ -760,12 +760,12 @@ describe('SearchFeedback', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/components/SearchFeedback.test.tsx`  
 Resultado esperado: FAIL (`SearchFeedback.tsx` não existe).
 
-- [ ] **Step 3: Implement SearchFeedback component**
+- [x] **Step 3: Implement SearchFeedback component**
 
 Criar `frontend-web/src/components/SearchFeedback.tsx`:
 - Tipo de status: `'INICIAL' | 'CARREGANDO' | 'VAZIO' | 'CATALOGO_VAZIO' | 'PAGINA_INVALIDA' | 'ERRO'`
@@ -774,12 +774,12 @@ Criar `frontend-web/src/components/SearchFeedback.tsx`:
 - Ícone opcional com `lucide-react` (ex: `Info` com `aria-hidden="true"`)
 - Botões de recuperação ("Voltar à primeira página" e "Tentar novamente") estilizados com `min-h-[48px] px-5 py-3 bg-[#0B6B6B] hover:bg-[#084F4F] text-white font-semibold rounded-[6px]`
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/components/SearchFeedback.test.tsx`  
 Resultado esperado: PASS com 5 testes verdes.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/components/SearchFeedback.tsx frontend-web/src/components/SearchFeedback.test.tsx
@@ -802,7 +802,7 @@ git commit -m "feat(web): implement SearchFeedback component for all visual stat
   - `<ServiceList servicos={ResumoServico[]} meta={MetaBusca} termo={string} onPageChange={(page) => void} onSelectService={(id) => void} />`
   - `<Footer />`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 1. Criar `frontend-web/src/components/ServiceList.test.tsx`:
 ```typescript
@@ -882,12 +882,12 @@ describe('Footer', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Executar: `cd frontend-web; npm test src/components/ServiceList.test.tsx src/components/Footer.test.tsx`  
 Resultado esperado: FAIL (arquivos não existem).
 
-- [ ] **Step 3: Implement ServiceList and Footer components**
+- [x] **Step 3: Implement ServiceList and Footer components**
 
 1. Criar `frontend-web/src/components/ServiceList.tsx`:
    - Renders header `<div className="mt-8">`
@@ -899,12 +899,12 @@ Resultado esperado: FAIL (arquivos não existem).
    - `<footer className="py-6 px-4 bg-[#F0F3F2] border-t border-[#D7DEDC] text-center text-lg text-[#46534F] mt-auto">`
    - "O InformAju reúne orientações. O atendimento é feito pelo órgão responsável."
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Executar: `cd frontend-web; npm test src/components/ServiceList.test.tsx src/components/Footer.test.tsx`  
 Resultado esperado: PASS com todos os testes verdes.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/components/ServiceList.tsx frontend-web/src/components/ServiceList.test.tsx frontend-web/src/components/Footer.tsx frontend-web/src/components/Footer.test.tsx
@@ -923,7 +923,7 @@ git commit -m "feat(web): implement ServiceList and Footer components"
 - Consumes: `Header`, `SearchBar`, `SearchFeedback`, `ServiceList`, `Footer`, `buscarServicos`
 - Produces: Aplicação completa da Tela de Busca Web da Onda 1 (Issue #8).
 
-- [ ] **Step 1: Write the failing integration test**
+- [x] **Step 1: Write the failing integration test**
 
 Criar `frontend-web/src/App.test.tsx`:
 
@@ -1045,12 +1045,12 @@ describe('App - Integração da Tela de Busca', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/App.test.tsx`  
 Resultado esperado: FAIL (App.tsx ainda está na versão de scaffold de boas-vindas).
 
-- [ ] **Step 3: Implement App orchestration**
+- [x] **Step 3: Implement App orchestration**
 
 Atualizar `frontend-web/src/App.tsx`:
 - Estado da tela:
@@ -1083,12 +1083,12 @@ Atualizar `frontend-web/src/App.tsx`:
   `<Footer />`
   `</div>`
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/App.test.tsx`  
 Resultado esperado: PASS com 3 testes verdes.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/App.tsx frontend-web/src/App.test.tsx
@@ -1106,7 +1106,7 @@ git commit -m "feat(web): integrate search screen flow and keyboard focus manage
 - Consumes: Todo o código e testes produzidos nas Tasks 1 a 8
 - Produces: Relatório 100% verde de testes unitários (`npm test`) e build limpo do TypeScript/Vite (`npm run build`).
 
-- [ ] **Step 1: Run complete test suite**
+- [x] **Step 1: Run complete test suite**
 
 Executar: `cd frontend-web; npm test`  
 Resultado esperado: 100% de aprovação em todos os arquivos de teste:
@@ -1121,12 +1121,12 @@ Resultado esperado: 100% de aprovação em todos os arquivos de teste:
 - `src/components/Footer.test.tsx`
 - `src/App.test.tsx`
 
-- [ ] **Step 2: Run production build and typecheck**
+- [x] **Step 2: Run production build and typecheck**
 
 Executar: `cd frontend-web; npm run build`  
 Resultado esperado: Build do Vite e TypeScript concluídos com código de saída 0 e arquivos gerados em `dist/`.
 
-- [ ] **Step 3: Verification commit if any build adjustments needed**
+- [x] **Step 3: Verification commit if any build adjustments needed**
 
 ```bash
 git status

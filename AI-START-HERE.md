@@ -20,16 +20,22 @@ Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Ed
 
 ## Onde o projeto parou
 
-**Ponto de parada atualizado — 07/11/2026:** Conclusão completa do Backend da Onda 1 (Primeiro Corte Vertical) e consolidação do pacote de design.
+**Ponto de parada atualizado — 08/11/2026:** Conclusão e integração na `main` das telas de Busca da Onda 1 nas duas frentes de cliente: Web e Mobile.
+- **Issue #8 ([Onda 1 - Web] Tela de Busca de Serviços em React 19):** Implementada, aprovada no CI e mesclada na `main` via PR #17 por Gabriel Vacirca. A aplicação web consome `GET /api/v1/servicos` com gestão declarativa de foco acessível (`useEffect`), anúncios para leitores de tela (`aria-live="polite"`), alvos de clique >= 48px, tipografia `Source Sans 3` e design tokens Acesso. Suite de 25 testes (Vitest + Testing Library) 100% verde.
+- **Issue #9 ([Onda 1 - Mobile] Tela de Busca de Serviços em Flutter):** Implementada, aprovada no CI e mesclada na `main` via PR #16 por Gabriel Vacirca. O app Flutter consome a API REST com arquitetura limpa em camadas (UI, Logic, Data), widgets acessíveis e tipografia adaptada para o público 50+.
+- **Situação das Issues da Onda 1 no Kanban:**
+  - **Issue #7 (Backend Busca):** Concluída (Done / Closed).
+  - **Issue #10 (Backend Detalhes):** Concluída (Done / Closed).
+  - **Issue #8 (Web Busca):** Concluída (Done / Closed - PR #17 mesclado).
+  - **Issue #9 (Mobile Busca):** Concluída (Done / Closed - PR #16 mesclado).
+  - **Issue #11 (Web Detalhes):** Aberta e pronta para desenvolvimento em React 19.
+  - **Issue #12 (Mobile Detalhes):** Aberta e pronta para desenvolvimento em Flutter 3.29+.
+
+**Registro anterior — 07/11/2026:** Conclusão completa do Backend da Onda 1 (Primeiro Corte Vertical) e consolidação do pacote de design.
 - **Issue #10 ([Onda 1 - Backend] Endpoint GET /api/v1/servicos/{servicoId}):** Implementada, aprovada após code review pedagógico no PR #15 e mesclada na `main` por Gabriel Vacirca via *Squash and Merge*. A API pública conta agora com a consulta pública detalhada completa de serviços publicados, com blocos imutáveis (documentos/requisitos, etapas, canais de atendimento), referências a fontes oficiais, verificação de fontes (ADR-017) e tratamento estrito de erros conforme ADR-021.
 - **Refatorações & Qualidade de Código (PR #15):** Captura de exceção específica `JacksonException` no parser, método fluente na entidade `Servico`, eliminação de duplicação (DRY) no controller (`validarParametrosPermitidos`, `validarSemParametrosQuery`, `resolverRequestId`, `responderSemCache`) e no service (`mapearOrgao`), além de documentação da governança de schema dos snapshots JSON pelos DTOs de saída.
 - **Suite de Testes Backend:** 47 testes unitários e de integração executados com 100% de sucesso (MockMvc, Services, Normalizador, Health).
 - **Pacote de Design & Handoff:** Design system e protótipos da Onda 1 consolidados em [`docs/design/HANDOFF-ONDA-1.md`](docs/design/HANDOFF-ONDA-1.md), com protótipo interativo em `docs/design/prototipo-interativo/` e identidade visual Acesso.
-- **Situação das Issues da Onda 1 no Kanban:**
-  - **Issue #7 (Backend Busca):** Concluída (Done / Closed).
-  - **Issue #10 (Backend Detalhes):** Concluída (Done / Closed).
-  - **Issues #8 (Web Busca) e #11 (Web Detalhes):** Prontas para desenvolvimento em React 19 / TypeScript / Tailwind CSS.
-  - **Issues #9 (Mobile Busca) e #12 (Mobile Detalhes):** Prontas para desenvolvimento em Flutter 3.29+ / Dart 3.7+.
 
 **Registro anterior — 06/11/2026:** Gabriel aprovou o design de busca/listagem e detalhes Web/Mobile da Onda 1. O pacote consolidado está em [`docs/design/HANDOFF-ONDA-1.md`](docs/design/HANDOFF-ONDA-1.md), com visualizações para navegador, snapshots aprovados, logo Acesso (opção A escolhida por Gabriel), medidas e verificações. O kit está em `docs/design/identidade/acesso-v1.0.0/README.md`; as telas v1.1.0 trocam somente a logo e preservam os snapshots anteriores. Os exemplos não são catálogo publicado. Conteúdo real e testes com TalkBack/VoiceOver/pessoas 50+ continuam pendentes; a aprovação visual e a preparação do handoff não autorizam iniciar implementação. Aguardar a definição de Gabriel sobre a próxima fatia. O layout antigo da landing não rege estas telas; seus materiais permanecem preservados.
 

@@ -1,8 +1,8 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Backend da Onda 1 (Issues #7 e #10) 100% concluído; Próxima etapa: Frontend Web e Mobile da Onda 1 (Issues #8, #9, #11, #12).  
-**Atualizado em:** 07/11/2026
+**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Backend da Onda 1 (Issues #7 e #10) e Frontends de Busca (Issues #8 e #9) 100% concluídos e mesclados na main; Próxima etapa: Telas de Detalhes da Onda 1 (Issues #11 e #12).  
+**Atualizado em:** 08/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
 
@@ -192,8 +192,8 @@
 - [x] Pacote de handoff visual consolidado em `docs/design/HANDOFF-ONDA-1.md` com protótipo interativo e identidade visual Acesso aprovada por Gabriel em 06/11/2026.
 
 ### Próximas Entregas Frontend:
-- [ ] **Issue #8 ([Onda 1 - Web] Implementar tela de busca acessível com consumo da API):** React 19 / TypeScript / Tailwind CSS / Acessibilidade 50+.
-- [ ] **Issue #9 ([Onda 1 - Mobile] Implementar tela de busca em Flutter consumindo a API):** Flutter 3.29+ / Dart 3.7+ / Camadas UI-Logic-Data.
+- [x] **Issue #8 ([Onda 1 - Web] Implementar tela de busca acessível com consumo da API):** Implementado em React 19 / TypeScript / Tailwind CSS / Acessibilidade 50+. 25 testes unitários/integração 100% verdes. PR #17 aprovado no CI e mesclado na main em 08/11/2026.
+- [x] **Issue #9 ([Onda 1 - Mobile] Implementar tela de busca em Flutter consumindo a API):** Implementado em Flutter 3.29+ / Dart 3.7+ com arquitetura em camadas e acessibilidade 50+. PR #16 aprovado no CI e mesclado na main em 08/11/2026.
 - [ ] **Issue #11 ([Onda 1 - Web] Implementar tela de detalhes do serviço com blocos e fontes):** React 19 / Componentes de blocos e fontes oficiais.
 - [ ] **Issue #12 ([Onda 1 - Mobile] Implementar tela de detalhes do serviço em Flutter):** Flutter 3.29+ / Componentes de blocos e fontes oficiais.
 
