@@ -1,16 +1,35 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap");
 
-/* Ajustes WCAG 50+ para legibilidade e foco navegável */
+/* Design Tokens Oficiais Acesso - Handoff Onda 1 v1.1.0 */
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --iaju-primary: #0B6B6B;
+  --iaju-primary-dark: #084F4F;
+  --iaju-primary-soft: #E6F3F1;
+  --iaju-coral: #FF7A5C;
+  --iaju-text: #1F2933;
+  --iaju-text-secondary: #46534F;
+  --iaju-surface: #F7FAF9;
+  --iaju-paper: #FFFFFF;
+  --iaju-divider: #D7DEDC;
+  --iaju-field-border: #7B8985;
+  --iaju-neutral-surface: #F0F3F2;
+  --iaju-source-warning: #FFF0EB;
+
+  font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   font-weight: 400;
+  color: var(--iaju-text);
+  background-color: var(--iaju-surface);
 }
 
-/* Foco de alta visibilidade para navegação por teclado */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible {
-  outline: 3px solid #1d4ed8;
-  outline-offset: 2px;
+/* Foco de alta visibilidade para navegação por teclado (Handoff v1.1.0) */
+:focus-visible {
+  outline: 3px solid #084F4F !important;
+  outline-offset: 3px !important;
+}
+
+[tabindex="-1"]:focus {
+  outline: 3px solid #084F4F;
+  outline-offset: 4px;
 }
