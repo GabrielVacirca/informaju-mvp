@@ -1,0 +1,105 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { buscarServicos } from './servicoService';
+import type { ApiRespostaBusca } from '../types/service';
+
+describe('servicoService.buscarServicos', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('deve buscar serviços com sucesso e retornar envelope padronizado', async () => {
+    const mockResposta: ApiRespostaBusca = {
+      data: [
+        {
+          servicoId: 'srv-cras-aracaju-01',
+          versaoPublicadaId: 'ver-pub-2026-001',
+          nome: 'Atendimento Social no CRAS',
+          explicacaoBreve: 'Apoio e acolhimento para famílias em situação de vulnerabilidade.',
+          orgao: {
+            orgaoId: 'org-semfas-aju',
+            nome: 'Secretaria Municipal da Assistência Social (SEMFAS)',
+            esfera: 'MUNICIPAL',
+          },
+          publicadaEm: '2026-10-14T10:00:00Z',
+        },
+      ],
+      meta: {
+        requestId: 'req-123',
+        pagina: 1,
+        tamanhoPagina: 20,
+        totalItens: 1,
+        totalPaginas: 1,
+        maxPagina: 1000,
+        hasLimiteNavegacao: false,
+        hasProxima: false,
+        situacao: 'RESULTADOS',
+      },
+    };
+
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => mockResposta,
+    });
+
+    const resultado = await buscarServicos('cras', 1, 20);
+
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/api/v1/servicos?termo=cras&pagina=1&tamanhoPagina=20'),
+      expect.objectContaining({ headers: expect.any(Object) })
+    );
+    expect(resultado.data).toHaveLength(1);
+    expect(resultado.data[0].servicoId).toBe('srv-cras-aracaju-01');
+    expect(resultado.meta.situacao).toBe('RESULTADOS');
+  });
+
+  it('deve tratar resposta sem correspondência (data vazia)', async () => {
+    const mockVazio: ApiRespostaBusca = {
+      data: [],
+      meta: {
+        requestId: 'req-vazio',
+        pagina: 1,
+        tamanhoPagina: 20,
+        totalItens: 0,
+        totalPaginas: 0,
+        maxPagina: 1000,
+        hasLimiteNavegacao: false,
+        hasProxima: false,
+        situacao: 'SEM_CORRESPONDENCIA',
+      },
+    };
+
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => mockVazio,
+    });
+
+    const resultado = await buscarServicos('inexistente');
+    expect(resultado.data).toHaveLength(0);
+    expect(resultado.meta.situacao).toBe('SEM_CORRESPONDENCIA');
+  });
+
+  it('deve lançar erro tratado quando backend responder com 422 (termo inválido)', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 422,
+      json: async () => ({
+        error: {
+          code: 'TERMO_OBRIGATORIO',
+          message: 'Informe ao menos uma palavra ou nome para realizar a pesquisa.',
+        },
+      }),
+    });
+
+    await expect(buscarServicos('')).rejects.toThrow('Informe ao menos uma palavra ou nome para realizar a pesquisa.');
+  });
+
+  it('deve lançar erro acolhedor quando ocorrer falha de rede ou HTTP 500', async () => {
+    globalThis.fetch = vi.fn().mockRejectedValue(new Error('Network request failed'));
+
+    await expect(buscarServicos('cras')).rejects.toThrow(
+      'Não foi possível conectar ao serviço de busca no momento.'
+    );
+  });
+});
