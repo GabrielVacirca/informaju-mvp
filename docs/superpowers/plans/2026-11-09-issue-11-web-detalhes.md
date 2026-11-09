@@ -85,7 +85,7 @@ frontend-web/src/
 - Consumes: Tipos existentes `OrgaoResumo`, `SituacaoBusca`, `ApiErroResponse`.
 - Produces: `Aplicabilidade`, `EstadoVerificacaoFonte`, `AvisoFonte`, `VerificacaoFonte`, `ReferenciaPublica`, `TipoBlocoPublicado`, `ItemPublicado`, `BlocoPublicado`, `DetalheServico`, `ApiRespostaDetalhe`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Criar `frontend-web/src/types/service.test.ts`:
 ```typescript
@@ -151,12 +151,12 @@ describe('Tipos de Detalhe de Serviço (ADR-021)', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/types/service.test.ts`  
 Resultado esperado: FAIL com erro de compilação TypeScript (tipos `DetalheServico`, `ApiRespostaDetalhe` não exportados).
 
-- [ ] **Step 3: Implement types in `frontend-web/src/types/service.ts`**
+- [x] **Step 3: Implement types in `frontend-web/src/types/service.ts`**
 
 Adicionar as definições imutáveis:
 ```typescript
@@ -232,12 +232,12 @@ export interface ApiRespostaDetalhe {
 }
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/types/service.test.ts`  
 Resultado esperado: PASS (1 teste aprovado).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/types/service.ts frontend-web/src/types/service.test.ts
@@ -256,7 +256,7 @@ git commit -m "feat(web): define detail service models and contracts according t
 - Consumes: `ApiRespostaDetalhe`, `DetalheServico`, `buscarServicos`.
 - Produces: `buscarDetalhesServico(servicoId: string): Promise<ApiRespostaDetalhe>`. Exceções tipadas `ServicoNaoDisponivelError`, `LimiteRequisicoesError`, `FalhaConexaoError`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Adicionar em `frontend-web/src/services/servicoService.test.ts`:
 ```typescript
@@ -313,12 +313,12 @@ describe('buscarDetalhesServico', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/services/servicoService.test.ts`  
 Resultado esperado: FAIL com erro de exportação inexistente de `buscarDetalhesServico`.
 
-- [ ] **Step 3: Implement `buscarDetalhesServico` in `frontend-web/src/services/servicoService.ts`**
+- [x] **Step 3: Implement `buscarDetalhesServico` in `frontend-web/src/services/servicoService.ts`**
 
 Adicionar classes de erro personalizadas e a função:
 ```typescript
@@ -371,12 +371,12 @@ export async function buscarDetalhesServico(servicoId: string): Promise<ApiRespo
 }
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/services/servicoService.test.ts`  
 Resultado esperado: PASS com todos os testes de busca e detalhes aprovados.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/services/servicoService.ts frontend-web/src/services/servicoService.test.ts
@@ -395,7 +395,7 @@ git commit -m "feat(web): implement buscarDetalhesServico client with specific d
 - Consumes: `ReferenciaPublica[]`, `publicadaEm: string`.
 - Produces: `<AvisoFonteIndisponivel referencias={referencias} publicadaEm={publicadaEm} />`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Criar `frontend-web/src/components/detalhes/AvisoFonteIndisponivel.test.tsx`:
 ```typescript
@@ -470,12 +470,12 @@ describe('AvisoFonteIndisponivel (ADR-017)', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/components/detalhes/AvisoFonteIndisponivel.test.tsx`  
 Resultado esperado: FAIL com arquivo/componente não encontrado.
 
-- [ ] **Step 3: Implement `AvisoFonteIndisponivel` in `src/components/detalhes/AvisoFonteIndisponivel.tsx`**
+- [x] **Step 3: Implement `AvisoFonteIndisponivel` in `src/components/detalhes/AvisoFonteIndisponivel.tsx`**
 
 ```tsx
 import React from 'react';
@@ -533,12 +533,12 @@ export const AvisoFonteIndisponivel: React.FC<AvisoFonteIndisponivelProps> = ({
 export default AvisoFonteIndisponivel;
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/components/detalhes/AvisoFonteIndisponivel.test.tsx`  
 Resultado esperado: PASS (2 testes aprovados).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/components/detalhes/AvisoFonteIndisponivel.tsx frontend-web/src/components/detalhes/AvisoFonteIndisponivel.test.tsx
@@ -557,7 +557,7 @@ git commit -m "feat(web): implement AvisoFonteIndisponivel banner adhering to AD
 - Consumes: `BlocoPublicado[]`.
 - Produces: `<BlocosConteudo blocos={blocos} />`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Criar `frontend-web/src/components/detalhes/BlocosConteudo.test.tsx`:
 ```typescript
@@ -610,12 +610,12 @@ describe('BlocosConteudo', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/components/detalhes/BlocosConteudo.test.tsx`  
 Resultado esperado: FAIL com componente inexistente.
 
-- [ ] **Step 3: Implement `BlocosConteudo` in `src/components/detalhes/BlocosConteudo.tsx`**
+- [x] **Step 3: Implement `BlocosConteudo` in `src/components/detalhes/BlocosConteudo.tsx`**
 
 ```tsx
 import React from 'react';
@@ -673,12 +673,12 @@ export const BlocosConteudo: React.FC<BlocosConteudoProps> = ({ blocos }) => {
 export default BlocosConteudo;
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/components/detalhes/BlocosConteudo.test.tsx`  
 Resultado esperado: PASS (2 testes aprovados).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/components/detalhes/BlocosConteudo.tsx frontend-web/src/components/detalhes/BlocosConteudo.test.tsx
@@ -697,7 +697,7 @@ git commit -m "feat(web): implement BlocosConteudo with accessible lists for doc
 - Consumes: `referencias: ReferenciaPublica[]`, `publicadaEm: string`, `limitesOrientacao: string`.
 - Produces: `<SecaoFontesOficiais referencias={referencias} publicadaEm={publicadaEm} limitesOrientacao={limitesOrientacao} />`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Criar `frontend-web/src/components/detalhes/SecaoFontesOficiais.test.tsx`:
 ```typescript
@@ -783,12 +783,12 @@ describe('SecaoFontesOficiais', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/components/detalhes/SecaoFontesOficiais.test.tsx`  
 Resultado esperado: FAIL com componente inexistente.
 
-- [ ] **Step 3: Implement `SecaoFontesOficiais` in `src/components/detalhes/SecaoFontesOficiais.tsx`**
+- [x] **Step 3: Implement `SecaoFontesOficiais` in `src/components/detalhes/SecaoFontesOficiais.tsx`**
 
 ```tsx
 import React from 'react';
@@ -873,12 +873,12 @@ export const SecaoFontesOficiais: React.FC<SecaoFontesOficiaisProps> = ({
 export default SecaoFontesOficiais;
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/components/detalhes/SecaoFontesOficiais.test.tsx`  
 Resultado esperado: PASS (2 testes aprovados).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/components/detalhes/SecaoFontesOficiais.tsx frontend-web/src/components/detalhes/SecaoFontesOficiais.test.tsx
@@ -897,7 +897,7 @@ git commit -m "feat(web): implement SecaoFontesOficiais with secure external lin
 - Consumes: `servicoId: string`, `onBack: () => void`, `buscarDetalhesServico`.
 - Produces: `<DetalheServicoPage servicoId={servicoId} onBack={onBack} />`.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Criar `frontend-web/src/pages/DetalheServicoPage.test.tsx`:
 ```typescript
@@ -1002,12 +1002,12 @@ describe('DetalheServicoPage', () => {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/pages/DetalheServicoPage.test.tsx`  
 Resultado esperado: FAIL com componente não encontrado.
 
-- [ ] **Step 3: Implement `DetalheServicoPage` in `src/pages/DetalheServicoPage.tsx`**
+- [x] **Step 3: Implement `DetalheServicoPage` in `src/pages/DetalheServicoPage.tsx`**
 
 ```tsx
 import React, { useState, useEffect, useRef } from 'react';
@@ -1208,12 +1208,12 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoI
 export default DetalheServicoPage;
 ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/pages/DetalheServicoPage.test.tsx`  
 Resultado esperado: PASS (2 testes aprovados).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/pages/DetalheServicoPage.tsx frontend-web/src/pages/DetalheServicoPage.test.tsx
@@ -1233,7 +1233,7 @@ git commit -m "feat(web): implement DetalheServicoPage with accessible states, t
 - Consumes: `ServiceCard`, `DetalheServicoPage`.
 - Produces: Fluxo ponta a ponta: Busca ➔ Detalhes ➔ Voltar com preservação de estado, termo e foco.
 
-- [ ] **Step 1: Write the failing integration test**
+- [x] **Step 1: Write the failing integration test**
 
 Atualizar `frontend-web/src/App.test.tsx` adicionando o teste de navegação completa:
 ```typescript
@@ -1247,12 +1247,12 @@ it('deve navegar para a tela de detalhes ao clicar no card e restaurar a busca e
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Executar: `cd frontend-web; npm test src/App.test.tsx`  
 Resultado esperado: FAIL (App.tsx ainda não renderiza DetalheServicoPage ao selecionar serviço).
 
-- [ ] **Step 3: Update `ServiceCard.tsx` and `App.tsx`**
+- [x] **Step 3: Update `ServiceCard.tsx` and `App.tsx`**
 
 1. Em `ServiceCard.tsx`: Adicionar `id={`btn-detalhes-${service.servicoId}`}` no botão de detalhes para localização precisa de foco.
 2. Em `App.tsx`:
@@ -1263,12 +1263,12 @@ Resultado esperado: FAIL (App.tsx ainda não renderiza DetalheServicoPage ao sel
      - No `useEffect`, focar o elemento `document.getElementById(`btn-detalhes-${ultimoCardFocadoRef.current}`)`.
    - Renderizar condicionalmente: Se `servicoIdAtivo` não for nulo, renderiza `<DetalheServicoPage servicoId={servicoIdAtivo} onBack={handleBackToSearch} />`, senão renderiza o formulário de busca e a lista de resultados.
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Executar: `cd frontend-web; npm test src/App.test.tsx`  
 Resultado esperado: PASS com todos os testes de integração verdes.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add frontend-web/src/components/ServiceCard.tsx frontend-web/src/App.tsx frontend-web/src/App.test.tsx
@@ -1287,7 +1287,7 @@ git commit -m "feat(web): integrate search and detail screen navigation with foc
 - Consumes: Todos os componentes e testes desenvolvidos nas Tasks 1 a 7.
 - Produces: Relatório 100% verde do Vitest (`npm test`) e compilação limpa do TypeScript e Vite (`npm run build`).
 
-- [ ] **Step 1: Run complete test suite**
+- [x] **Step 1: Run complete test suite**
 
 Executar: `cd frontend-web; npm test`  
 Resultado esperado: 100% de aprovação em todos os arquivos de teste:
@@ -1306,12 +1306,12 @@ Resultado esperado: 100% de aprovação em todos os arquivos de teste:
 - `src/components/Footer.test.tsx`
 - `src/App.test.tsx`
 
-- [ ] **Step 2: Run production build and typecheck**
+- [x] **Step 2: Run production build and typecheck**
 
 Executar: `cd frontend-web; npm run build`  
 Resultado esperado: Saída de build concluída com código de retorno 0 e bundle gerado em `frontend-web/dist/`.
 
-- [ ] **Step 3: Commit and Push**
+- [x] **Step 3: Commit and Push**
 
 ```bash
 git status
