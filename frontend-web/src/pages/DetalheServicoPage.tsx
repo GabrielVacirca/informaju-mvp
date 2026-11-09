@@ -17,6 +17,7 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoI
   const [estado, setEstado] = useState<EstadoDetalhe>('CARREGANDO');
   const [detalhe, setDetalhe] = useState<DetalheServico | null>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const statusHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const carregarDetalhes = async () => {
     setEstado('CARREGANDO');
@@ -42,6 +43,8 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoI
   useEffect(() => {
     if (estado === 'SUCESSO') {
       titleRef.current?.focus();
+    } else if (estado !== 'CARREGANDO') {
+      statusHeadingRef.current?.focus();
     }
   }, [estado]);
 
@@ -76,7 +79,11 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoI
       <div className="w-full">
         {renderBackBtn()}
         <div className="p-6 bg-[#F0F3F2] border-l-4 border-[#7B8985] rounded-r-[8px]">
-          <h1 tabIndex={-1} className="text-2xl font-bold text-[#1F2933] mb-2 outline-none">
+          <h1
+            ref={statusHeadingRef}
+            tabIndex={-1}
+            className="text-2xl font-bold text-[#1F2933] mb-2 outline-none"
+          >
             Este serviço não está disponível para consulta
           </h1>
           <p className="text-lg text-[#46534F]">
@@ -92,7 +99,11 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoI
       <div className="w-full" role="alert">
         {renderBackBtn()}
         <div className="p-6 bg-[#F0F3F2] border-l-4 border-[#7B8985] rounded-r-[8px]">
-          <h1 tabIndex={-1} className="text-2xl font-bold text-[#1F2933] mb-2 outline-none">
+          <h1
+            ref={statusHeadingRef}
+            tabIndex={-1}
+            className="text-2xl font-bold text-[#1F2933] mb-2 outline-none"
+          >
             Aguarde antes de tentar novamente
           </h1>
           <p className="text-lg text-[#46534F] mb-4">
@@ -116,7 +127,11 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoI
       <div className="w-full" role="alert">
         {renderBackBtn()}
         <div className="p-6 bg-[#F0F3F2] border-l-4 border-[#7B8985] rounded-r-[8px]">
-          <h1 tabIndex={-1} className="text-2xl font-bold text-[#1F2933] mb-2 outline-none">
+          <h1
+            ref={statusHeadingRef}
+            tabIndex={-1}
+            className="text-2xl font-bold text-[#1F2933] mb-2 outline-none"
+          >
             Não foi possível carregar as informações
           </h1>
           <p className="text-lg text-[#46534F] mb-4">
@@ -176,9 +191,11 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoI
           <p className="text-lg text-[#1F2933] leading-relaxed mb-3">
             {detalhe.aplicabilidade?.descricao}
           </p>
-          <p className="text-base text-[#46534F]">
-            Fontes: {detalhe.referencias.map((r) => r.nome).join(', ')}.
-          </p>
+          {detalhe.referencias.length > 0 && (
+            <p className="text-base text-[#46534F]">
+              Fontes: {detalhe.referencias.map((r) => r.nome).join(', ')}.
+            </p>
+          )}
         </section>
 
         <BlocosConteudo blocos={detalhe.blocos} />

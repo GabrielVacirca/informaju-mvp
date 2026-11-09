@@ -12,7 +12,9 @@ export const AvisoFonteIndisponivel: React.FC<AvisoFonteIndisponivelProps> = ({
   publicadaEm,
 }) => {
   const fontesAfetadas = referencias.filter(
-    (ref) => ref.verificacao.estado === 'ULTIMA_TENTATIVA_FALHOU' || ref.verificacao.aviso !== null
+    (ref) =>
+      ref.verificacao?.estado === 'ULTIMA_TENTATIVA_FALHOU' ||
+      Boolean(ref.verificacao?.aviso)
   );
 
   if (fontesAfetadas.length === 0) {
@@ -22,6 +24,7 @@ export const AvisoFonteIndisponivel: React.FC<AvisoFonteIndisponivelProps> = ({
   const formatarData = (dataIso: string) => {
     try {
       const data = new Date(dataIso);
+      if (isNaN(data.getTime())) return dataIso;
       return data.toLocaleDateString('pt-BR');
     } catch {
       return dataIso;

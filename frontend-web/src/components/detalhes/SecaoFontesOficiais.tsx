@@ -15,7 +15,9 @@ export const SecaoFontesOficiais: React.FC<SecaoFontesOficiaisProps> = ({
 }) => {
   const formatarData = (dataIso: string) => {
     try {
-      return new Date(dataIso).toLocaleDateString('pt-BR');
+      const data = new Date(dataIso);
+      if (isNaN(data.getTime())) return dataIso;
+      return data.toLocaleDateString('pt-BR');
     } catch {
       return dataIso;
     }
@@ -35,7 +37,7 @@ export const SecaoFontesOficiais: React.FC<SecaoFontesOficiaisProps> = ({
               <h3 className="text-xl font-semibold text-[#1F2933]">{ref.nome}</h3>
               <p className="text-base text-[#46534F]">{ref.orgaoNome}</p>
 
-              {ref.verificacao.estado === 'SEM_TENTATIVA' && (
+              {ref.verificacao?.estado === 'SEM_TENTATIVA' && (
                 <p className="text-base font-semibold text-[#1F2933]">
                   Ainda não há consulta registrada a esta fonte.
                 </p>
