@@ -1,6 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { buscarServicos } from './servicoService';
-import type { ApiRespostaBusca } from '../types/service';
+import {
+  buscarServicos,
+  buscarDetalhesServico,
+  ServicoNaoDisponivelError,
+  LimiteRequisicoesError,
+} from './servicoService';
+import type { ApiRespostaBusca, ApiRespostaDetalhe } from '../types/service';
 
 describe('servicoService.buscarServicos', () => {
   beforeEach(() => {
@@ -100,6 +105,85 @@ describe('servicoService.buscarServicos', () => {
 
     await expect(buscarServicos('cras')).rejects.toThrow(
       'Não foi possível conectar ao serviço de busca no momento.'
+    );
+  });
+});
+
+describe('servicoService.buscarDetalhesServico', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('deve retornar detalhes do serviço com sucesso (HTTP 200)', async () => {
+    const mockDetalhe: ApiRespostaDetalhe = {
+      data: {
+        servicoId: 'srv-cras-aracaju-01',
+        versaoPublicadaId: 'ver-pub-2026-001',
+        nome: 'Atendimento Social no CRAS',
+        explicacao: 'O Centro de Referência de Assistência Social apoia famílias.',
+        orgao: {
+          orgaoId: 'org-semfas-aju',
+          nome: 'Secretaria Municipal da Assistência Social',
+          esfera: 'MUNICIPAL',
+        },
+        aplicabilidade: {
+          municipio: 'Aracaju',
+          uf: 'SE',
+          descricao: 'Disponível para residentes de Aracaju/SE.',
+        },
+        publicadaEm: '2026-10-14T10:00:00Z',
+        limitesOrientacao: 'Estas informações ajudam a orientar.',
+        referencias: [],
+        blocos: [],
+      },
+      meta: {
+        requestId: 'req-det-01',
+      },
+    };
+
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => mockDetalhe,
+    });
+
+    const resultado = await buscarDetalhesServico('srv-cras-aracaju-01');
+    expect(resultado.data.servicoId).toBe('srv-cras-aracaju-01');
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      '/api/v1/servicos/srv-cras-aracaju-01',
+      expect.objectContaining({ headers: expect.any(Object) })
+    );
+  });
+
+  it('deve lançar ServicoNaoDisponivelError quando HTTP 404', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 404,
+      json: async () => ({
+        error: { code: 'SERVICO_NAO_DISPONIVEL', message: 'Serviço indisponível' },
+      }),
+    });
+
+    await expect(buscarDetalhesServico('srv-inexistente')).rejects.toThrow(ServicoNaoDisponivelError);
+  });
+
+  it('deve lançar LimiteRequisicoesError quando HTTP 429', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 429,
+      json: async () => ({
+        error: { code: 'LIMITE_DE_REQUISICOES', message: 'Muitas consultas' },
+      }),
+    });
+
+    await expect(buscarDetalhesServico('srv-cras-aracaju-01')).rejects.toThrow(LimiteRequisicoesError);
+  });
+
+  it('deve lançar erro acolhedor de conexão em falha de rede', async () => {
+    globalThis.fetch = vi.fn().mockRejectedValue(new Error('Network error'));
+
+    await expect(buscarDetalhesServico('srv-cras-aracaju-01')).rejects.toThrow(
+      'Não foi possível conectar ao catálogo no momento. Tente novamente em instantes.'
     );
   });
 });
