@@ -72,4 +72,62 @@ void main() {
       throwsA(isA<CatalogoApiException>()),
     );
   });
+
+  test('obterDetalhesServico deve retornar DetalheServico quando HTTP 200', () async {
+    final mockClient = MockClient((request) async {
+      expect(request.url.path, '/api/v1/servicos/srv-cras-aracaju-01');
+      expect(request.headers['Accept'], 'application/json');
+      return http.Response(
+        jsonEncode({
+          'data': {
+            'servicoId': 'srv-cras-aracaju-01',
+            'versaoPublicadaId': 'ver-pub-01',
+            'nome': 'Atendimento CRAS',
+            'explicacao': 'Explicação teste',
+            'orgao': {'orgaoId': 'org-01', 'nome': 'SEMFAS', 'esfera': 'MUNICIPAL'},
+            'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Para famílias'},
+            'publicadaEm': '2026-10-14T10:00:00Z',
+            'limitesOrientacao': 'Limites teste',
+            'referencias': [],
+            'blocos': []
+          }
+        }),
+        200,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+
+    final client = CatalogoApiClient(client: mockClient, baseUrl: 'http://localhost:8080/api/v1');
+    final detalhe = await client.obterDetalhesServico('srv-cras-aracaju-01');
+
+    expect(detalhe.servicoId, 'srv-cras-aracaju-01');
+    expect(detalhe.nome, 'Atendimento CRAS');
+  });
+
+  test('obterDetalhesServico deve lançar CatalogoApiException com mensagem acolhedora em 404', () async {
+    final mockClient = MockClient((request) async {
+      return http.Response(
+        jsonEncode({
+          'error': {
+            'code': 'SERVICO_NAO_DISPONIVEL',
+            'message': 'As informações deste serviço não estão disponíveis para consulta no momento.'
+          }
+        }),
+        404,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+
+    final client = CatalogoApiClient(client: mockClient, baseUrl: 'http://localhost:8080/api/v1');
+
+    expect(
+      () => client.obterDetalhesServico('srv-inexistente'),
+      throwsA(
+        isA<CatalogoApiException>()
+            .having((e) => e.statusCode, 'statusCode', 404)
+            .having((e) => e.code, 'code', 'SERVICO_NAO_DISPONIVEL')
+            .having((e) => e.message, 'message', 'As informações deste serviço não estão disponíveis para consulta no momento.'),
+      ),
+    );
+  });
 }
