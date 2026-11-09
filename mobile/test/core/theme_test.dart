@@ -17,6 +17,12 @@ void main() {
     expect(AppTheme.neutralSurface, const Color(0xFFF0F3F2));
   });
 
+  test('AppTheme deve definir as cores de alerta de fonte e badges do Handoff', () {
+    expect(AppTheme.alertBackground, const Color(0xFFFFF0EB));
+    expect(AppTheme.alertBorder, const Color(0xFFFF7A5C));
+    expect(AppTheme.badgeBackground, const Color(0xFFE6F3F1));
+  });
+
   test('AppTheme lightTheme deve ter alvos mínimos e tipografia acessível 50+', () {
     final theme = AppTheme.lightTheme;
     expect(theme.scaffoldBackgroundColor, AppTheme.surface);

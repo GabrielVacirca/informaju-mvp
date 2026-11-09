@@ -17,6 +17,11 @@ class AppTheme {
   static const Color neutralSurface = Color(0xFFF0F3F2);
   static const Color sourceWarningSurface = Color(0xFFFFF0EB);
 
+  // Tokens específicos de alertas e detalhes (Handoff v1.1.0 / ADR-017)
+  static const Color alertBackground = Color(0xFFFFF0EB);
+  static const Color alertBorder = Color(0xFFFF7A5C);
+  static const Color badgeBackground = Color(0xFFE6F3F1);
+
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
