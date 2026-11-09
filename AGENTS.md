@@ -1,6 +1,6 @@
 # Regras para agentes e ferramentas de IA
 
-**Atualização em 08/11/2026:** Concluídas e mescladas na `main` as implementações de busca da Onda 1: Frontend Web em React 19 (Issue #8 / PR #17) e Frontend Mobile em Flutter (Issue #9 / PR #16). Ambas as aplicações contam com cobertura de testes (25 testes Vitest e testes de widget/unitários em Dart), conformidade estrita com a ADR-021 e acessibilidade 50+ (identidade visual Acesso v1.1.0). Anteriormente, o Backend da Onda 1 foi concluído com os endpoints `GET /api/v1/servicos` (Issue #7 / PR #14) e `GET /api/v1/servicos/{servicoId}` (Issue #10 / PR #15). Issues #7, #8, #9 e #10 fechadas no GitHub. Próximas frentes da Onda 1: Issue #11 (Web Detalhes) e Issue #12 (Mobile Detalhes).
+**Atualização em 09/11/2026:** Concluída e mesclada na `main` a implementação da tela de Detalhes Web da Onda 1: Frontend Web em React 19 (Issue #11 / PR #18) com 39 testes Vitest 100% verdes, conformidade estrita com ADR-021, ADR-017 e acessibilidade 50+ (identidade visual Acesso v1.1.0). Anteriormente, foram concluídos os Frontends de Busca (Issue #8 / PR #17 e Issue #9 / PR #16) e o Backend da Onda 1 (Issue #7 / PR #14 e Issue #10 / PR #15). Issues #7, #8, #9, #10 e #11 fechadas no GitHub. Próxima e última frente da Onda 1: Issue #12 (Mobile Detalhes em Flutter).
 
 Antes de executar qualquer trabalho, leia `AI-START-HERE.md` e siga a ordem de precedência definida na Baseline. Nunca substitua uma decisão aprovada por inferência de chat.
 

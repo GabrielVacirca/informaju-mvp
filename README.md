@@ -15,7 +15,8 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 
 ## Estado atual
 
-- **Atualização de 08/11/2026:** Concluídas e mescladas na `main` as implementações de busca da Onda 1: Frontend Web (Issue #8 / PR #17 em React 19) e Frontend Mobile (Issue #9 / PR #16 em Flutter). Ambas as soluções atendem aos contratos REST da ADR-021 e às diretrizes de acessibilidade 50+ (identidade visual Acesso v1.1.0). Próximas frentes da Onda 1: Issue #11 (Web Detalhes) e Issue #12 (Mobile Detalhes).
+- **Atualização de 09/11/2026:** Concluída e mesclada na `main` a tela de Detalhes do Serviço na Web (Issue #11 / PR #18 em React 19 / TypeScript / Vite / Tailwind CSS). Apresenta blocos estruturados de requisitos, etapas e atendimento, aviso de fontes indisponíveis (ADR-017), referências a fontes oficiais com salvaguardas e preservação total de navegação/foco de volta à busca. Testada com 39 testes Vitest 100% verdes. Próxima e última frente da Onda 1: Issue #12 (Mobile Detalhes em Flutter).
+- **Atualização de 08/11/2026:** Concluídas e mescladas na `main` as implementações de busca da Onda 1: Frontend Web (Issue #8 / PR #17 em React 19) e Frontend Mobile (Issue #9 / PR #16 em Flutter). Ambas as soluções atendem aos contratos REST da ADR-021 e às diretrizes de acessibilidade 50+ (identidade visual Acesso v1.1.0).
 - **Atualização de 07/11/2026:** Backend da Onda 1 (Primeiro Corte Vertical) concluído com sucesso e mesclado na branch `main`. Endpoints públicos `GET /api/v1/servicos` (Issue #7 / PR #14) e `GET /api/v1/servicos/{servicoId}` (Issue #10 / PR #15) 100% implementados, testados (47 testes unitários e de integração MockMvc) e validados. O pacote de design da Onda 1 está consolidado em `docs/design/HANDOFF-ONDA-1.md` com protótipo interativo e identidade visual Acesso.
 
 ## Estrutura do Projeto

@@ -1,5 +1,7 @@
 # Feature 02: Tela de Detalhes do Serviço Público na Web com React 19 (Issue #11) Implementation Plan
 
+**Status:** Concluído e 100% testado (39 testes Vitest). PR #18 aprovado nos 4 checks de CI e mesclado na branch `main` por Gabriel Vacirca em 09/11/2026. Issue #11 fechada no GitHub.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Implementar a interface Web acessível da Tela de Detalhes do Serviço Público em React 19 / TypeScript / Vite / Tailwind CSS para o público 50+ em Aracaju, consumindo o endpoint `GET /api/v1/servicos/{servicoId}` e reproduzindo com fidelidade a identidade visual Acesso, as regras de transparência de fontes da ADR-017 e os design tokens aprovados na Onda 1.
