@@ -25,6 +25,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
       </p>
 
       <button
+        id={`btn-detalhes-${service.servicoId}`}
         type="button"
         onClick={() => onSelectService(service.servicoId)}
         aria-label={`Ver detalhes do serviço: ${service.nome}`}

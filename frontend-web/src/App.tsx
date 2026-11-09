@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Header } from './components/Header';
 import { SearchBar } from './components/SearchBar';
 import { SearchFeedback, type StatusBusca } from './components/SearchFeedback';
 import { ServiceList } from './components/ServiceList';
 import { Footer } from './components/Footer';
+import { DetalheServicoPage } from './pages/DetalheServicoPage';
 import { buscarServicos } from './services/servicoService';
 import type { ApiRespostaBusca } from './types/service';
 
@@ -13,13 +14,23 @@ export const App: React.FC = () => {
   const [status, setStatus] = useState<StatusBusca>('INICIAL');
   const [resultado, setResultado] = useState<ApiRespostaBusca | null>(null);
   const [anuncioAcessivel, setAnuncioAcessivel] = useState<string>('');
+  const [servicoIdAtivo, setServicoIdAtivo] = useState<string | null>(null);
+
+  const ultimoCardFocadoRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (status === 'RESULTADOS') {
+    if (status === 'RESULTADOS' && !servicoIdAtivo) {
+      if (ultimoCardFocadoRef.current) {
+        const cardBtn = document.getElementById(`btn-detalhes-${ultimoCardFocadoRef.current}`);
+        if (cardBtn) {
+          cardBtn.focus();
+          return;
+        }
+      }
       const resultsHeading = document.getElementById('ir-results-title');
       resultsHeading?.focus();
     }
-  }, [status, resultado]);
+  }, [status, resultado, servicoIdAtivo]);
 
   const executarBusca = async (termo: string, pagina = 1) => {
     setTermoAtivo(termo);
@@ -60,8 +71,12 @@ export const App: React.FC = () => {
   };
 
   const handleSelectService = (servicoId: string) => {
-    // Integração futura com Issue #11 (Detalhes do Serviço)
-    console.info(`Serviço selecionado: ${servicoId}`);
+    ultimoCardFocadoRef.current = servicoId;
+    setServicoIdAtivo(servicoId);
+  };
+
+  const handleBackToSearch = () => {
+    setServicoIdAtivo(null);
   };
 
   return (
@@ -72,32 +87,41 @@ export const App: React.FC = () => {
         className="flex-1 min-h-[420px] max-w-4xl mx-auto px-4 sm:px-7 py-9 w-full"
         id="conteudo-principal"
       >
-        <SearchBar
-          onSearch={(t) => executarBusca(t, 1)}
-          isLoading={status === 'CARREGANDO'}
-          initialTerm={termoAtivo}
-        />
-
-        <SearchFeedback
-          status={status}
-          termo={termoAtivo}
-          onRetry={() => executarBusca(termoAtivo, paginaAtual)}
-          onGoFirstPage={() => executarBusca(termoAtivo, 1)}
-        />
-
-        {status === 'RESULTADOS' && resultado && (
-          <ServiceList
-            servicos={resultado.data}
-            meta={resultado.meta}
-            termo={termoAtivo}
-            onPageChange={(novaPagina) => executarBusca(termoAtivo, novaPagina)}
-            onSelectService={handleSelectService}
+        {servicoIdAtivo ? (
+          <DetalheServicoPage
+            servicoId={servicoIdAtivo}
+            onBack={handleBackToSearch}
           />
-        )}
+        ) : (
+          <>
+            <SearchBar
+              onSearch={(t) => executarBusca(t, 1)}
+              isLoading={status === 'CARREGANDO'}
+              initialTerm={termoAtivo}
+            />
 
-        <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-          {anuncioAcessivel}
-        </div>
+            <SearchFeedback
+              status={status}
+              termo={termoAtivo}
+              onRetry={() => executarBusca(termoAtivo, paginaAtual)}
+              onGoFirstPage={() => executarBusca(termoAtivo, 1)}
+            />
+
+            {status === 'RESULTADOS' && resultado && (
+              <ServiceList
+                servicos={resultado.data}
+                meta={resultado.meta}
+                termo={termoAtivo}
+                onPageChange={(novaPagina) => executarBusca(termoAtivo, novaPagina)}
+                onSelectService={handleSelectService}
+              />
+            )}
+
+            <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+              {anuncioAcessivel}
+            </div>
+          </>
+        )}
       </main>
 
       <Footer />

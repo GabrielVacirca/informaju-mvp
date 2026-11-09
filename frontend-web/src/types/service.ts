@@ -1,5 +1,5 @@
 /**
- * Contratos oficiais do Catálogo de Serviços (ADR-021 / Feature 01)
+ * Contratos oficiais do Catálogo de Serviços (ADR-021 / Features 01 e 02)
  */
 
 export type SituacaoBusca =
@@ -56,4 +56,79 @@ export interface ApiErro {
 
 export interface ApiErroResponse {
   error: ApiErro;
+}
+
+/* ==========================================================================
+   Modelos de Detalhes do Serviço (Feature 02 / ADR-021 / ADR-017)
+   ========================================================================== */
+
+export type TipoBlocoPublicado = 'DOCUMENTOS_REQUISITOS' | 'ETAPAS' | 'ATENDIMENTO';
+
+export type EstadoVerificacaoFonte =
+  | 'SEM_TENTATIVA'
+  | 'ULTIMA_TENTATIVA_SUCESSO'
+  | 'ULTIMA_TENTATIVA_FALHOU';
+
+export interface Aplicabilidade {
+  municipio: string;
+  uf: string;
+  descricao: string;
+}
+
+export interface AvisoFonte {
+  codigo: string;
+  fonteId: string;
+  mensagem: string;
+}
+
+export interface VerificacaoFonte {
+  estado: EstadoVerificacaoFonte;
+  tentativaRegistradaEm: string | null;
+  ultimaVerificacaoBemSucedidaEm: string | null;
+  aviso: AvisoFonte | null;
+}
+
+export interface ReferenciaPublica {
+  referenciaId: string;
+  fonteId: string;
+  nome: string;
+  orgaoNome: string;
+  url: string | null;
+  trechoOuSecao: string | null;
+  dataNaFonte: string | null;
+  camposSustentados: string[];
+  verificacao: VerificacaoFonte;
+}
+
+export interface ItemPublicado {
+  itemId: string;
+  ordem: number;
+  texto: string;
+  referenciaIds: string[];
+  urlOficial: string | null;
+}
+
+export interface BlocoPublicado {
+  tipo: TipoBlocoPublicado;
+  itens: ItemPublicado[];
+}
+
+export interface DetalheServico {
+  servicoId: string;
+  versaoPublicadaId: string;
+  nome: string;
+  explicacao: string;
+  orgao: OrgaoResumo;
+  aplicabilidade: Aplicabilidade;
+  publicadaEm: string;
+  limitesOrientacao: string;
+  referencias: ReferenciaPublica[];
+  blocos: BlocoPublicado[];
+}
+
+export interface ApiRespostaDetalhe {
+  data: DetalheServico;
+  meta: {
+    requestId: string;
+  };
 }
