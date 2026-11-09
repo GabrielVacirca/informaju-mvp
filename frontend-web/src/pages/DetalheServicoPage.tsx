@@ -1,0 +1,196 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { ArrowLeft, RefreshCw } from 'lucide-react';
+import { buscarDetalhesServico, ServicoNaoDisponivelError, LimiteRequisicoesError } from '../services/servicoService';
+import { AvisoFonteIndisponivel } from '../components/detalhes/AvisoFonteIndisponivel';
+import { BlocosConteudo } from '../components/detalhes/BlocosConteudo';
+import { SecaoFontesOficiais } from '../components/detalhes/SecaoFontesOficiais';
+import type { DetalheServico } from '../types/service';
+
+export interface DetalheServicoPageProps {
+  servicoId: string;
+  onBack: () => void;
+}
+
+type EstadoDetalhe = 'CARREGANDO' | 'SUCESSO' | 'NAO_DISPONIVEL' | 'LIMITE' | 'ERRO';
+
+export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoId, onBack }) => {
+  const [estado, setEstado] = useState<EstadoDetalhe>('CARREGANDO');
+  const [detalhe, setDetalhe] = useState<DetalheServico | null>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  const carregarDetalhes = async () => {
+    setEstado('CARREGANDO');
+    try {
+      const resp = await buscarDetalhesServico(servicoId);
+      setDetalhe(resp.data);
+      setEstado('SUCESSO');
+    } catch (err) {
+      if (err instanceof ServicoNaoDisponivelError) {
+        setEstado('NAO_DISPONIVEL');
+      } else if (err instanceof LimiteRequisicoesError) {
+        setEstado('LIMITE');
+      } else {
+        setEstado('ERRO');
+      }
+    }
+  };
+
+  useEffect(() => {
+    carregarDetalhes();
+  }, [servicoId]);
+
+  useEffect(() => {
+    if (estado === 'SUCESSO') {
+      titleRef.current?.focus();
+    }
+  }, [estado]);
+
+  const renderBackBtn = () => (
+    <button
+      type="button"
+      onClick={onBack}
+      className="inline-flex items-center gap-2 font-semibold text-lg text-[#0B6B6B] hover:text-[#084F4F] min-h-[48px] py-2 mb-6 underline underline-offset-4 focus:outline-none focus:ring-3 focus:ring-[#084F4F] rounded-[4px]"
+      aria-label="Voltar aos resultados da busca"
+    >
+      <ArrowLeft className="w-5 h-5 shrink-0" aria-hidden="true" />
+      <span>Voltar aos resultados</span>
+    </button>
+  );
+
+  if (estado === 'CARREGANDO') {
+    return (
+      <div className="w-full">
+        {renderBackBtn()}
+        <h1 tabIndex={-1} className="text-3xl font-bold text-[#1F2933] mb-4 outline-none">
+          Carregando informações
+        </h1>
+        <p className="text-lg text-[#46534F]" role="status">
+          Buscando os detalhes do serviço. Aguarde um instante…
+        </p>
+      </div>
+    );
+  }
+
+  if (estado === 'NAO_DISPONIVEL') {
+    return (
+      <div className="w-full">
+        {renderBackBtn()}
+        <div className="p-6 bg-[#F0F3F2] border-l-4 border-[#7B8985] rounded-r-[8px]">
+          <h1 tabIndex={-1} className="text-2xl font-bold text-[#1F2933] mb-2 outline-none">
+            Este serviço não está disponível para consulta
+          </h1>
+          <p className="text-lg text-[#46534F]">
+            Você pode voltar aos resultados e consultar outro serviço.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (estado === 'LIMITE') {
+    return (
+      <div className="w-full" role="alert">
+        {renderBackBtn()}
+        <div className="p-6 bg-[#F0F3F2] border-l-4 border-[#7B8985] rounded-r-[8px]">
+          <h1 tabIndex={-1} className="text-2xl font-bold text-[#1F2933] mb-2 outline-none">
+            Aguarde antes de tentar novamente
+          </h1>
+          <p className="text-lg text-[#46534F] mb-4">
+            Foram feitas muitas consultas em pouco tempo. Tente novamente em alguns instantes.
+          </p>
+          <button
+            type="button"
+            onClick={carregarDetalhes}
+            className="inline-flex items-center gap-2 font-semibold text-lg min-h-[48px] px-5 py-3 rounded-[6px] bg-[#0B6B6B] hover:bg-[#084F4F] text-white transition-colors focus:outline-none focus:ring-3 focus:ring-[#084F4F]"
+          >
+            <RefreshCw className="w-5 h-5" aria-hidden="true" />
+            <span>Tentar novamente</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (estado === 'ERRO' || !detalhe) {
+    return (
+      <div className="w-full" role="alert">
+        {renderBackBtn()}
+        <div className="p-6 bg-[#F0F3F2] border-l-4 border-[#7B8985] rounded-r-[8px]">
+          <h1 tabIndex={-1} className="text-2xl font-bold text-[#1F2933] mb-2 outline-none">
+            Não foi possível carregar as informações
+          </h1>
+          <p className="text-lg text-[#46534F] mb-4">
+            Tente novamente em alguns instantes. Sua busca foi mantida.
+          </p>
+          <button
+            type="button"
+            onClick={carregarDetalhes}
+            className="inline-flex items-center gap-2 font-semibold text-lg min-h-[48px] px-5 py-3 rounded-[6px] bg-[#0B6B6B] hover:bg-[#084F4F] text-white transition-colors focus:outline-none focus:ring-3 focus:ring-[#084F4F]"
+          >
+            <RefreshCw className="w-5 h-5" aria-hidden="true" />
+            <span>Tentar novamente</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <article className="w-full">
+      {renderBackBtn()}
+
+      <header className="mb-6">
+        <h1
+          ref={titleRef}
+          tabIndex={-1}
+          className="text-3xl sm:text-4xl font-bold text-[#1F2933] leading-tight mb-3 outline-none"
+        >
+          {detalhe.nome}
+        </h1>
+        <p className="text-lg text-[#46534F] mb-2">
+          Órgão responsável: <span className="font-semibold">{detalhe.orgao.nome}</span>
+        </p>
+        <p className="text-lg text-[#1F2933]">
+          Orientações para quem busca atendimento em {detalhe.aplicabilidade?.municipio || 'Aracaju'}.
+        </p>
+      </header>
+
+      <AvisoFonteIndisponivel
+        referencias={detalhe.referencias}
+        publicadaEm={detalhe.publicadaEm}
+      />
+
+      <div className="mt-8 space-y-8">
+        <section className="py-6 border-t border-[#D7DEDC]">
+          <h2 className="text-2xl font-semibold text-[#1F2933] mb-3">O que é?</h2>
+          <p className="text-lg text-[#1F2933] leading-relaxed mb-3">{detalhe.explicacao}</p>
+          {detalhe.referencias.length > 0 && (
+            <p className="text-base text-[#46534F]">
+              Fonte: {detalhe.referencias[0].nome}.
+            </p>
+          )}
+        </section>
+
+        <section className="py-6 border-t border-[#D7DEDC]">
+          <h2 className="text-2xl font-semibold text-[#1F2933] mb-3">Para quem é?</h2>
+          <p className="text-lg text-[#1F2933] leading-relaxed mb-3">
+            {detalhe.aplicabilidade?.descricao}
+          </p>
+          <p className="text-base text-[#46534F]">
+            Fontes: {detalhe.referencias.map((r) => r.nome).join(', ')}.
+          </p>
+        </section>
+
+        <BlocosConteudo blocos={detalhe.blocos} />
+
+        <SecaoFontesOficiais
+          referencias={detalhe.referencias}
+          publicadaEm={detalhe.publicadaEm}
+          limitesOrientacao={detalhe.limitesOrientacao}
+        />
+      </div>
+    </article>
+  );
+};
+
+export default DetalheServicoPage;
