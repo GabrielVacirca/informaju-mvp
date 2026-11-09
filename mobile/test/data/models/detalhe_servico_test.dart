@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:informaju_mobile/data/models/detalhe_servico.dart';
-import 'package:informaju_mobile/data/models/bloco_publicado.dart';
 import 'package:informaju_mobile/data/models/verificacao_fonte.dart';
 
 void main() {

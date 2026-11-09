@@ -8,6 +8,7 @@ import '../widgets/campo_busca.dart';
 import '../widgets/card_servico.dart';
 import '../widgets/feedback_busca.dart';
 import '../widgets/paginacao_busca.dart';
+import 'detalhes_servico_screen.dart';
 
 enum _EstadoTela { inicial, carregando, resultados, semResultados, erro }
 
@@ -87,19 +88,17 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
   }
 
   void _exibirDetalhes(ServicoResumo servico) {
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Visualizando: ${servico.nome}',
-          style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600),
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => DetalhesServicoScreen(
+          servicoId: servico.servicoId,
+          servicoResumo: servico,
+          apiClient: _apiClient,
         ),
-        backgroundColor: AppTheme.primaryDark,
-        duration: const Duration(seconds: 3),
-        behavior: SnackBarBehavior.floating,
       ),
     );
   }
+
 
   @override
   Widget build(BuildContext context) {
