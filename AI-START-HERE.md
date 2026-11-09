@@ -20,15 +20,19 @@ Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Ed
 
 ## Onde o projeto parou
 
-**Ponto de parada atualizado — 09/11/2026:** Conclusão e integração na `main` da tela de Detalhes Web da Onda 1 (Primeiro Corte Vertical).
-- **Issue #11 ([Onda 1 - Web] Tela de Detalhes do Serviço em React 19):** Implementada, aprovada no CI e mesclada na `main` via PR #18 por Gabriel Vacirca. A aplicação web consome `GET /api/v1/servicos/{servicoId}` com botão acessível de 48px+ (*"← Voltar aos resultados"*), foco programático automático no título `h1` (`tabindex="-1"`), alerta de fonte indisponível (ADR-017), blocos estruturados de documentos (`<ul>`), etapas (`<ol>`) e atendimento, card `#E6F3F1` com links oficiais externos seguros (`target="_blank" rel="noopener noreferrer"`) e salvaguarda legal, além de preservação total do estado/foco da busca de origem. Suite de 39 testes (Vitest + Testing Library) 100% verde.
-- **Situação das Issues da Onda 1 no Kanban:**
+**Ponto de parada atualizado — 09/11/2026:** Conclusão integral da Onda 1 (Primeiro Corte Vertical) com a implementação e testes da tela de Detalhes Mobile em Flutter.
+- **Issue #12 ([Onda 1 - Mobile] Tela de Detalhes do Serviço em Flutter):** Implementada em Flutter 3.29+ / Dart 3.7+ com arquitetura limpa em camadas (UI, Logic, Data), consumindo `GET /api/v1/servicos/{servicoId}` em conformidade com ADR-021 e ADR-017. Conta com DTOs imutáveis defensivos, cliente HTTP com timeout de 5s, banner de alerta para fonte não verificada (fundo `#FFF0EB`, borda lateral `#FF7A5C`), blocos estruturados de documentos, etapas numeradas e atendimento com omissão de itens vazios, cartões de links oficiais com salvaguardas legais e botão *"← Voltar aos resultados"* acionando `Navigator.pop()` para preservação total do estado/scroll da busca. Suíte de 33 testes unitários e de widgets 100% verde com `flutter analyze` reportando 0 issues.
+- **Situação das Issues da Onda 1 no Kanban (100% Concluída):**
   - **Issue #7 (Backend Busca):** Concluída (Done / Closed - PR #14 mesclado).
   - **Issue #10 (Backend Detalhes):** Concluída (Done / Closed - PR #15 mesclado).
   - **Issue #8 (Web Busca):** Concluída (Done / Closed - PR #17 mesclado).
   - **Issue #9 (Mobile Busca):** Concluída (Done / Closed - PR #16 mesclado).
   - **Issue #11 (Web Detalhes):** Concluída (Done / Closed - PR #18 mesclado).
-  - **Issue #12 (Mobile Detalhes):** Aberta e pronta para desenvolvimento em Flutter 3.29+ (Última entrega pendente da Onda 1).
+  - **Issue #12 (Mobile Detalhes):** Concluída (Done - PR aberto).
+- **Próximo Passo:** Revisão e aprovação do PR da Issue #12 por Gabriel Vacirca para merge na `main`, fechando oficialmente todas as frentes da Onda 1 e abrindo caminho para o planejamento da Onda 2.
+
+**Registro anterior — 09/11/2026:** Conclusão e integração na `main` da tela de Detalhes Web da Onda 1 (Primeiro Corte Vertical).
+- **Issue #11 ([Onda 1 - Web] Tela de Detalhes do Serviço em React 19):** Implementada, aprovada no CI e mesclada na `main` via PR #18 por Gabriel Vacirca. A aplicação web consome `GET /api/v1/servicos/{servicoId}` com botão acessível de 48px+ (*"← Voltar aos resultados"*), foco programático automático no título `h1` (`tabindex="-1"`), alerta de fonte indisponível (ADR-017), blocos estruturados de documentos (`<ul>`), etapas (`<ol>`) e atendimento, card `#E6F3F1` com links oficiais externos seguros (`target="_blank" rel="noopener noreferrer"`) e salvaguarda legal, além de preservação total do estado/foco da busca de origem. Suite de 39 testes (Vitest + Testing Library) 100% verde.
 
 **Registro anterior — 08/11/2026:** Conclusão e integração na `main` das telas de Busca da Onda 1 nas duas frentes de cliente: Web e Mobile.
 - **Issue #8 ([Onda 1 - Web] Tela de Busca de Serviços em React 19):** Implementada, aprovada no CI e mesclada na `main` via PR #17 por Gabriel Vacirca. A aplicação web consome `GET /api/v1/servicos` com gestão declarativa de foco acessível (`useEffect`), anúncios para leitores de tela (`aria-live="polite"`), alvos de clique >= 48px, tipografia `Source Sans 3` e design tokens Acesso. Suite de 25 testes (Vitest + Testing Library) 100% verde.

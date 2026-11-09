@@ -1,7 +1,7 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Backend da Onda 1 (Issues #7 e #10), Frontends de Busca (Issues #8 e #9) e Frontend Web de Detalhes (Issue #11) 100% concluídos e mesclados na main; Próxima etapa: Frontend Mobile de Detalhes (Issue #12 - fechamento da Onda 1).  
+**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Onda 1 (Primeiro Corte Vertical - Issues #7 a #12) 100% concluída em Backend, Web e Mobile; Próxima etapa: Planejamento e refinamento da Onda 2.  
 **Atualizado em:** 09/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
@@ -182,7 +182,7 @@
 
 ## Onda 1: Primeiro Corte Vertical (Implementação)
 
-**Status:** Backend concluído; Frontend pronto para execução.
+**Status:** Backend e Frontends concluídos; Onda 1 (Primeiro Corte Vertical) 100% finalizada.
 
 ### Entregas Backend:
 - [x] **Issue #7 ([Onda 1 - Backend] Endpoint GET /api/v1/servicos):** Implementado com `pg_trgm`, busca normalizada, paginação e metadados. PR #14 aprovado e mesclado na `main` em 05/11/2026.
@@ -195,5 +195,5 @@
 - [x] **Issue #8 ([Onda 1 - Web] Implementar tela de busca acessível com consumo da API):** Implementado em React 19 / TypeScript / Tailwind CSS / Acessibilidade 50+. 25 testes unitários/integração 100% verdes. PR #17 aprovado no CI e mesclado na main em 08/11/2026.
 - [x] **Issue #9 ([Onda 1 - Mobile] Implementar tela de busca em Flutter consumindo a API):** Implementado em Flutter 3.29+ / Dart 3.7+ com arquitetura em camadas e acessibilidade 50+. PR #16 aprovado no CI e mesclado na main em 08/11/2026.
 - [x] **Issue #11 ([Onda 1 - Web] Implementar tela de detalhes do serviço com blocos e fontes):** Implementada em React 19 / TypeScript / Tailwind CSS / Acessibilidade 50+. 39 testes unitários/integração 100% verdes no Vitest, conformidade com ADR-021 e ADR-017. PR #18 aprovado no CI e mesclado na main em 09/11/2026.
-- [ ] **Issue #12 ([Onda 1 - Mobile] Implementar tela de detalhes do serviço em Flutter):** Flutter 3.29+ / Componentes de blocos e fontes oficiais (Última entrega pendente da Onda 1).
+- [x] **Issue #12 ([Onda 1 - Mobile] Implementar tela de detalhes do serviço em Flutter):** Implementada em Flutter 3.29+ / Dart 3.7+ com arquitetura em camadas, conformidade estrita com ADR-021 e ADR-017, acessibilidade 50+ e preservação total de contexto ao voltar para a busca. 33 testes unitários e de widgets 100% verdes.
 

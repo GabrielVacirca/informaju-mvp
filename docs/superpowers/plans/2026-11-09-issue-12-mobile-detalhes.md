@@ -1,6 +1,6 @@
 # Feature 02: Tela de Detalhes do Serviço Público no Mobile com Flutter (Issue #12) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Implementar a tela mobile de Detalhes do Serviço Público em Flutter 3.29+ / Dart 3.7+ para o público 50+ em Aracaju, consumindo o endpoint real `GET /api/v1/servicos/{servicoId}` e reproduzindo fielmente a identidade visual Acesso, as regras de transparência de fontes da ADR-017, os design tokens da Onda 1 e a preservação total de contexto ao voltar para a busca.
 
@@ -126,7 +126,7 @@ mobile/
   - `BlocoPublicado(tipo, itens)`
   - `DetalheServico(servicoId, versaoPublicadaId, nome, explicacao, orgao, aplicabilidade, publicadaEm, limitesOrientacao, referencias, blocos)`
 
-- [ ] **Step 1: Escrever testes unitários de parsing JSON em `mobile/test/data/models/detalhe_servico_test.dart`**
+- [x] **Step 1: Escrever testes unitários de parsing JSON em `mobile/test/data/models/detalhe_servico_test.dart`**
 
 ```dart
 import 'package:flutter_test/flutter_test.dart';
@@ -262,12 +262,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Executar teste para verificar falha inicial**
+- [x] **Step 2: Executar teste para verificar falha inicial**
 
 Comando: `cd mobile; flutter test test/data/models/detalhe_servico_test.dart`  
 Resultado esperado: FAIL (classes `DetalheServico`, `BlocoPublicado`, etc. não encontradas).
 
-- [ ] **Step 3: Implementar os modelos DTOs imutáveis**
+- [x] **Step 3: Implementar os modelos DTOs imutáveis**
 
 Criar:
 - `mobile/lib/data/models/aplicabilidade.dart`:
@@ -574,12 +574,12 @@ class DetalheServico {
 }
 ```
 
-- [ ] **Step 4: Executar teste para verificar passagem**
+- [x] **Step 4: Executar teste para verificar passagem**
 
 Comando: `cd mobile; flutter test test/data/models/detalhe_servico_test.dart`  
 Resultado esperado: PASS (todos os testes verdes).
 
-- [ ] **Step 5: Commit semântico**
+- [x] **Step 5: Commit semântico**
 
 ```bash
 git add mobile/lib/data/models/aplicabilidade.dart mobile/lib/data/models/verificacao_fonte.dart mobile/lib/data/models/referencia_publica.dart mobile/lib/data/models/bloco_publicado.dart mobile/lib/data/models/detalhe_servico.dart mobile/test/data/models/detalhe_servico_test.dart
@@ -598,7 +598,7 @@ git commit -m "feat(mobile): implementa DTOs imutaveis de DetalheServico conform
 - Consumes: `DetalheServico` (Task 1), `http.Client`, `CatalogoApiException`.
 - Produces: `Future<DetalheServico> obterDetalhesServico(String servicoId)`
 
-- [ ] **Step 1: Escrever testes unitários em `mobile/test/data/datasources/catalogo_api_client_test.dart`**
+- [x] **Step 1: Escrever testes unitários em `mobile/test/data/datasources/catalogo_api_client_test.dart`**
 
 Adicionar testes ao grupo existente:
 ```dart
@@ -661,12 +661,12 @@ test('obterDetalhesServico deve lançar CatalogoApiException com mensagem acolhe
 });
 ```
 
-- [ ] **Step 2: Executar teste para verificar falha inicial**
+- [x] **Step 2: Executar teste para verificar falha inicial**
 
 Comando: `cd mobile; flutter test test/data/datasources/catalogo_api_client_test.dart`  
 Resultado esperado: FAIL (`obterDetalhesServico` não definido).
 
-- [ ] **Step 3: Implementar `obterDetalhesServico` em `mobile/lib/data/datasources/catalogo_api_client.dart`**
+- [x] **Step 3: Implementar `obterDetalhesServico` em `mobile/lib/data/datasources/catalogo_api_client.dart`**
 
 Adicionar método na classe `CatalogoApiClient`:
 ```dart
@@ -725,12 +725,12 @@ Adicionar método na classe `CatalogoApiClient`:
   }
 ```
 
-- [ ] **Step 4: Executar testes para verificar passagem**
+- [x] **Step 4: Executar testes para verificar passagem**
 
 Comando: `cd mobile; flutter test test/data/datasources/catalogo_api_client_test.dart`  
 Resultado esperado: PASS (todos os testes verdes).
 
-- [ ] **Step 5: Commit semântico**
+- [x] **Step 5: Commit semântico**
 
 ```bash
 git add mobile/lib/data/datasources/catalogo_api_client.dart mobile/test/data/datasources/catalogo_api_client_test.dart
@@ -749,7 +749,7 @@ git commit -m "feat(mobile): adiciona obterDetalhesServico ao CatalogoApiClient 
 - Consumes: Cores de `tokens-onda-1.json`.
 - Produces: `AppTheme.alertBackground` (`#FFF0EB`), `AppTheme.alertBorder` (`#FF7A5C`), `AppTheme.badgeBackground` (`#E6F3F1`).
 
-- [ ] **Step 1: Escrever teste de verificação dos tokens em `mobile/test/core/theme_test.dart`**
+- [x] **Step 1: Escrever teste de verificação dos tokens em `mobile/test/core/theme_test.dart`**
 
 ```dart
 test('AppTheme deve definir as cores de alerta de fonte e badges do Handoff', () {
@@ -759,12 +759,12 @@ test('AppTheme deve definir as cores de alerta de fonte e badges do Handoff', ()
 });
 ```
 
-- [ ] **Step 2: Executar teste para verificar falha inicial**
+- [x] **Step 2: Executar teste para verificar falha inicial**
 
 Comando: `cd mobile; flutter test test/core/theme_test.dart`  
 Resultado esperado: FAIL (constantes `alertBackground`, etc. não encontradas).
 
-- [ ] **Step 3: Implementar tokens em `mobile/lib/core/theme.dart`**
+- [x] **Step 3: Implementar tokens em `mobile/lib/core/theme.dart`**
 
 ```dart
   static const Color alertBackground = Color(0xFFFFF0EB);
@@ -772,12 +772,12 @@ Resultado esperado: FAIL (constantes `alertBackground`, etc. não encontradas).
   static const Color badgeBackground = Color(0xFFE6F3F1);
 ```
 
-- [ ] **Step 4: Executar teste para verificar passagem**
+- [x] **Step 4: Executar teste para verificar passagem**
 
 Comando: `cd mobile; flutter test test/core/theme_test.dart`  
 Resultado esperado: PASS.
 
-- [ ] **Step 5: Commit semântico**
+- [x] **Step 5: Commit semântico**
 
 ```bash
 git add mobile/lib/core/theme.dart mobile/test/core/theme_test.dart
@@ -796,7 +796,7 @@ git commit -m "feat(mobile): adiciona tokens de alerta e badge ao AppTheme"
 - Consumes: `ReferenciaPublica`, `AppTheme`.
 - Produces: `AvisoFonteBanner({required ReferenciaPublica referencia, required String dataPublicadaEm})`
 
-- [ ] **Step 1: Escrever testes unitários em `mobile/test/ui/widgets/detalhes/aviso_fonte_banner_test.dart`**
+- [x] **Step 1: Escrever testes unitários em `mobile/test/ui/widgets/detalhes/aviso_fonte_banner_test.dart`**
 
 ```dart
 import 'package:flutter/material.dart';
@@ -841,12 +841,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Executar teste para verificar falha inicial**
+- [x] **Step 2: Executar teste para verificar falha inicial**
 
 Comando: `cd mobile; flutter test test/ui/widgets/detalhes/aviso_fonte_banner_test.dart`  
 Resultado esperado: FAIL (`AvisoFonteBanner` não definido).
 
-- [ ] **Step 3: Implementar `AvisoFonteBanner` em `mobile/lib/ui/widgets/detalhes/aviso_fonte_banner.dart`**
+- [x] **Step 3: Implementar `AvisoFonteBanner` em `mobile/lib/ui/widgets/detalhes/aviso_fonte_banner.dart`**
 
 ```dart
 import 'package:flutter/material.dart';
@@ -931,12 +931,12 @@ class AvisoFonteBanner extends StatelessWidget {
 }
 ```
 
-- [ ] **Step 4: Executar teste para verificar passagem**
+- [x] **Step 4: Executar teste para verificar passagem**
 
 Comando: `cd mobile; flutter test test/ui/widgets/detalhes/aviso_fonte_banner_test.dart`  
 Resultado esperado: PASS.
 
-- [ ] **Step 5: Commit semântico**
+- [x] **Step 5: Commit semântico**
 
 ```bash
 git add mobile/lib/ui/widgets/detalhes/aviso_fonte_banner.dart mobile/test/ui/widgets/detalhes/aviso_fonte_banner_test.dart
@@ -955,7 +955,7 @@ git commit -m "feat(mobile): implementa AvisoFonteBanner conforme ADR-017"
 - Consumes: `DetalheServico`, `AppTheme`.
 - Produces: `SecaoExplicacao({required DetalheServico detalhe})`
 
-- [ ] **Step 1: Escrever testes unitários em `mobile/test/ui/widgets/detalhes/secao_explicacao_test.dart`**
+- [x] **Step 1: Escrever testes unitários em `mobile/test/ui/widgets/detalhes/secao_explicacao_test.dart`**
 
 ```dart
 import 'package:flutter/material.dart';
@@ -1005,12 +1005,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Executar teste para verificar falha inicial**
+- [x] **Step 2: Executar teste para verificar falha inicial**
 
 Comando: `cd mobile; flutter test test/ui/widgets/detalhes/secao_explicacao_test.dart`  
 Resultado esperado: FAIL (`SecaoExplicacao` não definido).
 
-- [ ] **Step 3: Implementar `SecaoExplicacao` em `mobile/lib/ui/widgets/detalhes/secao_explicacao.dart`**
+- [x] **Step 3: Implementar `SecaoExplicacao` em `mobile/lib/ui/widgets/detalhes/secao_explicacao.dart`**
 
 ```dart
 import 'package:flutter/material.dart';
@@ -1153,12 +1153,12 @@ class SecaoExplicacao extends StatelessWidget {
 }
 ```
 
-- [ ] **Step 4: Executar teste para verificar passagem**
+- [x] **Step 4: Executar teste para verificar passagem**
 
 Comando: `cd mobile; flutter test test/ui/widgets/detalhes/secao_explicacao_test.dart`  
 Resultado esperado: PASS.
 
-- [ ] **Step 5: Commit semântico**
+- [x] **Step 5: Commit semântico**
 
 ```bash
 git add mobile/lib/ui/widgets/detalhes/secao_explicacao.dart mobile/test/ui/widgets/detalhes/secao_explicacao_test.dart
@@ -1177,7 +1177,7 @@ git commit -m "feat(mobile): implementa SecaoExplicacao com aplicabilidade e int
 - Consumes: `BlocoPublicado`, `TipoBlocoPublicado`, `ItemPublicado`, `AppTheme`.
 - Produces: `BlocoConteudo({required BlocoPublicado bloco})`
 
-- [ ] **Step 1: Escrever testes unitários em `mobile/test/ui/widgets/detalhes/bloco_conteudo_test.dart`**
+- [x] **Step 1: Escrever testes unitários em `mobile/test/ui/widgets/detalhes/bloco_conteudo_test.dart`**
 
 ```dart
 import 'package:flutter/material.dart';
@@ -1255,12 +1255,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Executar teste para verificar falha inicial**
+- [x] **Step 2: Executar teste para verificar falha inicial**
 
 Comando: `cd mobile; flutter test test/ui/widgets/detalhes/bloco_conteudo_test.dart`  
 Resultado esperado: FAIL (`BlocoConteudo` não definido).
 
-- [ ] **Step 3: Implementar `BlocoConteudo` em `mobile/lib/ui/widgets/detalhes/bloco_conteudo.dart`**
+- [x] **Step 3: Implementar `BlocoConteudo` em `mobile/lib/ui/widgets/detalhes/bloco_conteudo.dart`**
 
 ```dart
 import 'package:flutter/material.dart';
@@ -1442,12 +1442,12 @@ class BlocoConteudo extends StatelessWidget {
 }
 ```
 
-- [ ] **Step 4: Executar teste para verificar passagem**
+- [x] **Step 4: Executar teste para verificar passagem**
 
 Comando: `cd mobile; flutter test test/ui/widgets/detalhes/bloco_conteudo_test.dart`  
 Resultado esperado: PASS.
 
-- [ ] **Step 5: Commit semântico**
+- [x] **Step 5: Commit semântico**
 
 ```bash
 git add mobile/lib/ui/widgets/detalhes/bloco_conteudo.dart mobile/test/ui/widgets/detalhes/bloco_conteudo_test.dart
@@ -1466,7 +1466,7 @@ git commit -m "feat(mobile): implementa BlocoConteudo para documentos, etapas e 
 - Consumes: `List<ReferenciaPublica>`, `String limitesOrientacao`, `String publicadaEm`, `AppTheme`.
 - Produces: `SecaoFontesOficiais({required List<ReferenciaPublica> referencias, required String limitesOrientacao, required String publicadaEm, void Function(String url)? onAbrirLink})`
 
-- [ ] **Step 1: Escrever testes unitários em `mobile/test/ui/widgets/detalhes/secao_fontes_oficiais_test.dart`**
+- [x] **Step 1: Escrever testes unitários em `mobile/test/ui/widgets/detalhes/secao_fontes_oficiais_test.dart`**
 
 ```dart
 import 'package:flutter/material.dart';
@@ -1525,12 +1525,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Executar teste para verificar falha inicial**
+- [x] **Step 2: Executar teste para verificar falha inicial**
 
 Comando: `cd mobile; flutter test test/ui/widgets/detalhes/secao_fontes_oficiais_test.dart`  
 Resultado esperado: FAIL (`SecaoFontesOficiais` não definido).
 
-- [ ] **Step 3: Implementar `SecaoFontesOficiais` em `mobile/lib/ui/widgets/detalhes/secao_fontes_oficiais.dart`**
+- [x] **Step 3: Implementar `SecaoFontesOficiais` em `mobile/lib/ui/widgets/detalhes/secao_fontes_oficiais.dart`**
 
 ```dart
 import 'package:flutter/material.dart';
@@ -1723,12 +1723,12 @@ class SecaoFontesOficiais extends StatelessWidget {
 }
 ```
 
-- [ ] **Step 4: Executar teste para verificar passagem**
+- [x] **Step 4: Executar teste para verificar passagem**
 
 Comando: `cd mobile; flutter test test/ui/widgets/detalhes/secao_fontes_oficiais_test.dart`  
 Resultado esperado: PASS.
 
-- [ ] **Step 5: Commit semântico**
+- [x] **Step 5: Commit semântico**
 
 ```bash
 git add mobile/lib/ui/widgets/detalhes/secao_fontes_oficiais.dart mobile/test/ui/widgets/detalhes/secao_fontes_oficiais_test.dart
@@ -1750,7 +1750,7 @@ git commit -m "feat(mobile): implementa SecaoFontesOficiais com links externos e
   - `FeedbackDetalhes.naoEncontrado({required VoidCallback onVoltar})`
   - `FeedbackDetalhes.erro({required String mensagem, required VoidCallback onTentarNovamente, required VoidCallback onVoltar})`
 
-- [ ] **Step 1: Escrever testes unitários em `mobile/test/ui/widgets/detalhes/feedback_detalhes_test.dart`**
+- [x] **Step 1: Escrever testes unitários em `mobile/test/ui/widgets/detalhes/feedback_detalhes_test.dart`**
 
 ```dart
 import 'package:flutter/material.dart';
@@ -1799,12 +1799,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Executar teste para verificar falha inicial**
+- [x] **Step 2: Executar teste para verificar falha inicial**
 
 Comando: `cd mobile; flutter test test/ui/widgets/detalhes/feedback_detalhes_test.dart`  
 Resultado esperado: FAIL (`FeedbackDetalhes` não definido).
 
-- [ ] **Step 3: Implementar `FeedbackDetalhes` em `mobile/lib/ui/widgets/detalhes/feedback_detalhes.dart`**
+- [x] **Step 3: Implementar `FeedbackDetalhes` em `mobile/lib/ui/widgets/detalhes/feedback_detalhes.dart`**
 
 ```dart
 import 'package:flutter/material.dart';
@@ -1974,12 +1974,12 @@ class FeedbackDetalhes extends StatelessWidget {
 }
 ```
 
-- [ ] **Step 4: Executar teste para verificar passagem**
+- [x] **Step 4: Executar teste para verificar passagem**
 
 Comando: `cd mobile; flutter test test/ui/widgets/detalhes/feedback_detalhes_test.dart`  
 Resultado esperado: PASS.
 
-- [ ] **Step 5: Commit semântico**
+- [x] **Step 5: Commit semântico**
 
 ```bash
 git add mobile/lib/ui/widgets/detalhes/feedback_detalhes.dart mobile/test/ui/widgets/detalhes/feedback_detalhes_test.dart
@@ -2001,7 +2001,7 @@ git commit -m "feat(mobile): implementa FeedbackDetalhes para estados de carrega
 - Produces: `DetalhesServicoScreen({required String servicoId, ServicoResumo? servicoResumo, CatalogoApiClient? apiClient})`
 - Integration: `BuscaServicosScreen` navega via `Navigator.push(context, MaterialPageRoute(builder: (_) => DetalhesServicoScreen(...)))` preservando seu próprio estado inalterado.
 
-- [ ] **Step 1: Escrever testes unitários e de integração em `mobile/test/ui/screens/detalhes_servico_screen_test.dart`**
+- [x] **Step 1: Escrever testes unitários e de integração em `mobile/test/ui/screens/detalhes_servico_screen_test.dart`**
 
 ```dart
 import 'dart:convert';
@@ -2111,12 +2111,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Executar teste para verificar falha inicial**
+- [x] **Step 2: Executar teste para verificar falha inicial**
 
 Comando: `cd mobile; flutter test test/ui/screens/detalhes_servico_screen_test.dart`  
 Resultado esperado: FAIL (`DetalhesServicoScreen` não definido).
 
-- [ ] **Step 3: Implementar `DetalhesServicoScreen` em `mobile/lib/ui/screens/detalhes_servico_screen.dart`**
+- [x] **Step 3: Implementar `DetalhesServicoScreen` em `mobile/lib/ui/screens/detalhes_servico_screen.dart`**
 
 ```dart
 import 'package:flutter/material.dart';
@@ -2320,7 +2320,7 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
 }
 ```
 
-- [ ] **Step 4: Conectar navegação em `mobile/lib/ui/screens/busca_servicos_screen.dart`**
+- [x] **Step 4: Conectar navegação em `mobile/lib/ui/screens/busca_servicos_screen.dart`**
 
 Atualizar o método `_exibirDetalhes` em `BuscaServicosScreen`:
 ```dart
@@ -2347,12 +2347,12 @@ Concretamente:
   }
 ```
 
-- [ ] **Step 5: Executar testes de telas e integração para verificar passagem**
+- [x] **Step 5: Executar testes de telas e integração para verificar passagem**
 
 Comando: `cd mobile; flutter test`  
 Resultado esperado: PASS (todos os testes verdes).
 
-- [ ] **Step 6: Commit semântico**
+- [x] **Step 6: Commit semântico**
 
 ```bash
 git add mobile/lib/ui/screens/detalhes_servico_screen.dart mobile/lib/ui/screens/busca_servicos_screen.dart mobile/test/ui/screens/detalhes_servico_screen_test.dart mobile/test/ui/screens/busca_servicos_screen_test.dart
@@ -2370,19 +2370,35 @@ git commit -m "feat(mobile): implementa DetalhesServicoScreen e integra navegaca
 - Consumes: Lint rules em `analysis_options.yaml` e suíte completa de testes.
 - Produces: 0 warnings, 0 errors e 100% dos testes aprovados.
 
-- [ ] **Step 1: Executar análise estática**
+- [x] **Step 1: Executar análise estática**
 
 Comando: `cd mobile; flutter analyze`  
 Resultado esperado: `No issues found!`.
 
-- [ ] **Step 2: Executar suíte completa de testes**
+- [x] **Step 2: Executar suíte completa de testes**
 
 Comando: `cd mobile; flutter test`  
 Resultado esperado: `All tests passed!` (mínimo de 26 testes unitários e de widgets passando).
 
-- [ ] **Step 3: Commit final e verificação de branch**
+- [x] **Step 3: Commit final e verificação de branch**
 
 ```bash
 git status
 ```
 Garantir que a working tree está limpa e todos os arquivos estão commitados.
+
+---
+
+## Conclusão da Implementação (100% Concluída)
+
+Todas as 10 tarefas do plano foram executadas com sucesso no modo nativo TDD:
+- **Task 1 (DTOs ADR-021):** Modelos imutáveis com deserialização defensiva testados em detalhe_servico_test.dart.
+- **Task 2 (Cliente HTTP):** Método obterDetalhesServico resiliente a timeouts (5s), 404 amigável e 429 em catalogo_api_client_test.dart.
+- **Task 3 (Tokens Acesso):** Paleta #FFF0EB, #FF7A5C, #E6F3F1 em 	heme.dart e 	heme_test.dart.
+- **Task 4 (Banner ADR-017):** Componente AvisoFonteBanner com barra lateral coral e borda externa uniforme ClipRRect.
+- **Task 5 (Apresentação & Explicação):** Seção acessível com aplicabilidade em Aracaju e blocos 'O que é' e 'Para quem é'.
+- **Task 6 (Blocos Estruturados):** BlocoConteudo para requisitos/documentos, etapas numeradas e atendimento com omissão limpa de vazios.
+- **Task 7 (Fontes Oficiais & Salvaguardas):** SecaoFontesOficiais com links externos, indicação de ausência de URL e salvaguarda legal.
+- **Task 8 (Feedback Detalhes):** FeedbackDetalhes para loading, serviço não disponível (404) e erro com botão tentar novamente (56dp).
+- **Task 9 (Tela & Navegação):** DetalhesServicoScreen orquestrada com BuscaServicosScreen, Navigator.pop() preservando termo, página e lista intactos.
+- **Task 10 (Verificação & Análise):** lutter analyze com 0 issues e 33 testes automatizados 100% verdes.
