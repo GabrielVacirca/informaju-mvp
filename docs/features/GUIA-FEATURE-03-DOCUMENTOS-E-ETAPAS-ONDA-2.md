@@ -1,11 +1,11 @@
 # Guia de Desenvolvimento: Feature 03 — Documentos, Requisitos e Etapas (Onda 2)
 
 **Fatia Vertical:** Onda 2 — Preparar e Agir (Release 1 do Roadmap: `F05` / `MVP-04` e `F06` / `MVP-05`)  
-**Issues Planejadas (Onda 1 encerrada com merge do PR #19; aguardando abertura no GitHub):**  
-- ☕ **Backend:** **O2-01** — Evolução retrocompatível de `GET /api/v1/servicos/{servicoId}` + polimento `RequestTraceFilter` / SLF4J `MDC`  
-- 🤖 **CI:** **O2-02** — Priorização de código-fonte no recorte de diff em `.github/scripts/ai-code-review.js`  
-- ⚛️ **Frontend Web:** **O2-03** — Distinção de natureza, fonte por item, confirmação em etapa e ausência conhecida (`BlocosConteudo` / `DetalheServicoPage`)  
-- 📱 **Frontend Mobile:** **O2-04** — Distinção de natureza, fonte por item, confirmação em etapa e ausência conhecida (`BlocoConteudo` / `DetalhesServicoScreen`)  
+**Issues Relacionadas (Milestone `Onda 2 - Preparar e Agir`):**  
+- ☕ **Backend:** [Issue #20 (`O2-01`)](https://github.com/GabrielVacirca/informaju-mvp/issues/20) — Evolução retrocompatível de `GET /api/v1/servicos/{servicoId}` + polimento `RequestTraceFilter` / SLF4J `MDC`  
+- 🤖 **CI:** [Issue #21 (`O2-02`)](https://github.com/GabrielVacirca/informaju-mvp/issues/21) — Priorização de código-fonte no recorte de diff em `.github/scripts/ai-code-review.js`  
+- ⚛️ **Frontend Web:** [Issue #22 (`O2-03`)](https://github.com/GabrielVacirca/informaju-mvp/issues/22) — Distinção de natureza, fonte por item, confirmação em etapa e ausência conhecida (`BlocosConteudo` / `DetalheServicoPage`)  
+- 📱 **Frontend Mobile:** [Issue #23 (`O2-04`)](https://github.com/GabrielVacirca/informaju-mvp/issues/23) — Distinção de natureza, fonte por item, confirmação em etapa e ausência conhecida (`BlocoConteudo` / `DetalhesServicoScreen`)  
 **Versão:** 0.1.0  
 **Público-alvo:** Pessoas desenvolvedoras das trilhas Backend, Web e Mobile implementando o detalhamento completo de preparação e próximos passos da Onda 2.
 

@@ -1,9 +1,9 @@
 # Guia de Desenvolvimento: Feature 04 — Compartilhar Orientação e Rota Estável (Onda 2)
 
 **Fatia Vertical:** Onda 2 — Preparar e Agir (Release 1 do Roadmap: `F13` / `MVP-06`, mais fechamento real de `F07`/`MVP-03` no Mobile)  
-**Issues Planejadas (Onda 1 encerrada com merge do PR #19; aguardando abertura no GitHub):**  
-- ⚛️ **Frontend Web:** **O2-05** — Rota estável `/servicos/{servicoId}` + botão acessível *"Compartilhar orientação"* (Web Share API + Clipboard)  
-- 📱 **Frontend Mobile:** **O2-06** — Compartilhar orientação (`share_plus` + fallback Clipboard) + abertura real de links externos (`url_launcher`)  
+**Issues Relacionadas (Milestone `Onda 2 - Preparar e Agir`):**  
+- ⚛️ **Frontend Web:** [Issue #24 (`O2-05`)](https://github.com/GabrielVacirca/informaju-mvp/issues/24) — Rota estável `/servicos/{servicoId}` + botão acessível *"Compartilhar orientação"* (Web Share API + Clipboard)  
+- 📱 **Frontend Mobile:** [Issue #25 (`O2-06`)](https://github.com/GabrielVacirca/informaju-mvp/issues/25) — Compartilhar orientação (`share_plus` + fallback Clipboard) + abertura real de links externos (`url_launcher`)  
 **Versão:** 0.1.0  
 **Público-alvo:** Pessoas desenvolvedoras Web (React 19) e Mobile (Flutter) finalizando a jornada de compartilhamento seguro da Release 1.
 

@@ -1,5 +1,53 @@
 # Changelog de Arquitetura
 
+## [1.0.43] - 2026-11-10
+
+### Planejamento e Abertura das Issues #20 a #25 da Onda 2 (Preparar e Agir / Release 1)
+
+- **Aprovação e Consolidação da Onda 2 na `main`:**
+  - Contrato retrocompatível (`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-2.md` v0.1.1) definindo `NaturezaItemPublicado` (`OBRIGATORIO`, `RECOMENDACAO`, `OBSERVACAO`), `requerConfirmacaoOficial`, `SituacaoBlocoPublicado` (`COM_ITENS`, `SEM_DADOS_CONFIRMADOS`), `referenciaIds` em bloco, desserialização segura por campo (`ConteudoDetalheParser`), validação estrita de URLs (`http`/`https` sem `userInfo`), rota estável Web `/servicos/{servicoId}`, formato canônico de compartilhamento (`RN-10`) e critérios `CT-O2-01` a `CT-O2-15`.
+  - Handoff visual & acessibilidade 50+ (`docs/design/HANDOFF-ONDA-2.md` v0.1.1) incorporando auditoria `flutter_a11y_agent` (tokens `#9A2F19`/`#C4492E`, remoção de `#FF7A5C` em texto/ícone, `Semantics(header: true)`, proibição de `MergeSemantics` em links e de `IntrinsicHeight`, caixa calma `#E6F3F1` para confirmação oficial, e verificações `meetsGuideline` + `320dp @ 200%`).
+  - Playbooks por feature (`GUIA-FEATURE-03-DOCUMENTOS-E-ETAPAS-ONDA-2.md`, `GUIA-FEATURE-04-COMPARTILHAR-ORIENTACAO.md`), plano TDD (`docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`) e mapa de prioridades em `docs/development/MANUAL-DE-DESENVOLVIMENTO.md`.
+- **Issues Abertas no GitHub (Milestone `Onda 2 - Preparar e Agir`):**
+  - **#20 (`O2-01`):** Backend Contrato Onda 2 (`F05`/`F06`) + `RequestTraceFilter` / SLF4J `MDC`.
+  - **#21 (`O2-02`):** CI Bot de Code Review priorizando código-fonte antes de `docs/` no limite de 50 KB.
+  - **#22 (`O2-03`):** Web Documentos, Requisitos e Etapas (`F05`/`MVP-04`, `F06`/`MVP-05`).
+  - **#23 (`O2-04`):** Mobile Documentos, Requisitos e Etapas (`F05`/`MVP-04`, `F06`/`MVP-05`).
+  - **#24 (`O2-05`):** Web Rota Estável `/servicos/{servicoId}` e Compartilhar Orientação (`F13`/`MVP-06`).
+  - **#25 (`O2-06`):** Mobile Compartilhar Orientação e abertura real de links externos (`F13`/`MVP-06`, `F07`/`MVP-03`).
+
+## [1.0.42] - 2026-11-10
+
+### Conclusão Integral da Onda 1: Detalhes Mobile em Flutter (Issue #12 / PR #19)
+
+- **Issue #12 Concluída ([Onda 1 - Mobile] Tela de Detalhes do Serviço em Flutter):**
+  - Implementada em Flutter 3.29+ / Dart 3.7+ consumindo `GET /api/v1/servicos/{servicoId}` em conformidade estrita com ADR-021, ADR-017 e o Handoff Acesso v1.1.0 (`docs/design/HANDOFF-ONDA-1.md`).
+  - Camada `data/`: DTOs imutáveis defensivos (`Aplicabilidade`, `VerificacaoFonte`, `ReferenciaPublica`, `BlocoPublicado`, `ItemPublicado`, `DetalheServico`) com coleções congeladas via `List.unmodifiable(...)`, ordenação determinística de itens por `ordem` e suporte a múltiplas referências com falha (`referenciasComFalha`).
+  - Cliente HTTP unificado em `CatalogoApiClient` (`_executarGet<T>`) com sanitização de ID (`Uri.encodeComponent`), timeout de 5s, mapeamento anti-jargão para 404 (`SERVICO_NAO_DISPONIVEL`) e tratamento explícito de HTTP `429` respeitando `Retry-After` numérico quando informado.
+  - Padronização de datas com `package:intl` (`DataFormatter.formatarDataCurta` em `pt_BR`, inicializado em `main.dart`) sem duplicação entre widgets.
+  - Camada `ui/`: `AvisoFonteBanner` (ADR-017 com `Semantics(liveRegion: true)`), `SecaoExplicacao`, `BlocoConteudo` (omissão limpa de blocos vazios), `SecaoFontesOficiais` (estado neutro `SEM_TENTATIVA`, `Data na fonte`, botões distinguíveis `Consultar {nome}` com aviso `'Abre no navegador do aparelho.'`), `FeedbackDetalhes` e `DetalhesServicoScreen`.
+  - Acessibilidade 50+ & UX de retorno: substituição de alturas fixas em botões por `ConstrainedBox(minHeight: 48/56)`, adaptação `Wrap`/`Flexible` verificada em `320dp` com fonte em `200%`, remoção de seta duplicada no retorno e preservação comprovada de termo, página, lista, posição de scroll (`PageStorageKey` + `ScrollController`) e foco no `CardServico` acionado.
+  - Pull Request #19 validado com `flutter analyze` (`No issues found!`), `46/46` testes unitários/widgets aprovados, `4/4` checks verdes no GitHub Actions e mesclado na `main` (`2da86a2`) por Gabriel Vacirca.
+- **Marco:** Com as Issues #7 a #12 implementadas e mescladas em Backend, Web e Mobile, todas as entregas da **Onda 1 (Primeiro Corte Vertical)** foram concluídas na `main`.
+
+## [1.0.41] - 2026-11-09
+
+### Conclusão dos Detalhes Web da Onda 1 (Issue #11 / PR #18)
+
+- **Issue #11 Concluída ([Onda 1 - Web] Tela de Detalhes do Serviço Acessível em React 19):**
+  - Implementada em React 19 / TypeScript / Vite / Tailwind CSS (`DetalheServicoPage`, `AvisoFonteIndisponivel`, `BlocosConteudo`, `SecaoFontesOficiais`, `servicoService.ts`).
+  - Foco programático automático no título `h1` (`tabindex="-1"`), banner ADR-017 para fontes afetadas, blocos estruturados, card `#E6F3F1` com links externos seguros (`target="_blank" rel="noopener noreferrer"`), salvaguarda legal e retorno preservando termo, página e foco no card de origem.
+  - Pull Request #18 aprovado no CI (`39` testes Vitest / Testing Library verdes) e mesclado na `main` por Gabriel Vacirca.
+
+## [1.0.40] - 2026-11-08
+
+### Conclusão das Telas de Busca Web e Mobile da Onda 1 (Issues #8 e #9)
+
+- **Issue #9 Concluída ([Onda 1 - Mobile] Tela de Busca de Serviços em Flutter - PR #16):**
+  - Implementada em Flutter 3.29+ / Dart 3.7+ (`BuscaServicosScreen`, `CabecalhoAcesso`, `CampoBusca`, `CardServico`, `PaginacaoBusca`, `FeedbackBusca`, `CatalogoApiClient` e configuração global `WebCorsConfig.java` no backend), aprovada no CI e mesclada na `main` por Gabriel Vacirca.
+- **Issue #8 Concluída ([Onda 1 - Web] Tela de Busca de Serviços em React 19 - PR #17):**
+  - Implementada em React 19 / TypeScript / Vite / Tailwind CSS (`Header`, `SearchBar`, `ServiceCard`, `ServiceList`, `Pagination`, `SearchFeedback`, `Footer`) com gestão declarativa de foco, `aria-live="polite"`, `25` testes Vitest verdes e `npm run build` aprovado; mesclada na `main` por Gabriel Vacirca.
+
 ## [1.0.39] - 2026-11-07
 
 ### Conclusão do Backend da Onda 1 e Consolidação de Design

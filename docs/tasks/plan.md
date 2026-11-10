@@ -1,8 +1,8 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
-**Versão:** 0.2.11
-**Status:** Tarefas 1 a 6 e checkpoints aprovados; Tarefa 7 parcial, com escolhas dos ADR-022 a 026, incluindo priorização CRAS; especificações, validação e demais escolhas pendentes
-**Atualizado em:** 20/10/2026
+**Versão:** 1.0.0
+**Status:** Tarefas 1 a 9 e Checkpoint "Pronto para Desenvolver" aprovados; Onda 1 (Issues #7 a #12) concluída e mesclada na `main` (PR #19); planejamento da Onda 2 consolidado na `main`.
+**Atualizado em:** 10/11/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
 ## Visão geral
@@ -61,14 +61,14 @@ escolhas técnicas e setup do repositório
 ### Fase 3: Preparação técnica
 
 - [x] Tarefa 7 — Escolher tecnologias: banco (PostgreSQL 18.6 / pg_trgm), framework Mobile (Flutter), backend (Java 21 / Spring Boot 4.1.1 / Maven), IA (Gemini API), conector (CRAS), fila interna e nuvem do piloto (AWS Student / Docker) aprovados (ADR-022 a ADR-031).
-- [ ] Tarefa 8 — Preparar repositório, estrutura de projetos, ambiente, Git, testes e fluxo de revisão.
-- [ ] Tarefa 9 — Elaborar o Manual de Desenvolvimento do InformAju antes do início da implementação pela equipe.
+- [x] Tarefa 8 — Preparar repositório, estrutura de projetos, ambiente, Git, testes e fluxo de revisão.
+- [x] Tarefa 9 — Elaborar o Manual de Desenvolvimento do InformAju antes do início da implementação pela equipe.
 
 ### Checkpoint: Pronto para desenvolver
 
-- [ ] Repositório e ambiente definidos.
-- [ ] Primeiro corte vertical planejado em tarefas implementáveis.
-- [ ] Manual da equipe aprovado.
+- [x] Repositório e ambiente definidos.
+- [x] Primeiro corte vertical planejado em tarefas implementáveis.
+- [x] Manual da equipe aprovado.
 
 ## Riscos e respostas
 
@@ -102,7 +102,11 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 22/10/2026:**
+**Atualização de 10/11/2026:**
+- **Checkpoint "Pronto para Desenvolver" aprovado** em 05/11/2026 por Gabriel e **Onda 1 (Primeiro Corte Vertical - Issues #7 a #12)** concluída e mesclada na `main`: Backend (PRs #14 e #15), Web (PRs #17 e #18) e Mobile (PRs #16 e #19).
+- **Próximo passo:** Abertura das Issues da Onda 2 (Release 1: `F05`, `F06`, `F13`) no GitHub e início da execução pelos devs conforme `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`.
+
+**Registro histórico — 22/10/2026:**
 - **Tarefa 8 Concluída:** Repositório GitHub (`GabrielVacirca/informaju-mvp`) estruturado com labels, milestones e issues #1 a #12; monólito modular Spring Boot (Java 21 / Maven); projeto Web (React 19 / TypeScript / Vite / Tailwind); projeto Mobile (Flutter 3.29+ / Dart 3.7+); `docker-compose.yml` (PostgreSQL 18.6 com extensão `pg_trgm` + Adminer); pipeline CI no GitHub Actions; e catálogo de Agent Skills em `.agent/skills/`.
 - **Tarefa 9 Concluída:** Manual de Desenvolvimento do InformAju criado em `docs/development/MANUAL-DE-DESENVOLVIMENTO.md` v1.0.0, com didática simplificada para iniciantes, prevenção de branch drift, resolução de merge conflicts passo a passo no VS Code, receitas de bolo e uso de IA com Superpowers.
 - **Checkpoint "Pronto para Desenvolver":** Aguardando validação formal de Gabriel para liberar a implementação das issues da Onda 1 (Primeiro Corte Vertical) pela equipe.

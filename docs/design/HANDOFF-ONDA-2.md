@@ -2,7 +2,7 @@
 
 **Versão:** 0.1.1  
 **Data:** 10/11/2026  
-**Status:** especificação visual e textual da Onda 2 baseada nos tokens Acesso v1.1.0 aprovados e auditoria a11y 50+; aguarda validação visual/editorial de Gabriel Vacirca  
+**Status:** especificação visual e textual da Onda 2 baseada nos tokens Acesso v1.1.0 e auditoria a11y 50+; aprovada por Gabriel Vacirca em 10/11/2026 para execução das Issues #22 a #25  
 **Base:** `InformAju_Roadmap_do_Produto_v1.0.pdf` (Release 1: `F05`, `F06`, `F13`), `docs/design/HANDOFF-ONDA-1.md` (v1.1.0), `.agent/skills/acessibilidade-50-mais/SKILL.md` e `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-2.md` (v0.1.1).
 
 ---

@@ -243,6 +243,6 @@ mobile/lib/
   - [x] Backend: `mvn test` (ou `./mvnw test`) verde (47 testes MockMvc/unitários).
   - [x] Web: `npm test` verde (39 testes Vitest/Testing Library).
   - [x] Mobile: `flutter test` verde (46 testes unitários/widgets e 0 issues no `flutter analyze` na Issue #12 / PR #19).
-- [x] **Revisão Humana:** **Gabriel Vacirca** revisou e mesclou os PRs #15 (Backend) e #18 (Web) na branch `main`.
+- [x] **Revisão Humana:** **Gabriel Vacirca** revisou e mesclou os PRs #15 (Backend), #18 (Web) e #19 (Mobile) na branch `main` (Onda 1 100% concluída).
 
 Parabéns pelo avanço! Com essas duas features concluídas, a Onda 1 estará 100% entregue! 🚀

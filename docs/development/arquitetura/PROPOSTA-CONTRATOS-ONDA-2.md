@@ -1,7 +1,7 @@
 # Proposta: Evolução de Contratos e Especificação da Onda 2
 
 **Versão:** 0.1.1  
-**Status:** proposta de planejamento construída com base nas diretrizes definidas em 10/11/2026 sobre a branch `main` (após merge do PR #19); aguarda aprovação formal da equipe e abertura das Issues para iniciar a implementação  
+**Status:** aprovado por Gabriel Vacirca para planejamento/execução da Onda 2 na branch `main` em 10/11/2026 (Issues #20 a #25 abertas no Milestone `Onda 2 - Preparar e Agir`)  
 **Atualizado em:** 10/11/2026  
 **Base:** `InformAju_Roadmap_do_Produto_v1.0.pdf` (Release 1: `F05`, `F06`, `F13`), `BASELINE-DE-DESENVOLVIMENTO.md` (Onda 2), `BACKLOG-E-CRITERIOS-DE-ACEITE.md` (MVP-04, MVP-05, MVP-06), `REQUISITOS-DE-QUALIDADE-E-REGRAS-DE-NEGOCIO.md` (RN-01 a RN-11), `PROPOSTA-PRIMEIRO-CORTE-VERTICAL.md` v1.0.0 e `PROPOSTA-CONTRATOS-PRIMEIRO-CORTE.md` v1.0.0 (ADR-021).
 

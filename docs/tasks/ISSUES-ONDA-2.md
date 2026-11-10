@@ -1,7 +1,7 @@
 # Issues Prontas para os Devs — Onda 2 (Preparar e Agir / Release 1)
 
 **Milestone no GitHub:** `Onda 2 - Preparar e Agir` (Milestone #3)  
-**Ordem de referência:** sequência sugerida **#13 a #18** (após encerramento das Issues #1 a #12).  
+**Ordem de referência:** Issues abertas no GitHub **#20 a #25** (Milestone `Onda 2 - Preparar e Agir`).  
 **Base documental:**
 - [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-2.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-2.md) (v0.1.1)
 - [`docs/design/HANDOFF-ONDA-2.md`](../design/HANDOFF-ONDA-2.md) (v0.1.1)
@@ -13,9 +13,9 @@
 
 ## Ordem de Execução e Paralelismo
 
-1. **Lote 1 (Paralelo):** **O2-01 (Backend)** e **O2-02 (CI)** — partem direto da `main` após merge do PR #19.
-2. **Lote 2 (Paralelo entre si, após O2-01):** **O2-03 (Web Documentos/Etapas)** e **O2-04 (Mobile Documentos/Etapas)**.
-3. **Lote 3 (Paralelo entre si):** **O2-05 (Web Rota Estável & Compartilhar)** depende de **O2-03**; **O2-06 (Mobile Compartilhar & Links Reais)** depende de **O2-04**.
+1. **Lote 1 (Paralelo — liberado agora):** [**Issue #20 (`O2-01` Backend)**](https://github.com/GabrielVacirca/informaju-mvp/issues/20) e [**Issue #21 (`O2-02` CI)**](https://github.com/GabrielVacirca/informaju-mvp/issues/21) — partem direto da `main`.
+2. **Lote 2 (Paralelo entre si, após Issue #20):** [**Issue #22 (`O2-03` Web Documentos/Etapas)**](https://github.com/GabrielVacirca/informaju-mvp/issues/22) e [**Issue #23 (`O2-04` Mobile Documentos/Etapas)**](https://github.com/GabrielVacirca/informaju-mvp/issues/23).
+3. **Lote 3 (Paralelo entre si):** [**Issue #24 (`O2-05` Web Rota Estável & Compartilhar)**](https://github.com/GabrielVacirca/informaju-mvp/issues/24) depende da **#22**; [**Issue #25 (`O2-06` Mobile Compartilhar & Links Reais)**](https://github.com/GabrielVacirca/informaju-mvp/issues/25) depende da **#23**.
 
 ---
 

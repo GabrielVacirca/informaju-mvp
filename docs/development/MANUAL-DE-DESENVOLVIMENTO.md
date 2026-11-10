@@ -363,12 +363,12 @@ flowchart TD
 
 | Prioridade | Tarefa Planejada | Camada | Depende de quem? | Pode rodar em paralelo com? | Por que essa ordem? |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| **1ª (Marco Zero)** | **O2-01** Backend Contrato Onda 2 & MDC | Backend / SQL | Ninguém (`main` atual) | **O2-02** | Adiciona `natureza`, `requerConfirmacaoOficial`, `situacao` e desserialização segura por campo na API de detalhes. |
-| **1ª (Paralela)** | **O2-02** Recorte inteligente no Bot CI | CI / GitHub | Ninguém (`main` atual) | **O2-01** | Garante que o bot de review priorize arquivos de código antes de `docs/` em todos os PRs da Onda 2. |
-| **2ª (Paralela)** | **O2-03** Web Documentos & Etapas | Web | **O2-01** | **O2-04** | Consome os novos campos opcionais para badges, fonte por item, confirmação oficial e cartão de ausência (`RN-05`). |
-| **2ª (Paralela)** | **O2-04** Mobile Documentos & Etapas | Mobile | **O2-01** | **O2-03** | Implementa o equivalente em Flutter com correções de contraste `#9A2F19`, `Semantics(header: true)` e testes `320dp @ 200%`. |
-| **3ª (Paralela)** | **O2-05** Web Rota Estável & Compartilhar | Web | **O2-03** | **O2-06** | Adiciona `/servicos/{servicoId}` (`History API` + `popstate`) e compartilhamento acessível após estabilizar `DetalheServicoPage`. |
-| **3ª (Paralela)** | **O2-06** Mobile Compartilhar & Links Reais | Mobile | **O2-04** | **O2-05** | Adiciona `share_plus` + `url_launcher` com abstrações testáveis e botão in-flow após estabilizar `DetalhesServicoScreen`. |
+| **1ª (Marco Zero)** | **#20 (`O2-01`)** Backend Contrato Onda 2 & MDC | Backend / SQL | Ninguém (`main` atual) | **Issue #21 (`O2-02`)** | Adiciona `natureza`, `requerConfirmacaoOficial`, `situacao` e desserialização segura por campo na API de detalhes. |
+| **1ª (Paralela)** | **#21 (`O2-02`)** Recorte inteligente no Bot CI | CI / GitHub | Ninguém (`main` atual) | **Issue #20 (`O2-01`)** | Garante que o bot de review priorize arquivos de código antes de `docs/` em todos os PRs da Onda 2. |
+| **2ª (Paralela)** | **#22 (`O2-03`)** Web Documentos & Etapas | Web | **Issue #20 (`O2-01`)** | **Issue #23 (`O2-04`)** | Consome os novos campos opcionais para badges, fonte por item, confirmação oficial e cartão de ausência (`RN-05`). |
+| **2ª (Paralela)** | **#23 (`O2-04`)** Mobile Documentos & Etapas | Mobile | **Issue #20 (`O2-01`)** | **Issue #22 (`O2-03`)** | Implementa o equivalente em Flutter com correções de contraste `#9A2F19`, `Semantics(header: true)` e testes `320dp @ 200%`. |
+| **3ª (Paralela)** | **#24 (`O2-05`)** Web Rota Estável & Compartilhar | Web | **Issue #22 (`O2-03`)** | **Issue #25 (`O2-06`)** | Adiciona `/servicos/{servicoId}` (`History API` + `popstate`) e compartilhamento acessível após estabilizar `DetalheServicoPage`. |
+| **3ª (Paralela)** | **#25 (`O2-06`)** Mobile Compartilhar & Links Reais | Mobile | **Issue #23 (`O2-04`)** | **Issue #24 (`O2-05`)** | Adiciona `share_plus` + `url_launcher` com abstrações testáveis e botão in-flow após estabilizar `DetalhesServicoScreen`. |
 
 ---
 
