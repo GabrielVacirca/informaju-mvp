@@ -1,6 +1,6 @@
 # Regras para agentes e ferramentas de IA
 
-**Atualização em 09/11/2026:** Concluída a implementação da tela de Detalhes Mobile da Onda 1 em Flutter 3.29+ / Dart 3.7+ (Issue #12) com 33 testes automatizados 100% verdes e 0 issues no flutter analyze, conformidade estrita com ADR-021, ADR-017 e acessibilidade 50+ (identidade visual Acesso v1.1.0). Todas as frentes da Onda 1 (Issues #7 a #12) estão agora implementadas e verificadas no repositório. Próxima etapa: revisão/merge do PR da Issue #12 por Gabriel Vacirca e planejamento da Onda 2.
+**Atualização em 10/11/2026:** Concluída a implementação da tela de Detalhes Mobile da Onda 1 em Flutter 3.29+ / Dart 3.7+ e aplicados os refinamentos de revisão do PR #19 (Issue #12) com 46 testes automatizados 100% verdes e 0 issues no `flutter analyze`, conformidade estrita com ADR-021, ADR-017 e acessibilidade 50+ (escala 200%, `intl`, `List.unmodifiable`, `PageStorageKey`). Todas as frentes da Onda 1 (Issues #7 a #12) estão agora implementadas e verificadas no repositório. Próxima etapa: revisão/merge do PR #19 por Gabriel Vacirca e planejamento da Onda 2.
 
 Antes de executar qualquer trabalho, leia `AI-START-HERE.md` e siga a ordem de precedência definida na Baseline. Nunca substitua uma decisão aprovada por inferência de chat.
 

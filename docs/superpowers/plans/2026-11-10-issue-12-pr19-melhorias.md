@@ -1,6 +1,6 @@
 # Plano de Melhorias — PR #19 (Issue #12 Mobile Detalhes & Resiliência 50+)
 
-> **For agentic workers:** Executar tarefa por tarefa via TDD (`red-green-refactor`) e verificar cada etapa antes de avançar. Passos usam checkbox (`- [ ]`) para rastreamento.
+> **For agentic workers:** Executar tarefa por tarefa via TDD (`red-green-refactor`) e verificar cada etapa antes de avançar. Passos usam checkbox (`- [x]`) para rastreamento.
 
 **Goal:** Endereçar todos os pontos válidos de melhoria do Code Review Pedagógico do PR #19 e as lacunas identificadas na auditoria contra o contrato ADR-021, ADR-017 e `HANDOFF-ONDA-1.md`: imutabilidade real em DTOs, padronização de datas com `package:intl` sem duplicação, escala de texto até 200% em telas estreitas (320dp) sem cortes ou overflows, preservação explícita de scroll com `PageStorageKey`, tratamento de múltiplas fontes com falha, estado neutro `SEM_TENTATIVA` e HTTP 429.
 
@@ -40,22 +40,22 @@
 **Interfaces:**
 - Produces: `DataFormatter.inicializar()` (`Future<void>`) e `DataFormatter.formatarDataCurta(String iso)` (`String`).
 
-- [ ] **Step 1: Adicionar `package:intl` ao projeto Flutter**
+- [x] **Step 1: Adicionar `package:intl` ao projeto Flutter**
   - Executar: `cd mobile; flutter pub add intl`
   - Esperado: `intl` adicionado ao `pubspec.yaml` e `pubspec.lock` atualizado com exit code 0.
 
-- [ ] **Step 2: Escrever o teste unitário que falha (`data_formatter_test.dart`)**
+- [x] **Step 2: Escrever o teste unitário que falha (`data_formatter_test.dart`)**
   - Testar formatação de ISO completo UTC (`'2026-10-14T10:00:00Z'` -> `'14/10/2026'`), data simples ISO (`'2026-10-01'` -> `'01/10/2026'`), string vazia (`''` -> `''`) e texto não parseável (`'14/10/2026'` -> `'14/10/2026'`), sem exigir setup manual externo.
 
-- [ ] **Step 3: Rodar teste para confirmar falha esperada**
+- [x] **Step 3: Rodar teste para confirmar falha esperada**
   - Executar: `cd mobile; flutter test test/core/formatters/data_formatter_test.dart`
   - Esperado: FAIL (arquivo `data_formatter.dart` ainda não existe).
 
-- [ ] **Step 4: Implementar `DataFormatter` e inicializar em `main.dart`**
+- [x] **Step 4: Implementar `DataFormatter` e inicializar em `main.dart`**
   - Em `data_formatter.dart`: garantir inicialização segura de símbolos `pt_BR` via `initializeDateFormatting('pt_BR')` (checando `!DateFormat.localeExists('pt_BR')`), `DateTime.tryParse(valor.trim())`, e `DateFormat('dd/MM/yyyy', 'pt_BR').format(data.isUtc ? data.toLocal() : data)`.
   - Em `main.dart`: tornar `main()` `Future<void>` assíncrono chamando `await DataFormatter.inicializar();` antes de `runApp(...)`.
 
-- [ ] **Step 5: Rodar teste unitário e verificar aprovação**
+- [x] **Step 5: Rodar teste unitário e verificar aprovação**
   - Executar: `cd mobile; flutter test test/core/formatters/data_formatter_test.dart`
   - Esperado: PASS.
 
@@ -73,18 +73,18 @@
 **Interfaces:**
 - Produces: listas `List.unmodifiable` nos `fromJson` e getter `List<ReferenciaPublica> get referenciasComFalha` em `DetalheServico` (preservando `referenciaComFalha` ou atualizando consumidores na Task 4).
 
-- [ ] **Step 1: Expandir testes em `detalhe_servico_test.dart` (TDD Red)**
+- [x] **Step 1: Expandir testes em `detalhe_servico_test.dart` (TDD Red)**
   - Adicionar casos: ordenação de `BlocoPublicado` quando `ordem` chega `[3, 1, 2]`, verificação de `throwsUnsupportedError` ao tentar `.add(...)`/`.clear()` em `detalhe.referencias`, `detalhe.blocos`, `bloco.itens`, `item.referenciaIds`, `ref.camposSustentados`, e retorno de múltiplas referências em `detalhe.referenciasComFalha`.
 
-- [ ] **Step 2: Rodar testes para confirmar falha esperada**
+- [x] **Step 2: Rodar testes para confirmar falha esperada**
   - Executar: `cd mobile; flutter test test/data/models/detalhe_servico_test.dart`
   - Esperado: FAIL.
 
-- [ ] **Step 3: Aplicar `List.unmodifiable(...)` e `referenciasComFalha` nos DTOs**
+- [x] **Step 3: Aplicar `List.unmodifiable(...)` e `referenciasComFalha` nos DTOs**
   - Atualizar `ItemPublicado.fromJson`, `BlocoPublicado.fromJson`, `ReferenciaPublica.fromJson`, `DetalheServico.fromJson` e `ResultadoBusca.fromJson`.
   - Expor `List<ReferenciaPublica> get referenciasComFalha => List.unmodifiable(referencias.where((ref) => ref.verificacao.temFalha));` mantendo `referenciaComFalha` compatível com `.firstOrNull` / loop seguro.
 
-- [ ] **Step 4: Rodar testes dos modelos e verificar passagem**
+- [x] **Step 4: Rodar testes dos modelos e verificar passagem**
   - Executar: `cd mobile; flutter test test/data/models/`
   - Esperado: PASS.
 
@@ -100,19 +100,19 @@
 - Consumes: `http.Client`.
 - Produces: helper privado `_executarGet<T>` unificado em `CatalogoApiClient` e mapeamento humano de HTTP `429` (com leitura segura de `Retry-After` numérico quando presente).
 
-- [ ] **Step 1: Adicionar testes para 429 (com e sem `Retry-After`) e erro de rede em `catalogo_api_client_test.dart`**
+- [x] **Step 1: Adicionar testes para 429 (com e sem `Retry-After`) e erro de rede em `catalogo_api_client_test.dart`**
   - Testar `obterDetalhesServico` retornando `429` sem header -> `CatalogoApiException(statusCode: 429)` orientando aguardar sem inventar prazo.
   - Testar `obterDetalhesServico` retornando `429` com `Retry-After: 30` -> inclui orientação com `30 segundos`.
   - Testar `obterDetalhesServico` lançando `http.ClientException` / `SocketException` -> mensagem acolhedora sem termos técnicos expostos.
 
-- [ ] **Step 2: Rodar teste para confirmar falha esperada**
+- [x] **Step 2: Rodar teste para confirmar falha esperada**
   - Executar: `cd mobile; flutter test test/data/datasources/catalogo_api_client_test.dart`
   - Esperado: FAIL.
 
-- [ ] **Step 3: Extrair `_executarGet` e implementar tratamento dedicado de 429**
+- [x] **Step 3: Extrair `_executarGet` e implementar tratamento dedicado de 429**
   - Refatorar `buscarServicos` e `obterDetalhesServico` em `catalogo_api_client.dart` para compartilhar parsing de erros, timeout de 5s e exceções de rede sem duplicação.
 
-- [ ] **Step 4: Rodar testes de datasource**
+- [x] **Step 4: Rodar testes de datasource**
   - Executar: `cd mobile; flutter test test/data/datasources/catalogo_api_client_test.dart`
   - Esperado: PASS.
 
@@ -132,22 +132,22 @@
 - Consumes: `DataFormatter.formatarDataCurta`, `DetalheServico.referenciasComFalha`.
 - Produces: widgets sem alturas fixas em texto/botões, suporte a múltiplas fontes afetadas, estado `SEM_TENTATIVA`, rótulos distinguíveis por fonte com indicação de navegador do aparelho.
 
-- [ ] **Step 1: Atualizar e expandir testes dos widgets de detalhes (TDD Red)**
+- [x] **Step 1: Atualizar e expandir testes dos widgets de detalhes (TDD Red)**
   - `aviso_fonte_banner_test.dart`: testar lista com múltiplas fontes afetadas e renderização a `320px` + `TextScaler.linear(2.0)` sem exceção.
   - `secao_fontes_oficiais_test.dart`: testar estado `SEM_TENTATIVA` (`'Ainda não há consulta registrada a esta fonte.'`), botões distinguíveis (`'Consultar ${ref.nome}'`), aviso `'Abre no navegador do aparelho.'` e escala 200% em `320px`.
   - `secao_explicacao_test.dart` e `feedback_detalhes_test.dart`: testar omissão de `"Para quem é?"` vazio e escala 200% em `320px` sem `RenderFlex overflow` ou corte.
 
-- [ ] **Step 2: Rodar suíte de widgets de detalhes para confirmar falha**
+- [x] **Step 2: Rodar suíte de widgets de detalhes para confirmar falha**
   - Executar: `cd mobile; flutter test test/ui/widgets/detalhes/`
   - Esperado: FAIL.
 
-- [ ] **Step 3: Refatorar os 5 widgets de detalhes aplicando DRY, `DataFormatter` e `ConstrainedBox`**
+- [x] **Step 3: Refatorar os 5 widgets de detalhes aplicando DRY, `DataFormatter` e `ConstrainedBox`**
   - Aplicar `DataFormatter.formatarDataCurta` em `AvisoFonteBanner` e `SecaoFontesOficiais`.
   - Suportar `List<ReferenciaPublica> referenciasAfetadas` em `AvisoFonteBanner`.
   - Adicionar `SEM_TENTATIVA`, botões `Consultar ${ref.nome}`, `'Abre no navegador do aparelho.'` e `ConstrainedBox(minHeight: 48.0)` em `SecaoFontesOficiais`.
   - Extrair `_buildCardTexto` e envolver badge em `Flexible` no `SecaoExplicacao`; extrair `_renderItemComIcone` no `BlocoConteudo`; trocar `SizedBox` fixos por `ConstrainedBox(minHeight: ...)` no `FeedbackDetalhes`.
 
-- [ ] **Step 4: Rodar testes dos widgets de detalhes**
+- [x] **Step 4: Rodar testes dos widgets de detalhes**
   - Executar: `cd mobile; flutter test test/ui/widgets/detalhes/`
   - Esperado: PASS.
 
@@ -164,21 +164,21 @@
 **Interfaces:**
 - Produces: telas resilientes em `320px` @ `200%` text scaling, botão de retorno sem seta dupla (`Icons.arrow_back` + `'Voltar aos resultados'` + `Semantics`), e preservação comprovada do offset de rolagem via `PageStorageKey`.
 
-- [ ] **Step 1: Atualizar e expandir testes de telas para escala 200% e preservação de scroll (TDD Red)**
+- [x] **Step 1: Atualizar e expandir testes de telas para escala 200% e preservação de scroll (TDD Red)**
   - Em `detalhes_servico_screen_test.dart`: atualizar busca pelo texto `'Voltar aos resultados'` (sem seta duplicada), testar múltiplas fontes com falha no banner e renderização completa em `320px` + `TextScaler.linear(2.0)`.
   - Em `busca_servicos_screen_test.dart`: adicionar teste com lista longa + paginação (página 2), rolar a tela (`offset > 0`), abrir `DetalhesServicoScreen`, retornar por `'Voltar aos resultados'` e verificar preservação de **termo**, **página 2**, **resultados** e **offset do scroll**, além de teste de `320px` + `TextScaler.linear(2.0)` sem `takeException()`.
 
-- [ ] **Step 2: Rodar testes das telas para confirmar falha**
+- [x] **Step 2: Rodar testes das telas para confirmar falha**
   - Executar: `cd mobile; flutter test test/ui/screens/`
   - Esperado: FAIL.
 
-- [ ] **Step 3: Aplicar responsividade, `ConstrainedBox`, `PageStorageKey` e botão voltar limpo**
+- [x] **Step 3: Aplicar responsividade, `ConstrainedBox`, `PageStorageKey` e botão voltar limpo**
   - Trocar `SizedBox(height: ...)` fixos por `ConstrainedBox(minHeight: ...)` e adaptar `CabecalhoAcesso` e `PaginacaoBusca` com `Wrap` para larguras estreitas em `200%`.
   - Adicionar `Semantics(button: true, label: 'Ver detalhes do serviço: ${servico.nome}')` no botão do `CardServico`.
   - Em `DetalhesServicoScreen`: remover o caractere `'← '` duplicado do `TextButton.icon`, envolver com `Semantics` e `ConstrainedBox(minHeight: 48.0)`, passar `detalhe.referenciasComFalha` para `AvisoFonteBanner`.
   - Em `BuscaServicosScreen`: adicionar `ScrollController` gerenciado e `key: const PageStorageKey<String>('busca_servicos_scroll')` no `SingleChildScrollView`.
 
-- [ ] **Step 4: Rodar suíte completa de testes das telas e widgets**
+- [x] **Step 4: Rodar suíte completa de testes das telas e widgets**
   - Executar: `cd mobile; flutter test`
   - Esperado: PASS (100% dos testes passando).
 
@@ -191,12 +191,20 @@
 - Modify: `docs/tasks/todo.md`, `AI-START-HERE.md`, `README.md`, `AGENTS.md` (atualizar contagem exata de testes se ampliada)
 - Verify: `mobile/` (`flutter analyze` e `flutter test`), `git push` e checks do GitHub Actions no PR #19.
 
-- [ ] **Step 1: Executar `flutter analyze` e `flutter test` completos**
+- [x] **Step 1: Executar `flutter analyze` e `flutter test` completos**
   - Esperado: `No issues found!` e 100% dos testes aprovados.
 
-- [ ] **Step 2: Atualizar checkboxes deste plano e corrigir typos de escape no plano anterior / contagem nos docs**
+- [x] **Step 2: Atualizar checkboxes deste plano e corrigir typos de escape no plano anterior / contagem nos docs**
 
-- [ ] **Step 3: Commitar mudanças atômicas e enviar para o PR #19 (`git push`)**
+- [x] **Step 3: Commitar mudanças atômicas e enviar para o PR #19 (`git push`)**
 
-- [ ] **Step 4: Conferir `gh pr checks 19` e resposta de revisão no PR**
+- [x] **Step 4: Conferir `gh pr checks 19` e resposta de revisão no PR**
   - Garantir os 4 checks verdes após a atualização da branch.
+
+---
+
+## Verificação Final Executada (10/11/2026)
+
+- `cd mobile; flutter analyze` -> `No issues found!`
+- `cd mobile; flutter test` -> `46/46 All tests passed!`
+- Commits atômicos enviados para o PR #19 (`feature/issue-12-mobile-detalhes`).
