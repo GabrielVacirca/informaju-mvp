@@ -5,6 +5,87 @@
  */
 
 import { execSync } from 'child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const LIMITE_CARACTERES_DIFF = 50000;
+
+const PREFIXOS_CODIGO_PRIORITARIOS = [
+  'backend/',
+  'frontend-web/',
+  'mobile/',
+  'scripts/',
+  '.github/',
+];
+
+export function extrairCaminhoDoBlocoDiff(bloco) {
+  if (typeof bloco !== 'string') return '';
+  const primeiraLinha = bloco.split(/\r?\n/, 1)[0];
+  if (!primeiraLinha.startsWith('diff --git ')) return '';
+
+  const resto = primeiraLinha.slice('diff --git '.length).trim();
+  const match = resto.match(/^("(?:\\.|[^"])*"|\S+)\s+("(?:\\.|[^"])*"|\S+)/);
+  if (!match) return '';
+
+  const limparToken = (token) => {
+    const semAspas =
+      token.startsWith('"') && token.endsWith('"')
+        ? token.slice(1, -1).replace(/\\"/g, '"')
+        : token;
+    return semAspas.replace(/^[ab]\//, '');
+  };
+
+  const caminhoDestino = limparToken(match[2]);
+  return caminhoDestino || limparToken(match[1]);
+}
+
+export function dividirBlocosDiff(diff) {
+  if (typeof diff !== 'string' || diff.length === 0) return [];
+  return diff.split(/(?=^diff --git )/m).filter((parte) => parte.length > 0);
+}
+
+export function ehArquivoPrioritario(caminho) {
+  if (typeof caminho !== 'string' || caminho.length === 0) return false;
+  return PREFIXOS_CODIGO_PRIORITARIOS.some((prefixo) => caminho.startsWith(prefixo));
+}
+
+export function priorizarDiffParaReview(diff, limiteCaracteres = LIMITE_CARACTERES_DIFF) {
+  if (
+    typeof diff !== 'string' ||
+    diff.length === 0 ||
+    !Number.isFinite(limiteCaracteres) ||
+    limiteCaracteres <= 0
+  ) {
+    return '';
+  }
+
+  const blocos = dividirBlocosDiff(diff);
+  const blocosPrioritarios = [];
+  const blocosSecundarios = [];
+
+  for (const bloco of blocos) {
+    const caminho = extrairCaminhoDoBlocoDiff(bloco);
+    if (ehArquivoPrioritario(caminho)) {
+      blocosPrioritarios.push(bloco);
+    } else {
+      blocosSecundarios.push(bloco);
+    }
+  }
+
+  return [...blocosPrioritarios, ...blocosSecundarios]
+    .join('')
+    .slice(0, limiteCaracteres);
+}
+
+export function ehExecucaoDiretaCli(argv1, importMetaUrl) {
+  if (!argv1 || !importMetaUrl) return false;
+  const caminhoExecucao = path.resolve(argv1);
+  const caminhoModulo = path.resolve(fileURLToPath(importMetaUrl));
+  if (process.platform === 'win32') {
+    return caminhoExecucao.toLowerCase() === caminhoModulo.toLowerCase();
+  }
+  return caminhoExecucao === caminhoModulo;
+}
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
@@ -45,7 +126,7 @@ async function callGemini(diff) {
 
   console.log('Chave GEMINI_API_KEY detectada! Solicitando parecer ao Google Gemini...');
   try {
-    const truncatedDiff = diff.slice(0, 50000);
+    const truncatedDiff = priorizarDiffParaReview(diff, LIMITE_CARACTERES_DIFF);
 
     const prompt = `
 Você é o Senior Code Reviewer e Mentor de uma equipe de pessoas desenvolvedoras iniciantes no projeto InformAju (guia de serviços públicos em Aracaju para o público 50+).
@@ -217,4 +298,6 @@ async function runReview() {
   }
 }
 
-runReview();
+if (ehExecucaoDiretaCli(process.argv[1], import.meta.url)) {
+  runReview();
+}
