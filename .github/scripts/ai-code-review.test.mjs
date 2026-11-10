@@ -1,11 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import path from 'node:path';
 import {
   LIMITE_CARACTERES_DIFF,
   extrairCaminhoDoBlocoDiff,
   dividirBlocosDiff,
   ehArquivoPrioritario,
   priorizarDiffParaReview,
+  ehExecucaoDiretaCli,
+  executarAnaliseHeuristica,
+  montarComentarioReview,
+  callGemini,
+  runReview,
 } from './ai-code-review.js';
 
 function gerarBlocoDiff(caminho, tamanhoCorpo = 120, caminhoAnterior = caminho) {
@@ -91,4 +97,141 @@ test('priorizarDiffParaReview preserva ordem relativa dos grupos e respeita limi
   assert.equal(priorizarDiffParaReview(b2, 0), '');
   assert.equal(priorizarDiffParaReview(b2, -10), '');
   assert.equal(priorizarDiffParaReview(gerarBlocoDiff('backend/a.java', 500), 100).length, 100);
+});
+
+test('ehExecucaoDiretaCli distingue importacao em teste de execucao direta do script', () => {
+  const metaUrl = new URL('./ai-code-review.js', import.meta.url).href;
+  assert.equal(ehExecucaoDiretaCli(undefined, metaUrl), false);
+  assert.equal(ehExecucaoDiretaCli(path.resolve('.github/scripts/ai-code-review.test.mjs'), metaUrl), false);
+  assert.equal(ehExecucaoDiretaCli(path.resolve('.github/scripts/ai-code-review.js'), metaUrl), true);
+});
+
+test('executarAnaliseHeuristica detecta ausencia de testes e alertas de linguagem/arquitetura', () => {
+  const diffComProblemas = [
+    gerarBlocoDiff('frontend-web/src/App.tsx', 10),
+    '+let x: any = 1;\n+<div onClick={() => {}} />\n',
+    gerarBlocoDiff('backend/src/Controller.java', 10),
+    '+@Autowired private Repo repo;\n',
+    gerarBlocoDiff('mobile/lib/Widget.dart', 10),
+    '+class Foo extends StatelessWidget {}\n',
+  ].join('');
+
+  const itens = executarAnaliseHeuristica(diffComProblemas);
+  const niveis = itens.map((i) => i.nivel);
+
+  assert.ok(niveis.includes('⚠️ Atenção (TDD)'));
+  assert.ok(niveis.includes('💡 Prática de Linguagem (TypeScript)'));
+  assert.ok(niveis.includes('💡 Conceito Spring Boot (DIP)'));
+  assert.ok(niveis.includes('♿ Acessibilidade 50+ (WCAG AA)'));
+  assert.ok(niveis.includes('📱 Prática Flutter / Dart'));
+
+  const diffComTeste = gerarBlocoDiff('backend/src/ServicoTest.java', 10);
+  const itensComTeste = executarAnaliseHeuristica(diffComTeste);
+  assert.equal(itensComTeste[0].nivel, '✅ Testes (TDD)');
+});
+
+test('callGemini envia diff priorizado dentro do limite e nao vaza chave no parecer', async () => {
+  const blocoDocs = gerarBlocoDiff('docs/superpowers/plans/plano.md', 55500);
+  const blocoBackend = gerarBlocoDiff('backend/src/X.java', 300);
+  const chamadas = [];
+  const logs = [];
+
+  const fetchFake = async (url, init) => {
+    chamadas.push({ url, init });
+    if (url.includes('/v1beta/models?')) {
+      return {
+        ok: true,
+        async json() {
+          return { models: [{ name: 'models/gemini-2.5-flash' }] };
+        },
+      };
+    }
+    return {
+      ok: true,
+      async json() {
+        return {
+          candidates: [{ content: { parts: [{ text: 'Parecer tecnico simulado' }] } }],
+        };
+      },
+    };
+  };
+
+  const parecer = await callGemini(`${blocoDocs}${blocoBackend}`, {
+    apiKey: 'segredo-nao-vazar',
+    fetchImpl: fetchFake,
+    logger: { log: (m) => logs.push(m), warn: (m) => logs.push(m), error: (m) => logs.push(m) },
+  });
+
+  assert.ok(parecer.includes('Parecer tecnico simulado'));
+  assert.equal(parecer.includes('segredo-nao-vazar'), false);
+  assert.equal(logs.some((l) => String(l).includes('segredo-nao-vazar')), false);
+
+  const chamadaGenerate = chamadas.find((c) => c.url.includes(':generateContent'));
+  assert.ok(chamadaGenerate);
+  const bodyPayload = JSON.parse(chamadaGenerate.init.body);
+  const promptEnviado = bodyPayload.contents[0].parts[0].text;
+
+  assert.ok(promptEnviado.includes('backend/src/X.java'));
+  const trechoDiff = promptEnviado.split('```diff\n')[1].split('\n```')[0];
+  assert.ok(trechoDiff.length <= LIMITE_CARACTERES_DIFF);
+});
+
+test('runReview degrada graciosamente sem tokens e publica no GitHub quando configurado', async () => {
+  const blocoBackend = gerarBlocoDiff('backend/src/ControllerTest.java', 50);
+  let chamadasFetchOffline = 0;
+  const logsOffline = [];
+
+  const reviewOffline = await runReview({
+    env: {},
+    execSyncImpl: () => blocoBackend,
+    fetchImpl: async () => {
+      chamadasFetchOffline++;
+      throw new Error('Nao deveria chamar rede sem tokens');
+    },
+    logger: { log: (m) => logsOffline.push(m), warn: () => {}, error: () => {} },
+  });
+
+  assert.equal(chamadasFetchOffline, 0);
+  assert.ok(reviewOffline.includes('Checklist de Qualidade'));
+  assert.ok(logsOffline.some((m) => String(m).includes('Checklist de Qualidade')));
+
+  const requisicoes = [];
+  const fetchOnline = async (url, init) => {
+    requisicoes.push({ url, init });
+    if (url.includes('/v1beta/models?')) {
+      return { ok: true, async json() { return { models: [{ name: 'models/gemini-2.5-flash' }] }; } };
+    }
+    if (url.includes(':generateContent')) {
+      return {
+        ok: true,
+        async json() { return { candidates: [{ content: { parts: [{ text: 'Codigo aprovado' }] } }] }; },
+      };
+    }
+    return { ok: true, async text() { return 'ok'; } };
+  };
+
+  const reviewOnline = await runReview({
+    env: {
+      GITHUB_TOKEN: 'gh-tok',
+      GEMINI_API_KEY: 'gem-tok',
+      PR_NUMBER: '21',
+      GITHUB_REPOSITORY: 'GabrielVacirca/informaju-mvp',
+    },
+    execSyncImpl: () => blocoBackend,
+    fetchImpl: fetchOnline,
+    logger: { log: () => {}, warn: () => {}, error: () => {} },
+  });
+
+  const postPr = requisicoes.find(
+    (r) => r.url === 'https://api.github.com/repos/GabrielVacirca/informaju-mvp/issues/21/comments',
+  );
+  assert.ok(postPr);
+  assert.equal(postPr.init.method, 'POST');
+  assert.equal(postPr.init.headers.Authorization, 'Bearer gh-tok');
+  assert.ok(reviewOnline.includes('Codigo aprovado'));
+  assert.ok(reviewOnline.includes('Verificações Heurísticas de Conformidade'));
+  assert.equal(
+    montarComentarioReview({ geminiAnalysis: null, feedbackItems: [] }).includes('Checklist de Qualidade'),
+    true,
+  );
 });
