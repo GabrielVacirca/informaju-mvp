@@ -9,7 +9,7 @@ import 'package:informaju_mobile/ui/screens/busca_servicos_screen.dart';
 import 'package:informaju_mobile/ui/screens/detalhes_servico_screen.dart';
 
 void main() {
-  testWidgets('BuscaServicosScreen deve buscar servicos e exibir lista com cards', (tester) async {
+  testWidgets('BuscaServicosScreen deve buscar servicos, expor nome acessivel por card e exibir lista', (tester) async {
     final mockClient = MockClient((request) async {
       return http.Response(
         jsonEncode({
@@ -52,30 +52,33 @@ void main() {
     expect(find.text('Encontre serviços públicos em Aracaju'), findsOneWidget);
     expect(find.text('Consulta pública e gratuita. Não precisa de cadastro.'), findsOneWidget);
 
-    // Realiza busca por "cras"
     await tester.enterText(find.byType(TextField), 'cras');
     await tester.tap(find.text('Buscar'));
-    await tester.pump(); // inicia loading
-    await tester.pumpAndSettle(); // finaliza requisição
+    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(find.text('Atendimento Social no CRAS'), findsOneWidget);
     expect(find.text('Ver detalhes do serviço'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Ver detalhes do serviço: Atendimento Social no CRAS'),
+      findsOneWidget,
+    );
     expect(find.textContaining('1 serviço encontrado'), findsOneWidget);
   });
 
-  testWidgets('BuscaServicosScreen deve navegar para DetalhesServicoScreen e voltar preservando estado', (tester) async {
+  testWidgets('BuscaServicosScreen deve preservar termo, pagina, resultados e posicao de scroll ao voltar dos detalhes', (tester) async {
     final mockClient = MockClient((request) async {
-      if (request.url.path.contains('/servicos/srv-cras-01')) {
+      if (request.url.path.contains('/servicos/srv-cras-05')) {
         return http.Response(
           jsonEncode({
             "data": {
-              "servicoId": "srv-cras-01",
-              "versaoPublicadaId": "ver-01",
-              "nome": "Atendimento Social no CRAS",
-              "explicacao": "Explicação detalhada do CRAS.",
+              "servicoId": "srv-cras-05",
+              "versaoPublicadaId": "ver-05",
+              "nome": "Serviço CRAS 05",
+              "explicacao": "Explicação detalhada do Serviço 05.",
               "orgao": {"orgaoId": "semfas", "nome": "SEMFAS", "esfera": "MUNICIPAL"},
               "aplicabilidade": {"municipio": "Aracaju", "uf": "SE", "descricao": "Famílias em vulnerabilidade."},
-              "publicadaEm": "2026-10-14T10:00:00Z",
+              "publicadaEm": "2026-10-14T15:00:00Z",
               "limitesOrientacao": "Limites de teste.",
               "referencias": [],
               "blocos": []
@@ -86,27 +89,31 @@ void main() {
         );
       }
 
+      final pagina = int.tryParse(request.url.queryParameters['pagina'] ?? '1') ?? 1;
+      final itens = List.generate(
+        6,
+        (i) => {
+          "servicoId": "srv-cras-0${i + 1}",
+          "versaoPublicadaId": "ver-${pagina}_${i + 1}",
+          "nome": pagina == 2 ? "Serviço CRAS 0${i + 1}" : "Item P1 ${i + 1}",
+          "explicacaoBreve": "Acolhimento social para famílias de Aracaju.",
+          "orgao": {"orgaoId": "semfas", "nome": "SEMFAS", "esfera": "MUNICIPAL"},
+          "publicadaEm": "2026-10-14T10:00:00Z"
+        },
+      );
+
       return http.Response(
         jsonEncode({
-          "data": [
-            {
-              "servicoId": "srv-cras-01",
-              "versaoPublicadaId": "ver-01",
-              "nome": "Atendimento Social no CRAS",
-              "explicacaoBreve": "Acolhimento para famílias vulneráveis.",
-              "orgao": {"orgaoId": "semfas", "nome": "SEMFAS", "esfera": "MUNICIPAL"},
-              "publicadaEm": "2026-10-14T10:00:00Z"
-            }
-          ],
+          "data": itens,
           "meta": {
-            "requestId": "req-1",
-            "pagina": 1,
+            "requestId": "req-$pagina",
+            "pagina": pagina,
             "tamanhoPagina": 20,
-            "totalItens": 1,
-            "totalPaginas": 1,
+            "totalItens": 18,
+            "totalPaginas": 3,
             "maxPagina": 1000,
             "hasLimiteNavegacao": false,
-            "hasProxima": false,
+            "hasProxima": pagina < 3,
             "situacao": "RESULTADOS"
           }
         }),
@@ -124,29 +131,102 @@ void main() {
       ),
     );
 
-    // Realiza busca
+    // Busca e navega para a página 2
     await tester.enterText(find.byType(TextField), 'cras');
     await tester.tap(find.text('Buscar'));
     await tester.pumpAndSettle();
 
-    // Rola até o botão de detalhes e clica
-    final verDetalhesFinder = find.text('Ver detalhes do serviço');
-    await tester.ensureVisible(verDetalhesFinder);
-    await tester.tap(verDetalhesFinder);
+    await tester.ensureVisible(find.text('Próxima'));
+    await tester.tap(find.text('Próxima'));
     await tester.pumpAndSettle();
 
-    // Deve estar na tela de Detalhes
+    expect(find.text('Página 2 de 3'), findsOneWidget);
+
+    // Garante PageStorageKey e rola até o 5º serviço na página 2
+    final scrollFinder = find.byKey(const PageStorageKey<String>('busca_servicos_scroll'));
+    expect(scrollFinder, findsOneWidget);
+
+    final quintoBotaoDetalhes = find.text('Ver detalhes do serviço').at(4);
+    await tester.ensureVisible(quintoBotaoDetalhes);
+    await tester.pumpAndSettle();
+
+    final scrollViewAntes = tester.widget<SingleChildScrollView>(scrollFinder);
+    final offsetAntes = scrollViewAntes.controller!.offset;
+    expect(offsetAntes, greaterThan(0.0));
+
+    // Entra na tela de Detalhes
+    await tester.tap(quintoBotaoDetalhes);
+    await tester.pumpAndSettle();
+
     expect(find.byType(DetalhesServicoScreen), findsOneWidget);
-    expect(find.text('Explicação detalhada do CRAS.'), findsOneWidget);
-    expect(find.textContaining('Voltar aos resultados'), findsOneWidget);
+    expect(find.text('Explicação detalhada do Serviço 05.'), findsOneWidget);
+    expect(find.text('Voltar aos resultados'), findsOneWidget);
 
-    // Clica em 'Voltar aos resultados'
-    await tester.tap(find.textContaining('Voltar aos resultados'));
+    // Volta aos resultados
+    await tester.tap(find.text('Voltar aos resultados'));
     await tester.pumpAndSettle();
 
-    // Deve ter voltado para BuscaServicosScreen com resultado preservado
+    // Confirma preservação completa: termo, página 2, lista e posição do scroll
     expect(find.byType(DetalhesServicoScreen), findsNothing);
-    expect(find.text('Atendimento Social no CRAS'), findsOneWidget);
-    expect(find.textContaining('1 serviço encontrado'), findsOneWidget);
+    expect(find.text('Serviço CRAS 05'), findsOneWidget);
+    expect(find.text('Página 2 de 3'), findsOneWidget);
+    final textField = tester.widget<TextField>(find.byType(TextField));
+    expect(textField.controller?.text, 'cras');
+    expect(scrollViewAntes.controller!.offset, offsetAntes);
+  });
+
+  testWidgets('BuscaServicosScreen nao deve causar overflow em 320dp com escala de fonte em 200%', (tester) async {
+    final mockClient = MockClient((request) async {
+      return http.Response(
+        jsonEncode({
+          "data": [
+            {
+              "servicoId": "srv-cras-01",
+              "versaoPublicadaId": "ver-01",
+              "nome": "Atendimento Social no CRAS",
+              "explicacaoBreve": "Acolhimento para famílias vulneráveis.",
+              "orgao": {"orgaoId": "semfas", "nome": "SEMFAS", "esfera": "MUNICIPAL"},
+              "publicadaEm": "2026-10-14T10:00:00Z"
+            }
+          ],
+          "meta": {
+            "requestId": "req-1",
+            "pagina": 1,
+            "tamanhoPagina": 20,
+            "totalItens": 25,
+            "totalPaginas": 2,
+            "maxPagina": 1000,
+            "hasLimiteNavegacao": false,
+            "hasProxima": true,
+            "situacao": "RESULTADOS"
+          }
+        }),
+        200,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+
+    final apiClient = CatalogoApiClient(client: mockClient);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(320, 640),
+            textScaler: TextScaler.linear(2.0),
+          ),
+          child: BuscaServicosScreen(apiClient: apiClient),
+        ),
+      ),
+    );
+
+    await tester.enterText(find.byType(TextField), 'cras');
+    await tester.ensureVisible(find.text('Buscar'));
+    await tester.tap(find.text('Buscar'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Página 1 de 2'), findsOneWidget);
   });
 }

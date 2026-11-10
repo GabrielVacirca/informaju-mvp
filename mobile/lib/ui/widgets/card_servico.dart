@@ -3,7 +3,7 @@ import '../../core/theme.dart';
 import '../../data/models/servico_resumo.dart';
 
 /// Card acessível de exibição de serviço público na lista de resultados da busca
-class CardServico extends StatelessWidget {
+class CardServico extends StatefulWidget {
   final ServicoResumo servico;
   final VoidCallback onVerDetalhes;
 
@@ -14,7 +14,26 @@ class CardServico extends StatelessWidget {
   });
 
   @override
+  State<CardServico> createState() => _CardServicoState();
+}
+
+class _CardServicoState extends State<CardServico> {
+  final FocusNode _botaoFocusNode = FocusNode();
+
+  @override
+  void dispose() {
+    _botaoFocusNode.dispose();
+    super.dispose();
+  }
+
+  void _acionarDetalhes() {
+    _botaoFocusNode.requestFocus();
+    widget.onVerDetalhes();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final servico = widget.servico;
     final orgaoTexto = servico.orgao.nome.isNotEmpty
         ? (servico.orgao.esfera.isNotEmpty
             ? '${servico.orgao.nome} • Esfera ${servico.orgao.esfera.toLowerCase()}'
@@ -63,13 +82,15 @@ class CardServico extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18.0),
-          SizedBox(
-            height: 48.0,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48.0),
             child: TextButton(
-              onPressed: onVerDetalhes,
+              focusNode: _botaoFocusNode,
+              onPressed: _acionarDetalhes,
               style: TextButton.styleFrom(
                 backgroundColor: AppTheme.primarySoft,
                 foregroundColor: AppTheme.primaryDark,
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
                 textStyle: const TextStyle(
                   fontSize: 16.0,
                   fontWeight: FontWeight.w600,
@@ -78,7 +99,11 @@ class CardServico extends StatelessWidget {
                   borderRadius: BorderRadius.circular(6.0),
                 ),
               ),
-              child: const Text('Ver detalhes do serviço'),
+              child: Text(
+                'Ver detalhes do serviço',
+                semanticsLabel: 'Ver detalhes do serviço: ${servico.nome}',
+                textAlign: TextAlign.center,
+              ),
             ),
           ),
         ],

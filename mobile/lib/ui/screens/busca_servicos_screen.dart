@@ -27,6 +27,7 @@ class BuscaServicosScreen extends StatefulWidget {
 
 class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
   late final CatalogoApiClient _apiClient;
+  final ScrollController _scrollController = ScrollController();
   _EstadoTela _estado = _EstadoTela.inicial;
   String _termoAtual = '';
   int _paginaAtual = 1;
@@ -41,6 +42,7 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
 
   @override
   void dispose() {
+    _scrollController.dispose();
     if (widget.apiClient == null) {
       _apiClient.dispose();
     }
@@ -99,7 +101,6 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -110,6 +111,8 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
             const CabecalhoAcesso(),
             Expanded(
               child: SingleChildScrollView(
+                key: const PageStorageKey<String>('busca_servicos_scroll'),
+                controller: _scrollController,
                 padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 24.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

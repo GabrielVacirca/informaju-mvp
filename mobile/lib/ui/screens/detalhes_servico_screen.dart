@@ -42,6 +42,14 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
     _carregarDetalhes();
   }
 
+  @override
+  void dispose() {
+    if (widget.apiClient == null) {
+      _client.dispose();
+    }
+    super.dispose();
+  }
+
   Future<void> _carregarDetalhes() async {
     setState(() {
       _estado = _EstadoDetalhes.carregando;
@@ -83,7 +91,7 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          'Acessando canal oficial: $url',
+          'Acessando canal oficial no navegador: $url',
           style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600),
         ),
         backgroundColor: AppTheme.primaryDark,
@@ -107,16 +115,23 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Botão Voltar no Topo
+                    // Botão Voltar no Topo sem seta duplicada e sem altura fixa
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: SizedBox(
-                        height: 48.0,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 48.0),
                         child: TextButton.icon(
                           onPressed: _voltar,
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12.0,
+                              vertical: 12.0,
+                            ),
+                          ),
                           icon: const Icon(Icons.arrow_back, color: AppTheme.primaryDark),
                           label: const Text(
-                            '← Voltar aos resultados',
+                            'Voltar aos resultados',
+                            semanticsLabel: 'Voltar aos resultados da busca',
                             style: TextStyle(
                               fontSize: 16.0,
                               fontWeight: FontWeight.bold,

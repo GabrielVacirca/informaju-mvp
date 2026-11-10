@@ -57,13 +57,13 @@ void main() {
 
   testWidgets('AvisoFonteBanner nao deve causar overflow em tela estreita (320dp) com fonte em 200%', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(
+      const MaterialApp(
         home: MediaQuery(
-          data: const MediaQueryData(
+          data: MediaQueryData(
             size: Size(320, 640),
             textScaler: TextScaler.linear(2.0),
           ),
-          child: const Scaffold(
+          child: Scaffold(
             body: SingleChildScrollView(
               padding: EdgeInsets.all(16),
               child: AvisoFonteBanner(
