@@ -33,10 +33,11 @@ class ReferenciaPublica {
       url: json['url'] as String?,
       trechoOuSecao: json['trechoOuSecao'] as String?,
       dataNaFonte: json['dataNaFonte'] as String?,
-      camposSustentados: (json['camposSustentados'] as List<dynamic>?)
-              ?.map((e) => e.toString())
-              .toList() ??
-          const [],
+      camposSustentados: List<String>.unmodifiable(
+        (json['camposSustentados'] as List<dynamic>?)
+                ?.map((e) => e.toString()) ??
+            const <String>[],
+      ),
       verificacao: VerificacaoFonte.fromJson(
         json['verificacao'] as Map<String, dynamic>?,
       ),

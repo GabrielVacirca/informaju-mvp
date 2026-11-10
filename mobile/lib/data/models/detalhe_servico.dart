@@ -33,12 +33,15 @@ class DetalheServico {
   bool get temAvisoFonteDesatualizada =>
       referencias.any((ref) => ref.verificacao.temFalha);
 
-  /// Retorna a primeira referência com falha para exibição do banner
+  /// Retorna todas as referências com falha na verificação para exibição do banner
+  List<ReferenciaPublica> get referenciasComFalha => List<ReferenciaPublica>.unmodifiable(
+        referencias.where((ref) => ref.verificacao.temFalha),
+      );
+
+  /// Retorna a primeira referência com falha para compatibilidade
   ReferenciaPublica? get referenciaComFalha {
-    for (final ref in referencias) {
-      if (ref.verificacao.temFalha) return ref;
-    }
-    return null;
+    final falhas = referenciasComFalha;
+    return falhas.isNotEmpty ? falhas.first : null;
   }
 
   /// Bloco de Documentos e Requisitos necessários
@@ -93,8 +96,8 @@ class DetalheServico {
       ),
       publicadaEm: json['publicadaEm'] as String? ?? '',
       limitesOrientacao: json['limitesOrientacao'] as String? ?? '',
-      referencias: refsParsed,
-      blocos: blocosParsed,
+      referencias: List<ReferenciaPublica>.unmodifiable(refsParsed),
+      blocos: List<BlocoPublicado>.unmodifiable(blocosParsed),
     );
   }
 

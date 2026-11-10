@@ -38,7 +38,7 @@ class ResultadoBusca {
           );
 
     return ResultadoBusca(
-      data: servicos,
+      data: List<ServicoResumo>.unmodifiable(servicos),
       meta: metaObj,
     );
   }

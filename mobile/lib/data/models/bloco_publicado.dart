@@ -50,10 +50,11 @@ class ItemPublicado {
       itemId: json['itemId'] as String? ?? '',
       ordem: (json['ordem'] as num?)?.toInt() ?? 1,
       texto: json['texto'] as String? ?? '',
-      referenciaIds: (json['referenciaIds'] as List<dynamic>?)
-              ?.map((e) => e.toString())
-              .toList() ??
-          const [],
+      referenciaIds: List<String>.unmodifiable(
+        (json['referenciaIds'] as List<dynamic>?)
+                ?.map((e) => e.toString()) ??
+            const <String>[],
+      ),
       urlOficial: json['urlOficial'] as String?,
     );
   }
@@ -91,7 +92,7 @@ class BlocoPublicado {
 
     return BlocoPublicado(
       tipo: tipoEnum,
-      itens: itensList,
+      itens: List<ItemPublicado>.unmodifiable(itensList),
     );
   }
 
