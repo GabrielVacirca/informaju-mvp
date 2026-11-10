@@ -1,7 +1,7 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Onda 1 (Primeiro Corte Vertical - Issues #7 a #12) 100% concluída em Backend, Web e Mobile; Próxima etapa: Planejamento e refinamento da Onda 2.  
+**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Onda 1 (Primeiro Corte Vertical - Issues #7 a #12) 100% concluída e mesclada na `main` (PR #19); Pacote de planejamento da Onda 2 (Release 1: F05, F06, F13) elaborado e aguardando aprovação.  
 **Atualizado em:** 10/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
@@ -196,4 +196,27 @@
 - [x] **Issue #9 ([Onda 1 - Mobile] Implementar tela de busca em Flutter consumindo a API):** Implementado em Flutter 3.29+ / Dart 3.7+ com arquitetura em camadas e acessibilidade 50+. PR #16 aprovado no CI e mesclado na main em 08/11/2026.
 - [x] **Issue #11 ([Onda 1 - Web] Implementar tela de detalhes do serviço com blocos e fontes):** Implementada em React 19 / TypeScript / Tailwind CSS / Acessibilidade 50+. 39 testes unitários/integração 100% verdes no Vitest, conformidade com ADR-021 e ADR-017. PR #18 aprovado no CI e mesclado na main em 09/11/2026.
 - [x] **Issue #12 ([Onda 1 - Mobile] Implementar tela de detalhes do serviço em Flutter):** Implementada em Flutter 3.29+ / Dart 3.7+ com arquitetura em camadas, conformidade estrita com ADR-021 e ADR-017, `intl`, imutabilidade real (`List.unmodifiable`), acessibilidade 50+ (escala 200% em 320dp) e preservação total de contexto/scroll/foco ao voltar para a busca. 46 testes unitários e de widgets 100% verdes e 0 issues no `flutter analyze`.
+
+## Onda 2: Preparar e Agir — Release 1 (Planejamento - Aguardando Aprovação)
+
+**Plano associado:** `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`  
+**Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-2.md` (v0.1.1), `docs/design/HANDOFF-ONDA-2.md` (v0.1.1), `docs/features/GUIA-FEATURE-03-DOCUMENTOS-E-ETAPAS-ONDA-2.md`, `docs/features/GUIA-FEATURE-04-COMPARTILHAR-ORIENTACAO.md`  
+**Status:** Planejamento estruturado na branch `main` em 10/11/2026 (Onda 1 encerrada com merge do PR #19); implementação bloqueada até aprovação formal do pacote por Gabriel Vacirca e abertura das Issues para os devs no GitHub.
+
+### Pré-requisitos de Entrada:
+- [x] Merge final do **PR #19 (Issue #12)** na `main` por Gabriel Vacirca (`2da86a2`).
+- [ ] Validação/aprovação da evolução de contrato (`PROPOSTA-CONTRATOS-ONDA-2.md` v0.1.1), do handoff visual (`HANDOFF-ONDA-2.md` v0.1.1) e do plano TDD (`2026-11-10-onda-2-plano-mestre.md`).
+
+### Tarefas / Issues Planejadas por Raia (Sugestão de Execução):
+- [ ] **O2-01 ([Onda 2 - Backend] Evolução de Contrato F05/F06 + `RequestTraceFilter` / `MDC`):** Adicionar `natureza`, `requerConfirmacaoOficial`, `situacao` e `referenciaIds` de bloco com desserialização resiliente por campo, validação de URLs e filtro HTTP `OncePerRequestFilter` + `MDC`. *(1ª prioridade — desbloqueia O2-03 e O2-04)*
+- [ ] **O2-02 ([Onda 2 - CI] Priorização de código-fonte no bot de review):** Atualizar `.github/scripts/ai-code-review.js` para priorizar hunks de código antes de `docs/` no limite de 50 KB + teste Node. *(1ª prioridade em paralelo com O2-01)*
+- [ ] **O2-03 ([Onda 2 - Web] Documentos, Requisitos e Etapas — `F05`/`MVP-04`, `F06`/`MVP-05`):** Badges de natureza, fonte oficial por item, caixa calma de confirmação oficial e cartão explícito de ausência conhecida (`RN-05`). *(2ª prioridade — depende de O2-01)*
+- [ ] **O2-04 ([Onda 2 - Mobile] Documentos, Requisitos e Etapas — `F05`/`MVP-04`, `F06`/`MVP-05`):** Mesma evolução em Flutter com tokens de contraste `#9A2F19`/`#C4492E`, `Semantics(header: true)`, remoção de `IntrinsicHeight`/`MergeSemantics` em links e validação `320dp @ 200%` + `meetsGuideline`. *(2ª prioridade em paralelo com O2-03)*
+- [ ] **O2-05 ([Onda 2 - Web] Rota Estável `/servicos/{servicoId}` e Compartilhar — `F13`/`MVP-06`):** Roteamento SPA via History API (`popstate`, query strings externas ignoradas, HTTP 400/404 amigável, `document.title`) + botão *"Compartilhar orientação"* (Web Share / Clipboard + `aria-live="polite"` persistente). *(3ª prioridade — depende de O2-03)*
+- [ ] **O2-06 ([Onda 2 - Mobile] Compartilhar Orientação e Abertura Real de Links — `F13`/`MVP-06`, `F07`/`MVP-03`):** Adição aprovada de `share_plus` e `url_launcher`, abstrações injetáveis testáveis, botão in-flow *"Compartilhar orientação"* e fechamento real de links externos no Mobile. *(3ª prioridade em paralelo com O2-05 — depende de O2-04)*
+
+### Checkpoint de Fechamento da Release 1:
+- [ ] Todas as suítes verdes (`mvn clean test`, `npm test && npm run build`, `flutter analyze && flutter test`, `node --test`).
+- [ ] Fluxo ponta a ponta da **Release 1** (`F02, F04, F07, F05, F06, F13`) validado sem dependência de IA (`CT-O2-15`) e revisado por Gabriel Vacirca.
+
 

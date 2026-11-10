@@ -20,7 +20,7 @@ Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Ed
 
 ## Onde o projeto parou
 
-**Ponto de parada atualizado — 10/11/2026:** Conclusão integral da Onda 1 (Primeiro Corte Vertical) com a implementação, refinamentos de revisão (PR #19) e suíte completa de testes da tela de Detalhes Mobile em Flutter.
+**Ponto de parada atualizado — 10/11/2026 (Onda 1 encerrada na `main` / Planejamento da Onda 2 consolidado):** Conclusão integral da Onda 1 (PRs #14 a #19 mesclados na `main`) e estruturação completa do planejamento da Onda 2 (`F05`/`MVP-04`, `F06`/`MVP-05`, `F13`/`MVP-06` — Release 1).
 - **Issue #12 ([Onda 1 - Mobile] Tela de Detalhes do Serviço em Flutter):** Implementada em Flutter 3.29+ / Dart 3.7+ com arquitetura limpa em camadas (UI, Logic, Data), consumindo `GET /api/v1/servicos/{servicoId}` em conformidade com ADR-021 e ADR-017. Conta com DTOs imutáveis defensivos (`List.unmodifiable`), formatação centralizada com `package:intl`, cliente HTTP unificado com timeout de 5s e suporte a HTTP 429 (`Retry-After`), banner de alerta para múltiplas fontes com falha (fundo `#FFF0EB`, borda lateral `#FF7A5C`), estado neutro `SEM_TENTATIVA`, blocos estruturados sem alturas fixas (resiliente em 320dp com fonte a 200%), e retorno com `PageStorageKey` + foco restaurado no card de origem mantendo intactos termo, página, lista e posição do scroll. Suíte de 46 testes unitários e de widgets 100% verde com `flutter analyze` reportando 0 issues.
 - **Situação das Issues da Onda 1 no Kanban (100% Concluída):**
   - **Issue #7 (Backend Busca):** Concluída (Done / Closed - PR #14 mesclado).
@@ -28,8 +28,9 @@ Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Ed
   - **Issue #8 (Web Busca):** Concluída (Done / Closed - PR #17 mesclado).
   - **Issue #9 (Mobile Busca):** Concluída (Done / Closed - PR #16 mesclado).
   - **Issue #11 (Web Detalhes):** Concluída (Done / Closed - PR #18 mesclado).
-  - **Issue #12 (Mobile Detalhes):** Concluída (Done - PR aberto).
-- **Próximo Passo:** Revisão e aprovação do PR da Issue #12 por Gabriel Vacirca para merge na `main`, fechando oficialmente todas as frentes da Onda 1 e abrindo caminho para o planejamento da Onda 2.
+  - **Issue #12 (Mobile Detalhes):** Concluída (Done / Closed - PR #19 mesclado na `main` em `2da86a2`).
+- **Planejamento da Onda 2 — Preparar e Agir (Release 1):** Contratos retrocompatíveis (`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-2.md` v0.1.1), handoff visual e a11y 50+ (`docs/design/HANDOFF-ONDA-2.md` v0.1.1), playbooks (`docs/features/GUIA-FEATURE-03-DOCUMENTOS-E-ETAPAS-ONDA-2.md` e `GUIA-FEATURE-04-COMPARTILHAR-ORIENTACAO.md`), plano TDD (`docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`) e issues mastigadas (`docs/tasks/ISSUES-ONDA-2.md`, tarefas `O2-01` a `O2-06`).
+- **Próximo Passo:** Aprovação final do pacote da Onda 2 por Gabriel Vacirca e abertura das 6 Issues (`O2-01` a `O2-06`) no Milestone `Onda 2 - Preparar e Agir` para início da execução pelos devs (nenhum código da Onda 2 foi implementado ainda).
 
 **Registro anterior — 09/11/2026:** Conclusão e integração na `main` da tela de Detalhes Web da Onda 1 (Primeiro Corte Vertical).
 - **Issue #11 ([Onda 1 - Web] Tela de Detalhes do Serviço em React 19):** Implementada, aprovada no CI e mesclada na `main` via PR #18 por Gabriel Vacirca. A aplicação web consome `GET /api/v1/servicos/{servicoId}` com botão acessível de 48px+ (*"← Voltar aos resultados"*), foco programático automático no título `h1` (`tabindex="-1"`), alerta de fonte indisponível (ADR-017), blocos estruturados de documentos (`<ul>`), etapas (`<ol>`) e atendimento, card `#E6F3F1` com links oficiais externos seguros (`target="_blank" rel="noopener noreferrer"`) e salvaguarda legal, além de preservação total do estado/foco da busca de origem. Suite de 39 testes (Vitest + Testing Library) 100% verde.
@@ -69,7 +70,7 @@ Para a Tarefa 4, Gabriel aprovou a divisão e as dependências do mapa v0.2.0, r
 
 **Tarefa 7 concluída:** Flutter/Dart (ADR-022), PostgreSQL (ADR-023), pacote-base (ADR-024), fila durável (ADR-025/027), conector CRAS (ADR-026/028), IA Gemini (ADR-029), React 19/Vite/Tailwind (ADR-030) e pg_trgm + AWS Student (ADR-031) aprovados por Gabriel pela equipe. Registro em `docs/development/arquitetura/ESCOLHAS-TECNICAS-MVP.md` v1.0.0.
 
-**Etapa atual: Checkpoint "Pronto para Desenvolver" aguardando aprovação.** Tarefas 8 e 9 concluídas. Issues #1 a #6 fechadas. Issues #7 a #12 abertas no GitHub para a Onda 1.
+**Marco histórico anterior (22/10/2026) — Checkpoint "Pronto para Desenvolver" (posteriormente aprovado em 05/11/2026):** Tarefas 8 e 9 concluídas; issues #1 a #12 abertas no fluxo da Onda 1.
 
 ## Decisões aprovadas
 

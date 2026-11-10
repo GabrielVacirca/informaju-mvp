@@ -13,7 +13,12 @@
 | Manual de desenvolvimento da equipe | `docs/development/MANUAL-DE-DESENVOLVIMENTO.md` |
 | Modelo de domínio e publicação | `docs/development/arquitetura/` |
 | Backlog e critérios de aceite | `docs/development/BACKLOG-E-CRITERIOS-DE-ACEITE.md` |
-| Estado das tarefas | `docs/tasks/` |
+| Estado das tarefas e backlog de issues | `docs/tasks/` |
+| Guias funcionais (Ondas 1 e 2) | `docs/features/` |
+| Handoff visual e identidade Acesso v1.1.0 | `docs/design/HANDOFF-ONDA-1.md`, `docs/design/HANDOFF-ONDA-2.md` e `docs/design/` |
+| Planos de implementação TDD | `docs/superpowers/plans/` |
+| Notas e backlog de code review | `docs/development/NOTAS-DE-REVISAO-E-MELHORIAS.md` |
+| Implementação Backend, Web e Mobile | `backend/`, `frontend-web/` e `mobile/` |
 | Regras para uso de IA pela equipe | `docs/development/CONTEXTO-PARA-IAS-E-ACORDO-DE-TRABALHO.md` |
 | Identidade e handoff visual | `docs/entrega/InformAju-handoff/` |
 | Pitch do MVP Canvas | `docs/apresentacao/` |
