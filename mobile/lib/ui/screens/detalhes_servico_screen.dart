@@ -160,9 +160,9 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
           children: [
             // Aviso de Fonte Oficial Desatualizada (ADR-017)
             if (detalhe.temAvisoFonteDesatualizada &&
-                detalhe.referenciaComFalha != null) ...[
+                detalhe.referenciasComFalha.isNotEmpty) ...[
               AvisoFonteBanner(
-                referencia: detalhe.referenciaComFalha!,
+                referenciasAfetadas: detalhe.referenciasComFalha,
                 dataPublicadaEm: detalhe.publicadaEm,
               ),
               const SizedBox(height: 20.0),

@@ -91,17 +91,21 @@ class FeedbackDetalhes extends StatelessWidget {
               style: TextStyle(fontSize: 16.0, color: AppTheme.textSecondary, height: 1.5),
             ),
             const SizedBox(height: 24.0),
-            SizedBox(
-              height: 56.0,
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 56.0),
               child: ElevatedButton(
                 onPressed: onVoltar,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppTheme.primaryTeal,
                   foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
                   textStyle: const TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)),
                 ),
-                child: const Text('Voltar aos resultados da busca'),
+                child: const Text(
+                  'Voltar aos resultados da busca',
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
           ],
@@ -132,8 +136,8 @@ class FeedbackDetalhes extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20.0),
-          SizedBox(
-            height: 56.0,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56.0),
             child: ElevatedButton.icon(
               onPressed: onTentarNovamente,
               icon: const Icon(Icons.refresh),
@@ -141,22 +145,27 @@ class FeedbackDetalhes extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primaryTeal,
                 foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
                 textStyle: const TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)),
               ),
             ),
           ),
           const SizedBox(height: 12.0),
-          SizedBox(
-            height: 48.0,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48.0),
             child: OutlinedButton(
               onPressed: onVoltar,
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppTheme.primaryDark,
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
                 side: const BorderSide(color: AppTheme.divider),
                 textStyle: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600),
               ),
-              child: const Text('Voltar aos resultados'),
+              child: const Text(
+                'Voltar aos resultados',
+                textAlign: TextAlign.center,
+              ),
             ),
           ),
         ],

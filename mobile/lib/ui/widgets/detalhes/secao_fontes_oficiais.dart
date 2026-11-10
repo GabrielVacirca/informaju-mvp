@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../../core/formatters/data_formatter.dart';
 import '../../../core/theme.dart';
 import '../../../data/models/referencia_publica.dart';
+import '../../../data/models/verificacao_fonte.dart';
 
 /// Seção que exibe as fontes oficiais consultadas, links externos e nota de limites da orientação
 class SecaoFontesOficiais extends StatelessWidget {
@@ -17,21 +19,9 @@ class SecaoFontesOficiais extends StatelessWidget {
     this.onAbrirLink,
   });
 
-  String _formatarData(String iso) {
-    try {
-      final date = DateTime.parse(iso).toLocal();
-      final dia = date.day.toString().padLeft(2, '0');
-      final mes = date.month.toString().padLeft(2, '0');
-      final ano = date.year.toString();
-      return '$dia/$mes/$ano';
-    } catch (_) {
-      return iso;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final dataFormatada = _formatarData(publicadaEm);
+    final dataFormatada = DataFormatter.formatarDataCurta(publicadaEm);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -48,6 +38,7 @@ class SecaoFontesOficiais extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Icon(Icons.verified_outlined, color: AppTheme.primaryTeal, size: 24.0),
                   SizedBox(width: 8.0),
@@ -79,7 +70,7 @@ class SecaoFontesOficiais extends StatelessWidget {
                   style: TextStyle(fontSize: 16.0, color: AppTheme.textSecondary),
                 )
               else
-                ...referencias.map((ref) => _renderCardReferencia(context, ref)),
+                ...referencias.map((ref) => _renderCardReferencia(ref)),
             ],
           ),
         ),
@@ -122,7 +113,11 @@ class SecaoFontesOficiais extends StatelessWidget {
     );
   }
 
-  Widget _renderCardReferencia(BuildContext context, ReferenciaPublica ref) {
+  Widget _renderCardReferencia(ReferenciaPublica ref) {
+    final dataFonteFormatada = ref.dataNaFonte != null
+        ? DataFormatter.formatarDataCurta(ref.dataNaFonte)
+        : '';
+
     return Container(
       margin: const EdgeInsets.only(bottom: 12.0),
       padding: const EdgeInsets.all(14.0),
@@ -157,23 +152,53 @@ class SecaoFontesOficiais extends StatelessWidget {
               style: const TextStyle(fontSize: 14.0, color: AppTheme.textSecondary),
             ),
           ],
+          if (dataFonteFormatada.isNotEmpty) ...[
+            const SizedBox(height: 4.0),
+            Text(
+              'Data na fonte: $dataFonteFormatada',
+              style: const TextStyle(fontSize: 14.0, color: AppTheme.textSecondary),
+            ),
+          ],
+          if (ref.verificacao.estado == EstadoVerificacaoFonte.semTentativa) ...[
+            const SizedBox(height: 8.0),
+            const Text(
+              'Ainda não há consulta registrada a esta fonte.',
+              style: TextStyle(
+                fontSize: 15.0,
+                fontWeight: FontWeight.w600,
+                color: AppTheme.textDark,
+              ),
+            ),
+          ],
           const SizedBox(height: 12.0),
-          if (ref.url != null && ref.url!.isNotEmpty)
-            SizedBox(
-              height: 48.0,
+          if (ref.url != null && ref.url!.isNotEmpty) ...[
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48.0),
               child: OutlinedButton.icon(
                 onPressed: () => onAbrirLink?.call(ref.url!),
                 icon: const Icon(Icons.open_in_new, size: 18.0),
-                label: const Text('Consultar site oficial'),
+                label: Text('Consultar ${ref.nome}'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppTheme.primaryDark,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 12.0,
+                  ),
                   side: const BorderSide(color: AppTheme.primaryTeal, width: 1.5),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)),
                   textStyle: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600),
                 ),
               ),
-            )
-          else
+            ),
+            const SizedBox(height: 6.0),
+            const Text(
+              'Abre no navegador do aparelho.',
+              style: TextStyle(
+                fontSize: 14.0,
+                color: AppTheme.textSecondary,
+              ),
+            ),
+          ] else
             const Text(
               'Esta fonte oficial não possui link direto na internet.',
               style: TextStyle(

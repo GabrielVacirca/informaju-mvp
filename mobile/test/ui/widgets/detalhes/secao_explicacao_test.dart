@@ -42,4 +42,44 @@ void main() {
     expect(find.text('Disponível para residentes de Aracaju.'), findsOneWidget);
     expect(find.text('Aracaju / SE'), findsOneWidget);
   });
+
+  testWidgets('SecaoExplicacao deve omitir Para quem e quando descricao for vazia e suportar 320dp em 200%', (tester) async {
+    const detalhe = DetalheServico(
+      servicoId: 'srv-02',
+      versaoPublicadaId: 'ver-02',
+      nome: 'Cadastro Único para Programas Sociais em Aracaju',
+      explicacao: 'Serviço essencial de acesso a benefícios.',
+      orgao: OrgaoResumo(orgaoId: 'org-01', nome: 'SEMFAS', esfera: 'MUNICIPAL'),
+      aplicabilidade: Aplicabilidade(
+        municipio: 'Aracaju (Região Metropolitana)',
+        uf: 'SE',
+        descricao: '   ',
+      ),
+      publicadaEm: '2026-10-14T10:00:00Z',
+      limitesOrientacao: 'Limites legais',
+      referencias: [],
+      blocos: [],
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: MediaQuery(
+          data: MediaQueryData(
+            size: Size(320, 640),
+            textScaler: TextScaler.linear(2.0),
+          ),
+          child: Scaffold(
+            body: SingleChildScrollView(
+              padding: EdgeInsets.all(16),
+              child: SecaoExplicacao(detalhe: detalhe),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Para quem é?'), findsNothing);
+    expect(find.text('Aracaju (Região Metropolitana) / SE'), findsOneWidget);
+  });
 }

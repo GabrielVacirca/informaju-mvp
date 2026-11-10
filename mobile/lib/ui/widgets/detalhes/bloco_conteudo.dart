@@ -53,6 +53,7 @@ class BlocoConteudo extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Icon(icone, color: AppTheme.primaryTeal, size: 26.0),
               const SizedBox(width: 10.0),
@@ -70,7 +71,7 @@ class BlocoConteudo extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16.0),
-          ...bloco.itens.map((item) => _renderItem(item)),
+          ...bloco.itens.map(_renderItem),
         ],
       ),
     );
@@ -84,8 +85,8 @@ class BlocoConteudo extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 32.0,
-              height: 32.0,
+              constraints: const BoxConstraints(minWidth: 32.0, minHeight: 32.0),
+              padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
               alignment: Alignment.center,
               decoration: const BoxDecoration(
                 color: AppTheme.primaryTeal,
@@ -116,46 +117,23 @@ class BlocoConteudo extends StatelessWidget {
       );
     }
 
-    if (bloco.tipo == TipoBlocoPublicado.documentosRequisitos) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 12.0),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Padding(
-              padding: EdgeInsets.only(top: 2.0),
-              child: Icon(
-                Icons.check_circle_outline,
-                color: AppTheme.primaryTeal,
-                size: 22.0,
-              ),
-            ),
-            const SizedBox(width: 10.0),
-            Expanded(
-              child: Text(
-                item.texto,
-                style: const TextStyle(
-                  fontSize: 18.0,
-                  color: AppTheme.textDark,
-                  height: 1.5,
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
+    final iconeItem = bloco.tipo == TipoBlocoPublicado.documentosRequisitos
+        ? Icons.check_circle_outline
+        : Icons.info_outline;
 
-    // Atendimento
+    return _renderItemComIcone(iconeItem, item.texto);
+  }
+
+  Widget _renderItemComIcone(IconData iconeItem, String texto) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12.0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 2.0),
+          Padding(
+            padding: const EdgeInsets.only(top: 2.0),
             child: Icon(
-              Icons.info_outline,
+              iconeItem,
               color: AppTheme.primaryTeal,
               size: 22.0,
             ),
@@ -163,7 +141,7 @@ class BlocoConteudo extends StatelessWidget {
           const SizedBox(width: 10.0),
           Expanded(
             child: Text(
-              item.texto,
+              texto,
               style: const TextStyle(
                 fontSize: 18.0,
                 color: AppTheme.textDark,

@@ -41,4 +41,31 @@ void main() {
     await tester.tap(find.text('Tentar novamente'));
     expect(tentou, isTrue);
   });
+
+  testWidgets('FeedbackDetalhes nao deve cortar texto de botoes em 320dp com fonte em 200%', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(320, 640),
+            textScaler: TextScaler.linear(2.0),
+          ),
+          child: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: FeedbackDetalhes.erro(
+                mensagem: 'Foram feitas muitas consultas em pouco tempo.',
+                onTentarNovamente: () {},
+                onVoltar: () {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Tentar novamente'), findsOneWidget);
+    expect(find.text('Voltar aos resultados'), findsOneWidget);
+  });
 }

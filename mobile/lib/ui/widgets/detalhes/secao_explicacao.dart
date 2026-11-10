@@ -19,6 +19,8 @@ class SecaoExplicacao extends StatelessWidget {
             : detalhe.orgao.nome)
         : 'Órgão público responsável';
 
+    final temDescricaoPublico = detalhe.aplicabilidade.descricao.trim().isNotEmpty;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -59,12 +61,14 @@ class SecaoExplicacao extends StatelessWidget {
               children: [
                 const Icon(Icons.location_on, color: AppTheme.primaryTeal, size: 20.0),
                 const SizedBox(width: 8.0),
-                Text(
-                  '${detalhe.aplicabilidade.municipio} / ${detalhe.aplicabilidade.uf}',
-                  style: const TextStyle(
-                    fontSize: 16.0,
-                    fontWeight: FontWeight.w600,
-                    color: AppTheme.primaryDark,
+                Flexible(
+                  child: Text(
+                    '${detalhe.aplicabilidade.municipio} / ${detalhe.aplicabilidade.uf}',
+                    style: const TextStyle(
+                      fontSize: 16.0,
+                      fontWeight: FontWeight.w600,
+                      color: AppTheme.primaryDark,
+                    ),
                   ),
                 ),
               ],
@@ -73,71 +77,55 @@ class SecaoExplicacao extends StatelessWidget {
         ),
         const SizedBox(height: 24.0),
 
-        // Bloco "O que é?"
-        Container(
-          padding: const EdgeInsets.all(20.0),
-          decoration: BoxDecoration(
-            color: AppTheme.paper,
-            borderRadius: BorderRadius.circular(8.0),
-            border: Border.all(color: AppTheme.divider, width: 1.0),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Text(
-                'O que é este serviço?',
-                style: TextStyle(
-                  fontSize: 22.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.primaryDark,
-                ),
-              ),
-              const SizedBox(height: 10.0),
-              Text(
-                detalhe.explicacao,
-                style: const TextStyle(
-                  fontSize: 18.0,
-                  color: AppTheme.textDark,
-                  height: 1.6,
-                ),
-              ),
-            ],
-          ),
+        _buildCardTexto(
+          titulo: 'O que é este serviço?',
+          conteudo: detalhe.explicacao,
         ),
-        const SizedBox(height: 16.0),
 
-        // Bloco "Para quem é?"
-        Container(
-          padding: const EdgeInsets.all(20.0),
-          decoration: BoxDecoration(
-            color: AppTheme.paper,
-            borderRadius: BorderRadius.circular(8.0),
-            border: Border.all(color: AppTheme.divider, width: 1.0),
+        if (temDescricaoPublico) ...[
+          const SizedBox(height: 16.0),
+          _buildCardTexto(
+            titulo: 'Para quem é?',
+            conteudo: detalhe.aplicabilidade.descricao,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Text(
-                'Para quem é?',
-                style: TextStyle(
-                  fontSize: 22.0,
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.primaryDark,
-                ),
-              ),
-              const SizedBox(height: 10.0),
-              Text(
-                detalhe.aplicabilidade.descricao,
-                style: const TextStyle(
-                  fontSize: 18.0,
-                  color: AppTheme.textDark,
-                  height: 1.6,
-                ),
-              ),
-            ],
-          ),
-        ),
+        ],
       ],
+    );
+  }
+
+  Widget _buildCardTexto({
+    required String titulo,
+    required String conteudo,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(20.0),
+      decoration: BoxDecoration(
+        color: AppTheme.paper,
+        borderRadius: BorderRadius.circular(8.0),
+        border: Border.all(color: AppTheme.divider, width: 1.0),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            titulo,
+            style: const TextStyle(
+              fontSize: 22.0,
+              fontWeight: FontWeight.bold,
+              color: AppTheme.primaryDark,
+            ),
+          ),
+          const SizedBox(height: 10.0),
+          Text(
+            conteudo,
+            style: const TextStyle(
+              fontSize: 18.0,
+              color: AppTheme.textDark,
+              height: 1.6,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
