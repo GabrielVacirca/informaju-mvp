@@ -5,47 +5,260 @@
  */
 
 import { execSync } from 'child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const PR_NUMBER = process.env.PR_NUMBER;
-const REPO = process.env.GITHUB_REPOSITORY;
+// ============================================================================
+// Camada 1: Domínio Puro (sem I/O, efeitos colaterais ou leitura de process.env)
+// ============================================================================
 
-async function getCandidateModels(apiKey) {
-  const fallbackList = ['gemini-3.1-pro-preview', 'gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
+export const LIMITE_CARACTERES_DIFF = 50000;
+
+const PREFIXOS_CODIGO_PRIORITARIOS = [
+  'backend/',
+  'frontend-web/',
+  'mobile/',
+  'scripts/',
+  '.github/',
+];
+
+export function extrairCaminhoDoBlocoDiff(bloco) {
+  if (typeof bloco !== 'string') return '';
+  const primeiraLinha = bloco.split(/\r?\n/, 1)[0];
+  if (!primeiraLinha.startsWith('diff --git ')) return '';
+
+  const resto = primeiraLinha.slice('diff --git '.length).trim();
+  const match = resto.match(/^("(?:\\.|[^"])*"|\S+)\s+("(?:\\.|[^"])*"|\S+)/);
+  if (!match) return '';
+
+  const limparToken = (token) => {
+    const semAspas =
+      token.startsWith('"') && token.endsWith('"')
+        ? token.slice(1, -1).replace(/\\"/g, '"')
+        : token;
+    return semAspas.replace(/^[ab]\//, '');
+  };
+
+  const caminhoDestino = limparToken(match[2]);
+  return caminhoDestino || limparToken(match[1]);
+}
+
+export function dividirBlocosDiff(diff) {
+  if (typeof diff !== 'string' || diff.length === 0) return [];
+  return diff.split(/(?=^diff --git )/m).filter((parte) => parte.length > 0);
+}
+
+export function ehArquivoPrioritario(caminho) {
+  if (typeof caminho !== 'string' || caminho.length === 0) return false;
+  return PREFIXOS_CODIGO_PRIORITARIOS.some((prefixo) => caminho.startsWith(prefixo));
+}
+
+export function priorizarDiffParaReview(diff, limiteCaracteres = LIMITE_CARACTERES_DIFF) {
+  if (
+    typeof diff !== 'string' ||
+    diff.length === 0 ||
+    !Number.isFinite(limiteCaracteres) ||
+    limiteCaracteres <= 0
+  ) {
+    return '';
+  }
+
+  const blocos = dividirBlocosDiff(diff);
+  const blocosPrioritarios = [];
+  const blocosSecundarios = [];
+
+  for (const bloco of blocos) {
+    const caminho = extrairCaminhoDoBlocoDiff(bloco);
+    if (ehArquivoPrioritario(caminho)) {
+      blocosPrioritarios.push(bloco);
+    } else {
+      blocosSecundarios.push(bloco);
+    }
+  }
+
+  return [...blocosPrioritarios, ...blocosSecundarios]
+    .join('')
+    .slice(0, limiteCaracteres);
+}
+
+/**
+ * Executa regras heurísticas rápidas e determinísticas sobre o diff.
+ * @param {string} diff Texto bruto do git diff.
+ * @returns {Array<{nivel: string, mensagem: string}>} Lista de apontamentos de conformidade.
+ */
+export function executarAnaliseHeuristica(diff) {
+  const textoDiff = typeof diff === 'string' ? diff : '';
+  const feedbackItems = [];
+
+  const hasTests =
+    textoDiff.includes('Test.java') ||
+    textoDiff.includes('.test.tsx') ||
+    textoDiff.includes('.test.ts') ||
+    textoDiff.includes('test.dart');
+
+  if (!hasTests) {
+    feedbackItems.push({
+      nivel: '⚠️ Atenção (TDD)',
+      mensagem: 'Não foram detectados novos arquivos de teste ou alterações em testes existentes. No InformAju, todo código novo deve ser guiado por testes unitários.'
+    });
+  } else {
+    feedbackItems.push({
+      nivel: '✅ Testes (TDD)',
+      mensagem: 'Arquivos de teste identificados no Pull Request. Parabéns por seguir o fluxo orientado a testes!'
+    });
+  }
+
+  if (textoDiff.includes(': any') || textoDiff.includes('<any>')) {
+    feedbackItems.push({
+      nivel: '💡 Prática de Linguagem (TypeScript)',
+      mensagem: 'Foi detectado o uso do tipo `any`. Para manter a segurança da aplicação, defina uma `interface` ou `type` explícito em `src/types/service.ts`.'
+    });
+  }
+
+  if (textoDiff.includes('@Autowired\n    private') || textoDiff.includes('@Autowired private')) {
+    feedbackItems.push({
+      nivel: '💡 Conceito Spring Boot (DIP)',
+      mensagem: 'Evite injetar dependências diretamente em atributos com `@Autowired`. Prefira **injeção via construtor**, o que facilita testes unitários e reforça a imutabilidade.'
+    });
+  }
+
+  if (textoDiff.includes('onClick') && textoDiff.includes('<div')) {
+    feedbackItems.push({
+      nivel: '♿ Acessibilidade 50+ (WCAG AA)',
+      mensagem: 'Evite usar `<div onClick={...}>`. Utilize a tag semântica `<button>` para garantir navegabilidade por teclado e leitura correta por tecnologias assistivas.'
+    });
+  }
+
+  if (textoDiff.includes('class ') && textoDiff.includes('extends StatelessWidget') && !textoDiff.includes('const ')) {
+    feedbackItems.push({
+      nivel: '📱 Prática Flutter / Dart',
+      mensagem: 'Lembre-se de utilizar construtores `const` em Widgets sem estado para otimizar o consumo de memória e a performance da árvore de renderização.'
+    });
+  }
+
+  return feedbackItems;
+}
+
+/**
+ * Monta o corpo final em Markdown do comentário de Code Review.
+ * @param {object} params Dados do parecer.
+ * @param {string|null} params.geminiAnalysis Parecer retornado pelo Gemini, se houver.
+ * @param {Array<{nivel: string, mensagem: string}>} params.feedbackItems Itens heurísticos.
+ * @returns {string} Markdown formatado do parecer.
+ */
+export function montarComentarioReview({ geminiAnalysis, feedbackItems = [] }) {
+  let reviewBody = `## 🤖 Parecer do Bot de Code Review Pedagógico - InformAju\n\n`;
+
+  if (geminiAnalysis) {
+    reviewBody += geminiAnalysis;
+    reviewBody += `\n\n---\n### 🔍 Verificações Heurísticas de Conformidade:\n`;
+    for (const item of feedbackItems) {
+      reviewBody += `- **${item.nivel}:** ${item.mensagem}\n`;
+    }
+  } else {
+    reviewBody += `Olá! Analisei as alterações propostas neste Pull Request com foco em **arquitetura, conceitos de engenharia e acessibilidade 50+**.\n\n`;
+    reviewBody += `### 📋 Checklist de Qualidade:\n\n`;
+    for (const item of feedbackItems) {
+      reviewBody += `- **${item.nivel}:** ${item.mensagem}\n`;
+    }
+  }
+
+  reviewBody += `\n---\n`;
+  reviewBody += `> 📌 **Próximo Passo:** Após verificar os pontos acima e garantir que o CI está verde, o PR está pronto para a avaliação final e aprovação de **Gabriel Vacirca**!\n`;
+
+  return reviewBody;
+}
+
+// ============================================================================
+// Camada 2: Infraestrutura / Gateways Externos (Git CLI, Gemini, GitHub API)
+// ============================================================================
+
+function sanitizarSegredo(texto, segredo) {
+  const bruto = String(texto ?? '');
+  if (!segredo) return bruto;
+  return bruto.replaceAll(segredo, '***');
+}
+
+function extrairMensagemErro(erro) {
+  return erro instanceof Error ? erro.message : String(erro);
+}
+
+/**
+ * Obtém o diff do Pull Request em relação a origin/main via Git CLI.
+ * @param {Function} execSyncImpl Implementação de execSync (injetável em testes).
+ * @param {object} logger Logger compatível com console.
+ * @returns {string} Conteúdo do diff ou mensagem de fallback em caso de falha.
+ */
+export function obterDiffPullRequest(execSyncImpl = execSync, logger = console) {
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+    return execSyncImpl('git diff origin/main...HEAD', {
+      encoding: 'utf-8',
+      maxBuffer: 10 * 1024 * 1024,
+    });
+  } catch (err) {
+    logger.error('Erro ao obter git diff:', extrairMensagemErro(err));
+    return 'Não foi possível extrair o diff completo.';
+  }
+}
+
+async function getCandidateModels(apiKey, { fetchImpl = fetch, logger = console } = {}) {
+  const fallbackList = [
+    'gemini-3.1-pro-preview',
+    'gemini-3-flash-preview',
+    'gemini-2.5-flash',
+    'gemini-flash-latest',
+    'gemini-flash-lite-latest',
+  ];
+
+  try {
+    const res = await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
     if (res.ok) {
       const data = await res.json();
       const models = data.models || [];
-      const modelNames = models.map(m => m.name.replace('models/', ''));
-      console.log('Modelos disponíveis no catálogo da chave:', modelNames.join(', '));
-      
+      const modelNames = models.map((m) => m.name.replace('models/', ''));
+      logger.log('Modelos disponíveis no catálogo da chave:', modelNames.join(', '));
+
       const candidates = [];
       // Prioridade 1: Modelos Pro (se a conta tiver cota ou billing ativo)
       for (const m of ['gemini-3.1-pro-preview', 'gemini-pro-latest']) {
         if (modelNames.includes(m)) candidates.push(m);
       }
       // Prioridade 2: Modelos Flash (rápidos, gratuitos, alta cota na Free Tier)
-      for (const m of ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-3.1-flash-lite-preview', 'gemini-flash-lite-latest']) {
+      for (const m of [
+        'gemini-3-flash-preview',
+        'gemini-2.5-flash',
+        'gemini-flash-latest',
+        'gemini-3.1-flash-lite-preview',
+        'gemini-flash-lite-latest',
+      ]) {
         if (modelNames.includes(m) && !candidates.includes(m)) candidates.push(m);
       }
       if (candidates.length > 0) return candidates;
     } else {
-      console.warn(`Falha ao listar modelos (Status ${res.status}): ${await res.text()}`);
+      const errText = sanitizarSegredo(await res.text(), apiKey);
+      logger.warn(`Falha ao listar modelos (Status ${res.status}): ${errText}`);
     }
   } catch (e) {
-    console.warn('Erro ao consultar catálogo de modelos:', e.message);
+    logger.warn('Erro ao consultar catálogo de modelos:', sanitizarSegredo(extrairMensagemErro(e), apiKey));
   }
   return fallbackList;
 }
 
-async function callGemini(diff) {
-  if (!GEMINI_API_KEY) return null;
+/**
+ * Solicita parecer aprofundado ao Google Gemini usando diff priorizado.
+ * @param {string} diff Texto completo do git diff.
+ * @param {object} [opcoes] Dependências opcionais para injeção.
+ * @returns {Promise<string|null>} Parecer formatado ou null se indisponível/sem chave.
+ */
+export async function callGemini(
+  diff,
+  { apiKey = process.env.GEMINI_API_KEY, fetchImpl = fetch, logger = console } = {},
+) {
+  if (!apiKey) return null;
 
-  console.log('Chave GEMINI_API_KEY detectada! Solicitando parecer ao Google Gemini...');
+  logger.log('Chave GEMINI_API_KEY detectada! Solicitando parecer ao Google Gemini...');
   try {
-    const truncatedDiff = diff.slice(0, 50000);
+    const truncatedDiff = priorizarDiffParaReview(diff, LIMITE_CARACTERES_DIFF);
 
     const prompt = `
 Você é o Senior Code Reviewer e Mentor de uma equipe de pessoas desenvolvedoras iniciantes no projeto InformAju (guia de serviços públicos em Aracaju para o público 50+).
@@ -71,150 +284,150 @@ Formate sua resposta em Markdown didático, com:
 - Um veredito final claro: Aprovado para revisão de Gabriel Vacirca OU Sugestões de ajuste antes do merge.
 `;
 
-    const candidates = await getCandidateModels(GEMINI_API_KEY);
+    const candidates = await getCandidateModels(apiKey, { fetchImpl, logger });
 
     for (const model of candidates) {
-      console.log(`Tentando análise com o modelo: ${model}...`);
+      logger.log(`Tentando análise com o modelo: ${model}...`);
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
-        const response = await fetch(url, {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const response = await fetchImpl(url, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'x-goog-api-key': GEMINI_API_KEY
+            'x-goog-api-key': apiKey,
           },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }]
-          })
+            contents: [{ parts: [{ text: prompt }] }],
+          }),
         });
 
         if (response.ok) {
           const data = await response.json();
           const reviewText = data.candidates?.[0]?.content?.parts?.[0]?.text;
           if (reviewText) {
-            console.log(`Análise concluída com sucesso usando ${model}!`);
+            logger.log(`Análise concluída com sucesso usando ${model}!`);
             return `### 🧠 Parecer Aprofundado (Google Gemini - ${model})\n\n${reviewText}`;
           }
         } else {
-          const errText = await response.text();
-          console.warn(`Modelo ${model} retornou status ${response.status}: ${errText.slice(0, 200)}... Tentando próximo modelo...`);
+          const errText = sanitizarSegredo(await response.text(), apiKey);
+          logger.warn(
+            `Modelo ${model} retornou status ${response.status}: ${errText.slice(0, 200)}... Tentando próximo modelo...`,
+          );
         }
       } catch (err) {
-        console.warn(`Erro na chamada ao modelo ${model}: ${err.message}. Tentando próximo modelo...`);
+        const msgSegura = sanitizarSegredo(extrairMensagemErro(err), apiKey);
+        logger.warn(`Erro na chamada ao modelo ${model}: ${msgSegura}. Tentando próximo modelo...`);
       }
     }
   } catch (error) {
-    console.error('Erro ao consultar Gemini API:', error.message);
+    logger.error('Erro ao consultar Gemini API:', sanitizarSegredo(extrairMensagemErro(error), apiKey));
   }
   return null;
 }
 
-async function runReview() {
-  console.log(`Iniciando Code Review para o PR #${PR_NUMBER} em ${REPO}...`);
+/**
+ * Publica o comentário de Code Review no Pull Request do GitHub ou exibe em log offline.
+ * @param {string} reviewBody Markdown completo do parecer.
+ * @param {object} [opcoes] Credenciais e clientes HTTP/log injetáveis.
+ * @returns {Promise<boolean>} true se publicado no GitHub, false caso contrário.
+ */
+export async function publicarComentarioPr(
+  reviewBody,
+  {
+    token = process.env.GITHUB_TOKEN,
+    prNumber = process.env.PR_NUMBER,
+    repo = process.env.GITHUB_REPOSITORY,
+    fetchImpl = fetch,
+    logger = console,
+  } = {},
+) {
+  if (!(token && prNumber && repo)) {
+    logger.log('Ambiente sem token do GitHub ou PR_NUMBER. Exibindo parecer no log:');
+    logger.log(reviewBody);
+    return false;
+  }
 
-  // 1. Obter o diff do Pull Request
-  let diff = '';
   try {
-    diff = execSync('git diff origin/main...HEAD', { encoding: 'utf-8', maxBuffer: 10 * 1024 * 1024 });
-  } catch (err) {
-    console.error('Erro ao obter git diff:', err.message);
-    diff = 'Não foi possível extrair o diff completo.';
-  }
-
-  // 2. Análise Heurística Rápida (Sempre executada)
-  const feedbackItems = [];
-
-  const hasTests = diff.includes('Test.java') || diff.includes('.test.tsx') || diff.includes('.test.ts') || diff.includes('test.dart');
-  if (!hasTests) {
-    feedbackItems.push({
-      nivel: '⚠️ Atenção (TDD)',
-      mensagem: 'Não foram detectados novos arquivos de teste ou alterações em testes existentes. No InformAju, todo código novo deve ser guiado por testes unitários.'
+    const url = `https://api.github.com/repos/${repo}/issues/${prNumber}/comments`;
+    const response = await fetchImpl(url, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ body: reviewBody }),
     });
-  } else {
-    feedbackItems.push({
-      nivel: '✅ Testes (TDD)',
-      mensagem: 'Arquivos de teste identificados no Pull Request. Parabéns por seguir o fluxo orientado a testes!'
-    });
-  }
 
-  if (diff.includes(': any') || diff.includes('<any>')) {
-    feedbackItems.push({
-      nivel: '💡 Prática de Linguagem (TypeScript)',
-      mensagem: 'Foi detectado o uso do tipo `any`. Para manter a segurança da aplicação, defina uma `interface` ou `type` explícito em `src/types/service.ts`.'
-    });
-  }
-
-  if (diff.includes('@Autowired\n    private') || diff.includes('@Autowired private')) {
-    feedbackItems.push({
-      nivel: '💡 Conceito Spring Boot (DIP)',
-      mensagem: 'Evite injetar dependências diretamente em atributos com `@Autowired`. Prefira **injeção via construtor**, o que facilita testes unitários e reforça a imutabilidade.'
-    });
-  }
-
-  if (diff.includes('onClick') && diff.includes('<div')) {
-    feedbackItems.push({
-      nivel: '♿ Acessibilidade 50+ (WCAG AA)',
-      mensagem: 'Evite usar `<div onClick={...}>`. Utilize a tag semântica `<button>` para garantir navegabilidade por teclado e leitura correta por tecnologias assistivas.'
-    });
-  }
-
-  if (diff.includes('class ') && diff.includes('extends StatelessWidget') && !diff.includes('const ')) {
-    feedbackItems.push({
-      nivel: '📱 Prática Flutter / Dart',
-      mensagem: 'Lembre-se de utilizar construtores `const` em Widgets sem estado para otimizar o consumo de memória e a performance da árvore de renderização.'
-    });
-  }
-
-  // 3. Tentar obter a análise profunda do Gemini
-  const geminiAnalysis = await callGemini(diff);
-
-  // 4. Montar Comentário de Parecer
-  let reviewBody = `## 🤖 Parecer do Bot de Code Review Pedagógico - InformAju\n\n`;
-
-  if (geminiAnalysis) {
-    reviewBody += geminiAnalysis;
-    reviewBody += `\n\n---\n### 🔍 Verificações Heurísticas de Conformidade:\n`;
-    for (const item of feedbackItems) {
-      reviewBody += `- **${item.nivel}:** ${item.mensagem}\n`;
+    if (response.ok) {
+      logger.log('Comentário de Code Review publicado com sucesso!');
+      return true;
     }
-  } else {
-    reviewBody += `Olá! Analisei as alterações propostas neste Pull Request com foco em **arquitetura, conceitos de engenharia e acessibilidade 50+**.\n\n`;
-    reviewBody += `### 📋 Checklist de Qualidade:\n\n`;
-    for (const item of feedbackItems) {
-      reviewBody += `- **${item.nivel}:** ${item.mensagem}\n`;
-    }
-  }
 
-  reviewBody += `\n---\n`;
-  reviewBody += `> 📌 **Próximo Passo:** Após verificar os pontos acima e garantir que o CI está verde, o PR está pronto para a avaliação final e aprovação de **Gabriel Vacirca**!\n`;
-
-  // 5. Publicar Comentário no Pull Request via GitHub API
-  if (GITHUB_TOKEN && PR_NUMBER && REPO) {
-    try {
-      const url = `https://api.github.com/repos/${REPO}/issues/${PR_NUMBER}/comments`;
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${GITHUB_TOKEN}`,
-          'Accept': 'application/vnd.github+json',
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ body: reviewBody })
-      });
-
-      if (response.ok) {
-        console.log('Comentário de Code Review publicado com sucesso!');
-      } else {
-        const errorText = await response.text();
-        console.error('Falha ao publicar comentário no PR:', errorText);
-      }
-    } catch (e) {
-      console.error('Erro de rede ao chamar a API do GitHub:', e);
-    }
-  } else {
-    console.log('Ambiente sem token do GitHub ou PR_NUMBER. Exibindo parecer no log:');
-    console.log(reviewBody);
+    const errorText = sanitizarSegredo(await response.text(), token);
+    logger.error('Falha ao publicar comentário no PR:', errorText);
+    return false;
+  } catch (e) {
+    logger.error('Erro de rede ao chamar a API do GitHub:', sanitizarSegredo(extrairMensagemErro(e), token));
+    return false;
   }
 }
 
-runReview();
+// ============================================================================
+// Camada 3: Orquestração & Entrypoint CLI
+// ============================================================================
+
+/**
+ * Verifica se o módulo está sendo executado diretamente via CLI (evita side-effects ao importar em testes).
+ * @param {string|undefined} argv1 Caminho de execução (`process.argv[1]`).
+ * @param {string|undefined} importMetaUrl URL do módulo atual (`import.meta.url`).
+ * @returns {boolean} true somente quando executado diretamente.
+ */
+export function ehExecucaoDiretaCli(argv1, importMetaUrl) {
+  if (!argv1 || !importMetaUrl) return false;
+  const caminhoExecucao = path.resolve(argv1);
+  const caminhoModulo = path.resolve(fileURLToPath(importMetaUrl));
+  if (process.platform === 'win32') {
+    return caminhoExecucao.toLowerCase() === caminhoModulo.toLowerCase();
+  }
+  return caminhoExecucao === caminhoModulo;
+}
+
+/**
+ * Orquestra coleta de diff, análise heurística, chamada opcional ao Gemini e publicação no PR.
+ * @param {object} [deps] Dependências injetáveis para execução isolada em testes.
+ * @returns {Promise<string>} Corpo em Markdown do parecer gerado.
+ */
+export async function runReview({
+  env = process.env,
+  execSyncImpl = execSync,
+  fetchImpl = fetch,
+  logger = console,
+} = {}) {
+  const { GITHUB_TOKEN, GEMINI_API_KEY, PR_NUMBER, GITHUB_REPOSITORY } = env;
+  logger.log(`Iniciando Code Review para o PR #${PR_NUMBER} em ${GITHUB_REPOSITORY}...`);
+
+  const diff = obterDiffPullRequest(execSyncImpl, logger);
+  const feedbackItems = executarAnaliseHeuristica(diff);
+  const geminiAnalysis = await callGemini(diff, {
+    apiKey: GEMINI_API_KEY,
+    fetchImpl,
+    logger,
+  });
+
+  const reviewBody = montarComentarioReview({ geminiAnalysis, feedbackItems });
+
+  await publicarComentarioPr(reviewBody, {
+    token: GITHUB_TOKEN,
+    prNumber: PR_NUMBER,
+    repo: GITHUB_REPOSITORY,
+    fetchImpl,
+    logger,
+  });
+
+  return reviewBody;
+}
+
+if (ehExecucaoDiretaCli(process.argv[1], import.meta.url)) {
+  runReview();
+}
