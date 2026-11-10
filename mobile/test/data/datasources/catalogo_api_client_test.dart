@@ -130,4 +130,72 @@ void main() {
       ),
     );
   });
+
+  test('obterDetalhesServico deve tratar HTTP 429 sem Retry-After sem inventar prazo', () async {
+    final mockClient = MockClient((request) async {
+      return http.Response(
+        '{}',
+        429,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+
+    final client = CatalogoApiClient(client: mockClient, baseUrl: 'http://localhost:8080/api/v1');
+
+    expect(
+      () => client.obterDetalhesServico('srv-cras-01'),
+      throwsA(
+        isA<CatalogoApiException>()
+            .having((e) => e.statusCode, 'statusCode', 429)
+            .having(
+              (e) => e.message,
+              'message',
+              'Foram feitas muitas consultas em pouco tempo. Por favor, aguarde um momento antes de tentar novamente.',
+            ),
+      ),
+    );
+  });
+
+  test('obterDetalhesServico deve respeitar cabecalho Retry-After numerico em HTTP 429', () async {
+    final mockClient = MockClient((request) async {
+      return http.Response(
+        '{}',
+        429,
+        headers: {
+          'content-type': 'application/json; charset=utf-8',
+          'retry-after': '30',
+        },
+      );
+    });
+
+    final client = CatalogoApiClient(client: mockClient, baseUrl: 'http://localhost:8080/api/v1');
+
+    expect(
+      () => client.obterDetalhesServico('srv-cras-01'),
+      throwsA(
+        isA<CatalogoApiException>()
+            .having((e) => e.statusCode, 'statusCode', 429)
+            .having((e) => e.message, 'message', contains('30 segundos')),
+      ),
+    );
+  });
+
+  test('obterDetalhesServico deve converter falha de rede em mensagem acolhedora', () async {
+    final mockClient = MockClient((request) async {
+      throw http.ClientException('Connection refused');
+    });
+
+    final client = CatalogoApiClient(client: mockClient, baseUrl: 'http://localhost:8080/api/v1');
+
+    expect(
+      () => client.obterDetalhesServico('srv-cras-01'),
+      throwsA(
+        isA<CatalogoApiException>().having(
+          (e) => e.message,
+          'message',
+          'Não foi possível conectar ao servidor. Verifique se o servidor está ativo e tente novamente.',
+        ),
+      ),
+    );
+  });
 }
