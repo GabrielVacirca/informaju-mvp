@@ -8,6 +8,7 @@ import '../widgets/campo_busca.dart';
 import '../widgets/card_servico.dart';
 import '../widgets/feedback_busca.dart';
 import '../widgets/paginacao_busca.dart';
+import 'detalhes_servico_screen.dart';
 
 enum _EstadoTela { inicial, carregando, resultados, semResultados, erro }
 
@@ -26,6 +27,7 @@ class BuscaServicosScreen extends StatefulWidget {
 
 class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
   late final CatalogoApiClient _apiClient;
+  final ScrollController _scrollController = ScrollController();
   _EstadoTela _estado = _EstadoTela.inicial;
   String _termoAtual = '';
   int _paginaAtual = 1;
@@ -40,6 +42,7 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
 
   @override
   void dispose() {
+    _scrollController.dispose();
     if (widget.apiClient == null) {
       _apiClient.dispose();
     }
@@ -87,16 +90,13 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
   }
 
   void _exibirDetalhes(ServicoResumo servico) {
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Visualizando: ${servico.nome}',
-          style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600),
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => DetalhesServicoScreen(
+          servicoId: servico.servicoId,
+          servicoResumo: servico,
+          apiClient: _apiClient,
         ),
-        backgroundColor: AppTheme.primaryDark,
-        duration: const Duration(seconds: 3),
-        behavior: SnackBarBehavior.floating,
       ),
     );
   }
@@ -111,6 +111,8 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
             const CabecalhoAcesso(),
             Expanded(
               child: SingleChildScrollView(
+                key: const PageStorageKey<String>('busca_servicos_scroll'),
+                controller: _scrollController,
                 padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 24.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

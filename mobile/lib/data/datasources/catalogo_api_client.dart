@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import '../models/detalhe_servico.dart';
 import '../models/resultado_busca.dart';
 
 /// Exceção personalizada para falhas na comunicação com a API de catálogo
@@ -18,7 +19,8 @@ class CatalogoApiException implements Exception {
   });
 
   @override
-  String toString() => 'CatalogoApiException(statusCode: $statusCode, code: $code, message: $message)';
+  String toString() =>
+      'CatalogoApiException(statusCode: $statusCode, code: $code, message: $message)';
 }
 
 /// Cliente HTTP para consulta de serviços públicos no backend do InformAju
@@ -65,6 +67,50 @@ class CatalogoApiClient {
       },
     );
 
+    return _executarGet<ResultadoBusca>(
+      uri: uri,
+      mensagemPadraoHttp: 'Não foi possível realizar a busca no momento.',
+      mensagemGenerica:
+          'Ocorreu um erro ao carregar as informações. Por favor, tente novamente.',
+      onSuccess: (body) => ResultadoBusca.fromJson(body),
+    );
+  }
+
+  /// Obtém os detalhes completos de um serviço publicado por ID
+  Future<DetalheServico> obterDetalhesServico(String servicoId) async {
+    final idNormalizado = servicoId.trim();
+    if (idNormalizado.isEmpty) {
+      throw const CatalogoApiException(
+        message:
+            'As informações deste serviço não estão disponíveis para consulta no momento.',
+        statusCode: 404,
+        code: 'SERVICO_NAO_DISPONIVEL',
+      );
+    }
+
+    final uri = Uri.parse(
+      '$baseUrl/servicos/${Uri.encodeComponent(idNormalizado)}',
+    );
+
+    return _executarGet<DetalheServico>(
+      uri: uri,
+      mensagemPadraoHttp:
+          'Não foi possível carregar as informações do serviço no momento. Tente novamente.',
+      mensagemGenerica:
+          'Ocorreu um erro ao carregar as informações do serviço. Por favor, tente novamente.',
+      onSuccess: (body) {
+        final data = body['data'] as Map<String, dynamic>? ?? {};
+        return DetalheServico.fromJson(data);
+      },
+    );
+  }
+
+  Future<T> _executarGet<T>({
+    required Uri uri,
+    required String mensagemPadraoHttp,
+    required String mensagemGenerica,
+    required T Function(Map<String, dynamic> body) onSuccess,
+  }) async {
     try {
       final response = await _client.get(
         uri,
@@ -72,23 +118,34 @@ class CatalogoApiClient {
       ).timeout(const Duration(seconds: 5));
 
       if (response.statusCode == 200) {
-        final Map<String, dynamic> body = jsonDecode(utf8.decode(response.bodyBytes));
-        return ResultadoBusca.fromJson(body);
+        final Map<String, dynamic> body =
+            jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+        return onSuccess(body);
       }
 
-      // Tratamento de erros HTTP estruturados (ex: 400, 422, 500)
-      String mensagemAmigavel = 'Não foi possível realizar a busca no momento.';
+      if (response.statusCode == 429) {
+        throw CatalogoApiException(
+          message: _resolverMensagem429(response.headers),
+          statusCode: 429,
+          code: 'LIMITE_REQUISICOES',
+        );
+      }
+
+      String mensagemAmigavel = response.statusCode == 404
+          ? 'As informações deste serviço não estão disponíveis para consulta no momento.'
+          : mensagemPadraoHttp;
       String? errorCode;
 
       try {
-        final Map<String, dynamic> errorBody = jsonDecode(utf8.decode(response.bodyBytes));
+        final Map<String, dynamic> errorBody =
+            jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
         if (errorBody['error'] is Map) {
           final errorMap = errorBody['error'] as Map<String, dynamic>;
           errorCode = errorMap['code'] as String?;
           mensagemAmigavel = errorMap['message'] as String? ?? mensagemAmigavel;
         }
       } catch (_) {
-        // Usa mensagem padrão caso o corpo não seja JSON padronizado
+        // Usa mensagem padrão amigável caso o corpo não seja JSON estruturado
       }
 
       throw CatalogoApiException(
@@ -98,7 +155,8 @@ class CatalogoApiClient {
       );
     } on TimeoutException {
       throw const CatalogoApiException(
-        message: 'O servidor demorou muito para responder. Verifique sua conexão com a internet.',
+        message:
+            'O servidor demorou muito para responder. Verifique sua conexão com a internet.',
       );
     } on SocketException {
       throw const CatalogoApiException(
@@ -106,15 +164,31 @@ class CatalogoApiClient {
       );
     } on http.ClientException {
       throw const CatalogoApiException(
-        message: 'Não foi possível conectar ao servidor. Verifique se o servidor está ativo e tente novamente.',
+        message:
+            'Não foi possível conectar ao servidor. Verifique se o servidor está ativo e tente novamente.',
       );
     } on CatalogoApiException {
       rethrow;
     } catch (_) {
-      throw const CatalogoApiException(
-        message: 'Ocorreu um erro ao carregar as informações. Por favor, tente novamente.',
-      );
+      throw CatalogoApiException(message: mensagemGenerica);
     }
+  }
+
+  String _resolverMensagem429(Map<String, String> headers) {
+    String? retryAfter;
+    for (final entry in headers.entries) {
+      if (entry.key.toLowerCase() == 'retry-after') {
+        retryAfter = entry.value.trim();
+        break;
+      }
+    }
+
+    final segundos = retryAfter != null ? int.tryParse(retryAfter) : null;
+    if (segundos != null && segundos > 0) {
+      return 'Foram feitas muitas consultas em pouco tempo. Por favor, aguarde $segundos segundos antes de tentar novamente.';
+    }
+
+    return 'Foram feitas muitas consultas em pouco tempo. Por favor, aguarde um momento antes de tentar novamente.';
   }
 
   void dispose() {

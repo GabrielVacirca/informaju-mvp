@@ -4,7 +4,7 @@
 **Issues Relacionadas:**  
 - ☕ **Backend:** [Issue #10: Endpoint GET /api/v1/servicos/{id}](https://github.com/GabrielVacirca/informaju-mvp/issues/10) (Concluída - PR #15)  
 - ⚛️ **Frontend Web:** [Issue #11: Tela de Detalhes do Serviço (React 19)](https://github.com/GabrielVacirca/informaju-mvp/issues/11) (Concluída - PR #18)  
-- 📱 **Frontend Mobile:** [Issue #12: Tela de Detalhes do Serviço (Flutter)](https://github.com/GabrielVacirca/informaju-mvp/issues/12) (Aberta - Pronta para desenvolvimento)  
+- 📱 **Frontend Mobile:** [Issue #12: Tela de Detalhes do Serviço (Flutter)](https://github.com/GabrielVacirca/informaju-mvp/issues/12) (Concluída - PR #19)  
 **Versão:** 1.0.0  
 **Público-alvo:** Desenvolvedores das três trilhas trabalhando na etapa de detalhamento e exibição completa do serviço público para o cidadão 50+.
 
@@ -235,14 +235,14 @@ mobile/lib/
 
 ## 6. Checklist de Aceite da Feature (Definição de Pronto)
 
-- [x] **Integração Ponta a Ponta:** O clique no card da tela de busca abre com sucesso a tela de detalhes com o ID correto (Concluído na Web; pendente no Mobile).
-- [x] **Todos os Blocos Exibidos:** Se o serviço tiver documentos, etapas e atendimento, todos aparecem claramente separados na tela (Concluído na Web; pendente no Mobile).
-- [x] **Preservação de Contexto:** Ao clicar em voltar, o usuário não perde o termo que pesquisou na tela anterior (Concluído na Web; pendente no Mobile).
-- [x] **Tratamento de 404 Amigável:** Se um serviço não for encontrado, uma mensagem acolhedora é exibida sem tela branca (Concluído na Web; pendente no Mobile).
-- [ ] **Testes Automatizados Passando:**
+- [x] **Integração Ponta a Ponta:** O clique no card da tela de busca abre com sucesso a tela de detalhes com o ID correto (Concluído na Web e no Mobile).
+- [x] **Todos os Blocos Exibidos:** Se o serviço tiver documentos, etapas e atendimento, todos aparecem claramente separados na tela (Concluído na Web e no Mobile).
+- [x] **Preservação de Contexto:** Ao clicar em voltar, o usuário não perde o termo que pesquisou na tela anterior (Concluído na Web e no Mobile).
+- [x] **Tratamento de 404 Amigável:** Se um serviço não for encontrado, uma mensagem acolhedora é exibida sem tela branca (Concluído na Web e no Mobile).
+- [x] **Testes Automatizados Passando:**
   - [x] Backend: `mvn test` (ou `./mvnw test`) verde (47 testes MockMvc/unitários).
   - [x] Web: `npm test` verde (39 testes Vitest/Testing Library).
-  - [ ] Mobile: `flutter test` verde (em andamento na Issue #12).
+  - [x] Mobile: `flutter test` verde (46 testes unitários/widgets e 0 issues no `flutter analyze` na Issue #12 / PR #19).
 - [x] **Revisão Humana:** **Gabriel Vacirca** revisou e mesclou os PRs #15 (Backend) e #18 (Web) na branch `main`.
 
 Parabéns pelo avanço! Com essas duas features concluídas, a Onda 1 estará 100% entregue! 🚀

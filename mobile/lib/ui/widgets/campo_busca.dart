@@ -44,6 +44,7 @@ class _CampoBuscaState extends State<CampoBusca> {
     setState(() {
       _erroValidacao = null;
     });
+    FocusScope.of(context).unfocus();
     widget.onBuscar(texto);
   }
 
@@ -94,13 +95,14 @@ class _CampoBuscaState extends State<CampoBusca> {
           ),
         ),
         const SizedBox(height: 12.0),
-        SizedBox(
-          height: 56.0,
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56.0),
           child: ElevatedButton(
             onPressed: _executarBusca,
             style: ElevatedButton.styleFrom(
               backgroundColor: AppTheme.primaryTeal,
               foregroundColor: AppTheme.paper,
+              padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 14.0),
               textStyle: const TextStyle(
                 fontSize: 18.0,
                 fontWeight: FontWeight.w600,

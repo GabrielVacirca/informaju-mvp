@@ -117,8 +117,8 @@ class FeedbackBusca extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20.0),
-              SizedBox(
-                height: 48.0,
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48.0),
                 child: ElevatedButton.icon(
                   onPressed: onTentarNovamente,
                   icon: const Icon(Icons.refresh_rounded, size: 22),
@@ -126,6 +126,7 @@ class FeedbackBusca extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppTheme.primaryTeal,
                     foregroundColor: AppTheme.paper,
+                    padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 12.0),
                     textStyle: const TextStyle(
                       fontSize: 16.0,
                       fontWeight: FontWeight.w600,

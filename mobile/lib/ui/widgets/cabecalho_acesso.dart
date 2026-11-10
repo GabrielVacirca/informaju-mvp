@@ -9,6 +9,7 @@ class CabecalhoAcesso extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 14.0),
       decoration: const BoxDecoration(
         color: AppTheme.paper,
@@ -19,15 +20,20 @@ class CabecalhoAcesso extends StatelessWidget {
           ),
         ),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12.0,
+        runSpacing: 10.0,
         children: [
-          Image.asset(
-            'assets/images/informaju-horizontal.png',
-            width: 164,
-            fit: BoxFit.contain,
-            semanticLabel: 'InformAju - Guia de Serviços Públicos',
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 164.0),
+            child: Image.asset(
+              'assets/images/informaju-horizontal.png',
+              width: 164,
+              fit: BoxFit.contain,
+              semanticLabel: 'InformAju - Guia de Serviços Públicos',
+            ),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),

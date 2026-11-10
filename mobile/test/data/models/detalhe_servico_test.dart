@@ -1,0 +1,203 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:informaju_mobile/data/models/detalhe_servico.dart';
+import 'package:informaju_mobile/data/models/verificacao_fonte.dart';
+
+void main() {
+  group('DetalheServico DTOs (ADR-021 / ADR-017)', () {
+    final payloadValido = {
+      'data': {
+        'servicoId': 'srv-cras-aracaju-01',
+        'versaoPublicadaId': 'ver-pub-2026-001',
+        'nome': 'Atendimento Social no CRAS',
+        'explicacao': 'O Centro de Referência de Assistência Social (CRAS) é a porta de entrada...',
+        'orgao': {
+          'orgaoId': 'org-semfas-aju',
+          'nome': 'Secretaria Municipal da Assistência Social',
+          'esfera': 'MUNICIPAL'
+        },
+        'aplicabilidade': {
+          'municipio': 'Aracaju',
+          'uf': 'SE',
+          'descricao': 'Disponível para residentes de Aracaju/SE em situação de vulnerabilidade.'
+        },
+        'publicadaEm': '2026-10-14T10:00:00Z',
+        'limitesOrientacao': 'As informações contidas neste guia são informativas...',
+        'referencias': [
+          {
+            'referenciaId': 'ref-semfas-01',
+            'fonteId': 'fonte-semfas-portal',
+            'nome': 'Portal da Assistência Social de Aracaju',
+            'orgaoNome': 'Prefeitura Municipal de Aracaju',
+            'url': 'https://www.aracaju.se.gov.br/assistenciasocial',
+            'trechoOuSecao': 'Serviços CRAS',
+            'dataNaFonte': '2026-10-01',
+            'camposSustentados': ['nome', 'explicacao'],
+            'verificacao': {
+              'estado': 'ULTIMA_TENTATIVA_FALHOU',
+              'tentativaRegistradaEm': '2026-10-14T08:00:00Z',
+              'ultimaVerificacaoBemSucedidaEm': null,
+              'aviso': {
+                'codigo': 'FALHA_DE_FONTE',
+                'fonteId': 'fonte-semfas-portal',
+                'mensagem': 'Portal oficial temporariamente inacessível.'
+              }
+            }
+          }
+        ],
+        'blocos': [
+          {
+            'tipo': 'DOCUMENTOS_REQUISITOS',
+            'itens': [
+              {
+                'itemId': 'item-doc-01',
+                'ordem': 1,
+                'texto': 'Documento de identidade com foto (RG ou CNH).',
+                'referenciaIds': ['ref-semfas-01'],
+                'urlOficial': null
+              }
+            ]
+          },
+          {
+            'tipo': 'ETAPAS',
+            'itens': [
+              {
+                'itemId': 'item-etapa-01',
+                'ordem': 1,
+                'texto': 'Compareça ao CRAS mais próximo.',
+                'referenciaIds': ['ref-semfas-01'],
+                'urlOficial': null
+              }
+            ]
+          },
+          {
+            'tipo': 'ATENDIMENTO',
+            'itens': [
+              {
+                'itemId': 'item-atend-01',
+                'ordem': 1,
+                'texto': 'Atendimento presencial de segunda a sexta, das 07h às 16h.',
+                'referenciaIds': ['ref-semfas-01'],
+                'urlOficial': null
+              }
+            ]
+          }
+        ]
+      },
+      'meta': {
+        'requestId': 'req-detalhes-01'
+      }
+    };
+
+    test('Deve deserializar payload completo com sucesso', () {
+      final detalhe = DetalheServico.fromJson(payloadValido['data'] as Map<String, dynamic>);
+
+      expect(detalhe.servicoId, 'srv-cras-aracaju-01');
+      expect(detalhe.nome, 'Atendimento Social no CRAS');
+      expect(detalhe.orgao.nome, 'Secretaria Municipal da Assistência Social');
+      expect(detalhe.aplicabilidade.municipio, 'Aracaju');
+      expect(detalhe.referencias.length, 1);
+      expect(detalhe.referencias.first.verificacao.estado, EstadoVerificacaoFonte.ultimaTentativaFalhou);
+      expect(detalhe.referencias.first.verificacao.temFalha, isTrue);
+      expect(detalhe.blocos.length, 3);
+      expect(detalhe.blocoDocumentos?.itens.length, 1);
+      expect(detalhe.blocoEtapas?.itens.length, 1);
+      expect(detalhe.blocoAtendimento?.itens.length, 1);
+    });
+
+    test('Deve tratar campos nulos e listas vazias defensivamente', () {
+      final payloadMinimo = {
+        'servicoId': 'srv-minimo-01',
+        'versaoPublicadaId': 'ver-01',
+        'nome': 'Serviço Simples',
+        'explicacao': 'Explicação básica',
+        'orgao': {'orgaoId': 'org-01', 'nome': 'Órgão'},
+        'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Para todos'},
+        'publicadaEm': '2026-10-14T10:00:00Z',
+        'limitesOrientacao': 'Limites padrão',
+        'referencias': [],
+        'blocos': []
+      };
+
+      final detalhe = DetalheServico.fromJson(payloadMinimo);
+      expect(detalhe.referencias, isEmpty);
+      expect(detalhe.blocos, isEmpty);
+      expect(detalhe.temAvisoFonteDesatualizada, isFalse);
+      expect(detalhe.blocoDocumentos, isNull);
+      expect(detalhe.blocoEtapas, isNull);
+      expect(detalhe.blocoAtendimento, isNull);
+    });
+
+    test('Deve ordenar itens fora de ordem, garantir listas imutaveis e retornar todas as referencias com falha', () {
+      final payload = {
+        'servicoId': 'srv-ordem-01',
+        'versaoPublicadaId': 'ver-02',
+        'nome': 'Serviço com Múltiplas Fontes',
+        'explicacao': 'Explicação.',
+        'orgao': {'orgaoId': 'org-01', 'nome': 'SEMFAS', 'esfera': 'MUNICIPAL'},
+        'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Todos.'},
+        'publicadaEm': '2026-10-14T10:00:00Z',
+        'limitesOrientacao': 'Limites.',
+        'referencias': [
+          {
+            'referenciaId': 'ref-ok',
+            'fonteId': 'f-ok',
+            'nome': 'Portal Saudável',
+            'orgaoNome': 'Gov',
+            'verificacao': {'estado': 'ULTIMA_TENTATIVA_SUCESSO'}
+          },
+          {
+            'referenciaId': 'ref-falha-1',
+            'fonteId': 'f-1',
+            'nome': 'Portal A',
+            'orgaoNome': 'SEMFAS',
+            'camposSustentados': ['nome', 'explicacao'],
+            'verificacao': {'estado': 'ULTIMA_TENTATIVA_FALHOU'}
+          },
+          {
+            'referenciaId': 'ref-falha-2',
+            'fonteId': 'f-2',
+            'nome': 'Cartilha B',
+            'orgaoNome': 'MDS',
+            'verificacao': {
+              'estado': 'SEM_TENTATIVA',
+              'aviso': {
+                'codigo': 'FALHA',
+                'fonteId': 'f-2',
+                'mensagem': 'Erro na fonte'
+              }
+            }
+          }
+        ],
+        'blocos': [
+          {
+            'tipo': 'ETAPAS',
+            'itens': [
+              {'itemId': 'i-3', 'ordem': 3, 'texto': 'Terceira etapa', 'referenciaIds': ['ref-falha-1']},
+              {'itemId': 'i-1', 'ordem': 1, 'texto': 'Primeira etapa'},
+              {'itemId': 'i-2', 'ordem': 2, 'texto': 'Segunda etapa'},
+            ]
+          }
+        ]
+      };
+
+      final detalhe = DetalheServico.fromJson(payload);
+
+      // Ordenação determinística por `ordem`
+      final etapas = detalhe.blocoEtapas!.itens;
+      expect(etapas.map((e) => e.ordem).toList(), [1, 2, 3]);
+      expect(etapas.first.texto, 'Primeira etapa');
+
+      // Múltiplas referências com falha
+      expect(detalhe.temAvisoFonteDesatualizada, isTrue);
+      expect(detalhe.referenciasComFalha.map((r) => r.nome).toList(), ['Portal A', 'Cartilha B']);
+
+      // Imutabilidade real das coleções em runtime
+      expect(() => detalhe.referencias.clear(), throwsUnsupportedError);
+      expect(() => detalhe.blocos.clear(), throwsUnsupportedError);
+      expect(() => detalhe.referenciasComFalha.clear(), throwsUnsupportedError);
+      expect(() => etapas.clear(), throwsUnsupportedError);
+      expect(() => etapas.last.referenciaIds.add('x'), throwsUnsupportedError);
+      expect(() => detalhe.referencias[1].camposSustentados.add('y'), throwsUnsupportedError);
+    });
+  });
+}

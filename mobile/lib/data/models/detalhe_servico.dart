@@ -1,0 +1,116 @@
+import 'aplicabilidade.dart';
+import 'bloco_publicado.dart';
+import 'orgao_resumo.dart';
+import 'referencia_publica.dart';
+
+/// Modelo completo de Detalhes de um Serviço Público publicado (ADR-021)
+class DetalheServico {
+  final String servicoId;
+  final String versaoPublicadaId;
+  final String nome;
+  final String explicacao;
+  final OrgaoResumo orgao;
+  final Aplicabilidade aplicabilidade;
+  final String publicadaEm;
+  final String limitesOrientacao;
+  final List<ReferenciaPublica> referencias;
+  final List<BlocoPublicado> blocos;
+
+  const DetalheServico({
+    required this.servicoId,
+    required this.versaoPublicadaId,
+    required this.nome,
+    required this.explicacao,
+    required this.orgao,
+    required this.aplicabilidade,
+    required this.publicadaEm,
+    required this.limitesOrientacao,
+    required this.referencias,
+    required this.blocos,
+  });
+
+  /// Indica se alguma fonte oficial vinculada falhou na verificação (ADR-017)
+  bool get temAvisoFonteDesatualizada =>
+      referencias.any((ref) => ref.verificacao.temFalha);
+
+  /// Retorna todas as referências com falha na verificação para exibição do banner
+  List<ReferenciaPublica> get referenciasComFalha => List<ReferenciaPublica>.unmodifiable(
+        referencias.where((ref) => ref.verificacao.temFalha),
+      );
+
+  /// Retorna a primeira referência com falha para compatibilidade
+  ReferenciaPublica? get referenciaComFalha {
+    final falhas = referenciasComFalha;
+    return falhas.isNotEmpty ? falhas.first : null;
+  }
+
+  /// Bloco de Documentos e Requisitos necessários
+  BlocoPublicado? get blocoDocumentos {
+    for (final b in blocos) {
+      if (b.tipo == TipoBlocoPublicado.documentosRequisitos) return b;
+    }
+    return null;
+  }
+
+  /// Bloco de Etapas e Passo a Passo
+  BlocoPublicado? get blocoEtapas {
+    for (final b in blocos) {
+      if (b.tipo == TipoBlocoPublicado.etapas) return b;
+    }
+    return null;
+  }
+
+  /// Bloco de Atendimento, Canais e Locais
+  BlocoPublicado? get blocoAtendimento {
+    for (final b in blocos) {
+      if (b.tipo == TipoBlocoPublicado.atendimento) return b;
+    }
+    return null;
+  }
+
+  factory DetalheServico.fromJson(Map<String, dynamic> json) {
+    final rawBlocos = json['blocos'] as List<dynamic>? ?? [];
+    final blocosParsed = <BlocoPublicado>[];
+    for (final b in rawBlocos) {
+      if (b is Map<String, dynamic>) {
+        try {
+          blocosParsed.add(BlocoPublicado.fromJson(b));
+        } catch (_) {}
+      }
+    }
+
+    final rawRefs = json['referencias'] as List<dynamic>? ?? [];
+    final refsParsed = rawRefs
+        .whereType<Map<String, dynamic>>()
+        .map((r) => ReferenciaPublica.fromJson(r))
+        .toList();
+
+    return DetalheServico(
+      servicoId: json['servicoId'] as String? ?? '',
+      versaoPublicadaId: json['versaoPublicadaId'] as String? ?? '',
+      nome: json['nome'] as String? ?? '',
+      explicacao: json['explicacao'] as String? ?? '',
+      orgao: OrgaoResumo.fromJson(json['orgao'] as Map<String, dynamic>? ?? {}),
+      aplicabilidade: Aplicabilidade.fromJson(
+        json['aplicabilidade'] as Map<String, dynamic>? ?? {},
+      ),
+      publicadaEm: json['publicadaEm'] as String? ?? '',
+      limitesOrientacao: json['limitesOrientacao'] as String? ?? '',
+      referencias: List<ReferenciaPublica>.unmodifiable(refsParsed),
+      blocos: List<BlocoPublicado>.unmodifiable(blocosParsed),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'servicoId': servicoId,
+        'versaoPublicadaId': versaoPublicadaId,
+        'nome': nome,
+        'explicacao': explicacao,
+        'orgao': orgao.toJson(),
+        'aplicabilidade': aplicabilidade.toJson(),
+        'publicadaEm': publicadaEm,
+        'limitesOrientacao': limitesOrientacao,
+        'referencias': referencias.map((r) => r.toJson()).toList(),
+        'blocos': blocos.map((b) => b.toJson()).toList(),
+      };
+}
