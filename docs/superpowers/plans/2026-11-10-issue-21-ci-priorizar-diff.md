@@ -68,7 +68,7 @@
   - `export function priorizarDiffParaReview(diff, limiteCaracteres = LIMITE_CARACTERES_DIFF)` (`(string, number?) -> string`)
   - `export function ehExecucaoDiretaCli(argv1, importMetaUrl)` (`(string | undefined, string) -> boolean`)
 
-- [ ] **Step 1: Preparar branch e escrever os testes unitários que falham em `.github/scripts/ai-code-review.test.mjs`**
+- [x] **Step 1: Preparar branch e escrever os testes unitários que falham em `.github/scripts/ai-code-review.test.mjs`**
 
 Garantir que está em uma branch criada a partir de `main` (`git checkout -b chore/issue-21-ci-priorizar-diff`). Criar `.github/scripts/ai-code-review.test.mjs` usando `node:test` e `node:assert/strict` com estes testes exatos:
 
@@ -169,12 +169,12 @@ test('priorizarDiffParaReview preserva ordem relativa dos grupos e respeita limi
 });
 ```
 
-- [ ] **Step 2: Rodar `node --test` para confirmar a falha esperada (RED)**
+- [x] **Step 2: Rodar `node --test` para confirmar a falha esperada (RED)**
 
 Run: `node --test .github/scripts/ai-code-review.test.mjs`  
 Expected: FAIL (`SyntaxError` ou erro informando que `priorizarDiffParaReview` / funções não estão exportadas em `ai-code-review.js`, além de evitar que o import execute `runReview()`).
 
-- [ ] **Step 3: Implementar as funções puras de domínio e a guarda de CLI em `.github/scripts/ai-code-review.js`**
+- [x] **Step 3: Implementar as funções puras de domínio e a guarda de CLI em `.github/scripts/ai-code-review.js`**
 
 Refatorar o topo/rodapé de `.github/scripts/ai-code-review.js`:
 1. Importar `path` de `'node:path'` e `fileURLToPath` de `'node:url'`.
@@ -194,12 +194,12 @@ Refatorar o topo/rodapé de `.github/scripts/ai-code-review.js`:
 7. Substituir `diff.slice(0, 50000)` dentro de `callGemini` por `priorizarDiffParaReview(diff, LIMITE_CARACTERES_DIFF)`.
 8. Implementar `export function ehExecucaoDiretaCli(argv1, importMetaUrl)` normalizando `path.resolve(...)` (em `process.platform === 'win32'`, comparar em `.toLowerCase()`), e substituir a chamada solta `runReview();` na última linha por `if (ehExecucaoDiretaCli(process.argv[1], import.meta.url)) { runReview(); }`.
 
-- [ ] **Step 4: Rodar `node --test` para verificar aprovação da Task 1 (GREEN)**
+- [x] **Step 4: Rodar `node --test` para verificar aprovação da Task 1 (GREEN)**
 
 Run: `node --test .github/scripts/ai-code-review.test.mjs`  
 Expected: PASS em todos os 5 casos sem disparar `git diff` nem chamadas HTTP reais durante o teste.
 
-- [ ] **Step 5: Commit atômico da Task 1**
+- [x] **Step 5: Commit atômico da Task 1**
 
 ```bash
 git add .github/scripts/ai-code-review.js .github/scripts/ai-code-review.test.mjs
@@ -224,7 +224,7 @@ git commit -m "feat(ci): implementa priorizarDiffParaReview com camada de domini
   - `export async function publicarComentarioPr(reviewBody, options = {})` (`{ token?, prNumber?, repo?, fetchImpl?, logger? } -> Promise<boolean>`)
   - `export async function runReview(deps = {})` (`{ env?, execSyncImpl?, fetchImpl?, logger? } -> Promise<string>`)
 
-- [ ] **Step 1: Adicionar testes falhando em `.github/scripts/ai-code-review.test.mjs` para as camadas de Domínio (heurísticas), Infra (`callGemini`) e Orquestração (`runReview`)**
+- [x] **Step 1: Adicionar testes falhando em `.github/scripts/ai-code-review.test.mjs` para as camadas de Domínio (heurísticas), Infra (`callGemini`) e Orquestração (`runReview`)**
 
 Adicionar asserções cobrindo os cenários:
 1. `executarAnaliseHeuristica`: identifica ausência de testes (`⚠️ Atenção (TDD)`), presença de `Test.java` / `.test.tsx` / `test.dart` (`✅ Testes (TDD)`), uso de `: any`, `@Autowired private`, `<div onClick>` e `StatelessWidget` sem `const `.
@@ -233,24 +233,24 @@ Adicionar asserções cobrindo os cenários:
    - Cenário sem tokens (`env: {}`): retorna markdown com checklist heurístico, **não** chama `fetchImpl` (`0` chamadas), usa `execSyncImpl` injetado e **não** lança exceção.
    - Cenário completo com `GITHUB_TOKEN`, `GEMINI_API_KEY`, `PR_NUMBER: '21'`, `GITHUB_REPOSITORY: 'GabrielVacirca/informaju-mvp'`: verifica invocação à Gemini API seguida de `POST` para `https://api.github.com/repos/GabrielVacirca/informaju-mvp/issues/21/comments` com `Authorization: Bearer ...` e parecer contendo a análise do Gemini + seção heurística.
 
-- [ ] **Step 2: Rodar `node --test` para confirmar falha esperada (RED)**
+- [x] **Step 2: Rodar `node --test` para confirmar falha esperada (RED)**
 
 Run: `node --test .github/scripts/ai-code-review.test.mjs`  
 Expected: FAIL (`executarAnaliseHeuristica`, `montarComentarioReview`, `runReview` não exportados ou assinatura sem suporte a injeção).
 
-- [ ] **Step 3: Organizar `.github/scripts/ai-code-review.js` nas 3 camadas preservando 100% do comportamento de produção**
+- [x] **Step 3: Organizar `.github/scripts/ai-code-review.js` nas 3 camadas preservando 100% do comportamento de produção**
 
 Estruturar `.github/scripts/ai-code-review.js` com cabeçalhos claros de seção:
 1. **Camada de Domínio Pura:** `LIMITE_CARACTERES_DIFF`, `extrairCaminhoDoBlocoDiff`, `dividirBlocosDiff`, `ehArquivoPrioritario`, `priorizarDiffParaReview`, `executarAnaliseHeuristica(diff)`, `montarComentarioReview({ geminiAnalysis, feedbackItems })` — sem qualquer dependência de `process.env`, `fetch` ou `child_process`.
 2. **Camada de Infraestrutura / Gateways:** `obterDiffPullRequest(execSyncImpl, logger)`, `getCandidateModels(apiKey, fetchImpl, logger)`, `callGemini(diff, options)`, `publicarComentarioPr(reviewBody, options)`. Em `callGemini`, aplicar `const diffPriorizado = priorizarDiffParaReview(diff, LIMITE_CARACTERES_DIFF);` antes de montar o prompt enviado ao modelo.
 3. **Camada de Orquestração & Entrypoint CLI:** `runReview(deps = {})` recebendo dependências opcionais com defaults para ambiente real (`process.env`, `execSync`, `fetch`, `console`), retornando `reviewBody` para verificabilidade em teste, invocada apenas quando `ehExecucaoDiretaCli(process.argv[1], import.meta.url)` for verdadeira.
 
-- [ ] **Step 4: Rodar `node --test` para verificar aprovação de toda a suíte (GREEN)**
+- [x] **Step 4: Rodar `node --test` para verificar aprovação de toda a suíte (GREEN)**
 
 Run: `node --test .github/scripts/ai-code-review.test.mjs`  
 Expected: PASS em todos os testes de domínio, infraestrutura simulada e orquestração.
 
-- [ ] **Step 5: Commit atômico da Task 2**
+- [x] **Step 5: Commit atômico da Task 2**
 
 ```bash
 git add .github/scripts/ai-code-review.js .github/scripts/ai-code-review.test.mjs
@@ -264,17 +264,17 @@ git commit -m "refactor(ci): estrutura ai-code-review em camadas e integra prior
 **Files:**
 - Verify: `.github/scripts/ai-code-review.js`, `.github/scripts/ai-code-review.test.mjs`
 
-- [ ] **Step 1: Executar suíte completa de testes Node.js**
+- [x] **Step 1: Executar suíte completa de testes Node.js**
 
 Run: `node --test .github/scripts/ai-code-review.test.mjs`  
 Expected: PASS (100% dos testes passando, `0` falhas).
 
-- [ ] **Step 2: Validar execução direta CLI sem tokens (simulação local segura sem efeitos colaterais no GitHub)**
+- [x] **Step 2: Validar execução direta CLI sem tokens (simulação local segura sem efeitos colaterais no GitHub)**
 
 Run: `node .github/scripts/ai-code-review.js` (em terminal sem `GITHUB_TOKEN`/`GEMINI_API_KEY`)  
 Expected: Exit code `0`, exibindo parecer heurístico formatado no console e confirmando que o script roda diretamente no Node 22+ sem erros de importação ESM nem chamadas externas indevidas.
 
-- [ ] **Step 3: Verificar `git diff main...HEAD` e critérios da Issue #21 / `CT-O2-14`**
+- [x] **Step 3: Verificar `git diff main...HEAD` e critérios da Issue #21 / `CT-O2-14`**
 
 Confirmar:
 - Apenas `.github/scripts/ai-code-review.js`, `.github/scripts/ai-code-review.test.mjs` e o arquivo de plano modificado/marcado foram tocados (nenhum arquivo fora de `Onde Mexer`).
