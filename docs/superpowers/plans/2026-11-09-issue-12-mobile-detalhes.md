@@ -2394,11 +2394,11 @@ Garantir que a working tree está limpa e todos os arquivos estão commitados.
 Todas as 10 tarefas do plano foram executadas com sucesso no modo nativo TDD:
 - **Task 1 (DTOs ADR-021):** Modelos imutáveis com deserialização defensiva testados em detalhe_servico_test.dart.
 - **Task 2 (Cliente HTTP):** Método obterDetalhesServico resiliente a timeouts (5s), 404 amigável e 429 em catalogo_api_client_test.dart.
-- **Task 3 (Tokens Acesso):** Paleta #FFF0EB, #FF7A5C, #E6F3F1 em 	heme.dart e 	heme_test.dart.
+- **Task 3 (Tokens Acesso):** Paleta #FFF0EB, #FF7A5C, #E6F3F1 em `theme.dart` e `theme_test.dart`.
 - **Task 4 (Banner ADR-017):** Componente AvisoFonteBanner com barra lateral coral e borda externa uniforme ClipRRect.
 - **Task 5 (Apresentação & Explicação):** Seção acessível com aplicabilidade em Aracaju e blocos 'O que é' e 'Para quem é'.
 - **Task 6 (Blocos Estruturados):** BlocoConteudo para requisitos/documentos, etapas numeradas e atendimento com omissão limpa de vazios.
 - **Task 7 (Fontes Oficiais & Salvaguardas):** SecaoFontesOficiais com links externos, indicação de ausência de URL e salvaguarda legal.
 - **Task 8 (Feedback Detalhes):** FeedbackDetalhes para loading, serviço não disponível (404) e erro com botão tentar novamente (56dp).
 - **Task 9 (Tela & Navegação):** DetalhesServicoScreen orquestrada com BuscaServicosScreen, Navigator.pop() preservando termo, página e lista intactos.
-- **Task 10 (Verificação & Análise):** lutter analyze com 0 issues e 33 testes automatizados 100% verdes.
+- **Task 10 (Verificação & Análise):** `flutter analyze` com 0 issues e 33 testes automatizados 100% verdes.
