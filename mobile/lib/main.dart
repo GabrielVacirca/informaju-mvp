@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'core/formatters/data_formatter.dart';
 import 'core/theme.dart';
 import 'ui/screens/busca_servicos_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await DataFormatter.inicializar();
   runApp(const InformAjuApp());
 }
 
