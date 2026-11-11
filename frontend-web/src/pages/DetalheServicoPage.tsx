@@ -198,7 +198,7 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoI
           )}
         </section>
 
-        <BlocosConteudo blocos={detalhe.blocos} />
+        <BlocosConteudo blocos={detalhe.blocos} referencias={detalhe.referencias} />
 
         <SecaoFontesOficiais
           referencias={detalhe.referencias}

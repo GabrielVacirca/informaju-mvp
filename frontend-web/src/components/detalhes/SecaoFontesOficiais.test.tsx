@@ -77,4 +77,38 @@ describe('SecaoFontesOficiais', () => {
       screen.getByText(/Ainda não há consulta registrada a esta fonte/i)
     ).toBeInTheDocument();
   });
+
+  it('deve desconsiderar URLs perigosas ou inválidas (ex: javascript:)', () => {
+    const refsUrlInsegura: ReferenciaPublica[] = [
+      {
+        referenciaId: 'ref-3',
+        fonteId: 'fonte-insegura',
+        nome: 'Fonte Insegura',
+        orgaoNome: 'Órgão de Teste',
+        url: 'javascript:alert(1)',
+        trechoOuSecao: null,
+        dataNaFonte: null,
+        camposSustentados: ['blocos'],
+        verificacao: {
+          estado: 'ULTIMA_TENTATIVA_SUCESSO',
+          tentativaRegistradaEm: '2026-10-14T08:00:00Z',
+          ultimaVerificacaoBemSucedidaEm: '2026-10-14T08:00:00Z',
+          aviso: null,
+        },
+      },
+    ];
+
+    render(
+      <SecaoFontesOficiais
+        referencias={refsUrlInsegura}
+        publicadaEm="2026-10-14T10:00:00Z"
+        limitesOrientacao="As informações ajudam a orientar."
+      />
+    );
+
+    expect(screen.queryByRole('link', { name: /Consultar Fonte Insegura/i })).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/Esta referência não tem um link disponível/i)
+    ).toBeInTheDocument();
+  });
 });

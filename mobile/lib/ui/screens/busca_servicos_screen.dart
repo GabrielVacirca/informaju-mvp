@@ -222,7 +222,7 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: lista.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 16.0),
+              separatorBuilder: (_, _) => const SizedBox(height: 16.0),
               itemBuilder: (context, index) {
                 final servico = lista[index];
                 return CardServico(
