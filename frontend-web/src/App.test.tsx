@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { App } from './App';
@@ -201,5 +201,123 @@ describe('App - Integração da Tela de Busca e Detalhes', () => {
     const cardBtnAposVoltar = screen.getByRole('button', { name: /Ver detalhes do serviço: Atendimento Social no CRAS/i });
     expect(cardBtnAposVoltar).toBeInTheDocument();
     expect(cardBtnAposVoltar).toHaveFocus();
+  });
+
+  it('deve carregar diretamente a tela de detalhes quando a URL inicial for /servicos/:id', async () => {
+    window.history.pushState({}, '', '/servicos/srv-cras-01');
+    const detalheSpy = vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue(mockRespostaDetalhe);
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' })).toBeInTheDocument();
+    });
+
+    expect(detalheSpy).toHaveBeenCalledWith('srv-cras-01');
+    expect(screen.getByRole('button', { name: /Ir para a busca de serviços/i })).toBeInTheDocument();
+  });
+
+  it('deve ignorar query params externos (?fbclid, ?utm) na rota de detalhes e não repassá-los à API', async () => {
+    window.history.pushState({}, '', '/servicos/srv-cras-01?fbclid=abc123xyz&utm_source=social&utm_medium=cpc');
+    const detalheSpy = vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue(mockRespostaDetalhe);
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' })).toBeInTheDocument();
+    });
+
+    expect(detalheSpy).toHaveBeenCalledWith('srv-cras-01');
+  });
+
+  it('deve tolerar barra final na URL /servicos/:id/ carregando o serviço normalmente', async () => {
+    window.history.pushState({}, '', '/servicos/srv-cras-01/');
+    const detalheSpy = vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue(mockRespostaDetalhe);
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' })).toBeInTheDocument();
+    });
+
+    expect(detalheSpy).toHaveBeenCalledWith('srv-cras-01');
+  });
+
+  it('deve exibir tela de serviço indisponível sem disparar fetch para rotas inválidas ou caracteres ilegais', async () => {
+    window.history.pushState({}, '', '/servicos/invalido@@@');
+    const detalheSpy = vi.spyOn(servicoService, 'buscarDetalhesServico');
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Este serviço não está disponível para consulta')).toBeInTheDocument();
+    });
+
+    expect(detalheSpy).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: /Ir para a busca de serviços/i })).toBeInTheDocument();
+  });
+
+  it('deve conduzir foco para o campo de busca #ir-search-web ao clicar em "Ir para a busca" em acesso direto', async () => {
+    window.history.pushState({}, '', '/servicos/srv-cras-01');
+    vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue(mockRespostaDetalhe);
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' })).toBeInTheDocument();
+    });
+
+    const btnIrBusca = screen.getByRole('button', { name: /Ir para a busca de serviços/i });
+    await user.click(btnIrBusca);
+
+    await waitFor(() => {
+      const input = screen.getByLabelText(/qual serviço você procura\?/i);
+      expect(input).toHaveFocus();
+    });
+    expect(window.location.pathname).toBe('/');
+  });
+
+  it('deve navegar para a busca via SPA ao clicar no logo do Header estando na tela de detalhes', async () => {
+    window.history.pushState({}, '', '/servicos/srv-cras-01');
+    vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue(mockRespostaDetalhe);
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' })).toBeInTheDocument();
+    });
+
+    const logoLink = screen.getByRole('link', { name: /informaju/i });
+    await user.click(logoLink);
+
+    await waitFor(() => {
+      const input = screen.getByLabelText(/qual serviço você procura\?/i);
+      expect(input).toBeInTheDocument();
+      expect(input).toHaveFocus();
+    });
+    expect(window.location.pathname).toBe('/');
+  });
+
+  it('deve sincronizar com popstate quando o usuário usar Voltar/Avançar do navegador', async () => {
+    window.history.pushState({}, '', '/servicos/srv-cras-01');
+    vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue(mockRespostaDetalhe);
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' })).toBeInTheDocument();
+    });
+
+    // Simula navegador voltando para /
+    act(() => {
+      window.history.pushState({}, '', '/');
+      window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+    });
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/qual serviço você procura\?/i)).toBeInTheDocument();
+    });
   });
 });

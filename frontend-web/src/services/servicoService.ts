@@ -95,7 +95,7 @@ export async function buscarDetalhesServico(servicoId: string): Promise<ApiRespo
     throw new Error('Não foi possível conectar ao catálogo no momento. Tente novamente em instantes.');
   }
 
-  if (response.status === 404) {
+  if (response.status === 404 || response.status === 400) {
     throw new ServicoNaoDisponivelError();
   }
 

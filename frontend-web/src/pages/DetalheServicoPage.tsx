@@ -4,22 +4,34 @@ import { buscarDetalhesServico, ServicoNaoDisponivelError, LimiteRequisicoesErro
 import { AvisoFonteIndisponivel } from '../components/detalhes/AvisoFonteIndisponivel';
 import { BlocosConteudo } from '../components/detalhes/BlocosConteudo';
 import { SecaoFontesOficiais } from '../components/detalhes/SecaoFontesOficiais';
+import { BotaoCompartilharOrientacao } from '../components/detalhes/BotaoCompartilharOrientacao';
 import type { DetalheServico } from '../types/service';
 
 export interface DetalheServicoPageProps {
   servicoId: string;
   onBack: () => void;
+  cameFromSearch?: boolean;
+  isRotaInvalida?: boolean;
 }
 
 type EstadoDetalhe = 'CARREGANDO' | 'SUCESSO' | 'NAO_DISPONIVEL' | 'LIMITE' | 'ERRO';
 
-export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoId, onBack }) => {
-  const [estado, setEstado] = useState<EstadoDetalhe>('CARREGANDO');
+export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({
+  servicoId,
+  onBack,
+  cameFromSearch = false,
+  isRotaInvalida = false,
+}) => {
+  const [estado, setEstado] = useState<EstadoDetalhe>(isRotaInvalida ? 'NAO_DISPONIVEL' : 'CARREGANDO');
   const [detalhe, setDetalhe] = useState<DetalheServico | null>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const statusHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const carregarDetalhes = async () => {
+    if (isRotaInvalida) {
+      setEstado('NAO_DISPONIVEL');
+      return;
+    }
     setEstado('CARREGANDO');
     try {
       const resp = await buscarDetalhesServico(servicoId);
@@ -37,28 +49,43 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoI
   };
 
   useEffect(() => {
-    carregarDetalhes();
-  }, [servicoId]);
+    if (isRotaInvalida) {
+      setEstado('NAO_DISPONIVEL');
+    } else {
+      carregarDetalhes();
+    }
+  }, [servicoId, isRotaInvalida]);
 
   useEffect(() => {
-    if (estado === 'SUCESSO') {
+    if (estado === 'SUCESSO' && detalhe) {
+      document.title = `${detalhe.nome} — InformAju`;
       titleRef.current?.focus();
+    } else if (estado === 'NAO_DISPONIVEL' || isRotaInvalida) {
+      document.title = 'Serviço não disponível — InformAju';
+      statusHeadingRef.current?.focus();
     } else if (estado !== 'CARREGANDO') {
       statusHeadingRef.current?.focus();
     }
-  }, [estado]);
+  }, [estado, detalhe, isRotaInvalida]);
 
-  const renderBackBtn = () => (
-    <button
-      type="button"
-      onClick={onBack}
-      className="inline-flex items-center gap-2 font-semibold text-lg text-[#0B6B6B] hover:text-[#084F4F] min-h-[48px] py-2 mb-6 underline underline-offset-4 focus:outline-none focus:ring-3 focus:ring-[#084F4F] rounded-[4px]"
-      aria-label="Voltar aos resultados da busca"
-    >
-      <ArrowLeft className="w-5 h-5 shrink-0" aria-hidden="true" />
-      <span>Voltar aos resultados</span>
-    </button>
-  );
+  const renderBackBtn = () => {
+    const labelVoltar = cameFromSearch ? 'Voltar aos resultados' : 'Ir para a busca de serviços';
+    const ariaLabelVoltar = cameFromSearch
+      ? 'Voltar aos resultados da busca'
+      : 'Ir para a busca de serviços públicos';
+
+    return (
+      <button
+        type="button"
+        onClick={onBack}
+        className="inline-flex items-center gap-2 font-semibold text-lg text-[#0B6B6B] hover:text-[#084F4F] min-h-[48px] py-2 mb-6 underline underline-offset-4 focus:outline-none focus:ring-3 focus:ring-[#084F4F] rounded-[4px]"
+        aria-label={ariaLabelVoltar}
+      >
+        <ArrowLeft className="w-5 h-5 shrink-0" aria-hidden="true" />
+        <span>{labelVoltar}</span>
+      </button>
+    );
+  };
 
   if (estado === 'CARREGANDO') {
     return (
@@ -169,6 +196,10 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({ servicoI
           Orientações para quem busca atendimento em {detalhe.aplicabilidade?.municipio || 'Aracaju'}.
         </p>
       </header>
+
+      <div className="mb-6">
+        <BotaoCompartilharOrientacao detalhe={detalhe} />
+      </div>
 
       <AvisoFonteIndisponivel
         referencias={detalhe.referencias}

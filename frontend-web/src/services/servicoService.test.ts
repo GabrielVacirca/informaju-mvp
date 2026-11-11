@@ -167,6 +167,18 @@ describe('servicoService.buscarDetalhesServico', () => {
     await expect(buscarDetalhesServico('srv-inexistente')).rejects.toThrow(ServicoNaoDisponivelError);
   });
 
+  it('deve lançar ServicoNaoDisponivelError quando HTTP 400 (parâmetro/id inválido no backend)', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 400,
+      json: async () => ({
+        error: { code: 'PARAMETRO_DESCONHECIDO', message: 'Parâmetro inválido' },
+      }),
+    });
+
+    await expect(buscarDetalhesServico('srv-invalido')).rejects.toThrow(ServicoNaoDisponivelError);
+  });
+
   it('deve lançar LimiteRequisicoesError quando HTTP 429', async () => {
     globalThis.fetch = vi.fn().mockResolvedValue({
       ok: false,
