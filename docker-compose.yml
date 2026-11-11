@@ -19,6 +19,32 @@ services:
       retries: 10
       start_period: 30s
 
+  db-sync:
+    image: postgres:18-alpine
+    container_name: informaju-db-sync
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: informaju_db
+      PGUSER: informaju_user
+      PGPASSWORD: informaju_password
+      PGCLIENTENCODING: UTF8
+    volumes:
+      - ./scripts/db:/scripts/db:ro
+    entrypoint: ["/bin/sh", "-euc"]
+    command:
+      - |
+        for script in /scripts/db/*.sql; do
+          if [ -f "$$script" ]; then
+            echo "Aplicando $$script..."
+            psql -v ON_ERROR_STOP=1 -f "$$script"
+          fi
+        done
+    restart: "no"
+
   adminer:
     image: adminer:latest
     container_name: informaju-adminer
