@@ -59,10 +59,14 @@ export interface ApiErroResponse {
 }
 
 /* ==========================================================================
-   Modelos de Detalhes do Serviço (Feature 02 / ADR-021 / ADR-017)
+   Modelos de Detalhes do Serviço (Feature 02 e 03 / ADR-021 / ADR-017 / Onda 2)
    ========================================================================== */
 
 export type TipoBlocoPublicado = 'DOCUMENTOS_REQUISITOS' | 'ETAPAS' | 'ATENDIMENTO';
+
+export type NaturezaItemPublicado = 'OBRIGATORIO' | 'RECOMENDACAO' | 'OBSERVACAO';
+
+export type SituacaoBlocoPublicado = 'COM_ITENS' | 'SEM_DADOS_CONFIRMADOS';
 
 export type EstadoVerificacaoFonte =
   | 'SEM_TENTATIVA'
@@ -106,11 +110,15 @@ export interface ItemPublicado {
   texto: string;
   referenciaIds: string[];
   urlOficial: string | null;
+  natureza?: NaturezaItemPublicado | null;
+  requerConfirmacaoOficial?: boolean;
 }
 
 export interface BlocoPublicado {
   tipo: TipoBlocoPublicado;
   itens: ItemPublicado[];
+  situacao?: SituacaoBlocoPublicado | null;
+  referenciaIds?: string[] | null;
 }
 
 export interface DetalheServico {
