@@ -291,4 +291,132 @@ class ServicoControllerTest {
             .andExpect(jsonPath("$.error.code").value("PARAMETRO_DESCONHECIDO"))
             .andExpect(jsonPath("$.error.details[0].field").value("filtro"));
     }
+
+    // --- Novos Cenários da Onda 2 (Issue #20 - F05/F06 e RequestTraceFilter) ---
+
+    @Test
+    @DisplayName("GET /api/v1/servicos/{id} com dados da Onda 2 retorna natureza, situacao e propaga X-Request-Id")
+    void deveRetornarCamposOnda2EPropagarXRequestIdNoHeaderEBody() throws Exception {
+        String jsonOnda2 = """
+            {
+              "referencias": [
+                {
+                  "referenciaId": "ref-semfas-01",
+                  "nome": "Portal SEMFAS",
+                  "url": "https://www.aracaju.se.gov.br/assistenciasocial"
+                }
+              ],
+              "blocos": [
+                {
+                  "tipo": "DOCUMENTOS_REQUISITOS",
+                  "situacao": "COM_ITENS",
+                  "referenciaIds": ["ref-semfas-01"],
+                  "itens": [
+                    {
+                      "itemId": "item-doc-01",
+                      "ordem": 1,
+                      "texto": "Documento com foto",
+                      "natureza": "OBRIGATORIO",
+                      "requerConfirmacaoOficial": true,
+                      "referenciaIds": ["ref-semfas-01"],
+                      "urlOficial": "https://aracaju.se.gov.br"
+                    }
+                  ]
+                }
+              ]
+            }
+            """;
+
+        Servico s = new Servico(
+            "srv-onda2-01",
+            "ver-pub-2026-002",
+            "Serviço Onda 2",
+            "servico onda 2",
+            "Breve",
+            "breve",
+            "org-1",
+            "Org Teste",
+            EsferaGoverno.MUNICIPAL,
+            Instant.parse("2026-10-14T10:00:00Z"),
+            Instant.now(),
+            "Explicação completa",
+            "Aracaju/SE",
+            "Limites",
+            jsonOnda2
+        );
+        repository.adicionar(s);
+
+        mockMvc.perform(get("/api/v1/servicos/srv-onda2-01")
+                .header("X-Request-Id", "req-onda2-teste-123")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isOk())
+            .andExpect(header().string("X-Request-Id", "req-onda2-teste-123"))
+            .andExpect(header().string("Cache-Control", "no-store"))
+            .andExpect(jsonPath("$.meta.requestId").value("req-onda2-teste-123"))
+            .andExpect(jsonPath("$.data.blocos[0].situacao").value("COM_ITENS"))
+            .andExpect(jsonPath("$.data.blocos[0].referenciaIds[0]").value("ref-semfas-01"))
+            .andExpect(jsonPath("$.data.blocos[0].itens[0].natureza").value("OBRIGATORIO"))
+            .andExpect(jsonPath("$.data.blocos[0].itens[0].requerConfirmacaoOficial").value(true))
+            .andExpect(jsonPath("$.data.blocos[0].itens[0].urlOficial").value("https://aracaju.se.gov.br"));
+    }
+
+    @Test
+    @DisplayName("Propaga X-Request-Id do cabeçalho em envelopes de erro (400, 422)")
+    void devePropagarXRequestIdEmEnvelopesDeErro() throws Exception {
+        mockMvc.perform(get("/api/v1/servicos")
+                .header("X-Request-Id", "req-erro-trace-999")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isUnprocessableEntity())
+            .andExpect(header().string("X-Request-Id", "req-erro-trace-999"))
+            .andExpect(jsonPath("$.error.requestId").value("req-erro-trace-999"));
+
+        mockMvc.perform(get("/api/v1/servicos/srv-inexistente")
+                .header("X-Request-Id", "req-404-trace-888")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isNotFound())
+            .andExpect(header().string("X-Request-Id", "req-404-trace-888"))
+            .andExpect(jsonPath("$.error.requestId").value("req-404-trace-888"));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/servicos/{id} com bloco sem itens normaliza para SEM_DADOS_CONFIRMADOS")
+    void deveRetornarBlocoComSituacaoSemDadosConfirmadosQuandoItensVazio() throws Exception {
+        String jsonVazio = """
+            {
+              "referencias": [],
+              "blocos": [
+                {
+                  "tipo": "DOCUMENTOS_REQUISITOS",
+                  "situacao": "SEM_DADOS_CONFIRMADOS",
+                  "itens": []
+                }
+              ]
+            }
+            """;
+
+        Servico s = new Servico(
+            "srv-sem-dados-01",
+            "ver-pub-2026-003",
+            "Serviço Sem Dados",
+            "servico sem dados",
+            "Breve",
+            "breve",
+            "org-1",
+            "Org Teste",
+            EsferaGoverno.MUNICIPAL,
+            Instant.parse("2026-10-14T10:00:00Z"),
+            Instant.now(),
+            "Explicação",
+            "Aracaju/SE",
+            "Limites",
+            jsonVazio
+        );
+        repository.adicionar(s);
+
+        mockMvc.perform(get("/api/v1/servicos/srv-sem-dados-01")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.blocos[0].situacao").value("SEM_DADOS_CONFIRMADOS"))
+            .andExpect(jsonPath("$.data.blocos[0].itens", empty()));
+    }
 }
