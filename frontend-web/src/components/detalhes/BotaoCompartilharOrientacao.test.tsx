@@ -11,17 +11,17 @@ const mockDetalhe: DetalheServico = {
   nome: 'Atendimento Social no CRAS',
   explicacao: 'Apoio social no CRAS.',
   orgao: {
-    id: 'org-semfas',
+    orgaoId: 'org-semfas',
     nome: 'SEMFAS',
     esfera: 'MUNICIPAL',
   },
   aplicabilidade: {
     municipio: 'Aracaju',
+    uf: 'SE',
     descricao: 'Para moradores de Aracaju.',
   },
   limitesOrientacao: 'Informativo.',
   publicadaEm: '2026-10-14T10:00:00Z',
-  atualizadaEm: '2026-10-14T10:00:00Z',
   referencias: [],
   blocos: [],
 };

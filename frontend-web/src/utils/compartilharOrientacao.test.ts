@@ -13,17 +13,17 @@ const mockDetalheBase: DetalheServico = {
   explicacao:
     'O Centro de Referência de Assistência Social (CRAS) é a porta de entrada para os serviços sociais do município. Nele, a família pode se inscrever ou atualizar o Cadastro Único (CadÚnico), solicitar auxílios e receber acompanhamento com assistentes sociais.',
   orgao: {
-    id: 'org-semfas-aju',
+    orgaoId: 'org-semfas-aju',
     nome: 'Secretaria Municipal da Assistência Social (SEMFAS)',
     esfera: 'MUNICIPAL',
   },
   aplicabilidade: {
     municipio: 'Aracaju',
+    uf: 'SE',
     descricao: 'Disponível para residentes de Aracaju/SE em situação de vulnerabilidade.',
   },
   limitesOrientacao: 'As informações contidas neste guia são informativas.',
   publicadaEm: '2026-10-14T10:00:00Z',
-  atualizadaEm: '2026-10-14T10:00:00Z',
   referencias: [
     {
       referenciaId: 'ref-semfas-01',
@@ -31,6 +31,8 @@ const mockDetalheBase: DetalheServico = {
       nome: 'Portal da Assistência Social de Aracaju',
       orgaoNome: 'Prefeitura Municipal de Aracaju',
       url: 'https://www.aracaju.se.gov.br/assistenciasocial',
+      trechoOuSecao: null,
+      dataNaFonte: null,
       camposSustentados: ['nome', 'explicacao'],
       verificacao: {
         estado: 'ULTIMA_TENTATIVA_SUCESSO',
@@ -107,7 +109,7 @@ describe('compartilharOrientacao', () => {
               estado: 'ULTIMA_TENTATIVA_FALHOU',
               tentativaRegistradaEm: '2026-10-15T08:00:00Z',
               ultimaVerificacaoBemSucedidaEm: '2026-10-10T08:00:00Z',
-              aviso: 'Fonte instável',
+              aviso: { codigo: 'FONTE_INDISPONIVEL', fonteId: 'fonte-semfas', mensagem: 'Fonte instável' },
             },
           },
         ],
