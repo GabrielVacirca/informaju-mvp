@@ -57,12 +57,16 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({
   }, [servicoId, isRotaInvalida]);
 
   useEffect(() => {
-    if (estado === 'SUCESSO') {
+    if (estado === 'SUCESSO' && detalhe) {
+      document.title = `${detalhe.nome} — InformAju`;
       titleRef.current?.focus();
+    } else if (estado === 'NAO_DISPONIVEL' || isRotaInvalida) {
+      document.title = 'Serviço não disponível — InformAju';
+      statusHeadingRef.current?.focus();
     } else if (estado !== 'CARREGANDO') {
       statusHeadingRef.current?.focus();
     }
-  }, [estado]);
+  }, [estado, detalhe, isRotaInvalida]);
 
   const renderBackBtn = () => {
     const labelVoltar = cameFromSearch ? 'Voltar aos resultados' : 'Ir para a busca de serviços';
