@@ -87,6 +87,8 @@ No terminal, na raiz do repositório (`informaju-mvp`):
 docker compose up -d
 ```
 > **Como saber que deu certo:** Abra no navegador `http://localhost:8081` (Adminer). O banco `informaju_db` já terá a extensão `pg_trgm` ativada!
+>
+> **Sincronização automática de DDL e Seeds (`db-sync`):** O `docker-compose.yml` inclui o serviço idempotente `informaju-db-sync`, que aguarda o PostgreSQL ficar saudável e aplica todos os arquivos em `scripts/db/*.sql` (incluindo o seed `03-seed-cras-detalhes.sql` da Onda 2) tanto em volumes novos quanto em volumes já existentes de ondas anteriores. Em caso de dúvida ou erro após atualizar a branch, basta rodar novamente `docker compose up -d` (ou `docker compose down -v && docker compose up -d` se quiser zerar o volume local).
 > 
 > **Dados de login no Adminer:**
 > - **Sistema:** `PostgreSQL`
@@ -361,14 +363,14 @@ flowchart TD
 
 #### Guia de Priorização para o Time (Onda 2):
 
-| Prioridade | Tarefa Planejada | Camada | Depende de quem? | Pode rodar em paralelo com? | Por que essa ordem? |
+| Prioridade | Tarefa / Status na `main` | Camada | Depende de quem? | Pode rodar em paralelo com? | Por que essa ordem? |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| **1ª (Marco Zero)** | **#20 (`O2-01`)** Backend Contrato Onda 2 & MDC | Backend / SQL | Ninguém (`main` atual) | **Issue #21 (`O2-02`)** | Adiciona `natureza`, `requerConfirmacaoOficial`, `situacao` e desserialização segura por campo na API de detalhes. |
-| **1ª (Paralela)** | **#21 (`O2-02`)** Recorte inteligente no Bot CI | CI / GitHub | Ninguém (`main` atual) | **Issue #20 (`O2-01`)** | Garante que o bot de review priorize arquivos de código antes de `docs/` em todos os PRs da Onda 2. |
-| **2ª (Paralela)** | **#22 (`O2-03`)** Web Documentos & Etapas | Web | **Issue #20 (`O2-01`)** | **Issue #23 (`O2-04`)** | Consome os novos campos opcionais para badges, fonte por item, confirmação oficial e cartão de ausência (`RN-05`). |
-| **2ª (Paralela)** | **#23 (`O2-04`)** Mobile Documentos & Etapas | Mobile | **Issue #20 (`O2-01`)** | **Issue #22 (`O2-03`)** | Implementa o equivalente em Flutter com correções de contraste `#9A2F19`, `Semantics(header: true)` e testes `320dp @ 200%`. |
-| **3ª (Paralela)** | **#24 (`O2-05`)** Web Rota Estável & Compartilhar | Web | **Issue #22 (`O2-03`)** | **Issue #25 (`O2-06`)** | Adiciona `/servicos/{servicoId}` (`History API` + `popstate`) e compartilhamento acessível após estabilizar `DetalheServicoPage`. |
-| **3ª (Paralela)** | **#25 (`O2-06`)** Mobile Compartilhar & Links Reais | Mobile | **Issue #23 (`O2-04`)** | **Issue #24 (`O2-05`)** | Adiciona `share_plus` + `url_launcher` com abstrações testáveis e botão in-flow após estabilizar `DetalhesServicoScreen`. |
+| **1ª (Marco Zero)** | **#20 (`O2-01`)** Backend Contrato Onda 2 & MDC *(✅ Concluída — PR #27)* | Backend / SQL | Ninguém (`main` atual) | **Issue #21 (`O2-02`)** | Adiciona `natureza`, `requerConfirmacaoOficial`, `situacao` e desserialização segura por campo na API de detalhes. |
+| **1ª (Paralela)** | **#21 (`O2-02`)** Recorte inteligente no Bot CI *(✅ Concluída — PR #26)* | CI / GitHub | Ninguém (`main` atual) | **Issue #20 (`O2-01`)** | Garante que o bot de review priorize arquivos de código antes de `docs/` em todos os PRs da Onda 2. |
+| **2ª (Paralela)** | **#22 (`O2-03`)** Web Documentos & Etapas *(✅ Concluída — PR #28)* | Web | **Issue #20 (`O2-01`)** | **Issue #23 (`O2-04`)** | Consome os novos campos opcionais para badges, fonte por item, confirmação oficial e cartão de ausência (`RN-05`). |
+| **2ª (Paralela)** | **#23 (`O2-04`)** Mobile Documentos & Etapas *(⏳ Liberada)* | Mobile | **Issue #20 (`O2-01`)** | **Issue #22 (`O2-03`)** | Implementa o equivalente em Flutter com correções de contraste `#9A2F19`, `Semantics(header: true)` e testes `320dp @ 200%`. |
+| **3ª (Paralela)** | **#24 (`O2-05`)** Web Rota Estável & Compartilhar *(✅ Concluída — PR #29)* | Web | **Issue #22 (`O2-03`)** | **Issue #25 (`O2-06`)** | Adiciona `/servicos/{servicoId}` (`History API` + `popstate`) e compartilhamento acessível após estabilizar `DetalheServicoPage`. |
+| **3ª (Paralela)** | **#25 (`O2-06`)** Mobile Compartilhar & Links Reais *(🔒 Aguarda #23)* | Mobile | **Issue #23 (`O2-04`)** | **Issue #24 (`O2-05`)** | Adiciona `share_plus` + `url_launcher` com abstrações testáveis e botão in-flow após estabilizar `DetalhesServicoScreen`. |
 
 ---
 

@@ -2,8 +2,8 @@
 
 **Fatia Vertical:** Onda 2 — Preparar e Agir (Release 1 do Roadmap: `F13` / `MVP-06`, mais fechamento real de `F07`/`MVP-03` no Mobile)  
 **Issues Relacionadas (Milestone `Onda 2 - Preparar e Agir`):**  
-- ⚛️ **Frontend Web:** [Issue #24 (`O2-05`)](https://github.com/GabrielVacirca/informaju-mvp/issues/24) — Rota estável `/servicos/{servicoId}` + botão acessível *"Compartilhar orientação"* (Web Share API + Clipboard)  
-- 📱 **Frontend Mobile:** [Issue #25 (`O2-06`)](https://github.com/GabrielVacirca/informaju-mvp/issues/25) — Compartilhar orientação (`share_plus` + fallback Clipboard) + abertura real de links externos (`url_launcher`)  
+- ⚛️ **Frontend Web:** [Issue #24 (`O2-05`)](https://github.com/GabrielVacirca/informaju-mvp/issues/24) *(Concluída — PR #29)* — Rota estável `/servicos/{servicoId}` + botão acessível *"Compartilhar orientação"* (Web Share API + Clipboard)  
+- 📱 **Frontend Mobile:** [Issue #25 (`O2-06`)](https://github.com/GabrielVacirca/informaju-mvp/issues/25) *(A Fazer — aguarda #23)* — Compartilhar orientação (`share_plus` + fallback Clipboard) + abertura real de links externos (`url_launcher`)  
 **Versão:** 0.1.0  
 **Público-alvo:** Pessoas desenvolvedoras Web (React 19) e Mobile (Flutter) finalizando a jornada de compartilhamento seguro da Release 1.
 
@@ -90,8 +90,8 @@ Criar um formatador puro e testável unitariamente (`formatarTextoCompartilhamen
 
 ## 5. Checklist de Aceite da Feature
 
-- [ ] Rota Web `/servicos/{servicoId}` abre o detalhe diretamente e suporta `popstate` (botão Voltar do navegador).
-- [ ] Web Share + fallback Clipboard funcionam e anunciam status em `aria-live="polite"`, sem erro em `AbortError`.
-- [ ] Mobile abre links externos via `url_launcher` (abstração testada) e compartilha via `share_plus` + fallback `Clipboard`.
-- [ ] Texto compartilhado não vaza termos de busca nem dados pessoais (`RN-10`).
-- [ ] `npm test`, `npm run build`, `flutter analyze` e `flutter test` 100% verdes.
+- [x] Rota Web `/servicos/{servicoId}` abre o detalhe diretamente e suporta `popstate` (botão Voltar do navegador) — *Issue #24 / PR #29*.
+- [x] Web Share + fallback Clipboard funcionam e anunciam status em `aria-live="polite"`, sem erro em `AbortError` — *Issue #24 / PR #29*.
+- [ ] Mobile abre links externos via `url_launcher` (abstração testada) e compartilha via `share_plus` + fallback `Clipboard` *(Issue #25 — pendente)*.
+- [x] Texto compartilhado na Web não vaza termos de busca nem dados pessoais (`RN-10`) *(Mobile pendente na Issue #25)*.
+- [ ] `npm test` (77/77 na Web no PR #29), `npm run build` (limpo na Web), `flutter analyze` e `flutter test` (atualização Mobile da Issue #25 pendente) 100% verdes.

@@ -1,7 +1,8 @@
 # Issues Prontas para os Devs — Onda 2 (Preparar e Agir / Release 1)
 
 **Milestone no GitHub:** `Onda 2 - Preparar e Agir` (Milestone #3)  
-**Ordem de referência:** Issues abertas no GitHub **#20 a #25** (Milestone `Onda 2 - Preparar e Agir`).  
+**Status na `main` (11/11/2026):** Issues **#20** (PR #27), **#21** (PR #26), **#22** (PR #28) e **#24** (PR #29) concluídas e fechadas; Issues **#23** e **#25** abertas em `A Fazer (Todo)` no projeto `InformAju - MVP`.  
+**Ordem de referência:** Issues **#20 a #25** (Milestone `Onda 2 - Preparar e Agir`).  
 **Base documental:**
 - [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-2.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-2.md) (v0.1.1)
 - [`docs/design/HANDOFF-ONDA-2.md`](../design/HANDOFF-ONDA-2.md) (v0.1.1)
@@ -13,9 +14,9 @@
 
 ## Ordem de Execução e Paralelismo
 
-1. **Lote 1 (Paralelo — liberado agora):** [**Issue #20 (`O2-01` Backend)**](https://github.com/GabrielVacirca/informaju-mvp/issues/20) e [**Issue #21 (`O2-02` CI)**](https://github.com/GabrielVacirca/informaju-mvp/issues/21) — partem direto da `main`.
-2. **Lote 2 (Paralelo entre si, após Issue #20):** [**Issue #22 (`O2-03` Web Documentos/Etapas)**](https://github.com/GabrielVacirca/informaju-mvp/issues/22) e [**Issue #23 (`O2-04` Mobile Documentos/Etapas)**](https://github.com/GabrielVacirca/informaju-mvp/issues/23).
-3. **Lote 3 (Paralelo entre si):** [**Issue #24 (`O2-05` Web Rota Estável & Compartilhar)**](https://github.com/GabrielVacirca/informaju-mvp/issues/24) depende da **#22**; [**Issue #25 (`O2-06` Mobile Compartilhar & Links Reais)**](https://github.com/GabrielVacirca/informaju-mvp/issues/25) depende da **#23**.
+1. **Lote 1 (Concluído na `main`):** [**Issue #20 (`O2-01` Backend)**](https://github.com/GabrielVacirca/informaju-mvp/issues/20) *(Concluída — PR #27, `9938559`)* e [**Issue #21 (`O2-02` CI)**](https://github.com/GabrielVacirca/informaju-mvp/issues/21) *(Concluída — PR #26, `c3a8c2b`)*.
+2. **Lote 2 (Web concluída; Mobile liberada):** [**Issue #22 (`O2-03` Web Documentos/Etapas)**](https://github.com/GabrielVacirca/informaju-mvp/issues/22) *(Concluída — PR #28, `ade9f1d`)* e [**Issue #23 (`O2-04` Mobile Documentos/Etapas)**](https://github.com/GabrielVacirca/informaju-mvp/issues/23) *(A Fazer — desbloqueada por #20)*.
+3. **Lote 3 (Web concluída; Mobile aguarda #23):** [**Issue #24 (`O2-05` Web Rota Estável & Compartilhar)**](https://github.com/GabrielVacirca/informaju-mvp/issues/24) *(Concluída — PR #29, `f9800cb`)*; [**Issue #25 (`O2-06` Mobile Compartilhar & Links Reais)**](https://github.com/GabrielVacirca/informaju-mvp/issues/25) *(Aguarda #23)*.
 
 ---
 

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status do Plano:** Planejamento concluído, auditado e aprovado por Gabriel Vacirca em 10/11/2026 na branch `main` (após merge do PR #19); **Issues #20 a #25 abertas no GitHub** (`Milestone: Onda 2 - Preparar e Agir`, detalhadas em `docs/tasks/ISSUES-ONDA-2.md`) prontas para implementação pelos devs.
+**Status do Plano:** Planejamento aprovado por Gabriel Vacirca em 10/11/2026; Tasks 1 (`Issue #20` / PR #27), 2 (`Issue #21` / PR #26), 3 (`Issue #22` / PR #28) e Web de `O2-05` (`Issue #24` / PR #29) concluídas e mescladas na `main`. Em execução: trilha Mobile (**#23** liberada e **#25** aguardando #23, detalhadas em `docs/tasks/ISSUES-ONDA-2.md`).
 
 **Goal:** Concluir as funcionalidades da **Onda 2 — Preparar e Agir** (`F05`/`MVP-04`, `F06`/`MVP-05` e `F13`/`MVP-06`) e fechar a abertura real de links externos no Mobile (`F07`/`MVP-03`) juntamente com o polimento técnico de rastreabilidade (`MDC`) e revisão automatizada (CI), encerrando a **Release 1** do Roadmap do InformAju em Backend, Web e Mobile com 100% de aderência à acessibilidade 50+.
 
