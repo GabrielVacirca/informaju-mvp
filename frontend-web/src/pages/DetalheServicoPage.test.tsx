@@ -65,7 +65,7 @@ describe('DetalheServicoPage', () => {
     const onBack = vi.fn();
     const user = userEvent.setup();
 
-    render(<DetalheServicoPage servicoId="srv-cras-aracaju-01" onBack={onBack} />);
+    render(<DetalheServicoPage servicoId="srv-cras-aracaju-01" onBack={onBack} cameFromSearch={true} />);
 
     expect(screen.getByText('Carregando informações')).toBeInTheDocument();
 
@@ -84,6 +84,47 @@ describe('DetalheServicoPage', () => {
     const btnVoltar = screen.getByRole('button', { name: /Voltar aos resultados/i });
     await user.click(btnVoltar);
     expect(onBack).toHaveBeenCalledTimes(1);
+
+    // Deve renderizar o botão Compartilhar Orientação
+    const btnCompartilhar = screen.getByRole('button', {
+      name: /compartilhar orientação sobre atendimento social no cras/i,
+    });
+    expect(btnCompartilhar).toBeInTheDocument();
+  });
+
+  it('deve exibir rótulo "Ir para a busca de serviços" quando cameFromSearch for false (acesso direto)', async () => {
+    vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue(mockDetalhe);
+    const onBack = vi.fn();
+
+    render(
+      <DetalheServicoPage
+        servicoId="srv-cras-aracaju-01"
+        onBack={onBack}
+        cameFromSearch={false}
+      />
+    );
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' })).toBeInTheDocument();
+    });
+
+    const btnVoltar = screen.getByRole('button', { name: /Ir para a busca de serviços/i });
+    expect(btnVoltar).toBeInTheDocument();
+  });
+
+  it('deve exibir mensagem amigável de serviço não disponível sem chamar a API quando isRotaInvalida for true', async () => {
+    const buscarSpy = vi.spyOn(servicoService, 'buscarDetalhesServico');
+
+    render(
+      <DetalheServicoPage
+        servicoId="invalido"
+        onBack={vi.fn()}
+        isRotaInvalida={true}
+      />
+    );
+
+    expect(screen.getByText('Este serviço não está disponível para consulta')).toBeInTheDocument();
+    expect(buscarSpy).not.toHaveBeenCalled();
   });
 
   it('deve exibir mensagem amigável quando o serviço não for encontrado (404)', async () => {
