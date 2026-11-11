@@ -1,8 +1,8 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
 **Versão:** 1.0.0
-**Status:** Tarefas 1 a 9 e Checkpoint "Pronto para Desenvolver" aprovados; Onda 1 (Issues #7 a #12) concluída e mesclada na `main` (PR #19); planejamento da Onda 2 consolidado na `main`.
-**Atualizado em:** 10/11/2026
+**Status:** Tarefas 1 a 9 e Checkpoint "Pronto para Desenvolver" aprovados; Onda 1 (Issues #7 a #12) concluída; Onda 2 na `main` com **Issues #20, #21, #22 e #24 concluídas** (PRs #27, #26, #28 e #29 mesclados) e trilha Mobile restante (**#23** e **#25**).
+**Atualizado em:** 11/11/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
 ## Visão geral
@@ -102,9 +102,12 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 10/11/2026:**
+**Atualização de 11/11/2026 (Onda 2 — CI, Backend e Web concluídos na `main`):**
+- **PRs #26 (`#21` CI), #27 (`#20` Backend), #28 (`#22` Web Documentos/Etapas) e #29 (`#24` Web Rota Estável & Compartilhar)** concluídos e mesclados na `main`, além de `db-sync` idempotente no `docker-compose.yml`.
+- **Próximo passo:** Executar a trilha Mobile restante da Onda 2 (Release 1): **#23** (Mobile Documentos/Etapas — liberada) e **#25** (Mobile Compartilhar e abertura real de links externos — aguarda #23), seguindo `docs/tasks/ISSUES-ONDA-2.md` e `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`.
+
+**Registro anterior — 10/11/2026 (Fechamento da Onda 1):**
 - **Checkpoint "Pronto para Desenvolver" aprovado** em 05/11/2026 por Gabriel e **Onda 1 (Primeiro Corte Vertical - Issues #7 a #12)** concluída e mesclada na `main`: Backend (PRs #14 e #15), Web (PRs #17 e #18) e Mobile (PRs #16 e #19).
-- **Próximo passo:** Abertura das Issues da Onda 2 (Release 1: `F05`, `F06`, `F13`) no GitHub e início da execução pelos devs conforme `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`.
 
 **Registro histórico — 22/10/2026:**
 - **Tarefa 8 Concluída:** Repositório GitHub (`GabrielVacirca/informaju-mvp`) estruturado com labels, milestones e issues #1 a #12; monólito modular Spring Boot (Java 21 / Maven); projeto Web (React 19 / TypeScript / Vite / Tailwind); projeto Mobile (Flutter 3.29+ / Dart 3.7+); `docker-compose.yml` (PostgreSQL 18.6 com extensão `pg_trgm` + Adminer); pipeline CI no GitHub Actions; e catálogo de Agent Skills em `.agent/skills/`.

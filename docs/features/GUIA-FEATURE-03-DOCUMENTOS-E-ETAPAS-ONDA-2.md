@@ -2,10 +2,10 @@
 
 **Fatia Vertical:** Onda 2 — Preparar e Agir (Release 1 do Roadmap: `F05` / `MVP-04` e `F06` / `MVP-05`)  
 **Issues Relacionadas (Milestone `Onda 2 - Preparar e Agir`):**  
-- ☕ **Backend:** [Issue #20 (`O2-01`)](https://github.com/GabrielVacirca/informaju-mvp/issues/20) — Evolução retrocompatível de `GET /api/v1/servicos/{servicoId}` + polimento `RequestTraceFilter` / SLF4J `MDC`  
-- 🤖 **CI:** [Issue #21 (`O2-02`)](https://github.com/GabrielVacirca/informaju-mvp/issues/21) — Priorização de código-fonte no recorte de diff em `.github/scripts/ai-code-review.js`  
-- ⚛️ **Frontend Web:** [Issue #22 (`O2-03`)](https://github.com/GabrielVacirca/informaju-mvp/issues/22) — Distinção de natureza, fonte por item, confirmação em etapa e ausência conhecida (`BlocosConteudo` / `DetalheServicoPage`)  
-- 📱 **Frontend Mobile:** [Issue #23 (`O2-04`)](https://github.com/GabrielVacirca/informaju-mvp/issues/23) — Distinção de natureza, fonte por item, confirmação em etapa e ausência conhecida (`BlocoConteudo` / `DetalhesServicoScreen`)  
+- ☕ **Backend:** [Issue #20 (`O2-01`)](https://github.com/GabrielVacirca/informaju-mvp/issues/20) *(Concluída — PR #27)* — Evolução retrocompatível de `GET /api/v1/servicos/{servicoId}` + polimento `RequestTraceFilter` / SLF4J `MDC`  
+- 🤖 **CI:** [Issue #21 (`O2-02`)](https://github.com/GabrielVacirca/informaju-mvp/issues/21) *(Concluída — PR #26)* — Priorização de código-fonte no recorte de diff em `.github/scripts/ai-code-review.js`  
+- ⚛️ **Frontend Web:** [Issue #22 (`O2-03`)](https://github.com/GabrielVacirca/informaju-mvp/issues/22) *(Concluída — PR #28)* — Distinção de natureza, fonte por item, confirmação em etapa e ausência conhecida (`BlocosConteudo` / `DetalheServicoPage`)  
+- 📱 **Frontend Mobile:** [Issue #23 (`O2-04`)](https://github.com/GabrielVacirca/informaju-mvp/issues/23) *(A Fazer — desbloqueada)* — Distinção de natureza, fonte por item, confirmação em etapa e ausência conhecida (`BlocoConteudo` / `DetalhesServicoScreen`)  
 **Versão:** 0.1.0  
 **Público-alvo:** Pessoas desenvolvedoras das trilhas Backend, Web e Mobile implementando o detalhamento completo de preparação e próximos passos da Onda 2.
 
@@ -107,7 +107,8 @@ Consulte os detalhes formais em [`PROPOSTA-CONTRATOS-ONDA-2.md`](../development/
 
 ## 6. Checklist de Aceite da Feature
 
-- [ ] `mvn clean test --batch-mode` verde com regressão + testes Onda 2 + testes de `RequestTraceFilter`/`MDC`.
-- [ ] `npm test` e `npm run build` verdes na Web com novos testes de `BlocosConteudo` e `DetalheServicoPage`.
-- [ ] `flutter analyze` (0 issues) e `flutter test` verdes com verificações `320dp @ 200%` e `meetsGuideline(...)`.
-- [ ] Rastreabilidade preservada: `F05` (`MVP-04`) e `F06` (`MVP-05`) atendidos em Backend, Web e Mobile sem dados inventados.
+- [x] `mvn clean test --batch-mode` verde com regressão + testes Onda 2 + testes de `RequestTraceFilter`/`MDC` (87/87 testes na Issue #20 / PR #27).
+- [x] `node --test .github/scripts/ai-code-review.test.mjs` verde (9/9 testes na Issue #21 / PR #26).
+- [x] `npm test` e `npm run build` verdes na Web com novos testes de `BlocosConteudo`, `SecaoFontesOficiais`, `DetalheServicoPage` e `urlOficial` (49/49 testes na Issue #22 / PR #28).
+- [ ] `flutter analyze` (0 issues) e `flutter test` verdes com verificações `320dp @ 200%` e `meetsGuideline(...)` (Issue #23 — pendente).
+- [ ] Rastreabilidade preservada: `F05` (`MVP-04`) e `F06` (`MVP-05`) atendidos em Backend, Web e Mobile sem dados inventados (Backend e Web concluídos; Mobile pendente).

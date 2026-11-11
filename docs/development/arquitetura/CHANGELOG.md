@@ -1,5 +1,35 @@
 # Changelog de Arquitetura
 
+## [1.0.45] - 2026-11-11
+
+### Fechamento da Trilha Web da Onda 2 (Rota Estável e Compartilhar Orientação — Issue #24 / PR #29) e Docker Compose Idempotente
+
+- **Issue #24 Concluída ([Onda 2 - Web] Rota Estável `/servicos/{servicoId}` e Compartilhar Orientação — PR #29 / `f9800cb`):**
+  - Implementado utilitário puro `frontend-web/src/utils/compartilharOrientacao.ts` (`construirUrlPublicaServico`, `formatarTextoCompartilhamento`, `compartilharOrientacao`) em estrita conformidade com `RN-10` e `HANDOFF-ONDA-2.md` (Web Share API sem `await` prévio, tratamento silencioso de `AbortError`, fallback para Clipboard sem vazar dados pessoais ou termos de busca).
+  - Criado componente acessível `BotaoCompartilharOrientacao.tsx` com altura mínima `48px`, prevenção contra clique duplo e região `<div role="status" aria-live="polite">` mantida permanentemente no DOM.
+  - Evoluídos `App.tsx`, `Header.tsx`, `DetalheServicoPage.tsx` e `servicoService.ts` com roteador SPA sobre `History API` (`/servicos/{servicoId}`, normalização de barra final, ignorando query params externos, `popstate`, `document.title` dinâmico, foco diferenciado entre acesso direto `#ir-search-web` e retorno ao card de origem, além de mapeamento de HTTP 400 e 404 para `ServicoNaoDisponivelError`).
+  - Documentada nota técnica de implantação para SPA fallback (`try_files` / Custom Error Response 200 `/index.html`) em `docs/superpowers/plans/2026-11-11-issue-24-web-rota-estavel-compartilhar.md`.
+  - Suíte Web verificada com **`77/77` testes Vitest aprovados** em `19` arquivos e `tsc -b && vite build` limpo.
+- **Adaptação de Banco no `docker-compose.yml` (`db-sync`):**
+  - Adicionado o serviço one-shot idempotente `db-sync` (`postgres:18-alpine`, dependente de `postgres` `service_healthy`, com `PGCLIENTENCODING: UTF8`) aplicando automaticamente todos os scripts em `scripts/db/*.sql` via `psql -v ON_ERROR_STOP=1`. Isso garante que `docker compose up -d` atualize tanto bancos novos quanto volumes `informaju_postgres_data` preexistentes com o schema e o seed `03-seed-cras-detalhes.sql` da Onda 2.
+
+## [1.0.44] - 2026-11-10
+
+### Avanço da Onda 2 na `main`: CI Bot, Contrato Backend F05/F06 + MDC e Web Documentos/Etapas (PRs #26, #27 e #28)
+
+- **Issue #21 Concluída ([Onda 2 - CI] Priorizar código no recorte de diff do bot de Code Review — PR #26 / `c3a8c2b`):**
+  - `.github/scripts/ai-code-review.js` reorganizado em três camadas (Domínio Puro, Infraestrutura/Gateways e Orquestração & Entrypoint CLI) com guarda `ehExecucaoDiretaCli` e sanitização de segredos (`sanitizarSegredo`).
+  - `priorizarDiffParaReview` ordena blocos de `backend/`, `frontend-web/`, `mobile/`, `scripts/` e `.github/` antes de `docs/` e demais caminhos no recorte de `50000` caracteres enviado ao Gemini (`CT-O2-14`), validado por `9/9` testes em `.github/scripts/ai-code-review.test.mjs`.
+- **Issue #20 Concluída ([Onda 2 - Backend] Evolução de Contrato F05/F06 e `RequestTraceFilter` — PR #27 / `9938559`):**
+  - Adicionados `NaturezaItemPublicado` (`OBRIGATORIO`, `RECOMENDACAO`, `OBSERVACAO`) e `SituacaoBlocoPublicado` (`COM_ITENS`, `SEM_DADOS_CONFIRMADOS`), além da extensão retrocompatível de `ItemPublicadoDto` (preservando construtor de 5 argumentos) e `BlocoPublicadoDto` (preservando construtor de 2 argumentos).
+  - Implementado `UrlOficialValidador` (aceita apenas `http`/`https` com host válido e sem `userInfo`) e evoluído `ConteudoDetalheParser` com fallback por campo (sem zerar `referencias`/`blocos` em enums desconhecidos) e normalização de invariantes de situação/ordem.
+  - Adicionado `RequestTraceFilter extends OncePerRequestFilter` (`com.informaju.common.filter`) para resolução e propagação de `X-Request-Id` no atributo da requisição, cabeçalho de resposta e SLF4J `MDC` (com limpeza garantida em `finally`).
+  - Atualizado `scripts/db/03-seed-cras-detalhes.sql` com `situacao`, `natureza`, `requerConfirmacaoOficial` e `urlOficial` oficiais para `srv-cras-aracaju-01`; suíte Maven verificada com `87/87` testes aprovados.
+- **Issue #22 Concluída ([Onda 2 - Web] Documentos, Requisitos e Etapas — PR #28 / `ade9f1d`):**
+  - Adicionado utilitário `frontend-web/src/utils/urlOficial.ts` (`sanitizarUrlOficial`) e estendidos os tipos em `frontend-web/src/types/service.ts` (`NaturezaItemPublicado`, `SituacaoBlocoPublicado`, campos opcionais em `ItemPublicado` e `BlocoPublicado`).
+  - Evoluído `BlocosConteudo.tsx` para receber `referencias`, exibir badges de natureza (`Obrigatório` `#FFF0EB`/`#9A2F19`/`#C4492E`, `Recomendação` `#E6F3F1`/`#084F4F`/`#0B6B6B`, `Observação` `#F0F3F2`/`#1F2933`/`#7B8985`), linha desduplicada `Fonte: ...` por item, link seguro `Consultar fonte: ...` (`min-h-[48px]` + `sr-only`), caixa calma `Confirme antes de seguir` (`requerConfirmacaoOficial`) e cartões neutros `CartaoAusencia` (`RN-05`); `SecaoFontesOficiais.tsx` e `DetalheServicoPage.tsx` integrados à sanitização e passagem de referências.
+  - Suíte Web verificada com `49/49` testes Vitest aprovados em `17` arquivos e `tsc -b && vite build` limpo; também incluiu simplificação de parâmetros wildcard em `mobile/lib/ui/screens/busca_servicos_screen.dart` (`46/46` testes Flutter verdes e `0` issues no `flutter analyze`).
+
 ## [1.0.43] - 2026-11-10
 
 ### Planejamento e Abertura das Issues #20 a #25 da Onda 2 (Preparar e Agir / Release 1)
