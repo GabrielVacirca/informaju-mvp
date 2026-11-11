@@ -1,4 +1,4 @@
--- Script de Seed para Homologação e Demonstração da Feature 02 (Detalhes do Serviço)
+-- Script de Seed para Homologação e Demonstração da Feature 02 e Onda 2 (Detalhes do Serviço)
 -- Serviço oficial: Atendimento Social no CRAS (SEMFAS - Aracaju/SE)
 
 INSERT INTO servicos (
@@ -54,11 +54,15 @@ INSERT INTO servicos (
       "blocos": [
         {
           "tipo": "DOCUMENTOS_REQUISITOS",
+          "situacao": "COM_ITENS",
+          "referenciaIds": ["ref-semfas-01"],
           "itens": [
             {
               "itemId": "item-doc-01",
               "ordem": 1,
               "texto": "Documento de identidade com foto (RG ou CNH) de todos que moram na casa.",
+              "natureza": "OBRIGATORIO",
+              "requerConfirmacaoOficial": false,
               "referenciaIds": ["ref-semfas-01"],
               "urlOficial": null
             },
@@ -66,6 +70,8 @@ INSERT INTO servicos (
               "itemId": "item-doc-02",
               "ordem": 2,
               "texto": "Comprovante de residência atualizado no município de Aracaju (conta de água ou luz).",
+              "natureza": "RECOMENDACAO",
+              "requerConfirmacaoOficial": false,
               "referenciaIds": ["ref-semfas-01"],
               "urlOficial": null
             }
@@ -73,18 +79,24 @@ INSERT INTO servicos (
         },
         {
           "tipo": "ETAPAS",
+          "situacao": "COM_ITENS",
+          "referenciaIds": ["ref-semfas-01"],
           "itens": [
             {
               "itemId": "item-etapa-01",
               "ordem": 1,
               "texto": "Compareça ao CRAS mais próximo do seu bairro levando os documentos originais.",
+              "natureza": null,
+              "requerConfirmacaoOficial": true,
               "referenciaIds": ["ref-semfas-01"],
-              "urlOficial": null
+              "urlOficial": "https://www.aracaju.se.gov.br/assistenciasocial"
             },
             {
               "itemId": "item-etapa-02",
               "ordem": 2,
               "texto": "Realize a entrevista inicial com a equipe de assistência social.",
+              "natureza": null,
+              "requerConfirmacaoOficial": false,
               "referenciaIds": ["ref-semfas-01"],
               "urlOficial": null
             }
@@ -92,11 +104,15 @@ INSERT INTO servicos (
         },
         {
           "tipo": "ATENDIMENTO",
+          "situacao": "COM_ITENS",
+          "referenciaIds": ["ref-semfas-01"],
           "itens": [
             {
               "itemId": "item-atend-01",
               "ordem": 1,
               "texto": "Atendimento presencial de segunda a sexta-feira, das 07h às 16h.",
+              "natureza": null,
+              "requerConfirmacaoOficial": false,
               "referenciaIds": ["ref-semfas-01"],
               "urlOficial": null
             }
