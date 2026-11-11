@@ -1,6 +1,6 @@
 # Issue #24: Web — Rota Estável `/servicos/{servicoId}` e Compartilhar Orientação (`O2-05`) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Implementar na aplicação Web (React 19 / TypeScript) o roteamento SPA nativo via History API com rota direta `/servicos/{servicoId}` e o recurso acessível "Compartilhar orientação" (`F13`/`MVP-06`), garantindo privacidade estrita (`RN-10`), acessibilidade 50+ e fechamento da jornada navegável da Release 1.
 
@@ -79,7 +79,7 @@ frontend-web/src/
   - `export interface ResultadoCompartilhamento { status: StatusCompartilhamento }`
   - `export async function compartilharOrientacao(detalhe: DetalheServico, urlServico: string): Promise<ResultadoCompartilhamento>`
 
-- [ ] **Step 1: Escrever testes unitários em `compartilharOrientacao.test.ts`**
+- [x] **Step 1: Escrever testes unitários em `compartilharOrientacao.test.ts`**
 
 Criar `frontend-web/src/utils/compartilharOrientacao.test.ts`:
 - Testar `construirUrlPublicaServico`:
@@ -101,12 +101,12 @@ Criar `frontend-web/src/utils/compartilharOrientacao.test.ts`:
   - Quando `navigator.share` lançar outro erro ou for `undefined`: aciona fallback de `navigator.clipboard.writeText` e retorna `{ status: 'COPIADO' }`.
   - Quando tanto `share` quanto `clipboard` falharem: retorna `{ status: 'INDISPONIVEL' }`.
 
-- [ ] **Step 2: Executar testes no Vitest e verificar falha esperada**
+- [x] **Step 2: Executar testes no Vitest e verificar falha esperada**
 
 Run: `cd frontend-web && npx vitest run src/utils/compartilharOrientacao.test.ts`
 Expected: FAIL (arquivo ainda não existe).
 
-- [ ] **Step 3: Implementar `compartilharOrientacao.ts`**
+- [x] **Step 3: Implementar `compartilharOrientacao.ts`**
 
 Criar `frontend-web/src/utils/compartilharOrientacao.ts`:
 - Função `truncarTextoEmFronteira(texto: string, limite = 220): string`: normaliza espaços, trunca no último espaço `<= limite` e adiciona `…` se exceder.
@@ -120,12 +120,12 @@ Criar `frontend-web/src/utils/compartilharOrientacao.ts`:
   - `catch` de `AbortError` retorna `{ status: 'CANCELADO' }`.
   - Fallback para `navigator.clipboard?.writeText`.
 
-- [ ] **Step 4: Executar testes no Vitest e verificar aprovação**
+- [x] **Step 4: Executar testes no Vitest e verificar aprovação**
 
 Run: `cd frontend-web && npx vitest run src/utils/compartilharOrientacao.test.ts`
 Expected: PASS (todos os testes verdes).
 
-- [ ] **Step 5: Commit da Task 1**
+- [x] **Step 5: Commit da Task 1**
 
 ```bash
 git add frontend-web/src/utils/compartilharOrientacao.ts frontend-web/src/utils/compartilharOrientacao.test.ts
@@ -148,7 +148,7 @@ git commit -m "feat(web): implementar utilitario e formatador puro de compartilh
   - `export interface BotaoCompartilharOrientacaoProps { detalhe: DetalheServico }`
   - `export const BotaoCompartilharOrientacao: React.FC<BotaoCompartilharOrientacaoProps>`
 
-- [ ] **Step 1: Escrever testes em `BotaoCompartilharOrientacao.test.tsx`**
+- [x] **Step 1: Escrever testes em `BotaoCompartilharOrientacao.test.tsx`**
 
 Criar `frontend-web/src/components/detalhes/BotaoCompartilharOrientacao.test.tsx`:
 - Renderiza botão com texto `"Compartilhar orientação"`, ícone com `aria-hidden="true"`, classe `min-h-[48px]` e `aria-label="Compartilhar orientação sobre {detalhe.nome}"`.
@@ -158,12 +158,12 @@ Criar `frontend-web/src/components/detalhes/BotaoCompartilharOrientacao.test.tsx
 - Ao clicar e resultar em `INDISPONIVEL`: atualiza com `"Não foi possível compartilhar automaticamente neste aparelho. Você pode copiar o endereço desta página na barra do navegador."`.
 - Proteção contra clique duplo: botão fica desabilitado (`isSharing === true`) durante a resolução da promise.
 
-- [ ] **Step 2: Executar testes no Vitest e verificar falha esperada**
+- [x] **Step 2: Executar testes no Vitest e verificar falha esperada**
 
 Run: `cd frontend-web && npx vitest run src/components/detalhes/BotaoCompartilharOrientacao.test.tsx`
 Expected: FAIL.
 
-- [ ] **Step 3: Implementar `BotaoCompartilharOrientacao.tsx`**
+- [x] **Step 3: Implementar `BotaoCompartilharOrientacao.tsx`**
 
 Criar `frontend-web/src/components/detalhes/BotaoCompartilharOrientacao.tsx`:
 - Usar ícone `Share2` de `lucide-react` com `aria-hidden="true"`.
@@ -173,12 +173,12 @@ Criar `frontend-web/src/components/detalhes/BotaoCompartilharOrientacao.tsx`:
 - Região live acessível:
   `<div role="status" aria-live="polite" className="mt-2 text-base text-[#1F2933] font-medium min-h-[24px]">{mensagemFeedback}</div>`
 
-- [ ] **Step 4: Executar testes no Vitest e confirmar aprovação**
+- [x] **Step 4: Executar testes no Vitest e confirmar aprovação**
 
 Run: `cd frontend-web && npx vitest run src/components/detalhes/BotaoCompartilharOrientacao.test.tsx`
 Expected: PASS.
 
-- [ ] **Step 5: Commit da Task 2**
+- [x] **Step 5: Commit da Task 2**
 
 ```bash
 git add frontend-web/src/components/detalhes/BotaoCompartilharOrientacao.tsx frontend-web/src/components/detalhes/BotaoCompartilharOrientacao.test.tsx
@@ -206,7 +206,7 @@ git commit -m "feat(web): criar componente acessivel BotaoCompartilharOrientacao
     - Insere `BotaoCompartilharOrientacao` logo abaixo do cabeçalho do serviço (`<header className="mb-6">`).
     - Renderiza `"Voltar aos resultados"` quando `cameFromSearch === true` e `"Ir para a busca de serviços"` quando `cameFromSearch === false`.
 
-- [ ] **Step 1: Escrever testes para HTTP 400 em `servicoService.test.ts` e novos comportamentos em `DetalheServicoPage.test.tsx`**
+- [x] **Step 1: Escrever testes para HTTP 400 em `servicoService.test.ts` e novos comportamentos em `DetalheServicoPage.test.tsx`**
 
 Em `frontend-web/src/services/servicoService.test.ts`:
 - Adicionar teste: `buscarDetalhesServico deve lançar ServicoNaoDisponivelError quando API retornar status 400`.
@@ -216,12 +216,12 @@ Em `frontend-web/src/pages/DetalheServicoPage.test.tsx`:
 - Adicionar teste: renderiza `BotaoCompartilharOrientacao` quando os dados do serviço forem carregados com sucesso.
 - Adicionar teste: quando `isRotaInvalida === true`, exibe diretamente a tela acolhedora de serviço indisponível sem chamar `buscarDetalhesServico`.
 
-- [ ] **Step 2: Executar testes no Vitest e verificar falhas esperadas**
+- [x] **Step 2: Executar testes no Vitest e verificar falhas esperadas**
 
 Run: `cd frontend-web && npx vitest run src/services/servicoService.test.ts src/pages/DetalheServicoPage.test.tsx`
 Expected: FAIL.
 
-- [ ] **Step 3: Implementar alterações em `servicoService.ts`, `Header.tsx` e `DetalheServicoPage.tsx`**
+- [x] **Step 3: Implementar alterações em `servicoService.ts`, `Header.tsx` e `DetalheServicoPage.tsx`**
 
 1. Em `frontend-web/src/services/servicoService.ts`:
 ```typescript
@@ -254,12 +254,12 @@ Adicionar prop `onNavigateHome?: (e: React.MouseEvent<HTMLAnchorElement>) => voi
   </div>
 ```
 
-- [ ] **Step 4: Executar testes no Vitest e confirmar aprovação**
+- [x] **Step 4: Executar testes no Vitest e confirmar aprovação**
 
 Run: `cd frontend-web && npx vitest run src/services/servicoService.test.ts src/pages/DetalheServicoPage.test.tsx`
 Expected: PASS.
 
-- [ ] **Step 5: Commit da Task 3**
+- [x] **Step 5: Commit da Task 3**
 
 ```bash
 git add frontend-web/src/services/servicoService.ts frontend-web/src/services/servicoService.test.ts frontend-web/src/components/Header.tsx frontend-web/src/pages/DetalheServicoPage.tsx frontend-web/src/pages/DetalheServicoPage.test.tsx
@@ -287,7 +287,7 @@ git commit -m "feat(web): suportar HTTP 400 como indisponivel, cameFromSearch em
   - Condução e limpeza de foco: `#ir-search-web` ao voltar de link direto; card de origem ao voltar da busca, limpando `ultimoCardFocadoRef.current = null`.
   - Manutenção permanente da `<div className="sr-only" role="status" aria-live="polite">` global montada no DOM.
 
-- [ ] **Step 1: Escrever testes de integração em `App.test.tsx`**
+- [x] **Step 1: Escrever testes de integração em `App.test.tsx`**
 
 Em `frontend-web/src/App.test.tsx`:
 - Testar: Abertura direta na URL `/servicos/srv-cras-aracaju-01` renderiza tela de detalhes sem exigir clique prévio na busca.
@@ -298,12 +298,12 @@ Em `frontend-web/src/App.test.tsx`:
 - Testar: Navegação pelo botão Voltar/Avançar do navegador dispara evento `popstate` e atualiza a view correspondente.
 - Testar: Clicar na logo do `Header` navega para `/` via SPA mantendo a aplicação montada.
 
-- [ ] **Step 2: Executar testes no Vitest e verificar falhas esperadas**
+- [x] **Step 2: Executar testes no Vitest e verificar falhas esperadas**
 
 Run: `cd frontend-web && npx vitest run src/App.test.tsx`
 Expected: FAIL nos novos cenários de rota.
 
-- [ ] **Step 3: Implementar o roteador SPA em `App.tsx`**
+- [x] **Step 3: Implementar o roteador SPA em `App.tsx`**
 
 Em `frontend-web/src/App.tsx`:
 1. Função pura auxiliar `extrairRota(pathname: string)`:
@@ -341,12 +341,12 @@ Em `frontend-web/src/App.tsx`:
      foca `#ir-search-web`.
 6. Garantir que a `<div className="sr-only" role="status" aria-live="polite">` continue montada incondicionalmente no layout principal.
 
-- [ ] **Step 4: Executar testes de `App.test.tsx` e confirmar aprovação**
+- [x] **Step 4: Executar testes de `App.test.tsx` e confirmar aprovação**
 
 Run: `cd frontend-web && npx vitest run src/App.test.tsx`
 Expected: PASS.
 
-- [ ] **Step 5: Commit da Task 4**
+- [x] **Step 5: Commit da Task 4**
 
 ```bash
 git add frontend-web/src/App.tsx frontend-web/src/App.test.tsx
@@ -367,7 +367,7 @@ git commit -m "feat(web): implementar roteador SPA na History API com popstate, 
   - `npm test` 100% verde (todas as suítes da aplicação Web passando).
   - `npm run build` executado com sucesso e zero avisos de tipo TypeScript.
 
-- [ ] **Step 1: Executar suite completa de testes e build no frontend-web**
+- [x] **Step 1: Executar suite completa de testes e build no frontend-web**
 
 Run: `cd frontend-web && npm test -- --run`
 Expected: PASS (todas as suítes verdes).
@@ -375,7 +375,7 @@ Expected: PASS (todas as suítes verdes).
 Run: `cd frontend-web && npm run build`
 Expected: PASS (build de produção no diretório `dist/` limpo).
 
-- [ ] **Step 2: Commit de finalização da Issue #24**
+- [x] **Step 2: Commit de finalização da Issue #24**
 
 ```bash
 git add docs/superpowers/plans/2026-11-11-issue-24-web-rota-estavel-compartilhar.md
@@ -386,16 +386,16 @@ git commit -m "docs(plan): registrar conclusao da Issue #24 e nota de SPA fallba
 
 ## Final Verification Checklist
 
-- [ ] `cd frontend-web && npm test -- --run` executa com 100% de sucesso.
-- [ ] `cd frontend-web && npm run build` gera a distribuição limpa sem erros de compilação TypeScript.
-- [ ] A rota `/servicos/{servicoId}` carrega diretamente o serviço ignorando query params externos.
-- [ ] Rotas inválidas (`/servicos/`, `/servicos/%E0%A4%A`, `/rota-inexistente`) exibem a tela acolhedora de indisponibilidade sem chamar a API de catálogo.
-- [ ] Em acesso direto (`!cameFromSearch`), o botão exibe `"Ir para a busca de serviços"` e foca `#ir-search-web` via `pushState` (sem usar `history.back()`).
-- [ ] Em acesso vindo da busca (`cameFromSearch === true`), o botão exibe `"Voltar aos resultados"` e restaura a lista com foco no card de origem, limpando a referência em seguida.
-- [ ] O botão `"Compartilhar orientação"` está posicionado em fluxo abaixo do cabeçalho do serviço com alvo mínimo de 48px e feedback anunciado em `<div role="status" aria-live="polite">` persistente.
-- [ ] `navigator.share` é chamado sem `await` prévio, trata `AbortError` silenciosamente e aciona fallback Clipboard em indisponibilidade/erro.
-- [ ] O texto compartilhado cumpre o template canônico de `HANDOFF-ONDA-2.md` §2.1 sem vazar dados pessoais ou termos de busca (`RN-10`).
-- [ ] O link do logo em `Header.tsx` navega para `/` via SPA preservando atalhos de teclado e cliques com teclas modificadoras.
+- [x] `cd frontend-web && npm test -- --run` executa com 100% de sucesso.
+- [x] `cd frontend-web && npm run build` gera a distribuição limpa sem erros de compilação TypeScript.
+- [x] A rota `/servicos/{servicoId}` carrega diretamente o serviço ignorando query params externos.
+- [x] Rotas inválidas (`/servicos/`, `/servicos/%E0%A4%A`, `/rota-inexistente`) exibem a tela acolhedora de indisponibilidade sem chamar a API de catálogo.
+- [x] Em acesso direto (`!cameFromSearch`), o botão exibe `"Ir para a busca de serviços"` e foca `#ir-search-web` via `pushState` (sem usar `history.back()`).
+- [x] Em acesso vindo da busca (`cameFromSearch === true`), o botão exibe `"Voltar aos resultados"` e restaura a lista com foco no card de origem, limpando a referência em seguida.
+- [x] O botão `"Compartilhar orientação"` está posicionado em fluxo abaixo do cabeçalho do serviço com alvo mínimo de 48px e feedback anunciado em `<div role="status" aria-live="polite">` persistente.
+- [x] `navigator.share` é chamado sem `await` prévio, trata `AbortError` silenciosamente e aciona fallback Clipboard em indisponibilidade/erro.
+- [x] O texto compartilhado cumpre o template canônico de `HANDOFF-ONDA-2.md` §2.1 sem vazar dados pessoais ou termos de busca (`RN-10`).
+- [x] O link do logo em `Header.tsx` navega para `/` via SPA preservando atalhos de teclado e cliques com teclas modificadoras.
 
 ---
 
@@ -406,3 +406,22 @@ git commit -m "docs(plan): registrar conclusao da Issue #24 e nota de SPA fallba
 3. **Type consistency:** Tipos, contratos e enums mantêm conformidade com `PROPOSTA-CONTRATOS-ONDA-2.md` e `HANDOFF-ONDA-2.md`.
 4. **Review Focus:** Os 5 cenários críticos (`AbortError`, query strings externas, IDs malformados na URL, foco de retorno e ausência de vazamento de dados privados) possuem testes unitários e de integração explícitos.
 5. **Proportion:** O plano é direto, mantendo o foco exclusivo no frontend Web da Issue #24 sem misturar com a raia Mobile (Issue #25).
+
+---
+
+## Nota Técnica de Implantação: SPA Fallback para Produção (S3 / CloudFront / Nginx)
+
+Com a introdução das rotas estáveis `/servicos/{servicoId}` via History API, qualquer requisição direta do navegador (F5 ou abertura por link compartilhado) fará uma requisição HTTP `GET /servicos/...` ao servidor web de hospedagem estática.
+Para que a aplicação funcione em produção sem retornar HTTP 404 estático do servidor web:
+
+1. **Nginx:**
+   ```nginx
+   location / {
+       try_files $uri $uri/ /index.html;
+   }
+   ```
+2. **AWS CloudFront / S3:**
+   - Configurar Custom Error Response para HTTP 404 e HTTP 403 com resposta 200 OK apontando para `/index.html`.
+3. **Vercel / Netlify:**
+   - Já suportado via rewrites em `vercel.json` ou `_redirects` (`/* /index.html 200`).
+
