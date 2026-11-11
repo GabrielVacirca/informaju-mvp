@@ -78,6 +78,8 @@ describe('DetalheServicoPage', () => {
     expect(screen.getByText('Prefeitura de Aracaju · SEMFAS')).toBeInTheDocument();
     expect(screen.getByText('Famílias em situação de vulnerabilidade em Aracaju.')).toBeInTheDocument();
     expect(screen.getByText('RG de todos os membros')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Como buscar atendimento?' })).toBeInTheDocument();
+    expect(screen.getByText('Passo a passo não detalhado pela fonte')).toBeInTheDocument();
 
     const btnVoltar = screen.getByRole('button', { name: /Voltar aos resultados/i });
     await user.click(btnVoltar);
