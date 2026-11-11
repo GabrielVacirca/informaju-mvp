@@ -5,6 +5,7 @@ import com.informaju.catalogo.dto.DetalheServicoResponse;
 import com.informaju.catalogo.service.ServicoService;
 import com.informaju.common.exception.ContratoException;
 import com.informaju.common.exception.ContratoException.DetalheErro;
+import com.informaju.common.filter.RequestTraceFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -105,18 +106,14 @@ public class ServicoController {
     }
 
     private String resolverRequestId(HttpServletRequest request) {
-        String requestId = obterOuGerarRequestId(request);
         if (request != null) {
-            request.setAttribute("requestId", requestId);
-        }
-        return requestId;
-    }
-
-    private String obterOuGerarRequestId(HttpServletRequest request) {
-        if (request != null) {
-            String headerId = request.getHeader("X-Request-Id");
+            Object reqIdAttr = request.getAttribute(RequestTraceFilter.REQUEST_ID_ATTR);
+            if (reqIdAttr instanceof String reqIdStr && !reqIdStr.isBlank()) {
+                return reqIdStr;
+            }
+            String headerId = request.getHeader(RequestTraceFilter.REQUEST_ID_HEADER);
             if (headerId != null && !headerId.isBlank()) {
-                return headerId;
+                return headerId.trim();
             }
         }
         return "req-" + UUID.randomUUID().toString().substring(0, 8);
