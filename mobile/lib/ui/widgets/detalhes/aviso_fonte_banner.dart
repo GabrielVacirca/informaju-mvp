@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/formatters/data_formatter.dart';
 import '../../../core/theme.dart';
 import '../../../data/models/referencia_publica.dart';
@@ -39,68 +40,69 @@ class AvisoFonteBanner extends StatelessWidget {
             color: AppTheme.alertBackground,
             border: Border.all(color: AppTheme.divider, width: 1.0),
           ),
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(
-                  width: 4.0,
-                  color: AppTheme.alertBorder,
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Icon(
-                              Icons.warning_amber_rounded,
-                              color: AppTheme.coral,
-                              size: 28.0,
-                            ),
-                            const SizedBox(width: 10.0),
-                            Expanded(
-                              child: Text(
-                                tituloAviso,
-                                style: const TextStyle(
-                                  fontSize: 18.0,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppTheme.textDark,
-                                ),
+          child: Stack(
+            children: [
+              Positioned(
+                left: 0,
+                top: 0,
+                bottom: 0,
+                width: 4.0,
+                child: Container(color: AppTheme.alertBorder),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(left: 4.0),
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.warning_amber_rounded,
+                            color: AppTheme.alertForeground,
+                            size: 28.0,
+                          ),
+                          const SizedBox(width: 10.0),
+                          Expanded(
+                            child: Text(
+                              tituloAviso,
+                              style: const TextStyle(
+                                fontSize: 18.0,
+                                fontWeight: FontWeight.bold,
+                                color: AppTheme.textDark,
                               ),
-                            ),
-                          ],
-                        ),
-                        if (nomesFontes.isNotEmpty) ...[
-                          const SizedBox(height: 6.0),
-                          Text(
-                            'Fonte afetada: $nomesFontes',
-                            style: const TextStyle(
-                              fontSize: 16.0,
-                              fontWeight: FontWeight.w600,
-                              color: AppTheme.textSecondary,
-                              height: 1.4,
                             ),
                           ),
                         ],
-                        const SizedBox(height: 10.0),
+                      ),
+                      if (nomesFontes.isNotEmpty) ...[
+                        const SizedBox(height: 6.0),
                         Text(
-                          'Não foi possível confirmar atualizações nesta fonte no momento. Esta orientação foi publicada em $dataFormatada. Confirme as informações no canal oficial antes de seguir.',
+                          'Fonte afetada: $nomesFontes',
                           style: const TextStyle(
                             fontSize: 16.0,
-                            color: AppTheme.textDark,
-                            height: 1.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppTheme.textSecondary,
+                            height: 1.4,
                           ),
                         ),
                       ],
-                    ),
+                      const SizedBox(height: 10.0),
+                      Text(
+                        'Não foi possível confirmar atualizações nesta fonte no momento. Esta orientação foi publicada em $dataFormatada. Confirme as informações no canal oficial antes de seguir.',
+                        style: const TextStyle(
+                          fontSize: 16.0,
+                          color: AppTheme.textDark,
+                          height: 1.5,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
