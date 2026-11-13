@@ -102,9 +102,9 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 11/11/2026 (Onda 2 — CI, Backend e Web concluídos na `main`):**
-- **PRs #26 (`#21` CI), #27 (`#20` Backend), #28 (`#22` Web Documentos/Etapas) e #29 (`#24` Web Rota Estável & Compartilhar)** concluídos e mesclados na `main`, além de `db-sync` idempotente no `docker-compose.yml`.
-- **Próximo passo:** Executar a trilha Mobile restante da Onda 2 (Release 1): **#23** (Mobile Documentos/Etapas — liberada) e **#25** (Mobile Compartilhar e abertura real de links externos — aguarda #23), seguindo `docs/tasks/ISSUES-ONDA-2.md` e `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`.
+**Atualização de 13/11/2026 (Onda 2 — Release 1 concluída em código):**
+- **PRs #26 (`#21` CI), #27 (`#20` Backend), #28 (`#22` Web Documentos/Etapas), #29 (`#24` Web Rota Estável & Compartilhar) e #31 (`#23` Mobile Documentos/Etapas)** concluídos e mesclados na `main`.
+- **Issue #25 (Mobile Compartilhar Orientação e abertura real de links externos):** Concluída na branch `feature/issue-25-mobile-compartilhar-orientacao`, com 79/79 testes Flutter verdes e 0 issues no `flutter analyze`. Pronta para PR e revisão humana por Gabriel Vacirca.
 
 **Registro anterior — 10/11/2026 (Fechamento da Onda 1):**
 - **Checkpoint "Pronto para Desenvolver" aprovado** em 05/11/2026 por Gabriel e **Onda 1 (Primeiro Corte Vertical - Issues #7 a #12)** concluída e mesclada na `main`: Backend (PRs #14 e #15), Web (PRs #17 e #18) e Mobile (PRs #16 e #19).

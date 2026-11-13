@@ -8,18 +8,18 @@ import 'package:informaju_mobile/data/models/verificacao_fonte.dart';
 
 void main() {
   group('CompartilhamentoFormatter', () {
-    final detalheBase = DetalheServico(
+    const detalheBase = DetalheServico(
       servicoId: 'srv-cras-01',
       versaoPublicadaId: 'ver-01',
       nome: 'Atendimento Social no CRAS',
       explicacao:
           'O Centro de Referência de Assistência Social (CRAS) é a porta de entrada para os serviços de proteção e assistência básica no município de Aracaju, oferecendo acolhimento, orientação e inclusão em programas sociais para famílias e pessoas em vulnerabilidade.',
-      orgao: const OrgaoResumo(
+      orgao: OrgaoResumo(
         orgaoId: 'org-semfas',
         nome: 'Secretaria Municipal da Assistência Social',
         esfera: 'MUNICIPAL',
       ),
-      aplicabilidade: const Aplicabilidade(
+      aplicabilidade: Aplicabilidade(
         municipio: 'Aracaju',
         uf: 'SE',
         descricao: 'Famílias residentes em Aracaju.',
@@ -35,13 +35,13 @@ void main() {
           url: 'https://www.aracaju.se.gov.br/assistenciasocial',
           trechoOuSecao: 'Atendimento',
           dataNaFonte: '2026-10-01',
-          camposSustentados: const ['nome', 'explicacao'],
-          verificacao: const VerificacaoFonte(
+          camposSustentados: ['nome', 'explicacao'],
+          verificacao: VerificacaoFonte(
             estado: EstadoVerificacaoFonte.ultimaTentativaSucesso,
           ),
         ),
       ],
-      blocos: const [],
+      blocos: [],
     );
 
     test('deve formatar texto canonico completo com link publico InformAju', () {
@@ -67,16 +67,16 @@ void main() {
     });
 
     test('deve exibir aviso de busca junto ao orgao quando a fonte nao tiver URL valida', () {
-      final detalheSemUrl = DetalheServico(
+      const detalheSemUrl = DetalheServico(
         servicoId: 'srv-02',
         versaoPublicadaId: 'ver-01',
         nome: 'Serviço Sem Link',
         explicacao: 'Explicação curta.',
-        orgao: const OrgaoResumo(orgaoId: '1', nome: 'SMTT', esfera: 'MUNICIPAL'),
-        aplicabilidade: const Aplicabilidade(municipio: 'Aracaju', uf: 'SE', descricao: 'Todos'),
+        orgao: OrgaoResumo(orgaoId: '1', nome: 'SMTT', esfera: 'MUNICIPAL'),
+        aplicabilidade: Aplicabilidade(municipio: 'Aracaju', uf: 'SE', descricao: 'Todos'),
         publicadaEm: '2026-10-14T10:00:00Z',
         limitesOrientacao: 'Limites.',
-        referencias: const [
+        referencias: [
           ReferenciaPublica(
             referenciaId: 'ref-sem-link',
             fonteId: 'f-1',
@@ -87,7 +87,7 @@ void main() {
             verificacao: VerificacaoFonte(estado: EstadoVerificacaoFonte.semTentativa),
           ),
         ],
-        blocos: const [],
+        blocos: [],
       );
 
       final texto = CompartilhamentoFormatter.formatar(detalheSemUrl);
@@ -96,16 +96,16 @@ void main() {
     });
 
     test('deve incluir alerta ADR-017 quando houver referencia com falha', () {
-      final detalheComFalha = DetalheServico(
+      const detalheComFalha = DetalheServico(
         servicoId: 'srv-03',
         versaoPublicadaId: 'ver-01',
         nome: 'Serviço com Falha de Fonte',
         explicacao: 'Explicação.',
-        orgao: const OrgaoResumo(orgaoId: '1', nome: 'SMS', esfera: 'MUNICIPAL'),
-        aplicabilidade: const Aplicabilidade(municipio: 'Aracaju', uf: 'SE', descricao: 'Todos'),
+        orgao: OrgaoResumo(orgaoId: '1', nome: 'SMS', esfera: 'MUNICIPAL'),
+        aplicabilidade: Aplicabilidade(municipio: 'Aracaju', uf: 'SE', descricao: 'Todos'),
         publicadaEm: '2026-10-14T10:00:00Z',
         limitesOrientacao: 'Limites.',
-        referencias: const [
+        referencias: [
           ReferenciaPublica(
             referenciaId: 'ref-falha',
             fonteId: 'f-1',
@@ -119,7 +119,7 @@ void main() {
             ),
           ),
         ],
-        blocos: const [],
+        blocos: [],
       );
 
       final texto = CompartilhamentoFormatter.formatar(detalheComFalha);
