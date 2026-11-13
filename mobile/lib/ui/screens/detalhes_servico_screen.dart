@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/services/abridor_link_externo.dart';
+import '../../core/services/compartilhador_orientacao.dart';
+import '../../core/services/compartilhamento_formatter.dart';
 import '../../core/theme.dart';
 import '../../data/datasources/catalogo_api_client.dart';
 import '../../data/models/detalhe_servico.dart';
@@ -18,12 +21,16 @@ class DetalhesServicoScreen extends StatefulWidget {
   final String servicoId;
   final ServicoResumo? servicoResumo;
   final CatalogoApiClient? apiClient;
+  final AbridorLinkExterno? abridorLink;
+  final CompartilhadorOrientacao? compartilhador;
 
   const DetalhesServicoScreen({
     super.key,
     required this.servicoId,
     this.servicoResumo,
     this.apiClient,
+    this.abridorLink,
+    this.compartilhador,
   });
 
   @override
@@ -32,6 +39,11 @@ class DetalhesServicoScreen extends StatefulWidget {
 
 class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
   late final CatalogoApiClient _client;
+  late final AbridorLinkExterno _abridorLink;
+  late final CompartilhadorOrientacao _compartilhador;
+  final FocusNode _focusNodeCompartilhar = FocusNode();
+  bool _compartilhando = false;
+
   _EstadoDetalhes _estado = _EstadoDetalhes.carregando;
   DetalheServico? _detalhe;
   String _mensagemErro = '';
@@ -40,11 +52,14 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
   void initState() {
     super.initState();
     _client = widget.apiClient ?? CatalogoApiClient();
+    _abridorLink = widget.abridorLink ?? const AbridorLinkExternoLauncher();
+    _compartilhador = widget.compartilhador ?? const CompartilhadorOrientacaoNativo();
     _carregarDetalhes();
   }
 
   @override
   void dispose() {
+    _focusNodeCompartilhar.dispose();
     if (widget.apiClient == null) {
       _client.dispose();
     }
@@ -66,7 +81,7 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
     } on CatalogoApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        if (e.statusCode == 404) {
+        if (e.statusCode == 404 || e.statusCode == 400) {
           _estado = _EstadoDetalhes.naoEncontrado;
         } else {
           _mensagemErro = e.message;
@@ -86,18 +101,92 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
     Navigator.of(context).pop();
   }
 
-  void _abrirLink(String url) {
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Acessando canal oficial no navegador: $url',
-          style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600),
+  Future<void> _abrirLink(String url) async {
+    final sucesso = await _abridorLink.abrir(url);
+    if (!sucesso && mounted) {
+      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text(
+            'Não foi possível abrir o link oficial no navegador. Tente novamente mais tarde.',
+            style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600),
+          ),
+          backgroundColor: AppTheme.primaryDark,
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 6),
+          action: SnackBarAction(
+            label: 'Fechar',
+            textColor: Colors.white,
+            onPressed: () {
+              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+            },
+          ),
         ),
-        backgroundColor: AppTheme.primaryDark,
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+      );
+    }
+  }
+
+  Future<void> _compartilharOrientacao() async {
+    if (_compartilhando || _detalhe == null) return;
+
+    setState(() {
+      _compartilhando = true;
+    });
+
+    try {
+      final texto = CompartilhamentoFormatter.formatar(_detalhe!);
+
+      Rect? sharePositionOrigin;
+      final renderBox = context.findRenderObject() as RenderBox?;
+      if (renderBox != null && renderBox.hasSize) {
+        final size = renderBox.size;
+        sharePositionOrigin = renderBox.localToGlobal(Offset.zero) & size;
+      }
+
+      final resultado = await _compartilhador.compartilhar(
+        texto,
+        assunto: 'InformAju: ${_detalhe!.nome}',
+        sharePositionOrigin: sharePositionOrigin,
+      );
+
+      if (!mounted) return;
+
+      if (resultado.status == StatusCompartilhamento.copiado &&
+          resultado.mensagemFeedback != null) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              resultado.mensagemFeedback!,
+              style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600),
+            ),
+            backgroundColor: AppTheme.primaryDark,
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 4),
+          ),
+        );
+      } else if (resultado.status == StatusCompartilhamento.indisponivel &&
+          resultado.mensagemFeedback != null) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              resultado.mensagemFeedback!,
+              style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600),
+            ),
+            backgroundColor: AppTheme.alertOutline,
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 6),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _compartilhando = false;
+        });
+      }
+    }
   }
 
   @override
@@ -191,7 +280,45 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
 
             // Seção de Apresentação e Explicação
             SecaoExplicacao(detalhe: detalhe),
-            const SizedBox(height: 20.0),
+            const SizedBox(height: 16.0),
+
+            // Botão in-flow "Compartilhar orientação" (F13 / MVP-06 / CT-O2-07)
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 56.0),
+              child: ElevatedButton.icon(
+                focusNode: _focusNodeCompartilhar,
+                onPressed: _compartilhando ? null : _compartilharOrientacao,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.primaryTeal,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20.0,
+                    vertical: 16.0,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.0),
+                  ),
+                ),
+                icon: const Icon(
+                  Icons.share_outlined,
+                  size: 24.0,
+                  color: Colors.white,
+                ),
+                label: Text(
+                  _compartilhando
+                      ? 'Compartilhando...'
+                      : 'Compartilhar orientação',
+                  semanticsLabel:
+                      'Compartilhar orientação sobre ${detalhe.nome}',
+                  style: const TextStyle(
+                    fontSize: 18.0,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24.0),
 
             // Bloco de Documentos / Requisitos (sempre renderizado conforme RN-05)
             BlocoConteudo(
