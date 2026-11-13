@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:informaju_mobile/core/services/abridor_link_externo.dart';
+import 'package:informaju_mobile/core/services/compartilhador_orientacao.dart';
 import 'package:informaju_mobile/data/datasources/catalogo_api_client.dart';
 import 'package:informaju_mobile/ui/screens/detalhes_servico_screen.dart';
 
@@ -297,4 +299,332 @@ void main() {
       expect(find.text('Onde buscar atendimento'), findsNothing);
     },
   );
+
+  testWidgets(
+    'DetalhesServicoScreen deve renderizar FeedbackDetalhes.naoEncontrado em caso de HTTP 400',
+    (tester) async {
+      final mockClient = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'error': {
+              'code': 'REQUISICAO_INVALIDA',
+              'message': 'Requisição inválida.',
+            },
+          }),
+          400,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final apiClient = CatalogoApiClient(
+        client: mockClient,
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: DetalhesServicoScreen(
+            servicoId: 'srv-invalido',
+            apiClient: apiClient,
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+      expect(find.text('Serviço não disponível para consulta'), findsOneWidget);
+      expect(find.text('Voltar aos resultados da busca'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'DetalhesServicoScreen deve exibir botao in-flow Compartilhar orientacao e acionar CompartilhadorOrientacao',
+    (tester) async {
+      final mockClient = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'data': {
+              'servicoId': 'srv-cras-aracaju-01',
+              'versaoPublicadaId': 'ver-01',
+              'nome': 'Atendimento no CRAS',
+              'explicacao': 'Explicação completa do CRAS.',
+              'orgao': {'orgaoId': 'org-01', 'nome': 'SEMFAS', 'esfera': 'MUNICIPAL'},
+              'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Para famílias.'},
+              'publicadaEm': '2026-10-14T15:00:00Z',
+              'limitesOrientacao': 'Limites de teste.',
+              'referencias': [
+                {
+                  'referenciaId': 'ref-1',
+                  'fonteId': 'f-1',
+                  'nome': 'Portal Aracaju',
+                  'orgaoNome': 'Prefeitura',
+                  'url': 'https://aracaju.se.gov.br',
+                  'verificacao': {'estado': 'ULTIMA_TENTATIVA_SUCESSO'},
+                },
+              ],
+              'blocos': [],
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final apiClient = CatalogoApiClient(
+        client: mockClient,
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+
+      String? textoCompartilhado;
+      final compartilhador = _FakeCompartilhadorOrientacao(
+        aoCompartilhar: (texto) {
+          textoCompartilhado = texto;
+          return const ResultadoCompartilhamento(
+            status: StatusCompartilhamento.copiado,
+            mensagemFeedback: 'Orientação copiada para a área de transferência.',
+          );
+        },
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: DetalhesServicoScreen(
+            servicoId: 'srv-cras-aracaju-01',
+            apiClient: apiClient,
+            compartilhador: compartilhador,
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      // Botão in-flow renderizado com rótulo e tamanho mínimo 56dp
+      final botaoFinder = find.widgetWithText(ElevatedButton, 'Compartilhar orientação');
+      expect(botaoFinder, findsOneWidget);
+      final botaoSize = tester.getSize(botaoFinder);
+      expect(botaoSize.height, greaterThanOrEqualTo(56.0));
+
+      // Clicar no botão aciona compartilhamento e exibe feedback SnackBar
+      await tester.tap(botaoFinder);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(textoCompartilhado, isNotNull);
+      expect(textoCompartilhado, contains('InformAju — Orientação sobre serviço público'));
+      expect(textoCompartilhado, contains('Atendimento no CRAS'));
+      expect(find.text('Orientação copiada para a área de transferência.'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'DetalhesServicoScreen deve abrir link oficial com AbridorLinkExterno e exibir SnackBar de erro de 6s em caso de falha',
+    (tester) async {
+      final mockClient = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'data': {
+              'servicoId': 'srv-cras-aracaju-01',
+              'versaoPublicadaId': 'ver-01',
+              'nome': 'Atendimento no CRAS',
+              'explicacao': 'Explicação do CRAS.',
+              'orgao': {'orgaoId': 'org-01', 'nome': 'SEMFAS', 'esfera': 'MUNICIPAL'},
+              'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Para famílias.'},
+              'publicadaEm': '2026-10-14T15:00:00Z',
+              'limitesOrientacao': 'Limites de teste.',
+              'referencias': [
+                {
+                  'referenciaId': 'ref-1',
+                  'fonteId': 'f-1',
+                  'nome': 'Portal Aracaju',
+                  'orgaoNome': 'Prefeitura',
+                  'url': 'https://aracaju.se.gov.br',
+                  'verificacao': {'estado': 'ULTIMA_TENTATIVA_SUCESSO'},
+                },
+              ],
+              'blocos': [],
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final apiClient = CatalogoApiClient(
+        client: mockClient,
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+
+      final abridorFalho = _FakeAbridorLinkExterno(retorno: false);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: DetalhesServicoScreen(
+            servicoId: 'srv-cras-aracaju-01',
+            apiClient: apiClient,
+            abridorLink: abridorFalho,
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      final linkOficialFinder = find.text('Consultar Portal Aracaju');
+      await tester.scrollUntilVisible(linkOficialFinder, 500.0);
+      expect(linkOficialFinder, findsOneWidget);
+
+      await tester.tap(linkOficialFinder);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(abridorFalho.ultimaUrlAberta, 'https://aracaju.se.gov.br');
+      expect(
+        find.text('Não foi possível abrir o link oficial no navegador. Tente novamente mais tarde.'),
+        findsOneWidget,
+      );
+      expect(find.text('Fechar'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'DetalhesServicoScreen nao deve exibir SnackBar quando compartilhamento for cancelado pelo usuario',
+    (tester) async {
+      final mockClient = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'data': {
+              'servicoId': 'srv-cras-aracaju-01',
+              'versaoPublicadaId': 'ver-01',
+              'nome': 'Atendimento no CRAS',
+              'explicacao': 'Explicação.',
+              'orgao': {'orgaoId': 'org-01', 'nome': 'SEMFAS', 'esfera': 'MUNICIPAL'},
+              'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Para famílias.'},
+              'publicadaEm': '2026-10-14T15:00:00Z',
+              'limitesOrientacao': 'Limites.',
+              'referencias': [],
+              'blocos': [],
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final apiClient = CatalogoApiClient(
+        client: mockClient,
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+
+      final compartilhadorCancelado = _FakeCompartilhadorOrientacao(
+        aoCompartilhar: (_) => const ResultadoCompartilhamento(
+          status: StatusCompartilhamento.cancelado,
+        ),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: DetalhesServicoScreen(
+            servicoId: 'srv-cras-aracaju-01',
+            apiClient: apiClient,
+            compartilhador: compartilhadorCancelado,
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      final botaoFinder = find.widgetWithText(ElevatedButton, 'Compartilhar orientação');
+      await tester.tap(botaoFinder);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(find.byType(SnackBar), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'DetalhesServicoScreen deve exibir feedback quando compartilhamento for indisponivel',
+    (tester) async {
+      final mockClient = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'data': {
+              'servicoId': 'srv-cras-aracaju-01',
+              'versaoPublicadaId': 'ver-01',
+              'nome': 'Atendimento no CRAS',
+              'explicacao': 'Explicação.',
+              'orgao': {'orgaoId': 'org-01', 'nome': 'SEMFAS', 'esfera': 'MUNICIPAL'},
+              'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Para famílias.'},
+              'publicadaEm': '2026-10-14T15:00:00Z',
+              'limitesOrientacao': 'Limites.',
+              'referencias': [],
+              'blocos': [],
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final apiClient = CatalogoApiClient(
+        client: mockClient,
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+
+      final compartilhadorIndisponivel = _FakeCompartilhadorOrientacao(
+        aoCompartilhar: (_) => const ResultadoCompartilhamento(
+          status: StatusCompartilhamento.indisponivel,
+          mensagemFeedback: 'Não foi possível compartilhar a orientação no momento.',
+        ),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: DetalhesServicoScreen(
+            servicoId: 'srv-cras-aracaju-01',
+            apiClient: apiClient,
+            compartilhador: compartilhadorIndisponivel,
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      final botaoFinder = find.widgetWithText(ElevatedButton, 'Compartilhar orientação');
+      await tester.tap(botaoFinder);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(
+        find.text('Não foi possível compartilhar a orientação no momento.'),
+        findsOneWidget,
+      );
+    },
+  );
+}
+
+class _FakeAbridorLinkExterno implements AbridorLinkExterno {
+  final bool retorno;
+  String? ultimaUrlAberta;
+
+  _FakeAbridorLinkExterno({this.retorno = true});
+
+  @override
+  Future<bool> abrir(String url) async {
+    ultimaUrlAberta = url;
+    return retorno;
+  }
+}
+
+class _FakeCompartilhadorOrientacao implements CompartilhadorOrientacao {
+  final ResultadoCompartilhamento Function(String texto) aoCompartilhar;
+
+  _FakeCompartilhadorOrientacao({required this.aoCompartilhar});
+
+  @override
+  Future<ResultadoCompartilhamento> compartilhar(
+    String texto, {
+    String? assunto,
+    Rect? sharePositionOrigin,
+  }) async {
+    return aoCompartilhar(texto);
+  }
 }
