@@ -1,8 +1,8 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
 **Versão:** 1.0.0
-**Status:** Tarefas 1 a 9 e Checkpoint "Pronto para Desenvolver" aprovados; Onda 1 (Issues #7 a #12) concluída; Onda 2 na `main` com **Issues #20, #21, #22 e #24 concluídas** (PRs #27, #26, #28 e #29 mesclados) e trilha Mobile restante (**#23** e **#25**).
-**Atualizado em:** 11/11/2026
+**Status:** Tarefas 1 a 9 e Checkpoint "Pronto para Desenvolver" aprovados; Onda 1 (Issues #7 a #12) concluída; Onda 2 (Release 1: Issues #20 a #25) 100% concluída na `main` via PRs #26, #27, #28, #29, #31 e #32.
+**Atualizado em:** 13/11/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
 ## Visão geral
@@ -102,12 +102,19 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 13/11/2026 (Onda 2 — Release 1 concluída em código):**
-- **PRs #26 (`#21` CI), #27 (`#20` Backend), #28 (`#22` Web Documentos/Etapas), #29 (`#24` Web Rota Estável & Compartilhar) e #31 (`#23` Mobile Documentos/Etapas)** concluídos e mesclados na `main`.
-- **Issue #25 (Mobile Compartilhar Orientação e abertura real de links externos):** Concluída na branch `feature/issue-25-mobile-compartilhar-orientacao`, com 79/79 testes Flutter verdes e 0 issues no `flutter analyze`. Pronta para PR e revisão humana por Gabriel Vacirca.
+**Atualização de 13/11/2026 (Onda 2 — Release 1 100% Concluída na `main`):**
+- **Todas as issues da Onda 2 concluídas e mescladas na `main`:**
+  - PR #26 (`#21` CI Bot de review priorizando código, `9/9` testes Node)
+  - PR #27 (`#20` Backend Contrato F05/F06 + MDC + `db-sync`, `87/87` testes Maven)
+  - PR #28 (`#22` Web Documentos/Etapas, badges e cartões de ausência)
+  - PR #29 (`#24` Web Rota Estável `/servicos/{servicoId}` & Compartilhar, `77/77` testes Vitest)
+  - PR #31 (`#23` Mobile Documentos/Etapas, acessibilidade 50+, `55/55` testes Flutter)
+  - PR #32 (`#25` Mobile Compartilhar Orientação via `share_plus` / Clipboard e abertura real de links via `url_launcher`, `79/79` testes Flutter verdes e `0` issues no `flutter analyze`)
+- **Release 1 Entregue:** Catálogo navegável e acionável sem dependência de IA (`CT-O2-15`).
+- **Próximo Marco:** Estruturação e planejamento da **Onda 3** (Canais de Atendimento e Acesso Direto / Triagem de Fontes).
 
-**Registro anterior — 10/11/2026 (Fechamento da Onda 1):**
-- **Checkpoint "Pronto para Desenvolver" aprovado** em 05/11/2026 por Gabriel e **Onda 1 (Primeiro Corte Vertical - Issues #7 a #12)** concluída e mesclada na `main`: Backend (PRs #14 e #15), Web (PRs #17 e #18) e Mobile (PRs #16 e #19).
+**Registro anterior — 11/11/2026 (Onda 2 — CI, Backend e Web concluídos na `main`):**
+- PRs #26 (`#21` CI), #27 (`#20` Backend), #28 (`#22` Web) e #29 (`#24` Web) integrados ao tronco principal; trilha Mobile planejada nas issues #23 e #25.
 
 **Registro histórico — 22/10/2026:**
 - **Tarefa 8 Concluída:** Repositório GitHub (`GabrielVacirca/informaju-mvp`) estruturado com labels, milestones e issues #1 a #12; monólito modular Spring Boot (Java 21 / Maven); projeto Web (React 19 / TypeScript / Vite / Tailwind); projeto Mobile (Flutter 3.29+ / Dart 3.7+); `docker-compose.yml` (PostgreSQL 18.6 com extensão `pg_trgm` + Adminer); pipeline CI no GitHub Actions; e catálogo de Agent Skills em `.agent/skills/`.

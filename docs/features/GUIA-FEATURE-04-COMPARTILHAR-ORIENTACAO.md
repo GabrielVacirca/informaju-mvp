@@ -92,6 +92,6 @@ Criar um formatador puro e testável unitariamente (`formatarTextoCompartilhamen
 
 - [x] Rota Web `/servicos/{servicoId}` abre o detalhe diretamente e suporta `popstate` (botão Voltar do navegador) — *Issue #24 / PR #29*.
 - [x] Web Share + fallback Clipboard funcionam e anunciam status em `aria-live="polite"`, sem erro em `AbortError` — *Issue #24 / PR #29*.
-- [ ] Mobile abre links externos via `url_launcher` (abstração testada) e compartilha via `share_plus` + fallback `Clipboard` *(Issue #25 — pendente)*.
-- [x] Texto compartilhado na Web não vaza termos de busca nem dados pessoais (`RN-10`) *(Mobile pendente na Issue #25)*.
-- [ ] `npm test` (77/77 na Web no PR #29), `npm run build` (limpo na Web), `flutter analyze` e `flutter test` (atualização Mobile da Issue #25 pendente) 100% verdes.
+- [x] Mobile abre links externos via `url_launcher` (abstração testada) e compartilha via `share_plus` + fallback `Clipboard` (*Issue #25 / PR #32*).
+- [x] Texto compartilhado na Web e no Mobile não vaza termos de busca nem dados pessoais (`RN-10`) (*Issue #24 / PR #29 e Issue #25 / PR #32*).
+- [x] `npm test` (77/77 na Web no PR #29), `npm run build` (limpo na Web), `flutter analyze` (0 issues) e `flutter test` (79/79 no Mobile no PR #32) 100% verdes.

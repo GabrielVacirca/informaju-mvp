@@ -1,8 +1,8 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Onda 1 (Issues #7 a #12) 100% concluída; Onda 2 (Release 1: F05, F06, F13) com CI, Backend e Web concluídos na `main` (**#20, #21, #22 e #24** — PRs #27, #26, #28 e #29) e trilha Mobile restante (**#23** liberada e **#25** aguardando #23).  
-**Atualizado em:** 11/11/2026
+**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Onda 1 (Issues #7 a #12) 100% concluída; Onda 2 (Release 1: F05, F06, F13) 100% concluída na `main` (Issues #20 a #25 — PRs #26, #27, #28, #29, #31 e #32 mesclados).  
+**Atualizado em:** 13/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
 
@@ -197,11 +197,11 @@
 - [x] **Issue #11 ([Onda 1 - Web] Implementar tela de detalhes do serviço com blocos e fontes):** Implementada em React 19 / TypeScript / Tailwind CSS / Acessibilidade 50+. 39 testes unitários/integração 100% verdes no Vitest, conformidade com ADR-021 e ADR-017. PR #18 aprovado no CI e mesclado na main em 09/11/2026.
 - [x] **Issue #12 ([Onda 1 - Mobile] Implementar tela de detalhes do serviço em Flutter):** Implementada em Flutter 3.29+ / Dart 3.7+ com arquitetura em camadas, conformidade estrita com ADR-021 e ADR-017, `intl`, imutabilidade real (`List.unmodifiable`), acessibilidade 50+ (escala 200% em 320dp) e preservação total de contexto/scroll/foco ao voltar para a busca. 46 testes unitários e de widgets 100% verdes e 0 issues no `flutter analyze`.
 
-## Onda 2: Preparar e Agir — Release 1 (Em Andamento — PRs #26, #27, #28 e #29 na `main`)
+## Onda 2: Preparar e Agir — Release 1 (100% Concluída na `main` — PRs #26 a #32)
 
 **Plano associado:** `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`  
 **Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-2.md` (v0.1.1), `docs/design/HANDOFF-ONDA-2.md` (v0.1.1), `docs/features/GUIA-FEATURE-03-DOCUMENTOS-E-ETAPAS-ONDA-2.md`, `docs/features/GUIA-FEATURE-04-COMPARTILHAR-ORIENTACAO.md`  
-**Status:** Frentes de CI (**#21**), Backend (**#20**) e Frontend Web (**#22**, **#24**) concluídas e mescladas na `main` (PRs #26, #27, #28 e #29); Issues Mobile **#23** e **#25** em `A Fazer (Todo)` no projeto `InformAju - MVP`.
+**Status:** 100% concluída na `main`. Todas as frentes de CI (**#21**), Backend (**#20**), Frontend Web (**#22**, **#24**) e Frontend Mobile (**#23**, **#25**) concluídas e mescladas via PRs #26, #27, #28, #29, #31 e #32; Release 1 totalmente integrada ao tronco principal.
 
 ### Pré-requisitos de Entrada:
 - [x] Merge final do **PR #19 (Issue #12)** na `main` por Gabriel Vacirca (`2da86a2`).
@@ -214,10 +214,10 @@
 - [x] **Issue #22 / `O2-03` ([Onda 2 - Web] Documentos, Requisitos e Etapas — `F05`/`MVP-04`, `F06`/`MVP-05`):** Badges de natureza, fonte oficial por item, link seguro `Consultar fonte: ...`, caixa calma de confirmação oficial e cartão explícito de ausência conhecida (`RN-05`). *(Concluída — PR #28 mesclado na `main` em `ade9f1d`; inclui ajuste menor em `mobile/lib/ui/screens/busca_servicos_screen.dart`)*
 - [x] **Issue #23 / `O2-04` ([Onda 2 - Mobile] Documentos, Requisitos e Etapas — `F05`/`MVP-04`, `F06`/`MVP-05`):** Mesma evolução em Flutter com tokens de contraste `#9A2F19`/`#C4492E`, `Semantics(header: true)`, remoção de `IntrinsicHeight`/`MergeSemantics` em links e validação `320dp @ 200%` + `meetsGuideline`. *(Concluída — PR #31 mesclado na `main` em `9964b93`, 55/55 testes verdes)*
 - [x] **Issue #24 / `O2-05` ([Onda 2 - Web] Rota Estável `/servicos/{servicoId}` e Compartilhar — `F13`/`MVP-06`):** Roteamento SPA via History API (`popstate`, query strings externas ignoradas, HTTP 400/404 amigável, `document.title`, foco defensivo) + botão *"Compartilhar orientação"* (Web Share / Clipboard + `aria-live="polite"` persistente + nota de SPA fallback). *(Concluída — PR #29 mesclado na `main` em `f9800cb`, 77/77 testes Vitest verdes e `tsc -b && vite build` limpo)*
-- [x] **Issue #25 / `O2-06` ([Onda 2 - Mobile] Compartilhar Orientação e Abertura Real de Links — `F13`/`MVP-06`, `F07`/`MVP-03`):** Adição aprovada de `share_plus` e `url_launcher`, abstrações injetáveis testáveis (`UrlValidador`, `AbridorLinkExterno`, `CompartilhamentoFormatter`, `CompartilhadorOrientacao`), botão in-flow *"Compartilhar orientação"* (56dp) e abertura real de links externos no Mobile. *(Concluída na branch `feature/issue-25-mobile-compartilhar-orientacao`, 79/79 testes Flutter verdes e 0 issues no flutter analyze)*
+- [x] **Issue #25 / `O2-06` ([Onda 2 - Mobile] Compartilhar Orientação e Abertura Real de Links — `F13`/`MVP-06`, `F07`/`MVP-03`):** Adição aprovada de `share_plus` e `url_launcher`, abstrações injetáveis testáveis (`UrlValidador`, `AbridorLinkExterno`, `CompartilhamentoFormatter`, `CompartilhadorOrientacao`), botão in-flow *"Compartilhar orientação"* (56dp) e abertura real de links externos no Mobile. *(Concluída — PR #32 mesclado na `main` em `14c183c`, 79/79 testes Flutter verdes e 0 issues no flutter analyze)*
 
 ### Checkpoint de Fechamento da Release 1:
-- [ ] Todas as suítes verdes (`mvn clean test`, `npm test && npm run build`, `flutter analyze && flutter test`, `node --test`).
-- [ ] Fluxo ponta a ponta da **Release 1** (`F02, F04, F07, F05, F06, F13`) validado sem dependência de IA (`CT-O2-15`) e revisado por Gabriel Vacirca.
+- [x] Todas as suítes verdes (`mvn clean test` com 87/87, `npm test && npm run build` com 77/77 e build limpo, `flutter analyze && flutter test` com 79/79 e 0 issues, `node --test` com 9/9).
+- [x] Fluxo ponta a ponta da **Release 1** (`F02, F04, F07, F05, F06, F13`) validado sem dependência de IA (`CT-O2-15`) e revisado por Gabriel Vacirca.
 
 

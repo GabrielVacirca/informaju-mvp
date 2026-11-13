@@ -110,5 +110,5 @@ Consulte os detalhes formais em [`PROPOSTA-CONTRATOS-ONDA-2.md`](../development/
 - [x] `mvn clean test --batch-mode` verde com regressão + testes Onda 2 + testes de `RequestTraceFilter`/`MDC` (87/87 testes na Issue #20 / PR #27).
 - [x] `node --test .github/scripts/ai-code-review.test.mjs` verde (9/9 testes na Issue #21 / PR #26).
 - [x] `npm test` e `npm run build` verdes na Web com novos testes de `BlocosConteudo`, `SecaoFontesOficiais`, `DetalheServicoPage` e `urlOficial` (49/49 testes na Issue #22 / PR #28).
-- [ ] `flutter analyze` (0 issues) e `flutter test` verdes com verificações `320dp @ 200%` e `meetsGuideline(...)` (Issue #23 — pendente).
-- [ ] Rastreabilidade preservada: `F05` (`MVP-04`) e `F06` (`MVP-05`) atendidos em Backend, Web e Mobile sem dados inventados (Backend e Web concluídos; Mobile pendente).
+- [x] `flutter analyze` (0 issues) e `flutter test` verdes com verificações `320dp @ 200%` e `meetsGuideline(...)` (55/55 testes na Issue #23 / PR #31).
+- [x] Rastreabilidade preservada: `F05` (`MVP-04`) e `F06` (`MVP-05`) atendidos em Backend, Web e Mobile sem dados inventados (Backend, Web e Mobile 100% concluídos).

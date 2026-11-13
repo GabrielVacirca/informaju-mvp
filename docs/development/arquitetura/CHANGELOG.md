@@ -1,5 +1,27 @@
 # Changelog de Arquitetura
 
+## [1.0.46] - 2026-11-13
+
+### Conclusão Integral da Onda 2 (Release 1): Trilha Mobile em Flutter (Issues #23 e #25 / PRs #31 e #32)
+
+- **Issue #23 Concluída ([Onda 2 - Mobile] Documentos, Requisitos e Etapas — PR #31 / `9964b93`):**
+  - Implementados os enums `NaturezaItemPublicado` (`obrigatorio`, `recomendacao`, `observacao`) e `SituacaoBlocoPublicado` (`comItens`, `semDadosConfirmados`) com parsing defensivo e coleções imutáveis (`List.unmodifiable`).
+  - Atualizados os widgets `BlocoConteudo`, `SecaoFontesOficiais`, `SecaoExplicacao` e a tela `DetalhesServicoScreen` com badges de natureza, fonte oficial desduplicada por item, link seguro `Consultar fonte: ...`, caixa calma de confirmação oficial e cartão neutro de ausência conhecida (`RN-05`).
+  - Aplicados tokens de acessibilidade e alto contraste em `theme.dart` (`alertForeground: #9A2F19`, `alertOutline: #C4492E`), `Semantics(header: true)` em cabeçalhos, substituição de `IntrinsicHeight` por `ClipRRect` + `Stack`/`Positioned`, e conformidade com `meetsGuideline` em layout `320dp` com escala a `200%`.
+  - Suíte Mobile elevada para **`55/55` testes Flutter verdes**.
+- **Issue #25 Concluída ([Onda 2 - Mobile] Compartilhar Orientação e Links Externos Reais — PR #32 / `14c183c`):**
+  - Adicionadas dependências aprovadas `share_plus: ^10.1.4` e `url_launcher: ^6.3.1` em `mobile/pubspec.yaml`.
+  - Criadas abstrações de serviço testáveis e injetáveis em `mobile/lib/core/services/`:
+    - `UrlValidador`: sanitização estrita de esquema `http`/`https` com host válido e sem credenciais `userInfo`.
+    - `AbridorLinkExterno`: abertura no navegador do aparelho via `LaunchMode.externalApplication` com retorno booleano e `SnackBar` acessível de 6s em caso de falha ou URL inválida.
+    - `CompartilhamentoFormatter`: formatação canônica do texto compartilhado (`RN-10`, ADR-017) lendo `--dart-define=INFORMAJU_WEB_ORIGIN` e omitindo link se não houver origem pública válida (sem vazar dados pessoais ou termos de busca).
+    - `CompartilhadorOrientacao`: integração com `Share.share` fornecendo `sharePositionOrigin` (suporte a iPad) e fallback seguro para `Clipboard.setData` em indisponibilidade ou erro (sem copiar quando o usuário dispensar a share sheet).
+  - Atualizada `DetalhesServicoScreen` com botão in-flow em largura total *"Compartilhar orientação"* (`minHeight: 56dp`, proteção contra duplo toque `_compartilhando`, `FocusNode` descartado), abertura real de URLs oficiais via `AbridorLinkExterno` e tratamento amigável de HTTP 400.
+  - Suíte Mobile expandida para **`79/79` testes Flutter verdes** e **`0` issues no `flutter analyze`**.
+- **Fechamento da Release 1 do Catálogo:**
+  - Todas as 6 issues da Onda 2 concluídas e mescladas na `main`.
+  - Suítes de testes 100% verdes em todos os ecossistemas: Backend Maven (`87/87`), Frontend Web Vitest (`77/77`), Frontend Mobile Flutter (`79/79`) e CI Node (`9/9`), consolidando as funcionalidades `F02`, `F04`, `F07`, `F05`, `F06` e `F13` sem dependência de IA (`CT-O2-15`).
+
 ## [1.0.45] - 2026-11-11
 
 ### Fechamento da Trilha Web da Onda 2 (Rota Estável e Compartilhar Orientação — Issue #24 / PR #29) e Docker Compose Idempotente

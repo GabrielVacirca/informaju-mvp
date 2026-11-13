@@ -1,7 +1,7 @@
 # Issues Prontas para os Devs — Onda 2 (Preparar e Agir / Release 1)
 
 **Milestone no GitHub:** `Onda 2 - Preparar e Agir` (Milestone #3)  
-**Status na `main` (11/11/2026):** Issues **#20** (PR #27), **#21** (PR #26), **#22** (PR #28) e **#24** (PR #29) concluídas e fechadas; Issues **#23** e **#25** abertas em `A Fazer (Todo)` no projeto `InformAju - MVP`.  
+**Status na `main` (13/11/2026):** **100% Concluída**. Todas as 6 issues (**#20, #21, #22, #23, #24 e #25**) foram concluídas, revisadas e mescladas na `main` (PRs #26 a #32).  
 **Ordem de referência:** Issues **#20 a #25** (Milestone `Onda 2 - Preparar e Agir`).  
 **Base documental:**
 - [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-2.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-2.md) (v0.1.1)
@@ -15,8 +15,8 @@
 ## Ordem de Execução e Paralelismo
 
 1. **Lote 1 (Concluído na `main`):** [**Issue #20 (`O2-01` Backend)**](https://github.com/GabrielVacirca/informaju-mvp/issues/20) *(Concluída — PR #27, `9938559`)* e [**Issue #21 (`O2-02` CI)**](https://github.com/GabrielVacirca/informaju-mvp/issues/21) *(Concluída — PR #26, `c3a8c2b`)*.
-2. **Lote 2 (Web concluída; Mobile liberada):** [**Issue #22 (`O2-03` Web Documentos/Etapas)**](https://github.com/GabrielVacirca/informaju-mvp/issues/22) *(Concluída — PR #28, `ade9f1d`)* e [**Issue #23 (`O2-04` Mobile Documentos/Etapas)**](https://github.com/GabrielVacirca/informaju-mvp/issues/23) *(A Fazer — desbloqueada por #20)*.
-3. **Lote 3 (Web concluída; Mobile aguarda #23):** [**Issue #24 (`O2-05` Web Rota Estável & Compartilhar)**](https://github.com/GabrielVacirca/informaju-mvp/issues/24) *(Concluída — PR #29, `f9800cb`)*; [**Issue #25 (`O2-06` Mobile Compartilhar & Links Reais)**](https://github.com/GabrielVacirca/informaju-mvp/issues/25) *(Aguarda #23)*.
+2. **Lote 2 (Concluído na `main`):** [**Issue #22 (`O2-03` Web Documentos/Etapas)**](https://github.com/GabrielVacirca/informaju-mvp/issues/22) *(Concluída — PR #28, `ade9f1d`)* e [**Issue #23 (`O2-04` Mobile Documentos/Etapas)**](https://github.com/GabrielVacirca/informaju-mvp/issues/23) *(Concluída — PR #31, `9964b93`)*.
+3. **Lote 3 (Concluído na `main`):** [**Issue #24 (`O2-05` Web Rota Estável & Compartilhar)**](https://github.com/GabrielVacirca/informaju-mvp/issues/24) *(Concluída — PR #29, `f9800cb`)* e [**Issue #25 (`O2-06` Mobile Compartilhar & Links Reais)**](https://github.com/GabrielVacirca/informaju-mvp/issues/25) *(Concluída — PR #32, `14c183c`)*.
 
 ---
 
@@ -53,13 +53,13 @@ Evoluir de forma retrocompatível o endpoint `GET /api/v1/servicos/{servicoId}` 
 - **Playbook & Plano TDD:** `docs/features/GUIA-FEATURE-03-DOCUMENTOS-E-ETAPAS-ONDA-2.md` e Task 1 de `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`
 
 ### Critérios de Aceite
-- [ ] `ItemPublicadoDto` suporta `natureza` (`OBRIGATORIO`, `RECOMENDACAO`, `OBSERVACAO`, `null`) e `requerConfirmacaoOficial` (`boolean`, padrão `false`), preservando snapshots Onda 1 sem esses campos.
-- [ ] `BlocoPublicadoDto` suporta `situacao` (`COM_ITENS` | `SEM_DADOS_CONFIRMADOS`) e `referenciaIds` opcional; normaliza contradições (`COM_ITENS` vazio -> `SEM_DADOS_CONFIRMADOS`; `SEM_DADOS_CONFIRMADOS` com itens -> `COM_ITENS`; `ordem < 1` -> `>= 1`; deduplica blocos repetidos).
-- [ ] Valor desconhecido em `natureza` ou `situacao` no JSON degrada apenas o campo afetado sem lançar `JacksonException` que zere `referencias`/`blocos`.
-- [ ] `UrlOficialValidador` aceita apenas `http`/`https` com host válido e sem `userInfo` (`javascript:`, `user:pass@`, etc. degradam para `null`).
-- [ ] `RequestTraceFilter` propaga o mesmo `requestId` no `MDC` e nos envelopes `200`/`400`/`404`/`422`/`500`, limpando o `MDC` em `finally`.
-- [ ] Seed `scripts/db/03-seed-cras-detalhes.sql` atualizado com `natureza`, `situacao` e `requerConfirmacaoOficial` coerentes sem inventar dados não validados.
-- [ ] Todos os 47 testes da Onda 1 continuam verdes somados aos novos testes Onda 2.
+- [x] `ItemPublicadoDto` suporta `natureza` (`OBRIGATORIO`, `RECOMENDACAO`, `OBSERVACAO`, `null`) e `requerConfirmacaoOficial` (`boolean`, padrão `false`), preservando snapshots Onda 1 sem esses campos.
+- [x] `BlocoPublicadoDto` suporta `situacao` (`COM_ITENS` | `SEM_DADOS_CONFIRMADOS`) e `referenciaIds` opcional; normaliza contradições (`COM_ITENS` vazio -> `SEM_DADOS_CONFIRMADOS`; `SEM_DADOS_CONFIRMADOS` com itens -> `COM_ITENS`; `ordem < 1` -> `>= 1`; deduplica blocos repetidos).
+- [x] Valor desconhecido em `natureza` ou `situacao` no JSON degrada apenas o campo afetado sem lançar `JacksonException` que zere `referencias`/`blocos`.
+- [x] `UrlOficialValidador` aceita apenas `http`/`https` com host válido e sem `userInfo` (`javascript:`, `user:pass@`, etc. degradam para `null`).
+- [x] `RequestTraceFilter` propaga o mesmo `requestId` no `MDC` e nos envelopes `200`/`400`/`404`/`422`/`500`, limpando o `MDC` em `finally`.
+- [x] Seed `scripts/db/03-seed-cras-detalhes.sql` atualizado com `natureza`, `situacao` e `requerConfirmacaoOficial` coerentes sem inventar dados não validados.
+- [x] Todos os 47 testes da Onda 1 continuam verdes somados aos novos testes Onda 2.
 
 ### Como Testar Localmente
 - **Comando:** `cd backend && mvn clean test --batch-mode` (ou `.\mvnw.cmd test` no Windows)
@@ -87,9 +87,9 @@ Corrigir o limite `diff.slice(0, 50000)` em `.github/scripts/ai-code-review.js` 
 - **Plano TDD:** Task 2 de `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`
 
 ### Critérios de Aceite
-- [ ] Função `priorizarDiffParaReview(diff, limiteCaracteres)` separa o diff por blocos `^diff --git ` e ordena código-fonte/testes (`backend/`, `frontend-web/`, `mobile/`, `scripts/`, `.github/`) antes de `docs/` e demais arquivos antes de aplicar o corte de `50000` caracteres.
-- [ ] Execução direta no GitHub Actions (`runReview()`) continua funcionando exatamente como antes quando `GITHUB_TOKEN` / `GEMINI_API_KEY` estão configurados ou ausentes.
-- [ ] Teste automatizado com `node --test` comprova que um diff de 55.000+ chars em `docs/` não oculta alterações em `backend/` ou `frontend-web/`.
+- [x] Função `priorizarDiffParaReview(diff, limiteCaracteres)` separa o diff por blocos `^diff --git ` e ordena código-fonte/testes (`backend/`, `frontend-web/`, `mobile/`, `scripts/`, `.github/`) antes de `docs/` e demais arquivos antes de aplicar o corte de `50000` caracteres.
+- [x] Execução direta no GitHub Actions (`runReview()`) continua funcionando exatamente como antes quando `GITHUB_TOKEN` / `GEMINI_API_KEY` estão configurados ou ausentes.
+- [x] Teste automatizado com `node --test` comprova que um diff de 55.000+ chars em `docs/` não oculta alterações em `backend/` ou `frontend-web/`.
 
 ### Como Testar Localmente
 - **Comando:** `node --test .github/scripts/ai-code-review.test.mjs`
@@ -125,12 +125,12 @@ Evoluir a exibição de Documentos/Requisitos (`F05`/`MVP-04`) e Etapas (`F06`/`
 - **Playbook & Plano TDD:** `docs/features/GUIA-FEATURE-03-DOCUMENTOS-E-ETAPAS-ONDA-2.md` (§4) e Task 3 de `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`
 
 ### Critérios de Aceite
-- [ ] Badges (`Obrigatório` em `#FFF0EB`/`#9A2F19`/`#C4492E`, `Recomendação` em `#E6F3F1`/`#084F4F`/`#0B6B6B`, `Observação` em `#F0F3F2`/`#1F2933`/`#7B8985`) com ícone `aria-hidden="true"` + texto; itens `natureza: null` não recebem rótulo inventado.
-- [ ] Linha `Fonte: ...` (`>= 16px`, `text-base`) desduplica referências válidas por `referenciaIds` (sem assumir `referencias[0]` quando vazio/sem correspondência).
-- [ ] Link `Consultar fonte: ...` (`min-h-[48px]`, espaçamento `>= 8px`) só é renderizado quando `urlOficial` for HTTP/HTTPS válido sem credenciais, incluindo `(abre outro site em nova aba)` em `sr-only` dentro do `<a>`.
-- [ ] Caixa informativa calma (`#E6F3F1` / `#0B6B6B` / `#1F2933`, distinta do alerta ADR-017) exibida quando `requerConfirmacaoOficial === true`.
-- [ ] Quando `DOCUMENTOS_REQUISITOS` ou `ETAPAS` vier ausente ou `SEM_DADOS_CONFIRMADOS`, mantém `<h2>` e exibe cartão neutro `RN-05`; `Onde buscar atendimento?` continua omitido quando vazio.
-- [ ] Testes Vitest atualizados e `npm run build` passando sem erros.
+- [x] Badges (`Obrigatório` em `#FFF0EB`/`#9A2F19`/`#C4492E`, `Recomendação` em `#E6F3F1`/`#084F4F`/`#0B6B6B`, `Observação` em `#F0F3F2`/`#1F2933`/`#7B8985`) com ícone `aria-hidden="true"` + texto; itens `natureza: null` não recebem rótulo inventado.
+- [x] Linha `Fonte: ...` (`>= 16px`, `text-base`) desduplica referências válidas por `referenciaIds` (sem assumir `referencias[0]` quando vazio/sem correspondência).
+- [x] Link `Consultar fonte: ...` (`min-h-[48px]`, espaçamento `>= 8px`) só é renderizado quando `urlOficial` for HTTP/HTTPS válido sem credenciais, incluindo `(abre outro site em nova aba)` em `sr-only` dentro do `<a>`.
+- [x] Caixa informativa calma (`#E6F3F1` / `#0B6B6B` / `#1F2933`, distinta do alerta ADR-017) exibida quando `requerConfirmacaoOficial === true`.
+- [x] Quando `DOCUMENTOS_REQUISITOS` ou `ETAPAS` vier ausente ou `SEM_DADOS_CONFIRMADOS`, mantém `<h2>` e exibe cartão neutro `RN-05`; `Onde buscar atendimento?` continua omitido quando vazio.
+- [x] Testes Vitest atualizados e `npm run build` passando sem erros.
 
 ### Como Testar Localmente
 - **Comando:** `cd frontend-web && npm test && npm run build`
@@ -164,12 +164,12 @@ Evoluir a tela de Detalhes Mobile em Flutter (`F05`/`MVP-04` e `F06`/`MVP-05`) p
 - **Playbook & Plano TDD:** `docs/features/GUIA-FEATURE-03-DOCUMENTOS-E-ETAPAS-ONDA-2.md` (§5) e Task 4 de `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`
 
 ### Critérios de Aceite
-- [ ] `BlocoPublicado` / `ItemPublicado` mantêm `const` e `List.unmodifiable`, com parsing seguro para `natureza`, `situacao`, `referenciaIds` e invariantes `situacao` × `itens`.
-- [ ] `AppTheme` define `alertForeground` (`#9A2F19`) e `alertOutline` (`#C4492E`), corrige `ElevatedButtonThemeData.minimumSize` para `Size(48, 56)`, adiciona `TextButtonThemeData(minimumSize: Size(48, 48))` e `#FF7A5C` fica restrito a barra decorativa.
-- [ ] `Semantics(header: true)` aplicado nos cabeçalhos; **nenhum `MergeSemantics`** envolvendo botão de link por item; cards estáticos de etapa/ausência com `liveRegion: false`; remoção de `IntrinsicHeight` (`ClipRRect` + `Stack`/`Positioned`).
-- [ ] Removido o ícone genérico `Icons.check_circle_outline` de itens de documentos não obrigatórios; marcador de etapa usa `BorderRadius.circular(999)` no lugar de `BoxShape.circle`.
-- [ ] `DetalhesServicoScreen` exibe sempre `DOCUMENTOS_REQUISITOS` e `ETAPAS` (cartão neutro quando ausente/vazio) e omite `ATENDIMENTO` vazio.
-- [ ] `flutter analyze` com 0 issues e `flutter test` verde cobrindo `320dp @ 200%` e `meetsGuideline` (`androidTapTargetGuideline`, `iOSTapTargetGuideline`, `labeledTapTargetGuideline`, `textContrastGuideline`).
+- [x] `BlocoPublicado` / `ItemPublicado` mantêm `const` e `List.unmodifiable`, com parsing seguro para `natureza`, `situacao`, `referenciaIds` e invariantes `situacao` × `itens`.
+- [x] `AppTheme` define `alertForeground` (`#9A2F19`) e `alertOutline` (`#C4492E`), corrige `ElevatedButtonThemeData.minimumSize` para `Size(48, 56)`, adiciona `TextButtonThemeData(minimumSize: Size(48, 48))` e `#FF7A5C` fica restrito a barra decorativa.
+- [x] `Semantics(header: true)` aplicado nos cabeçalhos; **nenhum `MergeSemantics`** envolvendo botão de link por item; cards estáticos de etapa/ausência com `liveRegion: false`; remoção de `IntrinsicHeight` (`ClipRRect` + `Stack`/`Positioned`).
+- [x] Removido o ícone genérico `Icons.check_circle_outline` de itens de documentos não obrigatórios; marcador de etapa usa `BorderRadius.circular(999)` no lugar de `BoxShape.circle`.
+- [x] `DetalhesServicoScreen` exibe sempre `DOCUMENTOS_REQUISITOS` e `ETAPAS` (cartão neutro quando ausente/vazio) e omite `ATENDIMENTO` vazio.
+- [x] `flutter analyze` com 0 issues e `flutter test` verde cobrindo `320dp @ 200%` e `meetsGuideline` (`androidTapTargetGuideline`, `iOSTapTargetGuideline`, `labeledTapTargetGuideline`, `textContrastGuideline`).
 
 ### Como Testar Localmente
 - **Comando:** `cd mobile && flutter analyze && flutter test`
@@ -203,11 +203,11 @@ Implementar a funcionalidade `F13`/`MVP-06` (Compartilhar orientação) na aplic
 - **Playbook & Plano TDD:** `docs/features/GUIA-FEATURE-04-COMPARTILHAR-ORIENTACAO.md` (§3) e Task 5 de `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`
 
 ### Critérios de Aceite
-- [ ] Rota `/servicos/{servicoId}` carrega diretamente o detalhe (ignorando query params externos como `?fbclid=` / `?utm_`, tratando `decodeURIComponent` inválido, barra final opcional e rotas inválidas sem disparar 400 na API).
-- [ ] HTTP 400 (`REQUISICAO_INVALIDA`) e 404 (`SERVICO_NAO_DISPONIVEL`) mapeiam para a tela amigável de serviço indisponível; em acesso direto (`!cameFromSearch`), botão de retorno exibe `"Ir para a busca de serviços"` e foca `#ir-search-web` via `pushState` (nunca `history.back()`).
-- [ ] Sincronização com `popstate`, atualização de `document.title`, navegação SPA no logo do `Header` (preservando `Ctrl/Cmd+Click`), limpeza de `ultimoCardFocadoRef` após focar card e região `aria-live="polite"` global mantida montada.
-- [ ] Botão `"Compartilhar orientação"` (`min-h-[48px]`) posicionado abaixo do cabeçalho do serviço (`h1`/órgão/aplicabilidade), chama `navigator.share` sem `await` prévio e sem URL duplicada no `text`, ignora `AbortError`, aciona fallback Clipboard em `try/catch` e atualiza `<div role="status" aria-live="polite">` persistente no DOM.
-- [ ] Texto compartilhado inclui nome, órgão, resumo truncado (~220 chars), fonte/URL oficial válida, aviso ADR-017 com nome da fonte quando houver, link `/servicos/{id}` e **zero** dados pessoais ou termo buscado (`RN-10`).
+- [x] Rota `/servicos/{servicoId}` carrega diretamente o detalhe (ignorando query params externos como `?fbclid=` / `?utm_`, tratando `decodeURIComponent` inválido, barra final opcional e rotas inválidas sem disparar 400 na API).
+- [x] HTTP 400 (`REQUISICAO_INVALIDA`) e 404 (`SERVICO_NAO_DISPONIVEL`) mapeiam para a tela amigável de serviço indisponível; em acesso direto (`!cameFromSearch`), botão de retorno exibe `"Ir para a busca de serviços"` e foca `#ir-search-web` via `pushState` (nunca `history.back()`).
+- [x] Sincronização com `popstate`, atualização de `document.title`, navegação SPA no logo do `Header` (preservando `Ctrl/Cmd+Click`), limpeza de `ultimoCardFocadoRef` após focar card e região `aria-live="polite"` global mantida montada.
+- [x] Botão `"Compartilhar orientação"` (`min-h-[48px]`) posicionado abaixo do cabeçalho do serviço (`h1`/órgão/aplicabilidade), chama `navigator.share` sem `await` prévio e sem URL duplicada no `text`, ignora `AbortError`, aciona fallback Clipboard em `try/catch` e atualiza `<div role="status" aria-live="polite">` persistente no DOM.
+- [x] Texto compartilhado inclui nome, órgão, resumo truncado (~220 chars), fonte/URL oficial válida, aviso ADR-017 com nome da fonte quando houver, link `/servicos/{id}` e **zero** dados pessoais ou termo buscado (`RN-10`).
 
 ### Como Testar Localmente
 - **Comando:** `cd frontend-web && npm test && npm run build`
@@ -241,13 +241,13 @@ Implementar a funcionalidade `F13`/`MVP-06` (Compartilhar orientação) no aplic
 - **Playbook & Plano TDD:** `docs/features/GUIA-FEATURE-04-COMPARTILHAR-ORIENTACAO.md` (§4) e Task 6 de `docs/superpowers/plans/2026-11-10-onda-2-plano-mestre.md`
 
 ### Critérios de Aceite
-- [ ] `UrlValidador` aceita somente `http`/`https` com host válido e sem `userInfo`.
-- [ ] `AbridorLinkExterno` injetável executa `launchUrl` (`LaunchMode.externalApplication`) com retorno booleano e `SnackBar` acolhedor (`6s`, botão `Fechar`, texto >= `16sp`) em caso de falha ou URL inválida.
-- [ ] `CompartilhamentoFormatter` gera o texto canônico (resumo ~220 chars, fonte/URL oficial válida, aviso ADR-017 com nome da fonte, zero dados pessoais), usando `--dart-define=INFORMAJU_WEB_ORIGIN` e omitindo o link Web se não houver origem pública válida (proibido `localhost` ou `10.0.2.2`).
-- [ ] `CompartilhadorOrientacao` injetável aciona `share_plus` com `sharePositionOrigin` (suporte iPad), **não** copia para o `Clipboard` em `ShareResultStatus.dismissed` e aciona fallback `Clipboard` apenas em `unavailable` ou erro.
-- [ ] Botão in-flow em largura total *"Compartilhar orientação"* (`minHeight: 56dp`, `FocusNode` próprio descartado em `dispose()`, trava contra duplo clique `_compartilhando`) posicionado abaixo do cabeçalho/explicação.
-- [ ] HTTP `400` (`REQUISICAO_INVALIDA`) e `404` mapeiam para `_EstadoDetalhes.naoEncontrado`.
-- [ ] `flutter analyze` com 0 issues e `flutter test` 100% verde (incluindo `320dp @ 200%` e `meetsGuideline`).
+- [x] `UrlValidador` aceita somente `http`/`https` com host válido e sem `userInfo`.
+- [x] `AbridorLinkExterno` injetável executa `launchUrl` (`LaunchMode.externalApplication`) com retorno booleano e `SnackBar` acolhedor (`6s`, botão `Fechar`, texto >= `16sp`) em caso de falha ou URL inválida.
+- [x] `CompartilhamentoFormatter` gera o texto canônico (resumo ~220 chars, fonte/URL oficial válida, aviso ADR-017 com nome da fonte, zero dados pessoais), usando `--dart-define=INFORMAJU_WEB_ORIGIN` e omitindo o link Web se não houver origem pública válida (proibido `localhost` ou `10.0.2.2`).
+- [x] `CompartilhadorOrientacao` injetável aciona `share_plus` com `sharePositionOrigin` (suporte iPad), **não** copia para o `Clipboard` em `ShareResultStatus.dismissed` e aciona fallback `Clipboard` apenas em `unavailable` ou erro.
+- [x] Botão in-flow em largura total *"Compartilhar orientação"* (`minHeight: 56dp`, `FocusNode` próprio descartado em `dispose()`, trava contra duplo clique `_compartilhando`) posicionado abaixo do cabeçalho/explicação.
+- [x] HTTP `400` (`REQUISICAO_INVALIDA`) e `404` mapeiam para `_EstadoDetalhes.naoEncontrado`.
+- [x] `flutter analyze` com 0 issues e `flutter test` 100% verde (incluindo `320dp @ 200%` e `meetsGuideline`).
 
 ### Como Testar Localmente
 - **Comando:** `cd mobile && flutter pub get && flutter analyze && flutter test`
