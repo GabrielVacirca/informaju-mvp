@@ -54,6 +54,6 @@ void main() {
 
     final textStyle = theme.textButtonTheme.style;
     expect(textStyle?.minimumSize?.resolve({}), const Size(48.0, 48.0));
-    expect(textStyle?.tapTargetSize?.resolve({}), MaterialTapTargetSize.padded);
+    expect(textStyle?.tapTargetSize, MaterialTapTargetSize.padded);
   });
 }

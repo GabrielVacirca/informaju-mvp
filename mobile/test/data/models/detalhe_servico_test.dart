@@ -260,6 +260,15 @@ void main() {
       expect(itemDesconhecido.natureza, isNull);
       expect(itemDesconhecido.requerConfirmacaoOficial, isFalse);
 
+      // Fallback defensivo para 'tipo' caso 'natureza' nao venha
+      final itemLegadoTipo = ItemPublicado.fromJson({
+        'itemId': '2',
+        'ordem': 2,
+        'texto': 'Comprovante',
+        'tipo': 'RECOMENDACAO',
+      });
+      expect(itemLegadoTipo.natureza, NaturezaItemPublicado.recomendacao);
+
       // COM_ITENS sem itens normaliza para semDadosConfirmados
       final blocoComItensVazio = BlocoPublicado.fromJson({
         'tipo': 'ETAPAS',

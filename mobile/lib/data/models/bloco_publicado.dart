@@ -116,7 +116,9 @@ class ItemPublicado {
             const <String>[],
       ),
       urlOficial: json['urlOficial'] as String?,
-      natureza: NaturezaItemPublicado.fromString(json['natureza'] as String?),
+      natureza: NaturezaItemPublicado.fromString(
+        (json['natureza'] ?? json['tipo']) as String?,
+      ),
       requerConfirmacaoOficial:
           json['requerConfirmacaoOficial'] as bool? ?? false,
     );
