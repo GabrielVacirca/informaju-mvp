@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/formatters/data_formatter.dart';
 import '../../../core/theme.dart';
 import '../../../data/models/referencia_publica.dart';
@@ -37,18 +38,25 @@ class SecaoFontesOficiais extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Row(
+              Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.verified_outlined, color: AppTheme.primaryTeal, size: 24.0),
-                  SizedBox(width: 8.0),
+                  const Icon(
+                    Icons.verified_outlined,
+                    color: AppTheme.primaryTeal,
+                    size: 24.0,
+                  ),
+                  const SizedBox(width: 8.0),
                   Expanded(
-                    child: Text(
-                      'Fontes oficiais consultadas',
-                      style: TextStyle(
-                        fontSize: 22.0,
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.primaryDark,
+                    child: Semantics(
+                      header: true,
+                      child: const Text(
+                        'Fontes oficiais consultadas',
+                        style: TextStyle(
+                          fontSize: 22.0,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.primaryDark,
+                        ),
                       ),
                     ),
                   ),
@@ -67,7 +75,10 @@ class SecaoFontesOficiais extends StatelessWidget {
               if (referencias.isEmpty)
                 const Text(
                   'Nenhuma fonte externa informada para esta versão.',
-                  style: TextStyle(fontSize: 16.0, color: AppTheme.textSecondary),
+                  style: TextStyle(
+                    fontSize: 16.0,
+                    color: AppTheme.textSecondary,
+                  ),
                 )
               else
                 ...referencias.map((ref) => _renderCardReferencia(ref)),
@@ -88,9 +99,7 @@ class SecaoFontesOficiais extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                limitesOrientacao.isNotEmpty
-                    ? limitesOrientacao
-                    : 'Estas informações ajudam você a se orientar. O órgão responsável confirma as condições de atendimento. O InformAju não substitui os canais oficiais nem garante o direito a benefícios.',
+                limitesOrientacao.isNotEmpty ? limitesOrientacao : 'Estas informações ajudam você a se orientar. O órgão responsável confirma as condições de atendimento. O InformAju não substitui os canais oficiais nem garante o direito a benefícios.',
                 style: const TextStyle(
                   fontSize: 16.0,
                   color: AppTheme.textSecondary,
@@ -149,17 +158,24 @@ class SecaoFontesOficiais extends StatelessWidget {
             const SizedBox(height: 4.0),
             Text(
               'Seção: ${ref.trechoOuSecao}',
-              style: const TextStyle(fontSize: 14.0, color: AppTheme.textSecondary),
+              style: const TextStyle(
+                fontSize: 14.0,
+                color: AppTheme.textSecondary,
+              ),
             ),
           ],
           if (dataFonteFormatada.isNotEmpty) ...[
             const SizedBox(height: 4.0),
             Text(
               'Data na fonte: $dataFonteFormatada',
-              style: const TextStyle(fontSize: 14.0, color: AppTheme.textSecondary),
+              style: const TextStyle(
+                fontSize: 14.0,
+                color: AppTheme.textSecondary,
+              ),
             ),
           ],
-          if (ref.verificacao.estado == EstadoVerificacaoFonte.semTentativa) ...[
+          if (ref.verificacao.estado ==
+              EstadoVerificacaoFonte.semTentativa) ...[
             const SizedBox(height: 8.0),
             const Text(
               'Ainda não há consulta registrada a esta fonte.',
@@ -184,19 +200,24 @@ class SecaoFontesOficiais extends StatelessWidget {
                     horizontal: 16.0,
                     vertical: 12.0,
                   ),
-                  side: const BorderSide(color: AppTheme.primaryTeal, width: 1.5),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6.0)),
-                  textStyle: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.w600),
+                  side: const BorderSide(
+                    color: AppTheme.primaryTeal,
+                    width: 1.5,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6.0),
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 16.0,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 6.0),
             const Text(
               'Abre no navegador do aparelho.',
-              style: TextStyle(
-                fontSize: 14.0,
-                color: AppTheme.textSecondary,
-              ),
+              style: TextStyle(fontSize: 14.0, color: AppTheme.textSecondary),
             ),
           ] else
             const Text(

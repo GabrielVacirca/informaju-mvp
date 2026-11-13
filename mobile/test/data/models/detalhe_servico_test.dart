@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:informaju_mobile/data/models/bloco_publicado.dart';
 import 'package:informaju_mobile/data/models/detalhe_servico.dart';
 import 'package:informaju_mobile/data/models/verificacao_fonte.dart';
 
@@ -13,15 +14,16 @@ void main() {
         'orgao': {
           'orgaoId': 'org-semfas-aju',
           'nome': 'Secretaria Municipal da Assistência Social',
-          'esfera': 'MUNICIPAL'
+          'esfera': 'MUNICIPAL',
         },
         'aplicabilidade': {
           'municipio': 'Aracaju',
           'uf': 'SE',
-          'descricao': 'Disponível para residentes de Aracaju/SE em situação de vulnerabilidade.'
+          'descricao': 'Disponível para residentes de Aracaju/SE em situação de vulnerabilidade.',
         },
         'publicadaEm': '2026-10-14T10:00:00Z',
-        'limitesOrientacao': 'As informações contidas neste guia são informativas...',
+        'limitesOrientacao':
+            'As informações contidas neste guia são informativas...',
         'referencias': [
           {
             'referenciaId': 'ref-semfas-01',
@@ -39,10 +41,10 @@ void main() {
               'aviso': {
                 'codigo': 'FALHA_DE_FONTE',
                 'fonteId': 'fonte-semfas-portal',
-                'mensagem': 'Portal oficial temporariamente inacessível.'
-              }
-            }
-          }
+                'mensagem': 'Portal oficial temporariamente inacessível.',
+              },
+            },
+          },
         ],
         'blocos': [
           {
@@ -53,9 +55,9 @@ void main() {
                 'ordem': 1,
                 'texto': 'Documento de identidade com foto (RG ou CNH).',
                 'referenciaIds': ['ref-semfas-01'],
-                'urlOficial': null
-              }
-            ]
+                'urlOficial': null,
+              },
+            ],
           },
           {
             'tipo': 'ETAPAS',
@@ -65,9 +67,9 @@ void main() {
                 'ordem': 1,
                 'texto': 'Compareça ao CRAS mais próximo.',
                 'referenciaIds': ['ref-semfas-01'],
-                'urlOficial': null
-              }
-            ]
+                'urlOficial': null,
+              },
+            ],
           },
           {
             'tipo': 'ATENDIMENTO',
@@ -77,26 +79,29 @@ void main() {
                 'ordem': 1,
                 'texto': 'Atendimento presencial de segunda a sexta, das 07h às 16h.',
                 'referenciaIds': ['ref-semfas-01'],
-                'urlOficial': null
-              }
-            ]
-          }
-        ]
+                'urlOficial': null,
+              },
+            ],
+          },
+        ],
       },
-      'meta': {
-        'requestId': 'req-detalhes-01'
-      }
+      'meta': {'requestId': 'req-detalhes-01'},
     };
 
     test('Deve deserializar payload completo com sucesso', () {
-      final detalhe = DetalheServico.fromJson(payloadValido['data'] as Map<String, dynamic>);
+      final detalhe = DetalheServico.fromJson(
+        payloadValido['data'] as Map<String, dynamic>,
+      );
 
       expect(detalhe.servicoId, 'srv-cras-aracaju-01');
       expect(detalhe.nome, 'Atendimento Social no CRAS');
       expect(detalhe.orgao.nome, 'Secretaria Municipal da Assistência Social');
       expect(detalhe.aplicabilidade.municipio, 'Aracaju');
       expect(detalhe.referencias.length, 1);
-      expect(detalhe.referencias.first.verificacao.estado, EstadoVerificacaoFonte.ultimaTentativaFalhou);
+      expect(
+        detalhe.referencias.first.verificacao.estado,
+        EstadoVerificacaoFonte.ultimaTentativaFalhou,
+      );
       expect(detalhe.referencias.first.verificacao.temFalha, isTrue);
       expect(detalhe.blocos.length, 3);
       expect(detalhe.blocoDocumentos?.itens.length, 1);
@@ -111,11 +116,15 @@ void main() {
         'nome': 'Serviço Simples',
         'explicacao': 'Explicação básica',
         'orgao': {'orgaoId': 'org-01', 'nome': 'Órgão'},
-        'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Para todos'},
+        'aplicabilidade': {
+          'municipio': 'Aracaju',
+          'uf': 'SE',
+          'descricao': 'Para todos',
+        },
         'publicadaEm': '2026-10-14T10:00:00Z',
         'limitesOrientacao': 'Limites padrão',
         'referencias': [],
-        'blocos': []
+        'blocos': [],
       };
 
       final detalhe = DetalheServico.fromJson(payloadMinimo);
@@ -134,7 +143,11 @@ void main() {
         'nome': 'Serviço com Múltiplas Fontes',
         'explicacao': 'Explicação.',
         'orgao': {'orgaoId': 'org-01', 'nome': 'SEMFAS', 'esfera': 'MUNICIPAL'},
-        'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Todos.'},
+        'aplicabilidade': {
+          'municipio': 'Aracaju',
+          'uf': 'SE',
+          'descricao': 'Todos.',
+        },
         'publicadaEm': '2026-10-14T10:00:00Z',
         'limitesOrientacao': 'Limites.',
         'referencias': [
@@ -143,7 +156,7 @@ void main() {
             'fonteId': 'f-ok',
             'nome': 'Portal Saudável',
             'orgaoNome': 'Gov',
-            'verificacao': {'estado': 'ULTIMA_TENTATIVA_SUCESSO'}
+            'verificacao': {'estado': 'ULTIMA_TENTATIVA_SUCESSO'},
           },
           {
             'referenciaId': 'ref-falha-1',
@@ -151,7 +164,7 @@ void main() {
             'nome': 'Portal A',
             'orgaoNome': 'SEMFAS',
             'camposSustentados': ['nome', 'explicacao'],
-            'verificacao': {'estado': 'ULTIMA_TENTATIVA_FALHOU'}
+            'verificacao': {'estado': 'ULTIMA_TENTATIVA_FALHOU'},
           },
           {
             'referenciaId': 'ref-falha-2',
@@ -163,21 +176,26 @@ void main() {
               'aviso': {
                 'codigo': 'FALHA',
                 'fonteId': 'f-2',
-                'mensagem': 'Erro na fonte'
-              }
-            }
-          }
+                'mensagem': 'Erro na fonte',
+              },
+            },
+          },
         ],
         'blocos': [
           {
             'tipo': 'ETAPAS',
             'itens': [
-              {'itemId': 'i-3', 'ordem': 3, 'texto': 'Terceira etapa', 'referenciaIds': ['ref-falha-1']},
+              {
+                'itemId': 'i-3',
+                'ordem': 3,
+                'texto': 'Terceira etapa',
+                'referenciaIds': ['ref-falha-1'],
+              },
               {'itemId': 'i-1', 'ordem': 1, 'texto': 'Primeira etapa'},
               {'itemId': 'i-2', 'ordem': 2, 'texto': 'Segunda etapa'},
-            ]
-          }
-        ]
+            ],
+          },
+        ],
       };
 
       final detalhe = DetalheServico.fromJson(payload);
@@ -189,7 +207,10 @@ void main() {
 
       // Múltiplas referências com falha
       expect(detalhe.temAvisoFonteDesatualizada, isTrue);
-      expect(detalhe.referenciasComFalha.map((r) => r.nome).toList(), ['Portal A', 'Cartilha B']);
+      expect(detalhe.referenciasComFalha.map((r) => r.nome).toList(), [
+        'Portal A',
+        'Cartilha B',
+      ]);
 
       // Imutabilidade real das coleções em runtime
       expect(() => detalhe.referencias.clear(), throwsUnsupportedError);
@@ -197,7 +218,86 @@ void main() {
       expect(() => detalhe.referenciasComFalha.clear(), throwsUnsupportedError);
       expect(() => etapas.clear(), throwsUnsupportedError);
       expect(() => etapas.last.referenciaIds.add('x'), throwsUnsupportedError);
-      expect(() => detalhe.referencias[1].camposSustentados.add('y'), throwsUnsupportedError);
+      expect(
+        () => detalhe.referencias[1].camposSustentados.add('y'),
+        throwsUnsupportedError,
+      );
+    });
+
+    test('Deve deserializar novos campos da Onda 2 (natureza, situacao, requerConfirmacaoOficial)', () {
+      final jsonItem = {
+        'itemId': 'item-01',
+        'ordem': 1,
+        'texto': 'RG ou documento equivalente.',
+        'referenciaIds': ['ref-01'],
+        'urlOficial': 'https://aracaju.se.gov.br',
+        'natureza': 'OBRIGATORIO',
+        'requerConfirmacaoOficial': true,
+      };
+      final item = ItemPublicado.fromJson(jsonItem);
+      expect(item.natureza, NaturezaItemPublicado.obrigatorio);
+      expect(item.requerConfirmacaoOficial, isTrue);
+
+      final jsonBloco = {
+        'tipo': 'DOCUMENTOS_REQUISITOS',
+        'situacao': 'COM_ITENS',
+        'referenciaIds': ['ref-01'],
+        'itens': [jsonItem],
+      };
+      final bloco = BlocoPublicado.fromJson(jsonBloco);
+      expect(bloco.situacao, SituacaoBlocoPublicado.comItens);
+      expect(bloco.referenciaIds, ['ref-01']);
+    });
+
+    test('Deve tratar defensivamente valores desconhecidos e normalizar contradicoes situacao x itens', () {
+      // Natureza desconhecida degrada para null sem quebrar
+      final itemDesconhecido = ItemPublicado.fromJson({
+        'itemId': '1',
+        'ordem': 1,
+        'texto': 'X',
+        'natureza': 'INVALIDO',
+      });
+      expect(itemDesconhecido.natureza, isNull);
+      expect(itemDesconhecido.requerConfirmacaoOficial, isFalse);
+
+      // Fallback defensivo para 'tipo' caso 'natureza' nao venha
+      final itemLegadoTipo = ItemPublicado.fromJson({
+        'itemId': '2',
+        'ordem': 2,
+        'texto': 'Comprovante',
+        'tipo': 'RECOMENDACAO',
+      });
+      expect(itemLegadoTipo.natureza, NaturezaItemPublicado.recomendacao);
+
+      // COM_ITENS sem itens normaliza para semDadosConfirmados
+      final blocoComItensVazio = BlocoPublicado.fromJson({
+        'tipo': 'ETAPAS',
+        'situacao': 'COM_ITENS',
+        'itens': [],
+      });
+      expect(
+        blocoComItensVazio.situacao,
+        SituacaoBlocoPublicado.semDadosConfirmados,
+      );
+
+      // SEM_DADOS_CONFIRMADOS com itens prioriza comItens
+      final blocoSemDadosComItens = BlocoPublicado.fromJson({
+        'tipo': 'DOCUMENTOS_REQUISITOS',
+        'situacao': 'SEM_DADOS_CONFIRMADOS',
+        'itens': [
+          {'itemId': '1', 'ordem': 1, 'texto': 'Doc'},
+        ],
+      });
+      expect(blocoSemDadosComItens.situacao, SituacaoBlocoPublicado.comItens);
+
+      // Snapshot legado sem situacao infere comItens se itens nao vazio
+      final blocoLegado = BlocoPublicado.fromJson({
+        'tipo': 'DOCUMENTOS_REQUISITOS',
+        'itens': [
+          {'itemId': '1', 'ordem': 1, 'texto': 'Doc'},
+        ],
+      });
+      expect(blocoLegado.situacao, SituacaoBlocoPublicado.comItens);
     });
   });
 }

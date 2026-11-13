@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme.dart';
 import '../../data/datasources/catalogo_api_client.dart';
 import '../../data/models/detalhe_servico.dart';
@@ -75,8 +76,7 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _mensagemErro =
-            'Não foi possível carregar as informações no momento. Tente novamente.';
+        _mensagemErro = 'Não foi possível carregar as informações no momento. Tente novamente.';
         _estado = _EstadoDetalhes.erro;
       });
     }
@@ -111,7 +111,10 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
             Expanded(
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20.0,
+                  vertical: 16.0,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -128,7 +131,10 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
                               vertical: 12.0,
                             ),
                           ),
-                          icon: const Icon(Icons.arrow_back, color: AppTheme.primaryDark),
+                          icon: const Icon(
+                            Icons.arrow_back,
+                            color: AppTheme.primaryDark,
+                          ),
                           label: const Text(
                             'Voltar aos resultados',
                             semanticsLabel: 'Voltar aos resultados da busca',
@@ -187,24 +193,30 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
             SecaoExplicacao(detalhe: detalhe),
             const SizedBox(height: 20.0),
 
-            // Bloco de Documentos / Requisitos
-            if (detalhe.blocoDocumentos != null &&
-                detalhe.blocoDocumentos!.itens.isNotEmpty) ...[
-              BlocoConteudo(bloco: detalhe.blocoDocumentos!),
-              const SizedBox(height: 20.0),
-            ],
+            // Bloco de Documentos / Requisitos (sempre renderizado conforme RN-05)
+            BlocoConteudo(
+              bloco: detalhe.blocoDocumentosGarantido,
+              referencias: detalhe.referencias,
+              onAbrirLink: _abrirLink,
+            ),
+            const SizedBox(height: 20.0),
 
-            // Bloco de Etapas / Passo a Passo
-            if (detalhe.blocoEtapas != null &&
-                detalhe.blocoEtapas!.itens.isNotEmpty) ...[
-              BlocoConteudo(bloco: detalhe.blocoEtapas!),
-              const SizedBox(height: 20.0),
-            ],
+            // Bloco de Etapas / Passo a Passo (sempre renderizado conforme RN-05)
+            BlocoConteudo(
+              bloco: detalhe.blocoEtapasGarantido,
+              referencias: detalhe.referencias,
+              onAbrirLink: _abrirLink,
+            ),
+            const SizedBox(height: 20.0),
 
-            // Bloco de Atendimento / Canais e Locais
+            // Bloco de Atendimento / Canais e Locais (renderizado apenas se houver itens)
             if (detalhe.blocoAtendimento != null &&
                 detalhe.blocoAtendimento!.itens.isNotEmpty) ...[
-              BlocoConteudo(bloco: detalhe.blocoAtendimento!),
+              BlocoConteudo(
+                bloco: detalhe.blocoAtendimento!,
+                referencias: detalhe.referencias,
+                onAbrirLink: _abrirLink,
+              ),
               const SizedBox(height: 20.0),
             ],
 

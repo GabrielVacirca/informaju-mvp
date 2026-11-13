@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/theme.dart';
 import '../../../data/models/detalhe_servico.dart';
 
@@ -6,32 +7,34 @@ import '../../../data/models/detalhe_servico.dart';
 class SecaoExplicacao extends StatelessWidget {
   final DetalheServico detalhe;
 
-  const SecaoExplicacao({
-    super.key,
-    required this.detalhe,
-  });
+  const SecaoExplicacao({super.key, required this.detalhe});
 
   @override
   Widget build(BuildContext context) {
     final orgaoTexto = detalhe.orgao.nome.isNotEmpty
         ? (detalhe.orgao.esfera.isNotEmpty
-            ? '${detalhe.orgao.nome} • Esfera ${detalhe.orgao.esfera.toLowerCase()}'
-            : detalhe.orgao.nome)
+              ? '${detalhe.orgao.nome} • Esfera ${detalhe.orgao.esfera.toLowerCase()}'
+              : detalhe.orgao.nome)
         : 'Órgão público responsável';
 
-    final temDescricaoPublico = detalhe.aplicabilidade.descricao.trim().isNotEmpty;
+    final temDescricaoPublico = detalhe.aplicabilidade.descricao
+        .trim()
+        .isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Título Principal
-        Text(
-          detalhe.nome,
-          style: const TextStyle(
-            fontSize: 28.0,
-            fontWeight: FontWeight.bold,
-            color: AppTheme.textDark,
-            height: 1.25,
+        // Título Principal com Semantics Header
+        Semantics(
+          header: true,
+          child: Text(
+            detalhe.nome,
+            style: const TextStyle(
+              fontSize: 28.0,
+              fontWeight: FontWeight.bold,
+              color: AppTheme.textDark,
+              height: 1.25,
+            ),
           ),
         ),
         const SizedBox(height: 8.0),
@@ -50,16 +53,25 @@ class SecaoExplicacao extends StatelessWidget {
         Align(
           alignment: Alignment.centerLeft,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 14.0,
+              vertical: 8.0,
+            ),
             decoration: BoxDecoration(
               color: AppTheme.badgeBackground,
               borderRadius: BorderRadius.circular(6.0),
-              border: Border.all(color: AppTheme.primaryTeal.withValues(alpha: 0.3)),
+              border: Border.all(
+                color: AppTheme.primaryTeal.withValues(alpha: 0.3),
+              ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.location_on, color: AppTheme.primaryTeal, size: 20.0),
+                const Icon(
+                  Icons.location_on,
+                  color: AppTheme.primaryTeal,
+                  size: 20.0,
+                ),
                 const SizedBox(width: 8.0),
                 Flexible(
                   child: Text(
@@ -93,10 +105,7 @@ class SecaoExplicacao extends StatelessWidget {
     );
   }
 
-  Widget _buildCardTexto({
-    required String titulo,
-    required String conteudo,
-  }) {
+  Widget _buildCardTexto({required String titulo, required String conteudo}) {
     return Container(
       padding: const EdgeInsets.all(20.0),
       decoration: BoxDecoration(
@@ -107,12 +116,15 @@ class SecaoExplicacao extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            titulo,
-            style: const TextStyle(
-              fontSize: 22.0,
-              fontWeight: FontWeight.bold,
-              color: AppTheme.primaryDark,
+          Semantics(
+            header: true,
+            child: Text(
+              titulo,
+              style: const TextStyle(
+                fontSize: 22.0,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.primaryDark,
+              ),
             ),
           ),
           const SizedBox(height: 10.0),

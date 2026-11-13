@@ -34,7 +34,8 @@ class DetalheServico {
       referencias.any((ref) => ref.verificacao.temFalha);
 
   /// Retorna todas as referências com falha na verificação para exibição do banner
-  List<ReferenciaPublica> get referenciasComFalha => List<ReferenciaPublica>.unmodifiable(
+  List<ReferenciaPublica> get referenciasComFalha =>
+      List<ReferenciaPublica>.unmodifiable(
         referencias.where((ref) => ref.verificacao.temFalha),
       );
 
@@ -52,6 +53,15 @@ class DetalheServico {
     return null;
   }
 
+  /// Retorna o bloco de documentos ou um bloco sintético sem dados confirmados (RN-05)
+  BlocoPublicado get blocoDocumentosGarantido =>
+      blocoDocumentos ??
+      const BlocoPublicado(
+        tipo: TipoBlocoPublicado.documentosRequisitos,
+        itens: [],
+        situacao: SituacaoBlocoPublicado.semDadosConfirmados,
+      );
+
   /// Bloco de Etapas e Passo a Passo
   BlocoPublicado? get blocoEtapas {
     for (final b in blocos) {
@@ -59,6 +69,15 @@ class DetalheServico {
     }
     return null;
   }
+
+  /// Retorna o bloco de etapas ou um bloco sintético sem dados confirmados (RN-05)
+  BlocoPublicado get blocoEtapasGarantido =>
+      blocoEtapas ??
+      const BlocoPublicado(
+        tipo: TipoBlocoPublicado.etapas,
+        itens: [],
+        situacao: SituacaoBlocoPublicado.semDadosConfirmados,
+      );
 
   /// Bloco de Atendimento, Canais e Locais
   BlocoPublicado? get blocoAtendimento {
@@ -102,15 +121,15 @@ class DetalheServico {
   }
 
   Map<String, dynamic> toJson() => {
-        'servicoId': servicoId,
-        'versaoPublicadaId': versaoPublicadaId,
-        'nome': nome,
-        'explicacao': explicacao,
-        'orgao': orgao.toJson(),
-        'aplicabilidade': aplicabilidade.toJson(),
-        'publicadaEm': publicadaEm,
-        'limitesOrientacao': limitesOrientacao,
-        'referencias': referencias.map((r) => r.toJson()).toList(),
-        'blocos': blocos.map((b) => b.toJson()).toList(),
-      };
+    'servicoId': servicoId,
+    'versaoPublicadaId': versaoPublicadaId,
+    'nome': nome,
+    'explicacao': explicacao,
+    'orgao': orgao.toJson(),
+    'aplicabilidade': aplicabilidade.toJson(),
+    'publicadaEm': publicadaEm,
+    'limitesOrientacao': limitesOrientacao,
+    'referencias': referencias.map((r) => r.toJson()).toList(),
+    'blocos': blocos.map((b) => b.toJson()).toList(),
+  };
 }

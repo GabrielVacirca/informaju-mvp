@@ -22,6 +22,10 @@ class AppTheme {
   static const Color alertBorder = Color(0xFFFF7A5C);
   static const Color badgeBackground = Color(0xFFE6F3F1);
 
+  // Tokens derivados de alto contraste da Onda 2 (Handoff v0.1.1)
+  static const Color alertForeground = Color(0xFF9A2F19);
+  static const Color alertOutline = Color(0xFFC4492E);
+
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
@@ -66,7 +70,7 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          minimumSize: const Size(double.infinity, 56),
+          minimumSize: const Size(48, 56),
           backgroundColor: primaryTeal,
           foregroundColor: paper,
           textStyle: const TextStyle(
@@ -77,6 +81,20 @@ class AppTheme {
             borderRadius: BorderRadius.circular(6.0),
           ),
           elevation: 0,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          tapTargetSize: MaterialTapTargetSize.padded,
+          foregroundColor: primaryDark,
+          textStyle: const TextStyle(
+            fontSize: 16.0,
+            fontWeight: FontWeight.w600,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(6.0),
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -96,7 +114,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: paper,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6.0),
           borderSide: const BorderSide(color: fieldBorder, width: 1.5),
@@ -118,10 +139,7 @@ class AppTheme {
           fontWeight: FontWeight.w600,
           color: textDark,
         ),
-        hintStyle: const TextStyle(
-          fontSize: 18.0,
-          color: textSecondary,
-        ),
+        hintStyle: const TextStyle(fontSize: 18.0, color: textSecondary),
       ),
     );
   }
