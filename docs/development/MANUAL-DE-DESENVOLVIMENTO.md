@@ -361,16 +361,68 @@ flowchart TD
     class O204,O206 mobile;
 ```
 
-#### Guia de Priorização para o Time (Onda 2):
+#### Guia de Priorização para o Time (Onda 2 — 100% Concluída):
 
 | Prioridade | Tarefa / Status na `main` | Camada | Depende de quem? | Pode rodar em paralelo com? | Por que essa ordem? |
 | :---: | :--- | :---: | :--- | :--- | :--- |
 | **1ª (Marco Zero)** | **#20 (`O2-01`)** Backend Contrato Onda 2 & MDC *(✅ Concluída — PR #27)* | Backend / SQL | Ninguém (`main` atual) | **Issue #21 (`O2-02`)** | Adiciona `natureza`, `requerConfirmacaoOficial`, `situacao` e desserialização segura por campo na API de detalhes. |
 | **1ª (Paralela)** | **#21 (`O2-02`)** Recorte inteligente no Bot CI *(✅ Concluída — PR #26)* | CI / GitHub | Ninguém (`main` atual) | **Issue #20 (`O2-01`)** | Garante que o bot de review priorize arquivos de código antes de `docs/` em todos os PRs da Onda 2. |
 | **2ª (Paralela)** | **#22 (`O2-03`)** Web Documentos & Etapas *(✅ Concluída — PR #28)* | Web | **Issue #20 (`O2-01`)** | **Issue #23 (`O2-04`)** | Consome os novos campos opcionais para badges, fonte por item, confirmação oficial e cartão de ausência (`RN-05`). |
-| **2ª (Paralela)** | **#23 (`O2-04`)** Mobile Documentos & Etapas *(⏳ Liberada)* | Mobile | **Issue #20 (`O2-01`)** | **Issue #22 (`O2-03`)** | Implementa o equivalente em Flutter com correções de contraste `#9A2F19`, `Semantics(header: true)` e testes `320dp @ 200%`. |
+| **2ª (Paralela)** | **#23 (`O2-04`)** Mobile Documentos & Etapas *(✅ Concluída — PR #31)* | Mobile | **Issue #20 (`O2-01`)** | **Issue #22 (`O2-03`)** | Implementa o equivalente em Flutter com correções de contraste `#9A2F19`, `Semantics(header: true)` e testes `320dp @ 200%`. |
 | **3ª (Paralela)** | **#24 (`O2-05`)** Web Rota Estável & Compartilhar *(✅ Concluída — PR #29)* | Web | **Issue #22 (`O2-03`)** | **Issue #25 (`O2-06`)** | Adiciona `/servicos/{servicoId}` (`History API` + `popstate`) e compartilhamento acessível após estabilizar `DetalheServicoPage`. |
-| **3ª (Paralela)** | **#25 (`O2-06`)** Mobile Compartilhar & Links Reais *(🔒 Aguarda #23)* | Mobile | **Issue #23 (`O2-04`)** | **Issue #24 (`O2-05`)** | Adiciona `share_plus` + `url_launcher` com abstrações testáveis e botão in-flow após estabilizar `DetalhesServicoScreen`. |
+| **3ª (Paralela)** | **#25 (`O2-06`)** Mobile Compartilhar & Links Reais *(✅ Concluída — PR #32)* | Mobile | **Issue #23 (`O2-04`)** | **Issue #24 (`O2-05`)** | Adiciona `share_plus` + `url_launcher` com abstrações testáveis e botão in-flow após estabilizar `DetalhesServicoScreen`. |
+
+---
+
+### Mapa de Dependências e Ordem de Prioridade (Onda 3 — Acessar o Atendimento / Release 2)
+
+Com a **Release 1 100% concluída**, a **Onda 3** inaugura a **Release 2 ("Orientação e Acesso")** cobrindo canais de atendimento presenciais, digitais e telefônicos (`F09`/`MVP-07`) e horários com indicação de agendamento (`F10`/`MVP-08`).
+
+> 📖 **Playbooks e Especificação da Onda 3:**
+> - 📋 **Issues Prontas (Templates completos):** [ISSUES-ONDA-3.md](../tasks/ISSUES-ONDA-3.md)
+> - 📄 **Contrato Retrocompatível ADR-021:** [PROPOSTA-CONTRATOS-ONDA-3.md](arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md)
+> - 🎨 **Handoff Visual & Acessibilidade 50+:** [HANDOFF-ONDA-3.md](../design/HANDOFF-ONDA-3.md)
+> - 📑 **Feature 05 (Canais e Locais de Atendimento):** [GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md](../features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md)
+> - 🎯 **Plano Mestre de Implementação TDD:** [2026-11-13-onda-3-plano-mestre.md](../superpowers/plans/2026-11-13-onda-3-plano-mestre.md)
+
+```mermaid
+flowchart TD
+    subgraph Lote1["Fase A: Marco Zero (Começar por aqui)"]
+        O301["O3-01: Backend Contrato Atendimento<br/>+ TelefoneValidador + Seed CRAS"]
+    end
+
+    subgraph Lote2["Fase B: Clientes Web & Mobile (Paralelo após O3-01)"]
+        O302["O3-02: Web Canais & Horarios<br/>(React 19 / Vitest)"]
+        O303["O3-03: Mobile Canais & url_launcher tel:<br/>(Flutter / Dart)"]
+    end
+
+    subgraph Lote3["Fase C: Fechamento & Qualidade"]
+        O304["O3-04: Validacao Ponta a Ponta<br/>Matriz CT-O3-01 a CT-O3-12"]
+    end
+
+    O301 -->|Libera canalTipo, horario, agendamento e contato| O302
+    O301 -->|Libera canalTipo, horario, agendamento e contato| O303
+    O302 --> O304
+    O303 --> O304
+
+    classDef backend fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px;
+    classDef web fill:#fef3c7,stroke:#d97706,stroke-width:2px;
+    classDef mobile fill:#e0e7ff,stroke:#4338ca,stroke-width:2px;
+    classDef qa fill:#dcfce7,stroke:#15803d,stroke-width:2px;
+    class O301 backend;
+    class O302 web;
+    class O303 mobile;
+    class O304 qa;
+```
+
+#### Guia de Priorização para o Time (Onda 3):
+
+| Prioridade | Tarefa / Issue | Camada | Depende de quem? | Pode rodar em paralelo com? | O que entrega? |
+| :---: | :--- | :---: | :--- | :--- | :--- |
+| **1ª (Marco Zero)** | **`O3-01`** Backend Contrato Atendimento & `TelefoneValidador` | Backend / SQL | Ninguém (`main` atual) | Ninguém | Adiciona `CanalTipo`, campos de canal/horário/agendamento em `ItemPublicadoDto`, parsing defensivo, `TelefoneValidador` e atualiza seed `03-seed-cras-detalhes.sql`. |
+| **2ª (Paralela)** | **`O3-02`** Web Canais de Atendimento & Horários | Web | **`O3-01`** | **`O3-03`** | Renderiza `CardCanalAtendimento`, links `tel:` e digitais, badges de agendamento e torna a seção de atendimento permanente com `CartaoAusencia` (`RN-05`). |
+| **2ª (Paralela)** | **`O3-03`** Mobile Canais & `url_launcher` `tel:` | Mobile | **`O3-01`** | **`O3-02`** | Cria `CardCanalAtendimento` em Flutter, suporta discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%` e cartão neutro `RN-05`. |
+| **3ª (Final)** | **`O3-04`** Validação Ponta a Ponta Onda 3 | QA / Integração | **`O3-02`** e **`O3-03`** | Ninguém | Executa todas as 4 suítes verdes e valida os critérios `CT-O3-01` a `CT-O3-12`. |
 
 ---
 
