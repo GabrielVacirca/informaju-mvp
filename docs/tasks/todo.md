@@ -220,4 +220,21 @@
 - [x] Todas as suítes verdes (`mvn clean test` com 87/87, `npm test && npm run build` com 77/77 e build limpo, `flutter analyze && flutter test` com 79/79 e 0 issues, `node --test` com 9/9).
 - [x] Fluxo ponta a ponta da **Release 1** (`F02, F04, F07, F05, F06, F13`) validado sem dependência de IA (`CT-O2-15`) e revisado por Gabriel Vacirca.
 
+## Onda 3: Acessar o Atendimento — Release 2 (Iniciando)
+
+**Plano associado:** `docs/superpowers/plans/2026-11-13-onda-3-plano-mestre.md`  
+**Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md` (v0.1.0), `docs/design/HANDOFF-ONDA-3.md` (v0.1.0), `docs/features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md`, `docs/tasks/ISSUES-ONDA-3.md`  
+**Status:** Planejamento aprovado por Gabriel Vacirca; pronta para desenvolvimento.
+
+### Pré-requisitos de Entrada:
+- [x] Conclusão e fechamento integral da Release 1 na `main` (PRs #14 a #32).
+- [x] Validação/aprovação da evolução de contrato (`PROPOSTA-CONTRATOS-ONDA-3.md`), do handoff visual (`HANDOFF-ONDA-3.md`) e do plano mestre (`2026-11-13-onda-3-plano-mestre.md`).
+- [ ] Abertura das Issues da Onda 3 no GitHub (Milestone `Onda 3 - Acessar o Atendimento`: O3-01 a O3-04).
+
+### Tarefas / Issues Planejadas por Raia:
+- [ ] **Issue O3-01 ([Onda 3 - Backend] Evoluir contrato de atendimento, TelefoneValidador e seed):** `CanalTipo`, campos de canal/horário/agendamento em `ItemPublicadoDto`, parsing defensivo, `TelefoneValidador` e atualização do seed `03-seed-cras-detalhes.sql`.
+- [ ] **Issue O3-02 ([Onda 3 - Web] Cards de canais, horários, links tel: e ausência conhecida):** Renderização de `CardCanalAtendimento`, links `tel:` e digitais, badges de agendamento e seção de atendimento permanente com `CartaoAusencia` (`RN-05`).
+- [ ] **Issue O3-03 ([Onda 3 - Mobile] Widgets de canais, discador nativo via url_launcher e A11y 50+):** `CardCanalAtendimento` em Flutter, discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%` e cartão neutro de ausência (`RN-05`).
+- [ ] **Issue O3-04 ([Onda 3 - Qualidade] Validação ponta a ponta e matriz de conformidade):** Testes ponta a ponta e conferência dos critérios `CT-O3-01` a `CT-O3-12`.
+
 

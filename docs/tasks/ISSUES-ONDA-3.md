@@ -1,0 +1,140 @@
+# Issues Prontas para os Devs — Onda 3 (Acessar o Atendimento / Release 2)
+
+**Milestone no GitHub:** `Onda 3 - Acessar o Atendimento` (Milestone #4)  
+**Status na `main` (13/11/2026):** Planejamento e especificações consolidados; pronta para início do desenvolvimento.  
+**Ordem de referência:** Issues `O3-01` a `O3-04`.  
+**Base documental:**
+- [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md) (v0.1.0)
+- [`docs/design/HANDOFF-ONDA-3.md`](../design/HANDOFF-ONDA-3.md) (v0.1.0)
+- [`docs/features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md`](../features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md)
+- [`docs/superpowers/plans/2026-11-13-onda-3-plano-mestre.md`](../superpowers/plans/2026-11-13-onda-3-plano-mestre.md)
+
+---
+
+## Ordem de Execução e Paralelismo
+
+1. **Lote 1 (Marco Zero da Onda 3 — Backend):**
+   - **`O3-01` (Backend):** Evolução do contrato `ATENDIMENTO` (`CanalTipo`, `horario`, `exigeAgendamento`, `contato`), `TelefoneValidador`, parsing defensivo e atualização do seed. Desbloqueia Web e Mobile.
+2. **Lote 2 (Paralelo após Backend — Web e Mobile):**
+   - **`O3-02` (Frontend Web):** Cards de canais de atendimento, links `tel:` e digitais, badges de agendamento e cartão de ausência (`RN-05`).
+   - **`O3-03` (Frontend Mobile):** Widgets de canais e atendimento em Flutter, discador nativo via `url_launcher` (`tel:`), links digitais e acessibilidade 50+ (`320dp @ 200%`).
+3. **Lote 3 (Fechamento e Integração da Onda 3):**
+   - **`O3-04` (Integração & Qualidade):** Validação ponta a ponta das 4 suítes, conferência dos critérios `CT-O3-01` a `CT-O3-12` e fechamento formal da Onda 3.
+
+---
+
+## 1. [Onda 3 - Backend] Evoluir contrato de atendimento (F09/F10), TelefoneValidador e seed (`O3-01`)
+
+- **Labels sugeridas:** `onda-3`, `backend`, `database`, `mastigada`
+- **Milestone:** `Onda 3 - Acessar o Atendimento`
+- **Prioridade:** 1ª (Marco Zero da Onda 3 — desbloqueia Web e Mobile)
+
+```markdown
+### Descrição
+Evoluir de forma retrocompatível o bloco `ATENDIMENTO` do endpoint `GET /api/v1/servicos/{servicoId}` (ADR-021) para suportar canais de atendimento (`F09`/`MVP-07`) e informações de horários e agendamento (`F10`/`MVP-08`):
+1. Adicionar enum `CanalTipo` (`PRESENCIAL`, `DIGITAL`, `TELEFONICO`) e campos opcionais em `ItemPublicadoDto` (`canalTipo`, `horario`, `exigeAgendamento`, `contato`).
+2. Criar `TelefoneValidador` para sanitizar números com DDD brasileiro e gerar URIs seguras `tel:+55...`.
+3. Garantir parsing defensivo por campo em `ConteudoDetalheParser`.
+4. Atualizar o seed `scripts/db/03-seed-cras-detalhes.sql` com canais reais do CRAS.
+
+### Onde Mexer
+- `backend/src/main/java/com/informaju/catalogo/dto/CanalTipo.java` (novo)
+- `backend/src/main/java/com/informaju/catalogo/service/TelefoneValidador.java` (novo)
+- `backend/src/main/java/com/informaju/catalogo/dto/ItemPublicadoDto.java`
+- `backend/src/main/java/com/informaju/catalogo/service/ConteudoDetalheParser.java`
+- `scripts/db/03-seed-cras-detalhes.sql`
+- Testes: `TelefoneValidadorTest.java`, `ConteudoDetalheParserTest.java`, `ServicoControllerTest.java`
+
+### Critérios de Aceite
+- [ ] `CanalTipo` suporta `PRESENCIAL`, `DIGITAL`, `TELEFONICO` com parsing resiliente (fallback para `null`).
+- [ ] `TelefoneValidador` valida telefones brasileiros de 10 ou 11 dígitos, formata `(XX) XXXX-XXXX` e gera URI `tel:+55XXXXXXXXXXX` sem caracteres perigosos.
+- [ ] `ItemPublicadoDto` mantém construtores anteriores compatíveis.
+- [ ] `ConteudoDetalheParser` extrai os novos campos e normaliza canais sem quebrar itens legados.
+- [ ] Seed `03-seed-cras-detalhes.sql` atualizado com canais reais e confirmados do CRAS.
+- [ ] Todos os 87 testes anteriores continuam verdes somados aos novos testes da Onda 3.
+
+### Como Testar Localmente
+- `cd backend && mvn clean test`
+```
+
+---
+
+## 2. [Onda 3 - Web] Implementar cards de canais, horários, links tel: e ausência conhecida (`O3-02`)
+
+- **Labels sugeridas:** `onda-3`, `frontend-web`, `accessibility`, `mastigada`
+- **Milestone:** `Onda 3 - Acessar o Atendimento`
+- **Prioridade:** 2ª (Depende de `O3-01`; roda em paralelo com `O3-03`)
+
+```markdown
+### Descrição
+Evoluir a seção "Onde buscar atendimento?" na aplicação Web em React 19 para exibir cards estruturados de canais de atendimento (`F09`) com horários e forma de agendamento (`F10`):
+1. Renderizar cards individuais com badges de modalidade (`Presencial`, `Telefone`, `Internet`).
+2. Adicionar links diretos de chamada `href="tel:..."` com alvo >= 48px e acessibilidade para leitores de tela.
+3. Exibir horários legíveis e badges de agendamento (`Ordem de chegada` vs `Exige agendamento prévio`).
+4. Tornar a seção `<h2>Onde buscar atendimento?</h2>` permanente no DOM, exibindo cartão neutro `RN-05` quando vazia ou sem dados confirmados.
+
+### Onde Mexer
+- `frontend-web/src/types/service.ts`
+- `frontend-web/src/components/detalhes/CardCanalAtendimento.tsx` (novo)
+- `frontend-web/src/components/detalhes/CardCanalAtendimento.test.tsx` (novo)
+- `frontend-web/src/components/detalhes/BlocosConteudo.tsx`
+- `frontend-web/src/components/detalhes/BlocosConteudo.test.tsx`
+
+### Critérios de Aceite
+- [ ] Canais telefônicos renderizam link `tel:` acessível com alvo >= 48px e anúncio amigável em leitores de tela.
+- [ ] Canais digitais renderizam link seguro com aviso `sr-only` ("abre em nova aba").
+- [ ] Badges de agendamento e horários atendem contraste WCAG AA.
+- [ ] Seção `Onde buscar atendimento?` sempre visível; se vazia, exibe cartão neutro `RN-05`.
+- [ ] Testes Vitest 100% verdes e build `tsc -b && vite build` limpo.
+
+### Como Testar Localmente
+- `cd frontend-web && npm test && npm run build`
+```
+
+---
+
+## 3. [Onda 3 - Mobile] Implementar widgets de canais, discador nativo via url_launcher e A11y 50+ (`O3-03`)
+
+- **Labels sugeridas:** `onda-3`, `mobile`, `accessibility`, `mastigada`
+- **Milestone:** `Onda 3 - Acessar o Atendimento`
+- **Prioridade:** 2ª (Depende de `O3-01`; roda em paralelo com `O3-02`)
+
+```markdown
+### Descrição
+Evoluir a tela de Detalhes Mobile em Flutter para exibir canais estruturados de atendimento (`F09`), acionamento direto do discador nativo via `url_launcher` com esquema `tel:` e sinalização de horários/agendamento (`F10`):
+1. Estender modelos em `bloco_publicado.dart` com `CanalTipo` e campos de atendimento.
+2. Atualizar `AbridorLinkExterno` para suportar URLs com esquema `tel:` e fallback com SnackBar acessível.
+3. Criar widget `CardCanalAtendimento` com altura mínima de 56dp nos botões de ação e contraste WCAG AA.
+4. Tornar a seção de atendimento permanente com `Semantics(header: true)` e cartão neutro `RN-05` quando ausente.
+
+### Onde Mexer
+- `mobile/lib/data/models/bloco_publicado.dart`
+- `mobile/lib/core/services/abridor_link_externo.dart`
+- `mobile/lib/ui/widgets/detalhes/card_canal_atendimento.dart` (novo)
+- `mobile/lib/ui/widgets/detalhes/bloco_conteudo.dart`
+- `mobile/lib/ui/screens/detalhes_servico_screen.dart`
+- Testes: `card_canal_atendimento_test.dart`, `bloco_conteudo_test.dart`, `detalhes_servico_screen_test.dart`
+
+### Critérios de Aceite
+- [ ] Canais telefônicos acionam o discador nativo via `url_launcher` (`LaunchMode.externalApplication`).
+- [ ] Canais digitais abrem no navegador do aparelho.
+- [ ] Botões com área de toque mínima de 56dp e sem `MergeSemantics` em torno de ações interativas.
+- [ ] Layout resiliente em 320dp com fonte a 200% (`meetsGuideline`).
+- [ ] `flutter analyze` com 0 issues e `flutter test` 100% verde.
+
+### Como Testar Localmente
+- `cd mobile && flutter analyze && flutter test`
+```
+
+---
+
+## 4. [Onda 3 - Qualidade] Validação ponta a ponta e matriz de conformidade (`O3-04`)
+
+- **Labels sugeridas:** `onda-3`, `qa`, `accessibility`
+- **Milestone:** `Onda 3 - Acessar o Atendimento`
+- **Prioridade:** 3ª (Finaliza a Onda 3)
+
+```markdown
+### Descrição
+Validar a integração ponta a ponta da Onda 3 em Backend, Web e Mobile, comprovando o atendimento dos critérios `CT-O3-01` a `CT-O3-12` sem dependência de IA.
+```

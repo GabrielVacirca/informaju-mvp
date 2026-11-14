@@ -102,16 +102,18 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 13/11/2026 (Onda 2 — Release 1 100% Concluída na `main`):**
-- **Todas as issues da Onda 2 concluídas e mescladas na `main`:**
-  - PR #26 (`#21` CI Bot de review priorizando código, `9/9` testes Node)
-  - PR #27 (`#20` Backend Contrato F05/F06 + MDC + `db-sync`, `87/87` testes Maven)
-  - PR #28 (`#22` Web Documentos/Etapas, badges e cartões de ausência)
-  - PR #29 (`#24` Web Rota Estável `/servicos/{servicoId}` & Compartilhar, `77/77` testes Vitest)
-  - PR #31 (`#23` Mobile Documentos/Etapas, acessibilidade 50+, `55/55` testes Flutter)
-  - PR #32 (`#25` Mobile Compartilhar Orientação via `share_plus` / Clipboard e abertura real de links via `url_launcher`, `79/79` testes Flutter verdes e `0` issues no `flutter analyze`)
-- **Release 1 Entregue:** Catálogo navegável e acionável sem dependência de IA (`CT-O2-15`).
-- **Próximo Marco:** Estruturação e planejamento da **Onda 3** (Canais de Atendimento e Acesso Direto / Triagem de Fontes).
+**Atualização de 13/11/2026 (Onda 3 — Planejamento consolidado e aprovado):**
+- **Release 1 100% entregue** na `main` (PRs #14 a #32).
+- **Onda 3 (Release 2: `F09` e `F10`) estruturada documentalmente:**
+  - Contrato: [`PROPOSTA-CONTRATOS-ONDA-3.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md) (v0.1.0)
+  - Handoff visual & acessibilidade 50+: [`HANDOFF-ONDA-3.md`](../design/HANDOFF-ONDA-3.md) (v0.1.0)
+  - Playbook da feature: [`GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md`](../features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md)
+  - Plano mestre de implementação: [`2026-11-13-onda-3-plano-mestre.md`](../superpowers/plans/2026-11-13-onda-3-plano-mestre.md)
+  - Issues detalhadas para os devs: [`ISSUES-ONDA-3.md`](ISSUES-ONDA-3.md)
+- **Próximo Passo:** Início da implementação da primeira fatia da Onda 3 — **Issue `O3-01` (Backend)** em branch dedicada `feature/issue-onda-3-backend-atendimento`.
+
+**Registro anterior — 13/11/2026 (Fechamento da Onda 2):**
+- Concluídas e mescladas na `main` todas as 6 issues da Onda 2 (PRs #26 a #32), com todas as suítes verdes (87/87 Maven, 77/77 Vitest, 79/79 Flutter e 9/9 Node).
 
 **Registro anterior — 11/11/2026 (Onda 2 — CI, Backend e Web concluídos na `main`):**
 - PRs #26 (`#21` CI), #27 (`#20` Backend), #28 (`#22` Web) e #29 (`#24` Web) integrados ao tronco principal; trilha Mobile planejada nas issues #23 e #25.
