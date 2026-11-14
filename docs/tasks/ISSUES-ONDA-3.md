@@ -1,8 +1,8 @@
 # Issues Prontas para os Devs — Onda 3 (Acessar o Atendimento / Release 2)
 
-**Milestone no GitHub:** `Onda 3 - Acessar o Atendimento` (Milestone #4)  
-**Status na `main` (13/11/2026):** Planejamento e especificações consolidados; pronta para início do desenvolvimento.  
-**Ordem de referência:** Issues `O3-01` a `O3-04`.  
+**Milestone no GitHub:** `Onda 3 - Atendimento` (Milestone #4)  
+**Status na `main` (13/11/2026):** Issues **#33**, **#34** e **#35** abertas no Milestone `Onda 3 - Atendimento` e vinculadas ao projeto `InformAju - MVP`; Issue **#33 (`O3-01` Backend)** liberada para desenvolvimento.  
+**Ordem de referência:** Issues **#33 a #35** (Milestone `Onda 3 - Atendimento`).  
 **Base documental:**
 - [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md) (v0.1.0)
 - [`docs/design/HANDOFF-ONDA-3.md`](../design/HANDOFF-ONDA-3.md) (v0.1.0)
@@ -14,19 +14,19 @@
 ## Ordem de Execução e Paralelismo
 
 1. **Lote 1 (Marco Zero da Onda 3 — Backend):**
-   - **`O3-01` (Backend):** Evolução do contrato `ATENDIMENTO` (`CanalTipo`, `horario`, `exigeAgendamento`, `contato`), `TelefoneValidador`, parsing defensivo e atualização do seed. Desbloqueia Web e Mobile.
+   - [**Issue #33 (`O3-01` Backend)**](https://github.com/GabrielVacirca/informaju-mvp/issues/33): Evolução do contrato `ATENDIMENTO` (`CanalTipo`, `horario`, `exigeAgendamento`, `contato`), `TelefoneValidador`, parsing defensivo e atualização do seed. Desbloqueia Web e Mobile.
 2. **Lote 2 (Paralelo após Backend — Web e Mobile):**
-   - **`O3-02` (Frontend Web):** Cards de canais de atendimento, links `tel:` e digitais, badges de agendamento e cartão de ausência (`RN-05`).
-   - **`O3-03` (Frontend Mobile):** Widgets de canais e atendimento em Flutter, discador nativo via `url_launcher` (`tel:`), links digitais e acessibilidade 50+ (`320dp @ 200%`).
+   - [**Issue #34 (`O3-02` Web)**](https://github.com/GabrielVacirca/informaju-mvp/issues/34): Cards de canais de atendimento, links `tel:` e digitais, badges de agendamento e cartão de ausência (`RN-05`).
+   - [**Issue #35 (`O3-03` Mobile)**](https://github.com/GabrielVacirca/informaju-mvp/issues/35): Widgets de canais e atendimento em Flutter, discador nativo via `url_launcher` (`tel:`), links digitais e acessibilidade 50+ (`320dp @ 200%`).
 3. **Lote 3 (Fechamento e Integração da Onda 3):**
    - **`O3-04` (Integração & Qualidade):** Validação ponta a ponta das 4 suítes, conferência dos critérios `CT-O3-01` a `CT-O3-12` e fechamento formal da Onda 3.
 
 ---
 
-## 1. [Onda 3 - Backend] Evoluir contrato de atendimento (F09/F10), TelefoneValidador e seed (`O3-01`)
+## 1. [Onda 3 - Backend] Evoluir contrato de atendimento (F09/F10), TelefoneValidador e seed (`O3-01` — Issue #33)
 
 - **Labels sugeridas:** `onda-3`, `backend`, `database`, `mastigada`
-- **Milestone:** `Onda 3 - Acessar o Atendimento`
+- **Milestone:** `Onda 3 - Atendimento`
 - **Prioridade:** 1ª (Marco Zero da Onda 3 — desbloqueia Web e Mobile)
 
 ```markdown
@@ -59,10 +59,10 @@ Evoluir de forma retrocompatível o bloco `ATENDIMENTO` do endpoint `GET /api/v1
 
 ---
 
-## 2. [Onda 3 - Web] Implementar cards de canais, horários, links tel: e ausência conhecida (`O3-02`)
+## 2. [Onda 3 - Web] Implementar cards de canais, horários, links tel: e ausência conhecida (`O3-02` — Issue #34)
 
 - **Labels sugeridas:** `onda-3`, `frontend-web`, `accessibility`, `mastigada`
-- **Milestone:** `Onda 3 - Acessar o Atendimento`
+- **Milestone:** `Onda 3 - Atendimento`
 - **Prioridade:** 2ª (Depende de `O3-01`; roda em paralelo com `O3-03`)
 
 ```markdown
@@ -93,10 +93,10 @@ Evoluir a seção "Onde buscar atendimento?" na aplicação Web em React 19 para
 
 ---
 
-## 3. [Onda 3 - Mobile] Implementar widgets de canais, discador nativo via url_launcher e A11y 50+ (`O3-03`)
+## 3. [Onda 3 - Mobile] Implementar widgets de canais, discador nativo via url_launcher e A11y 50+ (`O3-03` — Issue #35)
 
 - **Labels sugeridas:** `onda-3`, `mobile`, `accessibility`, `mastigada`
-- **Milestone:** `Onda 3 - Acessar o Atendimento`
+- **Milestone:** `Onda 3 - Atendimento`
 - **Prioridade:** 2ª (Depende de `O3-01`; roda em paralelo com `O3-02`)
 
 ```markdown

@@ -109,8 +109,8 @@ escolhas técnicas e setup do repositório
   - Handoff visual & acessibilidade 50+: [`HANDOFF-ONDA-3.md`](../design/HANDOFF-ONDA-3.md) (v0.1.0)
   - Playbook da feature: [`GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md`](../features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md)
   - Plano mestre de implementação: [`2026-11-13-onda-3-plano-mestre.md`](../superpowers/plans/2026-11-13-onda-3-plano-mestre.md)
-  - Issues detalhadas para os devs: [`ISSUES-ONDA-3.md`](ISSUES-ONDA-3.md)
-- **Próximo Passo:** Início da implementação da primeira fatia da Onda 3 — **Issue `O3-01` (Backend)** em branch dedicada `feature/issue-onda-3-backend-atendimento`.
+  - Issues abertas no GitHub (Milestone `Onda 3 - Atendimento`): [Issue #33 (`O3-01`)](https://github.com/GabrielVacirca/informaju-mvp/issues/33), [Issue #34 (`O3-02`)](https://github.com/GabrielVacirca/informaju-mvp/issues/34) e [Issue #35 (`O3-03`)](https://github.com/GabrielVacirca/informaju-mvp/issues/35) em [`ISSUES-ONDA-3.md`](ISSUES-ONDA-3.md).
+- **Próximo Passo:** Desenvolvimento da primeira fatia da Onda 3 pela equipe — **Issue #33 (`O3-01` Backend)** em branch dedicada `feature/issue-33-backend-atendimento`.
 
 **Registro anterior — 13/11/2026 (Fechamento da Onda 2):**
 - Concluídas e mescladas na `main` todas as 6 issues da Onda 2 (PRs #26 a #32), com todas as suítes verdes (87/87 Maven, 77/77 Vitest, 79/79 Flutter e 9/9 Node).

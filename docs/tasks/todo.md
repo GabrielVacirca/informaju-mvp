@@ -229,12 +229,12 @@
 ### Pré-requisitos de Entrada:
 - [x] Conclusão e fechamento integral da Release 1 na `main` (PRs #14 a #32).
 - [x] Validação/aprovação da evolução de contrato (`PROPOSTA-CONTRATOS-ONDA-3.md`), do handoff visual (`HANDOFF-ONDA-3.md`) e do plano mestre (`2026-11-13-onda-3-plano-mestre.md`).
-- [ ] Abertura das Issues da Onda 3 no GitHub (Milestone `Onda 3 - Acessar o Atendimento`: O3-01 a O3-04).
+- [x] Abertura das Issues da Onda 3 no GitHub (Milestone `Onda 3 - Atendimento`: #33, #34, #35) para os devs.
 
 ### Tarefas / Issues Planejadas por Raia:
-- [ ] **Issue O3-01 ([Onda 3 - Backend] Evoluir contrato de atendimento, TelefoneValidador e seed):** `CanalTipo`, campos de canal/horário/agendamento em `ItemPublicadoDto`, parsing defensivo, `TelefoneValidador` e atualização do seed `03-seed-cras-detalhes.sql`.
-- [ ] **Issue O3-02 ([Onda 3 - Web] Cards de canais, horários, links tel: e ausência conhecida):** Renderização de `CardCanalAtendimento`, links `tel:` e digitais, badges de agendamento e seção de atendimento permanente com `CartaoAusencia` (`RN-05`).
-- [ ] **Issue O3-03 ([Onda 3 - Mobile] Widgets de canais, discador nativo via url_launcher e A11y 50+):** `CardCanalAtendimento` em Flutter, discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%` e cartão neutro de ausência (`RN-05`).
-- [ ] **Issue O3-04 ([Onda 3 - Qualidade] Validação ponta a ponta e matriz de conformidade):** Testes ponta a ponta e conferência dos critérios `CT-O3-01` a `CT-O3-12`.
+- [ ] **Issue #33 / `O3-01` ([Onda 3 - Backend] Evoluir contrato de atendimento, TelefoneValidador e seed):** `CanalTipo`, campos de canal/horário/agendamento em `ItemPublicadoDto`, parsing defensivo, `TelefoneValidador` e atualização do seed `03-seed-cras-detalhes.sql`. *(Liberada para desenvolvimento)*
+- [ ] **Issue #34 / `O3-02` ([Onda 3 - Web] Cards de canais, horários, links tel: e ausência conhecida):** Renderização de `CardCanalAtendimento`, links `tel:` e digitais, badges de agendamento e seção de atendimento permanente com `CartaoAusencia` (`RN-05`). *(Aguarda #33)*
+- [ ] **Issue #35 / `O3-03` ([Onda 3 - Mobile] Widgets de canais, discador nativo via url_launcher e A11y 50+):** `CardCanalAtendimento` em Flutter, discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%` e cartão neutro de ausência (`RN-05`). *(Aguarda #33)*
+- [ ] **Issue `O3-04` ([Onda 3 - Qualidade] Validação ponta a ponta e matriz de conformidade):** Testes ponta a ponta e conferência dos critérios `CT-O3-01` a `CT-O3-12`.
 
 
