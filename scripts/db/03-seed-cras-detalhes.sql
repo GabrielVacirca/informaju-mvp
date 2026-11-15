@@ -110,11 +110,41 @@ INSERT INTO servicos (
             {
               "itemId": "item-atend-01",
               "ordem": 1,
-              "texto": "Atendimento presencial de segunda a sexta-feira, das 07h às 16h.",
+              "texto": "Centro de Referência de Assistência Social - CRAS",
               "natureza": null,
               "requerConfirmacaoOficial": false,
               "referenciaIds": ["ref-semfas-01"],
-              "urlOficial": null
+              "urlOficial": null,
+              "canalTipo": "PRESENCIAL",
+              "horario": "Segunda a sexta-feira, das 07h às 16h",
+              "exigeAgendamento": false,
+              "contato": "Procure a unidade do CRAS mais próxima do seu território em Aracaju/SE."
+            },
+            {
+              "itemId": "item-atend-02",
+              "ordem": 2,
+              "texto": "Central de Atendimento da Assistência Social",
+              "natureza": null,
+              "requerConfirmacaoOficial": false,
+              "referenciaIds": ["ref-semfas-01"],
+              "urlOficial": null,
+              "canalTipo": "TELEFONICO",
+              "horario": "Segunda a sexta-feira, das 08h às 17h",
+              "exigeAgendamento": false,
+              "contato": "(79) 3179-1450"
+            },
+            {
+              "itemId": "item-atend-03",
+              "ordem": 3,
+              "texto": "Portal Oficial de Serviços SEMFAS",
+              "natureza": null,
+              "requerConfirmacaoOficial": true,
+              "referenciaIds": ["ref-semfas-01"],
+              "urlOficial": "https://www.aracaju.se.gov.br/assistenciasocial",
+              "canalTipo": "DIGITAL",
+              "horario": "Disponível 24 horas pela internet",
+              "exigeAgendamento": true,
+              "contato": "Agendamento e orientações online no portal oficial."
             }
           ]
         }

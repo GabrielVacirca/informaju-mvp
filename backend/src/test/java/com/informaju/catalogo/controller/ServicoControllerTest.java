@@ -419,4 +419,94 @@ class ServicoControllerTest {
             .andExpect(jsonPath("$.data.blocos[0].situacao").value("SEM_DADOS_CONFIRMADOS"))
             .andExpect(jsonPath("$.data.blocos[0].itens", empty()));
     }
+
+    @Test
+    @DisplayName("Onda 3: GET /api/v1/servicos/{id} retorna bloco ATENDIMENTO com canais estruturados, links e horários")
+    void deveRetornarBlocoAtendimentoComCanaisEstruturadosOnda3() throws Exception {
+        String jsonOnda3 = """
+            {
+              "referencias": [
+                {
+                  "referenciaId": "ref-semfas-01",
+                  "nome": "Portal SEMFAS",
+                  "url": "https://www.aracaju.se.gov.br/assistenciasocial"
+                }
+              ],
+              "blocos": [
+                {
+                  "tipo": "ATENDIMENTO",
+                  "situacao": "COM_ITENS",
+                  "referenciaIds": ["ref-semfas-01"],
+                  "itens": [
+                    {
+                      "itemId": "item-atend-01",
+                      "ordem": 1,
+                      "texto": "CRAS Centro",
+                      "canalTipo": "PRESENCIAL",
+                      "horario": "Segunda a sexta-feira, das 07h às 16h",
+                      "exigeAgendamento": false,
+                      "contato": "Procure a unidade do CRAS em Aracaju/SE.",
+                      "referenciaIds": ["ref-semfas-01"]
+                    },
+                    {
+                      "itemId": "item-atend-02",
+                      "ordem": 2,
+                      "texto": "Central Telefônica",
+                      "canalTipo": "TELEFONICO",
+                      "horario": "Segunda a sexta-feira, das 08h às 17h",
+                      "exigeAgendamento": false,
+                      "contato": "(79) 3179-1450",
+                      "referenciaIds": ["ref-semfas-01"]
+                    },
+                    {
+                      "itemId": "item-atend-03",
+                      "ordem": 3,
+                      "texto": "Portal Online SEMFAS",
+                      "canalTipo": "DIGITAL",
+                      "horario": "Disponível 24 horas pela internet",
+                      "exigeAgendamento": true,
+                      "contato": "Agendamento online",
+                      "urlOficial": "https://www.aracaju.se.gov.br/assistenciasocial",
+                      "referenciaIds": ["ref-semfas-01"]
+                    }
+                  ]
+                }
+              ]
+            }
+            """;
+
+        Servico s = new Servico(
+            "srv-onda3-atend-01",
+            "ver-pub-2026-003",
+            "Serviço Atendimento Onda 3",
+            "servico atendimento onda 3",
+            "Breve",
+            "breve",
+            "org-1",
+            "Org Teste",
+            EsferaGoverno.MUNICIPAL,
+            Instant.parse("2026-10-14T10:00:00Z"),
+            Instant.now(),
+            "Explicação",
+            "Aracaju/SE",
+            "Limites",
+            jsonOnda3
+        );
+        repository.adicionar(s);
+
+        mockMvc.perform(get("/api/v1/servicos/srv-onda3-atend-01")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.blocos[0].tipo").value("ATENDIMENTO"))
+            .andExpect(jsonPath("$.data.blocos[0].itens", hasSize(3)))
+            .andExpect(jsonPath("$.data.blocos[0].itens[0].canalTipo").value("PRESENCIAL"))
+            .andExpect(jsonPath("$.data.blocos[0].itens[0].horario").value("Segunda a sexta-feira, das 07h às 16h"))
+            .andExpect(jsonPath("$.data.blocos[0].itens[0].exigeAgendamento").value(false))
+            .andExpect(jsonPath("$.data.blocos[0].itens[0].contato").value("Procure a unidade do CRAS em Aracaju/SE."))
+            .andExpect(jsonPath("$.data.blocos[0].itens[1].canalTipo").value("TELEFONICO"))
+            .andExpect(jsonPath("$.data.blocos[0].itens[1].contato").value("(79) 3179-1450"))
+            .andExpect(jsonPath("$.data.blocos[0].itens[2].canalTipo").value("DIGITAL"))
+            .andExpect(jsonPath("$.data.blocos[0].itens[2].urlOficial").value("https://www.aracaju.se.gov.br/assistenciasocial"))
+            .andExpect(jsonPath("$.data.blocos[0].itens[2].exigeAgendamento").value(true));
+    }
 }
