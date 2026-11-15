@@ -268,4 +268,164 @@ class ConteudoDetalheParserTest {
         assertThat(res.referencias().get(0).url()).isNull();
         assertThat(res.blocos().get(0).itens().get(0).urlOficial()).isNull();
     }
+
+    @Test
+    @DisplayName("Onda 3: Desserializa bloco ATENDIMENTO completo com canais presencial, telefônico e digital")
+    void deveDesserializarBlocoAtendimentoCompleto() {
+        String json = """
+            {
+              "referencias": [
+                {
+                  "referenciaId": "ref-semfas-01",
+                  "nome": "Portal SEMFAS",
+                  "url": "https://www.aracaju.se.gov.br/assistenciasocial"
+                }
+              ],
+              "blocos": [
+                {
+                  "tipo": "ATENDIMENTO",
+                  "situacao": "COM_ITENS",
+                  "referenciaIds": ["ref-semfas-01"],
+                  "itens": [
+                    {
+                      "itemId": "item-atend-01",
+                      "ordem": 1,
+                      "texto": "CRAS Centro",
+                      "canalTipo": "PRESENCIAL",
+                      "horario": "Segunda a sexta-feira, das 07h às 16h",
+                      "exigeAgendamento": false,
+                      "contato": "Rua Central, 100",
+                      "referenciaIds": ["ref-semfas-01"]
+                    },
+                    {
+                      "itemId": "item-atend-02",
+                      "ordem": 2,
+                      "texto": "Central Telefônica",
+                      "canalTipo": "TELEFONICO",
+                      "horario": "Segunda a sexta-feira, das 08h às 17h",
+                      "exigeAgendamento": false,
+                      "contato": "7931791450",
+                      "referenciaIds": ["ref-semfas-01"]
+                    },
+                    {
+                      "itemId": "item-atend-03",
+                      "ordem": 3,
+                      "texto": "Portal Online",
+                      "canalTipo": "DIGITAL",
+                      "horario": "Disponível 24 horas",
+                      "exigeAgendamento": true,
+                      "contato": "Portal de agendamento online",
+                      "urlOficial": "https://www.aracaju.se.gov.br/assistenciasocial",
+                      "referenciaIds": ["ref-semfas-01"]
+                    }
+                  ]
+                }
+              ]
+            }
+            """;
+
+        ConteudoDetalhes res = parser.parse(json);
+        assertThat(res.blocos()).hasSize(1);
+        BlocoPublicadoDto bloco = res.blocos().get(0);
+        assertThat(bloco.tipo()).isEqualTo(TipoBlocoPublicado.ATENDIMENTO);
+        assertThat(bloco.itens()).hasSize(3);
+
+        ItemPublicadoDto presencial = bloco.itens().get(0);
+        assertThat(presencial.canalTipo()).isEqualTo(com.informaju.catalogo.dto.CanalTipo.PRESENCIAL);
+        assertThat(presencial.horario()).isEqualTo("Segunda a sexta-feira, das 07h às 16h");
+        assertThat(presencial.exigeAgendamento()).isFalse();
+        assertThat(presencial.contato()).isEqualTo("Rua Central, 100");
+
+        ItemPublicadoDto telefônico = bloco.itens().get(1);
+        assertThat(telefônico.canalTipo()).isEqualTo(com.informaju.catalogo.dto.CanalTipo.TELEFONICO);
+        assertThat(telefônico.horario()).isEqualTo("Segunda a sexta-feira, das 08h às 17h");
+        assertThat(telefônico.exigeAgendamento()).isFalse();
+        // Normalização automática de telefone:
+        assertThat(telefônico.contato()).isEqualTo("(79) 3179-1450");
+
+        ItemPublicadoDto digital = bloco.itens().get(2);
+        assertThat(digital.canalTipo()).isEqualTo(com.informaju.catalogo.dto.CanalTipo.DIGITAL);
+        assertThat(digital.horario()).isEqualTo("Disponível 24 horas");
+        assertThat(digital.exigeAgendamento()).isTrue();
+        assertThat(digital.urlOficial()).isEqualTo("https://www.aracaju.se.gov.br/assistenciasocial");
+    }
+
+    @Test
+    @DisplayName("Onda 3: canal telefônico com contato não numérico mantém texto sem falha")
+    void canalTelefonicoComContatoInvalidoMantemTextoSemExcecao() {
+        String json = """
+            {
+              "blocos": [
+                {
+                  "tipo": "ATENDIMENTO",
+                  "itens": [
+                    {
+                      "itemId": "atend-1",
+                      "ordem": 1,
+                      "texto": "Ramal interno",
+                      "canalTipo": "TELEFONICO",
+                      "contato": "Ramal 1234"
+                    }
+                  ]
+                }
+              ]
+            }
+            """;
+
+        ConteudoDetalhes res = parser.parse(json);
+        assertThat(res.blocos().get(0).itens().get(0).contato()).isEqualTo("Ramal 1234");
+    }
+
+    @Test
+    @DisplayName("Onda 3: valor desconhecido em canalTipo degrada para null sem quebrar bloco (RN-01)")
+    void valorDesconhecidoEmCanalTipoDegradaParaNull() {
+        String json = """
+            {
+              "blocos": [
+                {
+                  "tipo": "ATENDIMENTO",
+                  "itens": [
+                    {
+                      "itemId": "atend-1",
+                      "ordem": 1,
+                      "texto": "Canal futuro",
+                      "canalTipo": "CANAL_INVENTADO_NO_FUTURO",
+                      "horario": "08h às 12h"
+                    }
+                  ]
+                }
+              ]
+            }
+            """;
+
+        ConteudoDetalhes res = parser.parse(json);
+        ItemPublicadoDto item = res.blocos().get(0).itens().get(0);
+        assertThat(item.canalTipo()).isNull();
+        assertThat(item.horario()).isEqualTo("08h às 12h");
+    }
+
+    @Test
+    @DisplayName("Onda 3: exigeAgendamento com tipo não booleano degrada para null")
+    void exigeAgendamentoNaoBooleanoDegradaParaNull() {
+        String json = """
+            {
+              "blocos": [
+                {
+                  "tipo": "ATENDIMENTO",
+                  "itens": [
+                    {
+                      "itemId": "atend-1",
+                      "ordem": 1,
+                      "texto": "Atendimento",
+                      "exigeAgendamento": "sim_obrigatorio"
+                    }
+                  ]
+                }
+              ]
+            }
+            """;
+
+        ConteudoDetalhes res = parser.parse(json);
+        assertThat(res.blocos().get(0).itens().get(0).exigeAgendamento()).isNull();
+    }
 }
