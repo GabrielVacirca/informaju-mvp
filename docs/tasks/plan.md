@@ -102,7 +102,14 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 13/11/2026 (Onda 3 — Planejamento consolidado e aprovado):**
+**Atualização de 15/11/2026 (Onda 3 — Backend Concluído na `main` via PR #36 / Issue #33):**
+- **Issue #33 (`O3-01` Backend) concluída e mesclada na `main`:** PR #36 (commit `a181c18`), elevando a suíte Backend para `119/119` testes Maven verdes.
+- **Frentes de cliente desbloqueadas no Milestone `Onda 3 - Atendimento`:**
+  - [Issue #34 (`O3-02` Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/34): Cards de canais, horários, links `tel:` e cartão de ausência (`RN-05`).
+  - [Issue #35 (`O3-03` Mobile)](https://github.com/GabrielVacirca/informaju-mvp/issues/35): Widgets de canais, discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$ e acessibilidade 50+ (`320dp @ 200%`).
+- **Próximo Passo:** Desenvolvimento das raias de cliente (Web e Mobile) em paralelo pela equipe.
+
+**Registro anterior — 13/11/2026 (Onda 3 — Planejamento consolidado e aprovado):**
 - **Release 1 100% entregue** na `main` (PRs #14 a #32).
 - **Onda 3 (Release 2: `F09` e `F10`) estruturada documentalmente:**
   - Contrato: [`PROPOSTA-CONTRATOS-ONDA-3.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md) (v0.1.0)
@@ -110,7 +117,6 @@ escolhas técnicas e setup do repositório
   - Playbook da feature: [`GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md`](../features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md)
   - Plano mestre de implementação: [`2026-11-13-onda-3-plano-mestre.md`](../superpowers/plans/2026-11-13-onda-3-plano-mestre.md)
   - Issues abertas no GitHub (Milestone `Onda 3 - Atendimento`): [Issue #33 (`O3-01`)](https://github.com/GabrielVacirca/informaju-mvp/issues/33), [Issue #34 (`O3-02`)](https://github.com/GabrielVacirca/informaju-mvp/issues/34) e [Issue #35 (`O3-03`)](https://github.com/GabrielVacirca/informaju-mvp/issues/35) em [`ISSUES-ONDA-3.md`](ISSUES-ONDA-3.md).
-- **Próximo Passo:** Desenvolvimento da primeira fatia da Onda 3 pela equipe — **Issue #33 (`O3-01` Backend)** em branch dedicada `feature/issue-33-backend-atendimento`.
 
 **Registro anterior — 13/11/2026 (Fechamento da Onda 2):**
 - Concluídas e mescladas na `main` todas as 6 issues da Onda 2 (PRs #26 a #32), com todas as suítes verdes (87/87 Maven, 77/77 Vitest, 79/79 Flutter e 9/9 Node).

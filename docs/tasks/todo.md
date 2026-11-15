@@ -1,8 +1,8 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Onda 1 (Issues #7 a #12) 100% concluída; Onda 2 (Release 1: F05, F06, F13) 100% concluída na `main` (Issues #20 a #25 — PRs #26, #27, #28, #29, #31 e #32 mesclados).  
-**Atualizado em:** 13/11/2026
+**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Onda 1 (Issues #7 a #12) 100% concluída; Onda 2 (Release 1: F05, F06, F13) 100% concluída na `main`; Onda 3 (Release 2: F09, F10) com Backend concluído na `main` (Issue #33 / PR #36) e frentes Web (#34) e Mobile (#35) liberadas em paralelo.  
+**Atualizado em:** 15/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
 
@@ -220,11 +220,11 @@
 - [x] Todas as suítes verdes (`mvn clean test` com 87/87, `npm test && npm run build` com 77/77 e build limpo, `flutter analyze && flutter test` com 79/79 e 0 issues, `node --test` com 9/9).
 - [x] Fluxo ponta a ponta da **Release 1** (`F02, F04, F07, F05, F06, F13`) validado sem dependência de IA (`CT-O2-15`) e revisado por Gabriel Vacirca.
 
-## Onda 3: Acessar o Atendimento — Release 2 (Iniciando)
+## Onda 3: Acessar o Atendimento — Release 2 (Em Andamento — Backend Concluído via PR #36)
 
 **Plano associado:** `docs/superpowers/plans/2026-11-13-onda-3-plano-mestre.md`  
 **Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md` (v0.1.0), `docs/design/HANDOFF-ONDA-3.md` (v0.1.0), `docs/features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md`, `docs/tasks/ISSUES-ONDA-3.md`  
-**Status:** Planejamento aprovado por Gabriel Vacirca; pronta para desenvolvimento.
+**Status:** Backend (Issue #33) concluído e mesclado na `main` (PR #36 em `a181c18`, 119/119 testes Maven verdes); frentes Web (Issue #34) e Mobile (Issue #35) liberadas em paralelo.
 
 ### Pré-requisitos de Entrada:
 - [x] Conclusão e fechamento integral da Release 1 na `main` (PRs #14 a #32).
@@ -232,9 +232,9 @@
 - [x] Abertura das Issues da Onda 3 no GitHub (Milestone `Onda 3 - Atendimento`: #33, #34, #35) para os devs.
 
 ### Tarefas / Issues Planejadas por Raia:
-- [ ] **Issue #33 / `O3-01` ([Onda 3 - Backend] Evoluir contrato de atendimento, TelefoneValidador e seed):** `CanalTipo`, campos de canal/horário/agendamento em `ItemPublicadoDto`, parsing defensivo, `TelefoneValidador` e atualização do seed `03-seed-cras-detalhes.sql`. *(Liberada para desenvolvimento)*
-- [ ] **Issue #34 / `O3-02` ([Onda 3 - Web] Cards de canais, horários, links tel: e ausência conhecida):** Renderização de `CardCanalAtendimento`, links `tel:` e digitais, badges de agendamento e seção de atendimento permanente com `CartaoAusencia` (`RN-05`). *(Aguarda #33)*
-- [ ] **Issue #35 / `O3-03` ([Onda 3 - Mobile] Widgets de canais, discador nativo via url_launcher e A11y 50+):** `CardCanalAtendimento` em Flutter, discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%` e cartão neutro de ausência (`RN-05`). *(Aguarda #33)*
+- [x] **Issue #33 / `O3-01` ([Onda 3 - Backend] Evoluir contrato de atendimento, TelefoneValidador e seed):** `CanalTipo`, campos de canal/horário/agendamento em `ItemPublicadoDto`, parsing defensivo, `TelefoneValidador` e atualização do seed `03-seed-cras-detalhes.sql`. *(Concluída — PR #36 mesclado na `main` em `a181c18`, 119/119 testes Maven verdes)*
+- [ ] **Issue #34 / `O3-02` ([Onda 3 - Web] Cards de canais, horários, links tel: e ausência conhecida):** Renderização de `CardCanalAtendimento`, links `tel:` e digitais, badges de agendamento e seção de atendimento permanente com `CartaoAusencia` (`RN-05`). *(Liberada — desbloqueada por #33)*
+- [ ] **Issue #35 / `O3-03` ([Onda 3 - Mobile] Widgets de canais, discador nativo via url_launcher e A11y 50+):** `CardCanalAtendimento` em Flutter, discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%` e cartão neutro de ausência (`RN-05`). *(Liberada — desbloqueada por #33)*
 - [ ] **Issue `O3-04` ([Onda 3 - Qualidade] Validação ponta a ponta e matriz de conformidade):** Testes ponta a ponta e conferência dos critérios `CT-O3-01` a `CT-O3-12`.
 
 

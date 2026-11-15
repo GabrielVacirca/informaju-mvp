@@ -1,7 +1,7 @@
 # Issues Prontas para os Devs — Onda 3 (Acessar o Atendimento / Release 2)
 
 **Milestone no GitHub:** `Onda 3 - Atendimento` (Milestone #4)  
-**Status na `main` (13/11/2026):** Issues **#33**, **#34** e **#35** abertas no Milestone `Onda 3 - Atendimento` e vinculadas ao projeto `InformAju - MVP`; Issue **#33 (`O3-01` Backend)** liberada para desenvolvimento.  
+**Status na `main` (15/11/2026):** Issue **#33 (`O3-01` Backend)** concluída e integrada na `main` via PR #36 (`a181c18`), elevando a suíte para `119/119` testes Maven verdes; Issues **#34 (`O3-02` Web)** e **#35 (`O3-03` Mobile)** estão **liberadas para desenvolvimento paralelo** pelos times de frontend.  
 **Ordem de referência:** Issues **#33 a #35** (Milestone `Onda 3 - Atendimento`).  
 **Base documental:**
 - [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md) (v0.1.0)
@@ -13,21 +13,21 @@
 
 ## Ordem de Execução e Paralelismo
 
-1. **Lote 1 (Marco Zero da Onda 3 — Backend):**
-   - [**Issue #33 (`O3-01` Backend)**](https://github.com/GabrielVacirca/informaju-mvp/issues/33): Evolução do contrato `ATENDIMENTO` (`CanalTipo`, `horario`, `exigeAgendamento`, `contato`), `TelefoneValidador`, parsing defensivo e atualização do seed. Desbloqueia Web e Mobile.
-2. **Lote 2 (Paralelo após Backend — Web e Mobile):**
-   - [**Issue #34 (`O3-02` Web)**](https://github.com/GabrielVacirca/informaju-mvp/issues/34): Cards de canais de atendimento, links `tel:` e digitais, badges de agendamento e cartão de ausência (`RN-05`).
-   - [**Issue #35 (`O3-03` Mobile)**](https://github.com/GabrielVacirca/informaju-mvp/issues/35): Widgets de canais e atendimento em Flutter, discador nativo via `url_launcher` (`tel:`), links digitais e acessibilidade 50+ (`320dp @ 200%`).
+1. **Lote 1 (Marco Zero da Onda 3 — Backend) — [CONCLUÍDO]:**
+   - [**Issue #33 (`O3-01` Backend)**](https://github.com/GabrielVacirca/informaju-mvp/issues/33): Evolução do contrato `ATENDIMENTO` (`CanalTipo`, `horario`, `exigeAgendamento`, `contato`), `TelefoneValidador`, parsing defensivo e atualização do seed. **Concluída e integrada via PR #36 (commit `a181c18`). Suíte Backend saltou para 119/119 testes verdes.** Desbloqueou Web e Mobile.
+2. **Lote 2 (Paralelo após Backend — Web e Mobile) — [LIBERADO]:**
+   - [**Issue #34 (`O3-02` Web)**](https://github.com/GabrielVacirca/informaju-mvp/issues/34): Cards de canais de atendimento, links `tel:` e digitais, badges de agendamento e cartão de ausência (`RN-05`). *(Liberada para desenvolvimento)*
+   - [**Issue #35 (`O3-03` Mobile)**](https://github.com/GabrielVacirca/informaju-mvp/issues/35): Widgets de canais e atendimento em Flutter, discador nativo via `url_launcher` (`tel:`), links digitais e acessibilidade 50+ (`320dp @ 200%`). *(Liberada para desenvolvimento)*
 3. **Lote 3 (Fechamento e Integração da Onda 3):**
    - **`O3-04` (Integração & Qualidade):** Validação ponta a ponta das 4 suítes, conferência dos critérios `CT-O3-01` a `CT-O3-12` e fechamento formal da Onda 3.
 
 ---
 
-## 1. [Onda 3 - Backend] Evoluir contrato de atendimento (F09/F10), TelefoneValidador e seed (`O3-01` — Issue #33)
+## 1. [Onda 3 - Backend] Evoluir contrato de atendimento (F09/F10), TelefoneValidador e seed (`O3-01` — Issue #33) — [CONCLUÍDA]
 
 - **Labels sugeridas:** `onda-3`, `backend`, `database`, `mastigada`
 - **Milestone:** `Onda 3 - Atendimento`
-- **Prioridade:** 1ª (Marco Zero da Onda 3 — desbloqueia Web e Mobile)
+- **Status:** Concluída e integrada na `main` via PR #36 (`a181c18`) em 15/11/2026. 119/119 testes Maven verdes.
 
 ```markdown
 ### Descrição
@@ -46,12 +46,12 @@ Evoluir de forma retrocompatível o bloco `ATENDIMENTO` do endpoint `GET /api/v1
 - Testes: `TelefoneValidadorTest.java`, `ConteudoDetalheParserTest.java`, `ServicoControllerTest.java`
 
 ### Critérios de Aceite
-- [ ] `CanalTipo` suporta `PRESENCIAL`, `DIGITAL`, `TELEFONICO` com parsing resiliente (fallback para `null`).
-- [ ] `TelefoneValidador` valida telefones brasileiros de 10 ou 11 dígitos, formata `(XX) XXXX-XXXX` e gera URI `tel:+55XXXXXXXXXXX` sem caracteres perigosos.
-- [ ] `ItemPublicadoDto` mantém construtores anteriores compatíveis.
-- [ ] `ConteudoDetalheParser` extrai os novos campos e normaliza canais sem quebrar itens legados.
-- [ ] Seed `03-seed-cras-detalhes.sql` atualizado com canais reais e confirmados do CRAS.
-- [ ] Todos os 87 testes anteriores continuam verdes somados aos novos testes da Onda 3.
+- [x] `CanalTipo` suporta `PRESENCIAL`, `DIGITAL`, `TELEFONICO` com parsing resiliente (fallback para `null`).
+- [x] `TelefoneValidador` valida telefones brasileiros de 10 ou 11 dígitos, formata `(XX) XXXX-XXXX` e gera URI `tel:+55XXXXXXXXXXX` sem caracteres perigosos.
+- [x] `ItemPublicadoDto` mantém construtores anteriores compatíveis.
+- [x] `ConteudoDetalheParser` extrai os novos campos e normaliza canais sem quebrar itens legados.
+- [x] Seed `03-seed-cras-detalhes.sql` atualizado com canais reais e confirmados do CRAS.
+- [x] Todos os 87 testes anteriores continuam verdes somados aos novos testes da Onda 3 (total de 119 testes verdes).
 
 ### Como Testar Localmente
 - `cd backend && mvn clean test`

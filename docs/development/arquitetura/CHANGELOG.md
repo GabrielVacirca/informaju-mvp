@@ -1,5 +1,19 @@
 # Changelog de Arquitetura
 
+## [1.0.47] - 2026-11-15
+
+### Marco Zero da Onda 3 na `main`: Backend Contrato Atendimento (F09/F10), TelefoneValidador e Seed CRAS (Issue #33 / PR #36)
+
+- **Issue #33 Concluída ([Onda 3 - Backend] Evoluir contrato de atendimento (F09/F10), TelefoneValidador e seed — PR #36 / `a181c18`):**
+  - Implementado o enum `CanalTipo` (`PRESENCIAL`, `DIGITAL`, `TELEFONICO`) em `com.informaju.catalogo.dto` com parsing estrito e case-insensitive, além de fallback seguro para `null` diante de valores desconhecidos.
+  - Criado o componente de domínio `TelefoneValidador` (`com.informaju.catalogo.service`) para validação estrita de números telefônicos brasileiros (DDD 11 a 99, 10 ou 11 dígitos, descartando sequências idênticas inválidas), formatação legível `(XX) XXXX-XXXX` / `(XX) 9XXXX-XXXX` e geração de URI segura `tel:+55...` sanitizada contra caracteres maliciosos ou injeção.
+  - Estendido `ItemPublicadoDto` com novos campos opcionais de atendimento (`canalTipo`, `horario`, `exigeAgendamento`, `contato`), preservando de forma 100% retrocompatível os construtores de 5 e 8 argumentos da Onda 2.
+  - Evoluído `ConteudoDetalheParser` para extrair os novos campos do bloco `ATENDIMENTO` de forma defensiva e resiliente (por campo), sem quebrar itens legados ou blocos pré-existentes.
+  - Atualizado `scripts/db/03-seed-cras-detalhes.sql` com os canais reais e oficiais de atendimento do CRAS Aracaju (`PRESENCIAL` no endereço físico com horários e sem agendamento, `TELEFONICO` com telefone fixo validado).
+  - Suíte de testes do Backend expandida com 32 novos testes unitários e de integração MockMvc (`CanalTipoTest`, `TelefoneValidadorTest`, `ConteudoDetalheParserTest`, `ServicoControllerTest`), saltando de 87 para **`119/119` testes Maven verdes**.
+- **Desbloqueio do Frontend (Onda 3):**
+  - Desbloqueadas e liberadas para desenvolvimento paralelo as frentes de frontend da Onda 3: **Issue #34 (`O3-02` Web)** e **Issue #35 (`O3-03` Mobile)**.
+
 ## [1.0.46] - 2026-11-13
 
 ### Conclusão Integral da Onda 2 (Release 1): Trilha Mobile em Flutter (Issues #23 e #25 / PRs #31 e #32)
