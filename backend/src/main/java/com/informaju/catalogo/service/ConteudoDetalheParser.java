@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.informaju.catalogo.domain.TipoBlocoPublicado;
 import com.informaju.catalogo.dto.AvisoFonteDto;
 import com.informaju.catalogo.dto.BlocoPublicadoDto;
+import com.informaju.catalogo.dto.CanalTipo;
 import com.informaju.catalogo.dto.EstadoVerificacaoFonte;
 import com.informaju.catalogo.dto.ItemPublicadoDto;
 import com.informaju.catalogo.dto.NaturezaItemPublicado;
@@ -219,6 +220,28 @@ public class ConteudoDetalheParser {
             boolean requerConfirmacaoOficial = iNode.has("requerConfirmacaoOficial")
                 && iNode.get("requerConfirmacaoOficial").asBoolean(false);
 
+            // Parse seguro de CanalTipo (Onda 3)
+            String canalTipoStr = textoOuNull(iNode.get("canalTipo"));
+            CanalTipo canalTipo = CanalTipo.deString(canalTipoStr);
+
+            // Horário (Onda 3)
+            String horario = textoOuNull(iNode.get("horario"));
+
+            // Exige Agendamento (Onda 3)
+            Boolean exigeAgendamento = null;
+            if (iNode.has("exigeAgendamento") && !iNode.get("exigeAgendamento").isNull()) {
+                if (iNode.get("exigeAgendamento").isBoolean()) {
+                    exigeAgendamento = iNode.get("exigeAgendamento").asBoolean();
+                }
+            }
+
+            // Contato com normalização para canal telefônico (Onda 3)
+            String rawContato = textoOuNull(iNode.get("contato"));
+            String contato = rawContato;
+            if (canalTipo == CanalTipo.TELEFONICO && rawContato != null) {
+                contato = TelefoneValidador.formatarOuMesmo(rawContato);
+            }
+
             itens.add(new ItemPublicadoDto(
                 itemId,
                 ordem,
@@ -226,7 +249,11 @@ public class ConteudoDetalheParser {
                 referenciaIds,
                 urlOficial,
                 natureza,
-                requerConfirmacaoOficial
+                requerConfirmacaoOficial,
+                canalTipo,
+                horario,
+                exigeAgendamento,
+                contato
             ));
         }
 
