@@ -2,6 +2,7 @@ import React from 'react';
 import { CheckCircle2, Lightbulb, Info, ExternalLink } from 'lucide-react';
 import type { BlocoPublicado, ItemPublicado, ReferenciaPublica, NaturezaItemPublicado } from '../../types/service';
 import { sanitizarUrlOficial } from '../../utils/urlOficial';
+import { CardCanalAtendimento } from './CardCanalAtendimento';
 
 export interface BlocosConteudoProps {
   blocos: BlocoPublicado[];
@@ -142,7 +143,11 @@ export const BlocosConteudo: React.FC<BlocosConteudoProps> = ({ blocos, referenc
     blocoEtapas.situacao !== 'SEM_DADOS_CONFIRMADOS' &&
     blocoEtapas.itens.length > 0;
 
-  const blocoAtendimento = blocos.find((b) => b.tipo === 'ATENDIMENTO' && b.itens.length > 0);
+  const blocoAtendimento = blocos.find((b) => b.tipo === 'ATENDIMENTO');
+  const temItensAtendimento =
+    blocoAtendimento &&
+    blocoAtendimento.situacao !== 'SEM_DADOS_CONFIRMADOS' &&
+    blocoAtendimento.itens.length > 0;
 
   return (
     <div className="space-y-8">
@@ -184,17 +189,22 @@ export const BlocosConteudo: React.FC<BlocosConteudoProps> = ({ blocos, referenc
         )}
       </section>
 
-      {/* Seção "Onde buscar atendimento?" - exibida somente se houver itens */}
-      {blocoAtendimento && (
-        <section className="py-6 border-t border-[#D7DEDC]">
-          <h2 className="text-2xl font-semibold text-[#1F2933] mb-4">Onde buscar atendimento?</h2>
-          <div className="space-y-3 text-lg leading-relaxed text-[#1F2933]">
+      {/* Seção "Onde buscar atendimento?" - sempre presente (Onda 3 / RN-05) */}
+      <section className="py-6 border-t border-[#D7DEDC]">
+        <h2 className="text-2xl font-semibold text-[#1F2933] mb-4">Onde buscar atendimento?</h2>
+        {temItensAtendimento ? (
+          <div className="space-y-6">
             {ordenarItens(blocoAtendimento.itens).map((item) => (
-              <p key={item.itemId}>{item.texto}</p>
+              <CardCanalAtendimento key={item.itemId} item={item} referencias={referencias} />
             ))}
           </div>
-        </section>
-      )}
+        ) : (
+          <CartaoAusencia
+            titulo="Canais de atendimento não detalhados pela fonte"
+            mensagem="A fonte oficial não listou endereços, telefones ou canais digitais específicos para este serviço. Recomendamos consultar as fontes oficiais abaixo ou os canais centrais do órgão antes de se deslocar."
+          />
+        )}
+      </section>
     </div>
   );
 };
