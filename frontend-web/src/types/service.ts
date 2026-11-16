@@ -66,6 +66,8 @@ export type TipoBlocoPublicado = 'DOCUMENTOS_REQUISITOS' | 'ETAPAS' | 'ATENDIMEN
 
 export type NaturezaItemPublicado = 'OBRIGATORIO' | 'RECOMENDACAO' | 'OBSERVACAO';
 
+export type CanalTipo = 'PRESENCIAL' | 'DIGITAL' | 'TELEFONICO';
+
 export type SituacaoBlocoPublicado = 'COM_ITENS' | 'SEM_DADOS_CONFIRMADOS';
 
 export type EstadoVerificacaoFonte =
@@ -112,6 +114,10 @@ export interface ItemPublicado {
   urlOficial: string | null;
   natureza?: NaturezaItemPublicado | null;
   requerConfirmacaoOficial?: boolean;
+  canalTipo?: CanalTipo | null;
+  horario?: string | null;
+  exigeAgendamento?: boolean | null;
+  contato?: string | null;
 }
 
 export interface BlocoPublicado {
