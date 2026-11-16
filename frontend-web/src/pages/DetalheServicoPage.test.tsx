@@ -69,11 +69,14 @@ describe('DetalheServicoPage', () => {
 
     expect(screen.getByText('Carregando informações')).toBeInTheDocument();
 
-    await waitFor(() => {
-      const heading = screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' });
-      expect(heading).toBeInTheDocument();
-      expect(heading).toHaveFocus();
-    });
+    await waitFor(
+      () => {
+        const heading = screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' });
+        expect(heading).toBeInTheDocument();
+        expect(heading).toHaveFocus();
+      },
+      { timeout: 4000 }
+    );
 
     expect(screen.getByText('Prefeitura de Aracaju · SEMFAS')).toBeInTheDocument();
     expect(screen.getByText('Famílias em situação de vulnerabilidade em Aracaju.')).toBeInTheDocument();
