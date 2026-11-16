@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
 import { SearchBar } from './SearchBar';
@@ -61,7 +61,7 @@ describe('SearchBar', () => {
 
     const input = screen.getByLabelText(/qual serviço você procura\?/i);
     const termoLongo = 'a'.repeat(201);
-    await user.type(input, termoLongo);
+    fireEvent.change(input, { target: { value: termoLongo } });
 
     const button = screen.getByRole('button', { name: /buscar/i });
     await user.click(button);

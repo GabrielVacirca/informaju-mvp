@@ -184,7 +184,7 @@ describe('BlocosConteudo', () => {
     expect(screen.getByText(/esta orientação depende de confirmação direta no canal oficial do órgão/i)).toBeInTheDocument();
   });
 
-  it('deve exibir cartões neutros de ausência conhecida (RN-05) mantendo os títulos de Documentos e Etapas quando vazios, e omitir Atendimento', () => {
+  it('deve exibir cartões neutros de ausência conhecida (RN-05) para Documentos, Etapas e Atendimento quando vazios', () => {
     render(<BlocosConteudo blocos={[]} referencias={[]} />);
 
     expect(screen.getByRole('heading', { level: 2, name: 'O que levar?' })).toBeInTheDocument();
@@ -195,7 +195,50 @@ describe('BlocosConteudo', () => {
     expect(screen.getByText('Passo a passo não detalhado pela fonte')).toBeInTheDocument();
     expect(screen.getByText(/A fonte oficial não detalhou etapas passo a passo para este serviço./i)).toBeInTheDocument();
 
-    expect(screen.queryByRole('heading', { level: 2, name: 'Onde buscar atendimento?' })).not.toBeInTheDocument();
+    // Na Onda 3 (RN-05), Onde buscar atendimento? é SEMPRE exibido com cartão neutro quando vazio
+    expect(screen.getByRole('heading', { level: 2, name: 'Onde buscar atendimento?' })).toBeInTheDocument();
+    expect(screen.getByText('Canais de atendimento não detalhados pela fonte')).toBeInTheDocument();
+    expect(screen.getByText(/A fonte oficial não listou endereços, telefones ou canais digitais específicos para este serviço./i)).toBeInTheDocument();
+  });
+
+  it('deve renderizar múltiplos canais de atendimento estruturados com CardCanalAtendimento', () => {
+    const blocos: BlocoPublicado[] = [
+      {
+        tipo: 'ATENDIMENTO',
+        itens: [
+          {
+            itemId: 'at-1',
+            ordem: 2,
+            texto: 'Central Telefônica',
+            referenciaIds: ['ref-semfas-01'],
+            urlOficial: null,
+            canalTipo: 'TELEFONICO',
+            horario: '08h às 17h',
+            exigeAgendamento: false,
+            contato: '7931791450',
+          },
+          {
+            itemId: 'at-2',
+            ordem: 1,
+            texto: 'CRAS Central',
+            referenciaIds: ['ref-semfas-01'],
+            urlOficial: null,
+            canalTipo: 'PRESENCIAL',
+            horario: '07h às 16h',
+            exigeAgendamento: false,
+            contato: 'Rua Principal, 100',
+          },
+        ],
+      },
+    ];
+
+    render(<BlocosConteudo blocos={blocos} referencias={referenciasExemplo} />);
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Onde buscar atendimento?' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'CRAS Central' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Central Telefônica' })).toBeInTheDocument();
+    expect(screen.getByText('Atendimento Presencial')).toBeInTheDocument();
+    expect(screen.getByText('Atendimento por Telefone')).toBeInTheDocument();
   });
 
   it('deve exibir cartão neutro de ausência quando o bloco tiver situacao === "SEM_DADOS_CONFIRMADOS"', () => {
@@ -205,11 +248,19 @@ describe('BlocosConteudo', () => {
         situacao: 'SEM_DADOS_CONFIRMADOS',
         itens: [],
       },
+      {
+        tipo: 'ATENDIMENTO',
+        situacao: 'SEM_DADOS_CONFIRMADOS',
+        itens: [],
+      },
     ];
 
     render(<BlocosConteudo blocos={blocos} referencias={[]} />);
 
     expect(screen.getByRole('heading', { level: 2, name: 'O que levar?' })).toBeInTheDocument();
     expect(screen.getByText('Documentos e requisitos não confirmados pela fonte')).toBeInTheDocument();
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Onde buscar atendimento?' })).toBeInTheDocument();
+    expect(screen.getByText('Canais de atendimento não detalhados pela fonte')).toBeInTheDocument();
   });
 });
