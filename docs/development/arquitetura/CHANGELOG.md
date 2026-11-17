@@ -1,5 +1,27 @@
 # Changelog de Arquitetura
 
+## [1.0.50] - 2026-11-17
+
+### Abertura Oficial da Onda 4 (Release 3): Acessibilidade e Descoberta por Necessidade (`MVP-09`, `MVP-10` e `MVP-11`)
+
+- **Estruturação Arquitetural e Contratos da Onda 4:**
+  - Criado `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md` (v0.1.0) especificando o endpoint `POST /api/v1/servicos/busca-necessidade`.
+  - Definidas salvaguardas anti-alucinação rígidas (ADR-029): injeção de serviços oficiais cadastrados no prompt de sistema da IA, obrigatoriedade do modelo Gemini 2.5 Flash selecionar apenas IDs da lista oficial, validação programática de existência dos IDs no banco de dados e fallback silencioso e imediato para similaridade trigramática (`pg_trgm`) em caso de timeout, quota esgotada (HTTP 429), erro de conectividade ou retorno com IDs desconhecidos.
+  - Especificado o status de resposta `origem`: `"IA_GEMINI"` vs `"FALLBACK_TEXTUAL"`, garantindo transparência ao usuário sem interrupção do serviço.
+  - Estendidos os DTOs `ServicoResumoDto` e `ServicoDetalheDto` para expor `dataAtualizacao` (`LocalDate`) com badges calmas de frescor (`Confirmado em ...` / `Atualizado recentemente`).
+  - Especificada a escala tipográfica acessível (`MVP-10`): controles de tamanho de texto (`A-`, `A padrão`, `A+`) com persistência em armazenamento local (`localStorage` / `SharedPreferences`) e sem perda de funcionalidade ou quebra de layout em viewports de 320px com 200% de zoom.
+- **Handoff Visual & Design System (Acesso 50+):**
+  - Criado `docs/design/HANDOFF-ONDA-4.md` (v0.1.0) com especificações de tokens tipográficos em Tailwind e Flutter, alvos de toque $\ge 48\text{px}$ na Web e $\ge 56\text{dp}$ no Mobile para o seletor de fonte, contraste mínimo WCAG AA (4.5:1 / 7:1) e design acolhedor do painel de descoberta por necessidade.
+- **Planejamento de Engenharia & Abertura de Issues:**
+  - Criado o plano mestre TDD em `docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md` com critérios de aceite `CT-O4-01` a `CT-O4-12`.
+  - Criado o catálogo de issues em `docs/tasks/ISSUES-ONDA-4.md`.
+  - Criada a label `ai` no GitHub e abertas as Issues no GitHub vinculadas ao Milestone #5 (`Onda 4 - Acessibilidade e IA 1`) e Projeto 2:
+    - [Issue #39](https://github.com/GabrielVacirca/informaju-mvp/issues/39): `[Onda 4 - Backend] Endpoint de Busca por Necessidade com Gemini, Fallback Resiliente e Data de Atualizacao` (`O4-01` — Marco Zero / Liberada).
+    - [Issue #40](https://github.com/GabrielVacirca/informaju-mvp/issues/40): `[Onda 4 - Web] Controles de Tamanho de Texto (A-/A+), Destaque de Data e Busca por Necessidade` (`O4-02` — Aguardando Backend).
+    - [Issue #41](https://github.com/GabrielVacirca/informaju-mvp/issues/41): `[Onda 4 - Mobile] Controles de Tamanho de Texto, Destaque de Data e Descoberta Assistida em Flutter` (`O4-03` — Aguardando Backend).
+- **Alinhamento do Repositório:**
+  - Atualizados `AI-START-HERE.md`, `README.md`, `AGENTS.md`, `docs/tasks/todo.md`, `docs/tasks/plan.md` e `docs/development/MANUAL-DE-DESENVOLVIMENTO.md`.
+
 ## [1.0.49] - 2026-11-17
 
 ### Conclusão Integral da Onda 3 (Release 2) na `main`: Trilha Mobile (PR #38 / Issue #35) e Ambiente Docker Compose para Testes de Usabilidade Humana

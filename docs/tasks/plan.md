@@ -1,8 +1,8 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
 **Versão:** 1.0.0
-**Status:** Tarefas 1 a 9 e Checkpoint "Pronto para Desenvolver" aprovados; Onda 1 (Issues #7 a #12) concluída; Onda 2 (Release 1: Issues #20 a #25) 100% concluída na `main` via PRs #26, #27, #28, #29, #31 e #32.
-**Atualizado em:** 13/11/2026
+**Status:** Tarefas 1 a 9 aprovadas; Ondas 1, 2 e 3 100% concluídas na `main` (Releases 1 e 2 entregues com 314 testes automatizados verdes); Onda 4 (Release 3: MVP-09, MVP-10 e MVP-11) iniciada com contratos, handoff e Issues #39 a #41 abertas no GitHub Projects.
+**Atualizado em:** 17/11/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
 ## Visão geral
@@ -102,13 +102,24 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 17/11/2026 (Onda 3 — 100% Concluída na `main`: PRs #36, #37 e #38 mesclados):**
+**Atualização de 17/11/2026 (Onda 4 — Início Oficial da Release 3: Issues #39 a #41 abertas):**
+- **Onda 4 (Release 3: `MVP-09`, `MVP-10` e `MVP-11`) estruturada documentalmente:**
+  - Contrato retrocompatível: [`PROPOSTA-CONTRATOS-ONDA-4.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md) (v0.1.0)
+  - Handoff visual & acessibilidade 50+: [`HANDOFF-ONDA-4.md`](../design/HANDOFF-ONDA-4.md) (v0.1.0)
+  - Plano mestre de implementação TDD: [`2026-11-17-onda-4-plano-mestre.md`](../superpowers/plans/2026-11-17-onda-4-plano-mestre.md)
+  - Templates mastigados de issues: [`ISSUES-ONDA-4.md`](ISSUES-ONDA-4.md)
+- **Issues abertas no GitHub Projects (Milestone #5 `Onda 4 - Acessibilidade e IA 1`):**
+  - [ ] [Issue #39 (`O4-01` Backend)](https://github.com/GabrielVacirca/informaju-mvp/issues/39): Endpoint de Busca por Necessidade com Gemini, Fallback Resiliente `pg_trgm` e Data de Atualização. *(Liberada para desenvolvimento — 1ª Prioridade / Marco Zero)*
+  - [ ] [Issue #40 (`O4-02` Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/40): Controles de Tamanho de Texto (A-/A+), Destaque de Data e Busca por Necessidade. *(Aguardando `O4-01`)*
+  - [ ] [Issue #41 (`O4-03` Mobile)](https://github.com/GabrielVacirca/informaju-mvp/issues/41): Controles de Tamanho de Texto, Destaque de Data e Descoberta Assistida em Flutter. *(Aguardando `O4-01`)*
+- **Próximo Passo:** Desenvolvimento do Marco Zero no Backend ([Issue #39](https://github.com/GabrielVacirca/informaju-mvp/issues/39)).
+
+**Registro anterior — 17/11/2026 (Onda 3 — 100% Concluída na `main`: PRs #36, #37 e #38 mesclados):**
 - **Todas as 3 entregas da Onda 3 (Release 2: `F09` e `F10`) estão concluídas e integradas:**
   - [x] [Issue #33 (`O3-01` Backend)](https://github.com/GabrielVacirca/informaju-mvp/issues/33): Concluída e mesclada via PR #36 (`120/120` testes Maven verdes com CORS para rede local).
   - [x] [Issue #34 (`O3-02` Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/34): Concluída e mesclada via PR #37 (`88/88` testes Vitest verdes e build limpo).
   - [x] [Issue #35 (`O3-03` Mobile)](https://github.com/GabrielVacirca/informaju-mvp/issues/35): Concluída e mesclada via PR #38 (`97/97` testes Flutter verdes e 0 issues no analyze).
   - [x] [Validação `O3-04` e Ambiente de Usabilidade]: Configurado `docker compose --profile usabilidade up -d --build` com 11 serviços reais da capital sergipana (`04-seed-usabilidade-humana.sql`), permitindo validação ponta a ponta por pessoas 50+ em `http://localhost:3000` ou smartphone na rede local.
-- **Próximo Passo:** Planejamento arquitetural e especificação de contratos da **Onda 4 — Painel Interno e Governança de Conteúdo (Release 3: ADR-016 e ADR-017)**.
 
 **Registro anterior — 16/11/2026 (Onda 3 — Trilha Web Concluída na `main` via PR #37 / Issue #34):**
 - **Issue #34 (`O3-02` Web) concluída e mesclada na `main`:** PR #37 (commit `591efe3`), elevando a suíte Frontend Web para `88/88` testes Vitest verdes em 21 arquivos e build de produção 100% limpo.

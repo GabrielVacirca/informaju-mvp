@@ -433,6 +433,57 @@ flowchart TD
 
 ---
 
+### Mapa de Dependências e Ordem de Prioridade (Onda 4 — Acessibilidade e Descoberta por Necessidade / Release 3)
+
+Com as **Releases 1 e 2 100% integradas na `main`**, a **Onda 4** implementa a **Release 3** cobrindo controles universais de escala tipográfica (`MVP-10`), visibilidade de data da última confirmação oficial (`MVP-09`) e descoberta assistida por necessidade em linguagem cidadã (`MVP-11` com Google Gemini e fallback resiliente `pg_trgm`).
+
+> 📖 **Playbooks e Especificação da Onda 4:**
+> - 📋 **Issues Prontas (Templates completos):** [ISSUES-ONDA-4.md](../tasks/ISSUES-ONDA-4.md)
+> - 📄 **Contrato Retrocompatível ADR-021 / ADR-029:** [PROPOSTA-CONTRATOS-ONDA-4.md](arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md)
+> - 🎨 **Handoff Visual & Acessibilidade 50+:** [HANDOFF-ONDA-4.md](../design/HANDOFF-ONDA-4.md)
+> - 🎯 **Plano Mestre de Implementação TDD:** [2026-11-17-onda-4-plano-mestre.md](../superpowers/plans/2026-11-17-onda-4-plano-mestre.md)
+
+```mermaid
+flowchart TD
+    subgraph Lote1["Lote 1: Marco Zero Backend (Começar por aqui)"]
+        O401["O4-01: Endpoint Busca por Necessidade<br/>POST /api/v1/servicos/busca-necessidade<br/>Gemini + Fallback pg_trgm + dataAtualizacao"]
+    end
+
+    subgraph Lote2["Lote 2: Clientes Web e Mobile (Paralelo após O4-01)"]
+        O402["O4-02: Web Controles A-/A+<br/>Destaque Data + Busca Necessidade<br/>(React 19 / Vitest)"]
+        O403["O4-03: Mobile Escala de Fonte<br/>Destaque Data + Busca Necessidade<br/>(Flutter 3.29+ / Dart)"]
+    end
+
+    subgraph Lote3["Lote 3: Fechamento & Qualidade"]
+        O404["O4-04: Validacao Ponta a Ponta<br/>Matriz CT-O4-01 a CT-O4-12<br/>Simulacao Falha Gemini / Fallback"]
+    end
+
+    O401 -->|Libera endpoint e contrato de necessidade| O402
+    O401 -->|Libera endpoint e contrato de necessidade| O403
+    O402 --> O404
+    O403 --> O404
+
+    classDef backend fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px;
+    classDef web fill:#fef3c7,stroke:#d97706,stroke-width:2px;
+    classDef mobile fill:#e0e7ff,stroke:#4338ca,stroke-width:2px;
+    classDef qa fill:#dcfce7,stroke:#15803d,stroke-width:2px;
+    class O401 backend;
+    class O402 web;
+    class O403 mobile;
+    class O404 qa;
+```
+
+#### Guia de Priorização para o Time (Onda 4):
+
+| Prioridade | Tarefa / Issue | Camada | Depende de quem? | Pode rodar em paralelo com? | O que entrega? | Status |
+| :---: | :--- | :---: | :--- | :--- | :--- | :---: |
+| **1ª (Marco Zero)** | **`O4-01`** Backend Busca por Necessidade, Gemini e Fallback (Issue #39) | Backend / IA | Ninguém (`main` atual) | Ninguém | Cria `POST /api/v1/servicos/busca-necessidade`, integração restritiva com `gemini-2.5-flash`, fallback imediato para `pg_trgm`, salvaguarda de IDs existentes no banco, e expõe `dataAtualizacao` em DTOs. | 🚀 **Liberada** (Issue #39) |
+| **2ª (Paralela)** | **`O4-02`** Web Controles A-/A+, Destaque Data e Busca Necessidade (Issue #40) | Web | **`O4-01`** | **`O4-03`** | Adiciona controles `A-` / `A padrão` / `A+` persistentes, badge de data de atualização, painel de busca por necessidade com acolhimento e suporte ao fallback. | ⏳ **Aguardando O4-01** (Issue #40) |
+| **2ª (Paralela)** | **`O4-03`** Mobile Escala de Fonte, Destaque Data e Busca Assistida (Issue #41) | Mobile | **`O4-01`** | **`O4-02`** | Cria seletor acessível de escala de texto, badge de frescor de informação, aba/painel de busca por necessidade e suporte nativo ao status `FALLBACK_TEXTUAL`. | ⏳ **Aguardando O4-01** (Issue #41) |
+| **3ª (Final)** | **`O4-04`** Validação Ponta a Ponta e Resiliência Onda 4 | QA / Integração | **`O4-02`** e **`O4-03`** | Ninguém | Executa todas as suítes verdes, simula falha do Gemini (offline/timeout) validando fallback funcional e confere critérios `CT-O4-01` a `CT-O4-12`. | ⏳ **Aguardando Lote 2** |
+
+---
+
 ### O Ciclo de 5 Passos de Cada Tarefa:
 1. **Entenda o Contrato:** Leia a issue correspondente no GitHub Projects e veja a especificação dos campos em `docs/development/arquitetura/PROPOSTA-CONTRATOS-PRIMEIRO-CORTE.md`.
 2. **Escreva o Teste Primeiro (TDD):** Comece criando o teste com o resultado esperado. O teste vai falhar (Vermelho).

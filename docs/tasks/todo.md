@@ -1,7 +1,7 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Onda 1 (Issues #7 a #12) 100% concluída; Onda 2 (Release 1: F05, F06, F13) 100% concluída na `main`; Onda 3 (Release 2: F09, F10) 100% concluída na `main` (Issues #33, #34 e #35 integradas via PRs #36, #37 e #38; 4 suítes verdes com 120 Backend, 88 Web, 97 Mobile e 9 CI; ambiente Docker Compose para testes de usabilidade humana configurado).  
+**Status:** Tarefas 1 a 9 concluídas; Ondas 1, 2 e 3 100% concluídas na `main` (Releases 1 e 2 entregues com 314 testes automatizados verdes e ambiente de usabilidade humana configurado); Onda 4 (Release 3: MVP-09, MVP-10, MVP-11) iniciada documentalmente com Issues #39, #40 e #41 abertas no GitHub Projects (Milestone #5).  
 **Atualizado em:** 17/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
@@ -241,5 +241,24 @@
 - [x] Todas as 4 suítes verdes (`mvn test` com 120/120, `npm test && npm run build` com 88/88 e build limpo, `flutter analyze && flutter test` com 97/97 e 0 issues, `node --test` com 9/9).
 - [x] Fluxo ponta a ponta da **Release 2** (`F09`, `F10`) validado sem dependência de IA (`CT-O3-12`) e revisado por Gabriel Vacirca.
 - [x] Ambiente Docker Compose configurado para testes de usabilidade humana com voluntários 50+.
+
+## Onda 4: Acessibilidade e Descoberta por Necessidade — Release 3 (Em Andamento)
+
+**Plano associado:** `docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md`  
+**Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md` (v0.1.0), `docs/design/HANDOFF-ONDA-4.md` (v0.1.0), `docs/tasks/ISSUES-ONDA-4.md`  
+**Status:** Estruturação documental concluída; Milestone `#5` (`Onda 4 - Acessibilidade e IA 1`) e Issues `#39`, `#40` e `#41` abertas no GitHub Projects. Lote 1 (Backend `O4-01`) liberado para desenvolvimento.
+
+### Pré-requisitos de Entrada:
+- [x] Conclusão integral da Release 2 na `main` (PRs #36, #37 e #38).
+- [x] Especificação de contratos retrocompatíveis de busca por necessidade (`PROPOSTA-CONTRATOS-ONDA-4.md`).
+- [x] Handoff visual para controles de escala tipográfica e destaque de frescor (`HANDOFF-ONDA-4.md`).
+- [x] Abertura das Issues da Onda 4 no GitHub (#39 a #41) vinculadas ao Milestone #5 e Projeto 2.
+
+### Tarefas / Issues Planejadas por Raia:
+- [ ] **Issue #39 / `O4-01` ([Onda 4 - Backend] Endpoint de Busca por Necessidade com Gemini, Fallback Resiliente e Data de Atualização):** Endpoint `POST /api/v1/servicos/busca-necessidade`, integração `gemini-2.5-flash` com system prompt restritivo, fallback silencioso para `pg_trgm`, salvaguarda anti-alucinação de IDs, inclusão de `dataAtualizacao` em DTOs e testes unitários/MockMvc. *(Liberada para desenvolvimento — 1ª Prioridade / Marco Zero)*
+- [ ] **Issue #40 / `O4-02` ([Onda 4 - Web] Controles de Tamanho de Texto (A-/A+), Destaque de Data e Busca por Necessidade):** Controles persistentes `A-` / `A padrão` / `A+`, badge de data/frescor na busca e detalhes, painel de descoberta por necessidade em linguagem natural com fallback claro e testes Vitest. *(Aguardando `O4-01` — 2ª Prioridade em Paralelo)*
+- [ ] **Issue #41 / `O4-03` ([Onda 4 - Mobile] Controles de Tamanho de Texto, Destaque de Data e Descoberta Assistida em Flutter):** Seletor de escala de texto acessível, destaque de data de atualização, aba/painel de busca por necessidade assistida com tratamento de status `FALLBACK_TEXTUAL` e testes Flutter. *(Aguardando `O4-01` — 2ª Prioridade em Paralelo)*
+- [ ] **Issue `O4-04` ([Onda 4 - Qualidade] Validação Ponta a Ponta e Matriz de Conformidade CT-O4-01 a CT-O4-12):** Execução de testes de integração, simulação de falha/timeout de IA para garantia de fallback, verificação de contraste em fontes ampliadas e conformidade da Release 3.
+
 
 
