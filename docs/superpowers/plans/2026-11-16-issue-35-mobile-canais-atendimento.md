@@ -52,7 +52,7 @@
   - `class ItemPublicado`: campos adicionais `final CanalTipo? canalTipo;`, `final String? horario;`, `final bool? exigeAgendamento;`, `final String? contato;` mantendo construtor `const` e suporte a `fromJson`/`toJson`.
   - `class DetalheServico`: getter `BlocoPublicado get blocoAtendimentoGarantido`.
 
-- [ ] **Step 1: Write the failing tests in `detalhe_servico_test.dart`**
+- [x] **Step 1: Write the failing tests in `detalhe_servico_test.dart`**
 
 Adicionar testes em `mobile/test/data/models/detalhe_servico_test.dart`:
 ```dart
@@ -112,12 +112,12 @@ test('DetalheServico.blocoAtendimentoGarantido deve retornar bloco existente ou 
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `cd mobile ; C:\flutter\bin\flutter.bat test test/data/models/detalhe_servico_test.dart`
 Expected: FAIL com erros de compilação informando que `CanalTipo` e `blocoAtendimentoGarantido` não existem.
 
-- [ ] **Step 3: Implement `CanalTipo`, campos em `ItemPublicado` e getter `blocoAtendimentoGarantido`**
+- [x] **Step 3: Implement `CanalTipo`, campos em `ItemPublicado` e getter `blocoAtendimentoGarantido`**
 
 1. Em `mobile/lib/data/models/bloco_publicado.dart`:
    - Definir `enum CanalTipo { presencial, digital, telefonico; ... }` com métodos `static CanalTipo? fromString(String?)` tolerante a espaços e maiúsculas/minúsculas, e `String toApiString()`.
@@ -141,12 +141,12 @@ Expected: FAIL com erros de compilação informando que `CanalTipo` e `blocoAten
          );
      ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `cd mobile ; C:\flutter\bin\flutter.bat test test/data/models/detalhe_servico_test.dart`
 Expected: PASS com 100% dos testes do arquivo aprovados.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add mobile/lib/data/models/bloco_publicado.dart mobile/lib/data/models/detalhe_servico.dart mobile/test/data/models/detalhe_servico_test.dart
@@ -174,7 +174,7 @@ git commit -m "feat(mobile): add CanalTipo, ItemPublicado channel fields and blo
     - `static String? gerarUriTel(String? telefone)`
   - `AbridorLinkExternoLauncher.abrir(String url)`: aceita e abre `tel:+55XXXXXXXXXXX` via `LaunchMode.externalApplication` além de URLs HTTP/HTTPS validadas por `UrlValidador`.
 
-- [ ] **Step 1: Write the failing tests in `telefone_validador_test.dart` e `abridor_link_externo_test.dart`**
+- [x] **Step 1: Write the failing tests in `telefone_validador_test.dart` e `abridor_link_externo_test.dart`**
 
 Criar `mobile/test/core/services/telefone_validador_test.dart`:
 ```dart
@@ -244,12 +244,12 @@ test('deve rejeitar URI tel: malformada ou vazia', () async {
 });
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `cd mobile ; C:\flutter\bin\flutter.bat test test/core/services/telefone_validador_test.dart test/core/services/abridor_link_externo_test.dart`
 Expected: FAIL informando que `TelefoneValidador` não existe e `AbridorLinkExterno` rejeita `tel:`.
 
-- [ ] **Step 3: Implement `TelefoneValidador` and update `AbridorLinkExterno`**
+- [x] **Step 3: Implement `TelefoneValidador` and update `AbridorLinkExterno`**
 
 1. Criar `mobile/lib/core/services/telefone_validador.dart` com regex estritos de DDD e dígitos brasileiros alinhados a `backend/src/main/java/com/informaju/catalogo/service/TelefoneValidador.java` e `frontend-web/src/utils/telefone.ts`.
 2. Em `mobile/lib/core/services/abridor_link_externo.dart`:
@@ -281,12 +281,12 @@ Expected: FAIL informando que `TelefoneValidador` não existe e `AbridorLinkExte
      }
      ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `cd mobile ; C:\flutter\bin\flutter.bat test test/core/services/telefone_validador_test.dart test/core/services/abridor_link_externo_test.dart`
 Expected: PASS com 100% dos testes aprovados.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add mobile/lib/core/services/telefone_validador.dart mobile/lib/core/services/abridor_link_externo.dart mobile/test/core/services/telefone_validador_test.dart mobile/test/core/services/abridor_link_externo_test.dart
@@ -320,7 +320,7 @@ git commit -m "feat(mobile): add TelefoneValidador and support tel: scheme in Ab
     - SEM `MergeSemantics` em torno dos botões de ação.
     - Testado em 320dp @ 200% (`meetsGuideline`).
 
-- [ ] **Step 1: Write the failing tests in `card_canal_atendimento_test.dart`**
+- [x] **Step 1: Write the failing tests in `card_canal_atendimento_test.dart`**
 
 Criar `mobile/test/ui/widgets/detalhes/card_canal_atendimento_test.dart`:
 ```dart
@@ -476,12 +476,12 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `cd mobile ; C:\flutter\bin\flutter.bat test test/ui/widgets/detalhes/card_canal_atendimento_test.dart`
 Expected: FAIL informando que `CardCanalAtendimento` não existe.
 
-- [ ] **Step 3: Implement `CardCanalAtendimento` in `mobile/lib/ui/widgets/detalhes/card_canal_atendimento.dart`**
+- [x] **Step 3: Implement `CardCanalAtendimento` in `mobile/lib/ui/widgets/detalhes/card_canal_atendimento.dart`**
 
 Implementar o widget conforme especificado:
 - Badges de modalidade em `Wrap` com contraste de cores Acesso/Silver Economy (`#E6F3F1` / `#084F4F` / `#0B6B6B`).
@@ -495,12 +495,12 @@ Implementar o widget conforme especificado:
 - Resolução de fontes por item.
 - NENHUM `MergeSemantics` ao redor dos botões.
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `cd mobile ; C:\flutter\bin\flutter.bat test test/ui/widgets/detalhes/card_canal_atendimento_test.dart`
 Expected: PASS com 100% dos testes aprovados.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add mobile/lib/ui/widgets/detalhes/card_canal_atendimento.dart mobile/test/ui/widgets/detalhes/card_canal_atendimento_test.dart
@@ -526,7 +526,7 @@ git commit -m "feat(mobile): add CardCanalAtendimento widget with 56dp touch tar
   - Quando não possui itens ou `situacao == SituacaoBlocoPublicado.semDadosConfirmados`: renderiza cartão de ausência conhecida `RN-05` específico para atendimento.
   - `DetalhesServicoScreen` repassa links com `_abrirLink(url)` exibindo SnackBar acessível em caso de falha.
 
-- [ ] **Step 1: Write the failing tests in `bloco_conteudo_test.dart` e `detalhes_servico_screen_test.dart`**
+- [x] **Step 1: Write the failing tests in `bloco_conteudo_test.dart` e `detalhes_servico_screen_test.dart`**
 
 1. Em `mobile/test/ui/widgets/detalhes/bloco_conteudo_test.dart`:
    - Atualizar o teste anterior que esperava `SizedBox.shrink()` para o novo comportamento de ausência conhecida `RN-05`:
@@ -585,12 +585,12 @@ git commit -m "feat(mobile): add CardCanalAtendimento widget with 56dp touch tar
    });
    ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `cd mobile ; C:\flutter\bin\flutter.bat test test/ui/widgets/detalhes/bloco_conteudo_test.dart`
 Expected: FAIL porque `BlocoConteudo` ainda oculta atendimento quando vazio e não usa `CardCanalAtendimento`.
 
-- [ ] **Step 3: Update `BlocoConteudo` and `DetalhesServicoScreen`**
+- [x] **Step 3: Update `BlocoConteudo` and `DetalhesServicoScreen`**
 
 1. Em `mobile/lib/ui/widgets/detalhes/bloco_conteudo.dart`:
    - Remover omissão silenciosa `if (bloco.tipo == TipoBlocoPublicado.atendimento && bloco.itens.isEmpty) return const SizedBox.shrink();`.
@@ -636,12 +636,12 @@ Expected: FAIL porque `BlocoConteudo` ainda oculta atendimento quando vazio e n�
      const SizedBox(height: 20.0),
      ```
 
-- [ ] **Step 4: Run test to verify it passes**
+- [x] **Step 4: Run test to verify it passes**
 
 Run: `cd mobile ; C:\flutter\bin\flutter.bat test test/ui/widgets/detalhes/bloco_conteudo_test.dart test/ui/screens/detalhes_servico_screen_test.dart`
 Expected: PASS com 100% dos testes aprovados.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add mobile/lib/ui/widgets/detalhes/bloco_conteudo.dart mobile/lib/ui/screens/detalhes_servico_screen.dart mobile/test/ui/widgets/detalhes/bloco_conteudo_test.dart mobile/test/ui/screens/detalhes_servico_screen_test.dart
@@ -662,17 +662,17 @@ git commit -m "feat(mobile): integrate CardCanalAtendimento and guarantee perman
   - 100% de testes unitários e de widgets verdes (`flutter test`).
   - Verificação de guideline acessibilidade (`meetsGuideline`) e resiliência visual.
 
-- [ ] **Step 1: Run `flutter analyze`**
+- [x] **Step 1: Run `flutter analyze`**
 
 Run: `cd mobile ; C:\flutter\bin\flutter.bat analyze`
 Expected: `No issues found!` (0 warnings, 0 errors, 0 lints).
 
-- [ ] **Step 2: Run all mobile tests**
+- [x] **Step 2: Run all mobile tests**
 
 Run: `cd mobile ; C:\flutter\bin\flutter.bat test`
 Expected: 100% dos testes verdes (elevando a suíte de 79 para 90+ testes).
 
-- [ ] **Step 3: Verification of git status and branch cleanliness**
+- [x] **Step 3: Verification of git status and branch cleanliness**
 
 Run: `git status`
 Expected: working tree clean, sem arquivos residuais ou não rastreados.
