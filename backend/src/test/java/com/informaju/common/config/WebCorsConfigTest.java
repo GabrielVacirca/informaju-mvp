@@ -35,4 +35,15 @@ class WebCorsConfigTest {
             .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:3000"))
             .andExpect(header().exists("Access-Control-Allow-Methods"));
     }
+
+    @Test
+    @DisplayName("Deve responder a requisição preflight OPTIONS de IP de rede local para testes de usabilidade em dispositivos móveis")
+    void deveResponderPreflightCorsRedeLocalComSucesso() throws Exception {
+        mockMvc.perform(options("/api/v1/servicos")
+                .header("Origin", "http://192.168.1.100:3000")
+                .header("Access-Control-Request-Method", "GET"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Access-Control-Allow-Origin", "http://192.168.1.100:3000"))
+            .andExpect(header().exists("Access-Control-Allow-Methods"));
+    }
 }

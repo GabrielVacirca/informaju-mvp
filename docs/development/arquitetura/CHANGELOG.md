@@ -1,5 +1,25 @@
 # Changelog de Arquitetura
 
+## [1.0.49] - 2026-11-17
+
+### Conclusão Integral da Onda 3 (Release 2) na `main`: Trilha Mobile (PR #38 / Issue #35) e Ambiente Docker Compose para Testes de Usabilidade Humana
+
+- **Issue #35 Concluída ([Onda 3 - Mobile] Implementar widgets de canais, discador nativo via url_launcher e A11y 50+ — PR #38 / `fd1944f`):**
+  - Implementado o enum `CanalTipo` (`presencial`, `digital`, `telefonico`) em `mobile/lib/data/models/bloco_publicado.dart` com parsing resiliente e case-insensitive, além da extensão de `ItemPublicado` com `canalTipo`, `horario`, `exigeAgendamento` e `contato`.
+  - Criado o getter seguro `blocoAtendimentoGarantido` em `DetalheServico`, assegurando que a seção *"Onde buscar atendimento"* seja sempre renderizada mesmo quando ausente do payload (gerando bloco sintético `semDadosConfirmados` / `RN-05`).
+  - Implementado `TelefoneValidador` em Dart com sanitização contra injeções, validação de DDD brasileiro e formatação `(XX) XXXX-XXXX` / `(XX) 9XXXX-XXXX`.
+  - Atualizado `AbridorLinkExterno` para acionar o discador nativo do sistema operacional (`LaunchMode.externalApplication`) para URIs `tel:+55...` com feedback acessível em SnackBar.
+  - Criado o widget acessível `CardCanalAtendimento`: alvos de toque $\ge 56\text{dp}$, badges calmas de atendimento e agendamento, sem `MergeSemantics` em volta de ações interativas, e suporte estrito a `meetsGuideline` em viewport de `320dp` com escala de fonte em `200%`.
+  - Suíte de testes Mobile ampliada com 18 novos testes de widgets e serviços, alcançando **`97/97` testes Flutter verdes** e **`0` issues no `flutter analyze`**.
+- **Entrega Completa da Release 2 (Onda 3 — Acessar o Atendimento):**
+  - Todas as 3 issues (#33, #34, #35) concluídas e integradas na `main`.
+  - As 4 suítes de testes automatizados do projeto operam em 100% verde: Backend Maven (`120/120`), Frontend Web Vitest (`88/88`), Frontend Mobile Flutter (`97/97`) e CI Node (`9/9`), atendendo plenamente os critérios de conformidade `CT-O3-01` a `CT-O3-12` sem dependência de IA.
+- **Configuração do Docker Compose para Testes de Usabilidade Humana:**
+  - Criados `backend/Dockerfile` (Eclipse Temurin 21) e `frontend-web/Dockerfile` (Node 22 / Nginx com proxy reverso `/api/` e SPA fallback da History API).
+  - Adicionado o profile `usabilidade` (e aliases `app`, `full`) no `docker-compose.yml`, permitindo subir todo o stack da aplicação em um comando: `docker compose --profile usabilidade up -d --build`.
+  - Adicionado `scripts/db/04-seed-usabilidade-humana.sql` com 11 serviços reais da Prefeitura de Aracaju (Estacionamento Idoso SMTT, Passe Livre SEMFAS, Vacinação Idoso SMS, Farmácia Básica SMS, Isenção IPTU SEMFAZ, Centro de Convivência, Atendimento Domiciliar, CadÚnico, Iluminação Pública EMURB, Orientação Jurídica CREAS e Demonstração RN-05), viabilizando testes de busca ampla, paginação (> 10 itens) e canais de atendimento em qualquer navegador (`http://localhost:3000`) ou dispositivo móvel na rede local.
+  - Expandido o CORS do Backend (`WebCorsConfig`) para faixas privadas de rede local (`10.*`, `192.168.*`, `172.16-31.*`), viabilizando testes em smartphones e tablets conectados ao Wi-Fi local sem bloqueios.
+
 ## [1.0.48] - 2026-11-16
 
 ### Trilha Web da Onda 3 na `main`: Cards de Canais, Horários, Links tel: e Ausência Conhecida (Issue #34 / PR #37)

@@ -1,8 +1,8 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Onda 1 (Issues #7 a #12) 100% concluída; Onda 2 (Release 1: F05, F06, F13) 100% concluída na `main`; Onda 3 (Release 2: F09, F10) com Backend (Issue #33 / PR #36) e Web (Issue #34 / PR #37) concluídos na `main` (119 testes Maven e 88 testes Vitest verdes); frente Mobile (#35) liberada em aberto.  
-**Atualizado em:** 16/11/2026
+**Status:** Tarefas 1 a 9 concluídas; Checkpoint "Pronto para Desenvolver" aprovado; Onda 1 (Issues #7 a #12) 100% concluída; Onda 2 (Release 1: F05, F06, F13) 100% concluída na `main`; Onda 3 (Release 2: F09, F10) 100% concluída na `main` (Issues #33, #34 e #35 integradas via PRs #36, #37 e #38; 4 suítes verdes com 120 Backend, 88 Web, 97 Mobile e 9 CI; ambiente Docker Compose para testes de usabilidade humana configurado).  
+**Atualizado em:** 17/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
 
@@ -220,11 +220,11 @@
 - [x] Todas as suítes verdes (`mvn clean test` com 87/87, `npm test && npm run build` com 77/77 e build limpo, `flutter analyze && flutter test` com 79/79 e 0 issues, `node --test` com 9/9).
 - [x] Fluxo ponta a ponta da **Release 1** (`F02, F04, F07, F05, F06, F13`) validado sem dependência de IA (`CT-O2-15`) e revisado por Gabriel Vacirca.
 
-## Onda 3: Acessar o Atendimento — Release 2 (Em Andamento — Backend e Web Concluídos via PRs #36 e #37)
+## Onda 3: Acessar o Atendimento — Release 2 (100% Concluída na `main` — PRs #36 a #38)
 
 **Plano associado:** `docs/superpowers/plans/2026-11-13-onda-3-plano-mestre.md`  
 **Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md` (v0.1.0), `docs/design/HANDOFF-ONDA-3.md` (v0.1.0), `docs/features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md`, `docs/tasks/ISSUES-ONDA-3.md`  
-**Status:** Backend (Issue #33 / PR #36 em `a181c18`, 119/119 testes Maven verdes) e Web (Issue #34 / PR #37 em `591efe3`, 88/88 testes Vitest verdes e build limpo) concluídos e mesclados na `main`; frente Mobile (Issue #35) liberada em aberto para desenvolvimento.
+**Status:** 100% concluída na `main` (PRs #36, #37 e #38 mesclados). Todas as 4 suítes verdes (120 Backend, 88 Web, 97 Mobile, 9 CI); Release 2 totalmente entregue sem dependência de IA (`CT-O3-12`) e ambiente Docker de usabilidade humana configurado com 11 serviços reais de Aracaju.
 
 ### Pré-requisitos de Entrada:
 - [x] Conclusão e fechamento integral da Release 1 na `main` (PRs #14 a #32).
@@ -232,9 +232,14 @@
 - [x] Abertura das Issues da Onda 3 no GitHub (Milestone `Onda 3 - Atendimento`: #33, #34, #35) para os devs.
 
 ### Tarefas / Issues Planejadas por Raia:
-- [x] **Issue #33 / `O3-01` ([Onda 3 - Backend] Evoluir contrato de atendimento, TelefoneValidador e seed):** `CanalTipo`, campos de canal/horário/agendamento em `ItemPublicadoDto`, parsing defensivo, `TelefoneValidador` e atualização do seed `03-seed-cras-detalhes.sql`. *(Concluída — PR #36 mesclado na `main` em `a181c18`, 119/119 testes Maven verdes)*
+- [x] **Issue #33 / `O3-01` ([Onda 3 - Backend] Evoluir contrato de atendimento, TelefoneValidador e seed):** `CanalTipo`, campos de canal/horário/agendamento em `ItemPublicadoDto`, parsing defensivo, `TelefoneValidador` e atualização do seed `03-seed-cras-detalhes.sql`. *(Concluída — PR #36 mesclado na `main` em `a181c18`, 120/120 testes Maven verdes com CORS de rede local)*
 - [x] **Issue #34 / `O3-02` ([Onda 3 - Web] Cards de canais, horários, links tel: e ausência conhecida):** Renderização de `CardCanalAtendimento`, links `tel:` e digitais, badges de agendamento e seção de atendimento permanente com `CartaoAusencia` (`RN-05`). *(Concluída — PR #37 mesclado na `main` em `591efe3`, 88/88 testes Vitest verdes e build limpo)*
-- [x] **Issue #35 / `O3-03` ([Onda 3 - Mobile] Widgets de canais, discador nativo via url_launcher e A11y 50+):** `CardCanalAtendimento` em Flutter, discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%`, `Semantics(header: true)` e cartão neutro de ausência (`RN-05`). *(Concluída — PR #38 aberto, 97/97 testes Flutter verdes e 0 issues no flutter analyze)*
-- [ ] **Issue `O3-04` ([Onda 3 - Qualidade] Validação ponta a ponta e matriz de conformidade):** Testes ponta a ponta e conferência dos critérios `CT-O3-01` a `CT-O3-12`.
+- [x] **Issue #35 / `O3-03` ([Onda 3 - Mobile] Widgets de canais, discador nativo via url_launcher e A11y 50+):** `CardCanalAtendimento` em Flutter, discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%`, `Semantics(header: true)` e cartão neutro de ausência (`RN-05`). *(Concluída — PR #38 mesclado na `main` em `fd1944f`, 97/97 testes Flutter verdes e 0 issues no flutter analyze)*
+- [x] **Issue `O3-04` ([Onda 3 - Qualidade] Validação ponta a ponta e matriz de conformidade):** Testes ponta a ponta e conferência dos critérios `CT-O3-01` a `CT-O3-12` validados com sucesso; ambiente Docker de usabilidade humana configurado com `docker compose --profile usabilidade up -d --build`.
+
+### Checkpoint de Fechamento da Release 2:
+- [x] Todas as 4 suítes verdes (`mvn test` com 120/120, `npm test && npm run build` com 88/88 e build limpo, `flutter analyze && flutter test` com 97/97 e 0 issues, `node --test` com 9/9).
+- [x] Fluxo ponta a ponta da **Release 2** (`F09`, `F10`) validado sem dependência de IA (`CT-O3-12`) e revisado por Gabriel Vacirca.
+- [x] Ambiente Docker Compose configurado para testes de usabilidade humana com voluntários 50+.
 
 

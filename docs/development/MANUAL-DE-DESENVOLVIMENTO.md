@@ -90,6 +90,13 @@ docker compose up -d
 >
 > **Sincronização automática de DDL e Seeds (`db-sync`):** O `docker-compose.yml` inclui o serviço idempotente `informaju-db-sync`, que aguarda o PostgreSQL ficar saudável e aplica todos os arquivos em `scripts/db/*.sql` (incluindo o seed `03-seed-cras-detalhes.sql` da Onda 2) tanto em volumes novos quanto em volumes já existentes de ondas anteriores. Em caso de dúvida ou erro após atualizar a branch, basta rodar novamente `docker compose up -d` (ou `docker compose down -v && docker compose up -d` se quiser zerar o volume local).
 > 
+> **Modo Testes de Usabilidade Humana (Stack Completo sem instalar Java/Node):**
+> Se você ou um avaliador humano (ex: voluntário 50+, orientador ou colega) quiser testar a aplicação Web completa de ponta a ponta sem instalar Java ou Node.js na máquina, basta rodar:
+> ```bash
+> docker compose --profile usabilidade up -d --build
+> ```
+> Esse comando compila e sobe o PostgreSQL 18.6 com o seed expandido (`04-seed-usabilidade-humana.sql`, contendo 11 serviços reais de Aracaju), o Backend Spring Boot na porta `8080` e o Frontend Web em React 19/Nginx na porta `3000`. Basta abrir `http://localhost:3000` no navegador (ou pelo IP da máquina na rede Wi-Fi, ex: `http://192.168.1.X:3000` no celular/tablet) para navegar, testar busca, paginação e canais de atendimento!
+>
 > **Dados de login no Adminer:**
 > - **Sistema:** `PostgreSQL`
 > - **Servidor:** `postgres`
@@ -419,10 +426,10 @@ flowchart TD
 
 | Prioridade | Tarefa / Issue | Camada | Depende de quem? | Pode rodar em paralelo com? | O que entrega? | Status |
 | :---: | :--- | :---: | :--- | :--- | :--- | :---: |
-| **1ª (Marco Zero)** | **`O3-01`** Backend Contrato Atendimento & `TelefoneValidador` (Issue #33) | Backend / SQL | Ninguém (`main` atual) | Ninguém | Adiciona `CanalTipo`, campos de canal/horário/agendamento em `ItemPublicadoDto`, parsing defensivo, `TelefoneValidador` e atualiza seed `03-seed-cras-detalhes.sql`. | ✅ **Concluída** (PR #36, 119/119 testes) |
+| **1ª (Marco Zero)** | **`O3-01`** Backend Contrato Atendimento & `TelefoneValidador` (Issue #33) | Backend / SQL | Ninguém (`main` atual) | Ninguém | Adiciona `CanalTipo`, campos de canal/horário/agendamento em `ItemPublicadoDto`, parsing defensivo, `TelefoneValidador` e atualiza seed `03-seed-cras-detalhes.sql`. | ✅ **Concluída** (PR #36, 120/120 testes) |
 | **2ª (Paralela)** | **`O3-02`** Web Canais de Atendimento & Horários (Issue #34) | Web | **`O3-01`** | **`O3-03`** | Renderiza `CardCanalAtendimento`, links `tel:` e digitais, badges de agendamento e torna a seção de atendimento permanente com `CartaoAusencia` (`RN-05`). | ✅ **Concluída** (PR #37, 88/88 testes) |
-| **2ª (Paralela)** | **`O3-03`** Mobile Canais & `url_launcher` `tel:` (Issue #35) | Mobile | **`O3-01`** | **`O3-02`** | Cria `CardCanalAtendimento` em Flutter, suporta discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%` e cartão neutro `RN-05`. | ⏳ **Liberada** (Em aberto) |
-| **3ª (Final)** | **`O3-04`** Validação Ponta a Ponta Onda 3 | QA / Integração | **`O3-02`** e **`O3-03`** | Ninguém | Executa todas as 4 suítes verdes e valida os critérios `CT-O3-01` a `CT-O3-12`. | 🔒 Bloqueada (Aguardando Web/Mobile) |
+| **2ª (Paralela)** | **`O3-03`** Mobile Canais & `url_launcher` `tel:` (Issue #35) | Mobile | **`O3-01`** | **`O3-02`** | Cria `CardCanalAtendimento` em Flutter, suporta discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%` e cartão neutro `RN-05`. | ✅ **Concluída** (PR #38, 97/97 testes) |
+| **3ª (Final)** | **`O3-04`** Validação Ponta a Ponta Onda 3 | QA / Integração | **`O3-02`** e **`O3-03`** | Ninguém | Executa todas as 4 suítes verdes e valida os critérios `CT-O3-01` a `CT-O3-12`. | ✅ **Concluída** (Release 2 Entregue) |
 
 ---
 

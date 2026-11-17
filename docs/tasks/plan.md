@@ -102,7 +102,15 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 16/11/2026 (Onda 3 — Trilha Web Concluída na `main` via PR #37 / Issue #34):**
+**Atualização de 17/11/2026 (Onda 3 — 100% Concluída na `main`: PRs #36, #37 e #38 mesclados):**
+- **Todas as 3 entregas da Onda 3 (Release 2: `F09` e `F10`) estão concluídas e integradas:**
+  - [x] [Issue #33 (`O3-01` Backend)](https://github.com/GabrielVacirca/informaju-mvp/issues/33): Concluída e mesclada via PR #36 (`120/120` testes Maven verdes com CORS para rede local).
+  - [x] [Issue #34 (`O3-02` Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/34): Concluída e mesclada via PR #37 (`88/88` testes Vitest verdes e build limpo).
+  - [x] [Issue #35 (`O3-03` Mobile)](https://github.com/GabrielVacirca/informaju-mvp/issues/35): Concluída e mesclada via PR #38 (`97/97` testes Flutter verdes e 0 issues no analyze).
+  - [x] [Validação `O3-04` e Ambiente de Usabilidade]: Configurado `docker compose --profile usabilidade up -d --build` com 11 serviços reais da capital sergipana (`04-seed-usabilidade-humana.sql`), permitindo validação ponta a ponta por pessoas 50+ em `http://localhost:3000` ou smartphone na rede local.
+- **Próximo Passo:** Planejamento arquitetural e especificação de contratos da **Onda 4 — Painel Interno e Governança de Conteúdo (Release 3: ADR-016 e ADR-017)**.
+
+**Registro anterior — 16/11/2026 (Onda 3 — Trilha Web Concluída na `main` via PR #37 / Issue #34):**
 - **Issue #34 (`O3-02` Web) concluída e mesclada na `main`:** PR #37 (commit `591efe3`), elevando a suíte Frontend Web para `88/88` testes Vitest verdes em 21 arquivos e build de produção 100% limpo.
 - **Situação das frentes da Onda 3 (Milestone `Onda 3 - Atendimento`):**
   - [x] [Issue #33 (`O3-01` Backend)](https://github.com/GabrielVacirca/informaju-mvp/issues/33): Concluída e mesclada via PR #36 (`119/119` testes Maven).
