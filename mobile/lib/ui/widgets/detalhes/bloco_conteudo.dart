@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme.dart';
 import '../../../data/models/bloco_publicado.dart';
 import '../../../data/models/referencia_publica.dart';
+import 'card_canal_atendimento.dart';
 
 /// Componente que renderiza os blocos temáticos de conteúdo (Documentos, Etapas e Atendimento)
 /// com suporte completo à acessibilidade 50+, badges de natureza, confirmação oficial,
@@ -75,15 +76,10 @@ class BlocoConteudo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Bloco de atendimento continua sendo omitido quando vazio
-    if (bloco.tipo == TipoBlocoPublicado.atendimento && bloco.itens.isEmpty) {
-      return const SizedBox.shrink();
-    }
-
     final titulo = _tituloBloco(bloco.tipo);
     final icone = _iconeBloco(bloco.tipo);
 
-    // Se documentos ou etapas estiverem vazios ou sem dados confirmados (RN-05)
+    // Se documentos, etapas ou atendimento estiverem vazios ou sem dados confirmados (RN-05)
     final temItens =
         bloco.situacao == SituacaoBlocoPublicado.comItens &&
         bloco.itens.isNotEmpty;
@@ -137,9 +133,12 @@ class BlocoConteudo extends StatelessWidget {
     if (tipo == TipoBlocoPublicado.documentosRequisitos) {
       tituloAusencia = 'Documentos e requisitos não confirmados pela fonte';
       mensagemAusencia = 'A fonte oficial não listou documentos ou requisitos específicos para este serviço neste momento. Confirme no canal oficial do órgão antes de se deslocar.';
-    } else {
+    } else if (tipo == TipoBlocoPublicado.etapas) {
       tituloAusencia = 'Passo a passo não detalhado pela fonte';
       mensagemAusencia = 'A fonte oficial não detalhou etapas passo a passo para este serviço. Consulte os canais oficiais abaixo para receber orientação antes de ir.';
+    } else {
+      tituloAusencia = 'Canais de atendimento não detalhados pela fonte';
+      mensagemAusencia = 'A fonte oficial não listou endereços, telefones ou canais digitais específicos para este serviço. Recomendamos consultar as fontes oficiais abaixo ou os canais centrais do órgão antes de se deslocar.';
     }
 
     return Semantics(
@@ -207,6 +206,16 @@ class BlocoConteudo extends StatelessWidget {
   }
 
   Widget _renderItem(ItemPublicado item) {
+    if (bloco.tipo == TipoBlocoPublicado.atendimento) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 16.0),
+        child: CardCanalAtendimento(
+          item: item,
+          referencias: referencias,
+          onAbrirLink: onAbrirLink,
+        ),
+      );
+    }
     if (bloco.tipo == TipoBlocoPublicado.etapas) {
       return _renderItemEtapa(item);
     }

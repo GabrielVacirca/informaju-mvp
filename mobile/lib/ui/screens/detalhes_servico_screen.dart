@@ -336,16 +336,13 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
             ),
             const SizedBox(height: 20.0),
 
-            // Bloco de Atendimento / Canais e Locais (renderizado apenas se houver itens)
-            if (detalhe.blocoAtendimento != null &&
-                detalhe.blocoAtendimento!.itens.isNotEmpty) ...[
-              BlocoConteudo(
-                bloco: detalhe.blocoAtendimento!,
-                referencias: detalhe.referencias,
-                onAbrirLink: _abrirLink,
-              ),
-              const SizedBox(height: 20.0),
-            ],
+            // Bloco de Atendimento / Canais e Locais (sempre renderizado conforme RN-05)
+            BlocoConteudo(
+              bloco: detalhe.blocoAtendimentoGarantido,
+              referencias: detalhe.referencias,
+              onAbrirLink: _abrirLink,
+            ),
+            const SizedBox(height: 20.0),
 
             // Fontes Oficiais e Limites da Orientação
             SecaoFontesOficiais(
