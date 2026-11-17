@@ -234,7 +234,7 @@
 ### Tarefas / Issues Planejadas por Raia:
 - [x] **Issue #33 / `O3-01` ([Onda 3 - Backend] Evoluir contrato de atendimento, TelefoneValidador e seed):** `CanalTipo`, campos de canal/horário/agendamento em `ItemPublicadoDto`, parsing defensivo, `TelefoneValidador` e atualização do seed `03-seed-cras-detalhes.sql`. *(Concluída — PR #36 mesclado na `main` em `a181c18`, 119/119 testes Maven verdes)*
 - [x] **Issue #34 / `O3-02` ([Onda 3 - Web] Cards de canais, horários, links tel: e ausência conhecida):** Renderização de `CardCanalAtendimento`, links `tel:` e digitais, badges de agendamento e seção de atendimento permanente com `CartaoAusencia` (`RN-05`). *(Concluída — PR #37 mesclado na `main` em `591efe3`, 88/88 testes Vitest verdes e build limpo)*
-- [x] **Issue #35 / `O3-03` ([Onda 3 - Mobile] Widgets de canais, discador nativo via url_launcher e A11y 50+):** `CardCanalAtendimento` em Flutter, discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%`, `Semantics(header: true)` e cartão neutro de ausência (`RN-05`). *(Concluída — 97/97 testes Flutter verdes e 0 issues no flutter analyze)*
+- [x] **Issue #35 / `O3-03` ([Onda 3 - Mobile] Widgets de canais, discador nativo via url_launcher e A11y 50+):** `CardCanalAtendimento` em Flutter, discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$, `320dp @ 200%`, `Semantics(header: true)` e cartão neutro de ausência (`RN-05`). *(Concluída — PR #38 aberto, 97/97 testes Flutter verdes e 0 issues no flutter analyze)*
 - [ ] **Issue `O3-04` ([Onda 3 - Qualidade] Validação ponta a ponta e matriz de conformidade):** Testes ponta a ponta e conferência dos critérios `CT-O3-01` a `CT-O3-12`.
 
 
