@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:informaju_mobile/data/models/aplicabilidade.dart';
 import 'package:informaju_mobile/data/models/bloco_publicado.dart';
 import 'package:informaju_mobile/data/models/detalhe_servico.dart';
+import 'package:informaju_mobile/data/models/orgao_resumo.dart';
 import 'package:informaju_mobile/data/models/verificacao_fonte.dart';
 
 void main() {
@@ -298,6 +300,61 @@ void main() {
         ],
       });
       expect(blocoLegado.situacao, SituacaoBlocoPublicado.comItens);
+    });
+
+    test('ItemPublicado deve serializar e desserializar campos de atendimento (F09/F10)', () {
+      final json = {
+        'itemId': 'item-atend-01',
+        'ordem': 1,
+        'texto': 'CRAS Centro',
+        'canalTipo': 'PRESENCIAL',
+        'horario': 'Segunda a sexta, das 07h às 16h',
+        'exigeAgendamento': false,
+        'contato': 'Rua Acre, s/n',
+        'referenciaIds': ['ref-semfas-01'],
+        'urlOficial': 'https://aracaju.se.gov.br',
+        'requerConfirmacaoOficial': false,
+      };
+
+      final item = ItemPublicado.fromJson(json);
+      expect(item.canalTipo, CanalTipo.presencial);
+      expect(item.horario, 'Segunda a sexta, das 07h às 16h');
+      expect(item.exigeAgendamento, isFalse);
+      expect(item.contato, 'Rua Acre, s/n');
+
+      final itemSerializado = item.toJson();
+      expect(itemSerializado['canalTipo'], 'PRESENCIAL');
+      expect(itemSerializado['horario'], 'Segunda a sexta, das 07h às 16h');
+      expect(itemSerializado['exigeAgendamento'], isFalse);
+      expect(itemSerializado['contato'], 'Rua Acre, s/n');
+    });
+
+    test('CanalTipo.fromString deve tratar variacoes de caixa e valores desconhecidos defensivamente', () {
+      expect(CanalTipo.fromString('PRESENCIAL'), CanalTipo.presencial);
+      expect(CanalTipo.fromString('digital'), CanalTipo.digital);
+      expect(CanalTipo.fromString(' Telefonico '), CanalTipo.telefonico);
+      expect(CanalTipo.fromString('INVALIDO'), isNull);
+      expect(CanalTipo.fromString(null), isNull);
+    });
+
+    test('DetalheServico.blocoAtendimentoGarantido deve retornar bloco existente ou sintetico semDadosConfirmados (RN-05)', () {
+      const detalheSemBlocos = DetalheServico(
+        servicoId: 'srv-01',
+        versaoPublicadaId: 'v-01',
+        nome: 'Serviço Teste',
+        explicacao: 'Explicação',
+        orgao: OrgaoResumo(orgaoId: 'org-01', nome: 'Órgão', esfera: 'MUNICIPAL'),
+        aplicabilidade: Aplicabilidade(municipio: 'Aracaju', uf: 'SE', descricao: 'Desc'),
+        publicadaEm: '2026-10-14T10:00:00Z',
+        limitesOrientacao: 'Limites',
+        referencias: [],
+        blocos: [],
+      );
+
+      final blocoGarantido = detalheSemBlocos.blocoAtendimentoGarantido;
+      expect(blocoGarantido.tipo, TipoBlocoPublicado.atendimento);
+      expect(blocoGarantido.situacao, SituacaoBlocoPublicado.semDadosConfirmados);
+      expect(blocoGarantido.itens, isEmpty);
     });
   });
 }

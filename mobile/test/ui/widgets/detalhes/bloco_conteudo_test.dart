@@ -253,11 +253,12 @@ void main() {
   );
 
   testWidgets(
-    'BlocoConteudo deve retornar SizedBox vazio quando atendimento nao possuir itens',
+    'BlocoConteudo deve renderizar cartao de ausencia conhecida RN-05 quando atendimento estiver vazio ou semDadosConfirmados',
     (tester) async {
       const blocoAtendimento = BlocoPublicado(
         tipo: TipoBlocoPublicado.atendimento,
         itens: [],
+        situacao: SituacaoBlocoPublicado.semDadosConfirmados,
       );
 
       await tester.pumpWidget(
@@ -266,7 +267,44 @@ void main() {
         ),
       );
 
-      expect(find.text('Onde buscar atendimento'), findsNothing);
+      expect(find.text('Onde buscar atendimento'), findsOneWidget);
+      expect(find.text('Canais de atendimento não detalhados pela fonte'), findsOneWidget);
+      expect(
+        find.textContaining(
+          'A fonte oficial não listou endereços, telefones ou canais digitais específicos',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'BlocoConteudo deve renderizar CardCanalAtendimento para itens de atendimento',
+    (tester) async {
+      const blocoAtendimento = BlocoPublicado(
+        tipo: TipoBlocoPublicado.atendimento,
+        itens: [
+          ItemPublicado(
+            itemId: 'atend-1',
+            ordem: 1,
+            texto: 'CRAS Central',
+            canalTipo: CanalTipo.presencial,
+            horario: '07h às 16h',
+            contato: 'Rua Principal, 100',
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: BlocoConteudo(bloco: blocoAtendimento)),
+        ),
+      );
+
+      expect(find.text('Onde buscar atendimento'), findsOneWidget);
+      expect(find.text('Atendimento Presencial'), findsOneWidget);
+      expect(find.text('CRAS Central'), findsOneWidget);
+      expect(find.text('Rua Principal, 100'), findsOneWidget);
     },
   );
 

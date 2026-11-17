@@ -86,6 +86,38 @@ enum SituacaoBlocoPublicado {
   }
 }
 
+/// Modalidade do canal de atendimento (F09 / MVP-07)
+enum CanalTipo {
+  presencial,
+  digital,
+  telefonico;
+
+  static CanalTipo? fromString(String? valor) {
+    if (valor == null) return null;
+    switch (valor.toUpperCase().trim()) {
+      case 'PRESENCIAL':
+        return CanalTipo.presencial;
+      case 'DIGITAL':
+        return CanalTipo.digital;
+      case 'TELEFONICO':
+        return CanalTipo.telefonico;
+      default:
+        return null;
+    }
+  }
+
+  String toApiString() {
+    switch (this) {
+      case CanalTipo.presencial:
+        return 'PRESENCIAL';
+      case CanalTipo.digital:
+        return 'DIGITAL';
+      case CanalTipo.telefonico:
+        return 'TELEFONICO';
+    }
+  }
+}
+
 /// Item individual de conteúdo dentro de um bloco publicado
 class ItemPublicado {
   final String itemId;
@@ -95,6 +127,10 @@ class ItemPublicado {
   final String? urlOficial;
   final NaturezaItemPublicado? natureza;
   final bool requerConfirmacaoOficial;
+  final CanalTipo? canalTipo;
+  final String? horario;
+  final bool? exigeAgendamento;
+  final String? contato;
 
   const ItemPublicado({
     required this.itemId,
@@ -104,6 +140,10 @@ class ItemPublicado {
     this.urlOficial,
     this.natureza,
     this.requerConfirmacaoOficial = false,
+    this.canalTipo,
+    this.horario,
+    this.exigeAgendamento,
+    this.contato,
   });
 
   factory ItemPublicado.fromJson(Map<String, dynamic> json) {
@@ -121,6 +161,10 @@ class ItemPublicado {
       ),
       requerConfirmacaoOficial:
           json['requerConfirmacaoOficial'] as bool? ?? false,
+      canalTipo: CanalTipo.fromString(json['canalTipo'] as String?),
+      horario: json['horario'] as String?,
+      exigeAgendamento: json['exigeAgendamento'] as bool?,
+      contato: json['contato'] as String?,
     );
   }
 
@@ -132,6 +176,10 @@ class ItemPublicado {
     'urlOficial': urlOficial,
     if (natureza != null) 'natureza': natureza!.toApiString(),
     'requerConfirmacaoOficial': requerConfirmacaoOficial,
+    if (canalTipo != null) 'canalTipo': canalTipo!.toApiString(),
+    if (horario != null) 'horario': horario,
+    if (exigeAgendamento != null) 'exigeAgendamento': exigeAgendamento,
+    if (contato != null) 'contato': contato,
   };
 }
 

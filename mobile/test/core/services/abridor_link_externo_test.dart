@@ -48,5 +48,37 @@ void main() {
       );
       expect(await abridorComErro.abrir('https://aracaju.se.gov.br'), isFalse);
     });
+
+    test('deve invocar launcher com LaunchMode.externalApplication para URI tel: valida', () async {
+      Uri? uriRecebida;
+      LaunchMode? modoRecebido;
+
+      final abridor = AbridorLinkExternoLauncher(
+        customLauncher: (uri, {mode}) async {
+          uriRecebida = uri;
+          modoRecebido = mode;
+          return true;
+        },
+      );
+
+      final resultado = await abridor.abrir('tel:+557931791450');
+      expect(resultado, isTrue);
+      expect(uriRecebida, Uri.parse('tel:+557931791450'));
+      expect(modoRecebido, LaunchMode.externalApplication);
+    });
+
+    test('deve rejeitar URI tel: malformada ou vazia', () async {
+      bool chamado = false;
+      final abridor = AbridorLinkExternoLauncher(
+        customLauncher: (uri, {mode}) async {
+          chamado = true;
+          return true;
+        },
+      );
+
+      expect(await abridor.abrir('tel:'), isFalse);
+      expect(await abridor.abrir('tel:abc'), isFalse);
+      expect(chamado, isFalse);
+    });
   });
 }

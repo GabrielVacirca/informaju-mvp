@@ -295,8 +295,12 @@ void main() {
         find.text('Passo a passo não detalhado pela fonte'),
         findsOneWidget,
       );
-      // Atendimento sem itens deve continuar omitido
-      expect(find.text('Onde buscar atendimento'), findsNothing);
+      // Na Onda 3 (RN-05), a seção de atendimento é permanente e exibe ausência conhecida
+      expect(find.text('Onde buscar atendimento'), findsOneWidget);
+      expect(
+        find.text('Canais de atendimento não detalhados pela fonte'),
+        findsOneWidget,
+      );
     },
   );
 
@@ -597,6 +601,73 @@ void main() {
         find.text('Não foi possível compartilhar a orientação no momento.'),
         findsOneWidget,
       );
+    },
+  );
+
+  testWidgets(
+    'DetalhesServicoScreen deve exibir secao Onde buscar atendimento permanente mesmo sem canais no payload (RN-05)',
+    (tester) async {
+      final mockClient = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'data': {
+              'servicoId': 'srv-cras-aracaju-01',
+              'versaoPublicadaId': 'ver-01',
+              'nome': 'Atendimento no CRAS',
+              'explicacao': 'Explicação do CRAS.',
+              'orgao': {'orgaoId': 'org-01', 'nome': 'SEMFAS', 'esfera': 'MUNICIPAL'},
+              'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Para famílias.'},
+              'publicadaEm': '2026-10-14T15:00:00Z',
+              'limitesOrientacao': 'Limites de teste.',
+              'referencias': [
+                {
+                  'referenciaId': 'ref-1',
+                  'fonteId': 'f-1',
+                  'nome': 'Portal Aracaju',
+                  'orgaoNome': 'Prefeitura',
+                  'url': 'https://aracaju.se.gov.br',
+                  'verificacao': {'estado': 'ULTIMA_TENTATIVA_SUCESSO'},
+                },
+              ],
+              'blocos': [
+                {
+                  'tipo': 'DOCUMENTOS_REQUISITOS',
+                  'itens': [
+                    {'itemId': '1', 'ordem': 1, 'texto': 'Documento'},
+                  ],
+                },
+                {
+                  'tipo': 'ETAPAS',
+                  'itens': [
+                    {'itemId': '2', 'ordem': 1, 'texto': 'Etapa'},
+                  ],
+                },
+              ],
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final apiClient = CatalogoApiClient(
+        client: mockClient,
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: DetalhesServicoScreen(
+            servicoId: 'srv-cras-aracaju-01',
+            apiClient: apiClient,
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      expect(find.text('Onde buscar atendimento'), findsOneWidget);
+      expect(find.text('Canais de atendimento não detalhados pela fonte'), findsOneWidget);
     },
   );
 }

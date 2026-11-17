@@ -21,7 +21,25 @@ class AbridorLinkExternoLauncher implements AbridorLinkExterno {
 
   @override
   Future<bool> abrir(String url) async {
-    final uri = UrlValidador.validarHttpHttps(url);
+    final trimmed = url.trim();
+    final lower = trimmed.toLowerCase();
+    final Uri? uri;
+
+    if (lower.startsWith('tel:')) {
+      final parsed = Uri.tryParse(trimmed);
+      final path = parsed?.path ?? '';
+      if (parsed != null &&
+          parsed.scheme == 'tel' &&
+          path.isNotEmpty &&
+          RegExp(r'^\+?[0-9]+$').hasMatch(path)) {
+        uri = parsed;
+      } else {
+        return false;
+      }
+    } else {
+      uri = UrlValidador.validarHttpHttps(trimmed);
+    }
+
     if (uri == null) {
       return false;
     }

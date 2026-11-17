@@ -87,6 +87,15 @@ class DetalheServico {
     return null;
   }
 
+  /// Retorna o bloco de atendimento ou um bloco sintético sem dados confirmados (RN-05)
+  BlocoPublicado get blocoAtendimentoGarantido =>
+      blocoAtendimento ??
+      const BlocoPublicado(
+        tipo: TipoBlocoPublicado.atendimento,
+        itens: [],
+        situacao: SituacaoBlocoPublicado.semDadosConfirmados,
+      );
+
   factory DetalheServico.fromJson(Map<String, dynamic> json) {
     final rawBlocos = json['blocos'] as List<dynamic>? ?? [];
     final blocosParsed = <BlocoPublicado>[];
