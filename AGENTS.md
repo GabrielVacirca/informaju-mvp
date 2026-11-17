@@ -1,6 +1,6 @@
 # Regras para agentes e ferramentas de IA
 
-**Atualização em 15/11/2026:** Concluídas a Onda 1 (Issues #7 a #12, PRs #14 a #19), a Onda 2 (Issues #20 a #25, PRs #26 a #32) e a primeira entrega da **Onda 3 — Acessar o Atendimento (Release 2: `F09` e `F10`)**: **Issue #33 / PR #36** (Backend Contrato Atendimento F09/F10 + `TelefoneValidador` + Seed CRAS, elevando a suíte Backend para `119/119` testes Maven verdes). Próxima etapa: desenvolvimento das frentes de cliente da Onda 3 — [**Issue #34**](https://github.com/GabrielVacirca/informaju-mvp/issues/34) (`O3-02` Web) e [**Issue #35**](https://github.com/GabrielVacirca/informaju-mvp/issues/35) (`O3-03` Mobile).
+**Atualização em 16/11/2026:** Concluídas a Onda 1 (Issues #7 a #12, PRs #14 a #19), a Onda 2 (Issues #20 a #25, PRs #26 a #32) e as duas primeiras entregas da **Onda 3 — Acessar o Atendimento (Release 2: `F09` e `F10`)**: **Issue #33 / PR #36** (Backend Contrato Atendimento F09/F10 + `TelefoneValidador` + Seed CRAS, `119/119` testes Maven verdes) e **Issue #34 / PR #37** (Frontend Web Cards de Canais, Horários, Links tel: e Ausência Conhecida, `88/88` testes Vitest verdes). Próxima etapa: desenvolvimento da frente Mobile da Onda 3 — [**Issue #35**](https://github.com/GabrielVacirca/informaju-mvp/issues/35) (`O3-03` Mobile em Flutter) para fechamento da Release 2.
 
 Antes de executar qualquer trabalho, leia `AI-START-HERE.md` e siga a ordem de precedência definida na Baseline. Nunca substitua uma decisão aprovada por inferência de chat.
 

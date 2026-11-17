@@ -102,7 +102,15 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 15/11/2026 (Onda 3 — Backend Concluído na `main` via PR #36 / Issue #33):**
+**Atualização de 16/11/2026 (Onda 3 — Trilha Web Concluída na `main` via PR #37 / Issue #34):**
+- **Issue #34 (`O3-02` Web) concluída e mesclada na `main`:** PR #37 (commit `591efe3`), elevando a suíte Frontend Web para `88/88` testes Vitest verdes em 21 arquivos e build de produção 100% limpo.
+- **Situação das frentes da Onda 3 (Milestone `Onda 3 - Atendimento`):**
+  - [x] [Issue #33 (`O3-01` Backend)](https://github.com/GabrielVacirca/informaju-mvp/issues/33): Concluída e mesclada via PR #36 (`119/119` testes Maven).
+  - [x] [Issue #34 (`O3-02` Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/34): Concluída e mesclada via PR #37 (`88/88` testes Vitest).
+  - [ ] [Issue #35 (`O3-03` Mobile)](https://github.com/GabrielVacirca/informaju-mvp/issues/35): Widgets de canais, discador nativo via `url_launcher` (`tel:`), alvos $\ge 56\text{dp}$ e acessibilidade 50+ (`320dp @ 200%`). *(Liberada para desenvolvimento)*
+- **Próximo Passo:** Desenvolvimento da raia Mobile em Flutter ([Issue #35](https://github.com/GabrielVacirca/informaju-mvp/issues/35)) e subsequente validação ponta a ponta (`O3-04`) para fechamento da Onda 3.
+
+**Registro anterior — 15/11/2026 (Onda 3 — Backend Concluído na `main` via PR #36 / Issue #33):**
 - **Issue #33 (`O3-01` Backend) concluída e mesclada na `main`:** PR #36 (commit `a181c18`), elevando a suíte Backend para `119/119` testes Maven verdes.
 - **Frentes de cliente desbloqueadas no Milestone `Onda 3 - Atendimento`:**
   - [Issue #34 (`O3-02` Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/34): Cards de canais, horários, links `tel:` e cartão de ausência (`RN-05`).

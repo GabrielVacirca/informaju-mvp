@@ -1,7 +1,7 @@
 # Issues Prontas para os Devs — Onda 3 (Acessar o Atendimento / Release 2)
 
 **Milestone no GitHub:** `Onda 3 - Atendimento` (Milestone #4)  
-**Status na `main` (15/11/2026):** Issue **#33 (`O3-01` Backend)** concluída e integrada na `main` via PR #36 (`a181c18`), elevando a suíte para `119/119` testes Maven verdes; Issues **#34 (`O3-02` Web)** e **#35 (`O3-03` Mobile)** estão **liberadas para desenvolvimento paralelo** pelos times de frontend.  
+**Status na `main` (16/11/2026):** Issues **#33 (`O3-01` Backend)** e **#34 (`O3-02` Web)** concluídas e integradas na `main` via PRs #36 (`a181c18`) e #37 (`591efe3`), com suíte Backend em `119/119` testes Maven verdes e suíte Web em `88/88` testes Vitest verdes; Issue **#35 (`O3-03` Mobile)** é a tarefa restante do Lote 2, **liberada para desenvolvimento** pelo time de Flutter.  
 **Ordem de referência:** Issues **#33 a #35** (Milestone `Onda 3 - Atendimento`).  
 **Base documental:**
 - [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-3.md) (v0.1.0)
@@ -15,8 +15,8 @@
 
 1. **Lote 1 (Marco Zero da Onda 3 — Backend) — [CONCLUÍDO]:**
    - [**Issue #33 (`O3-01` Backend)**](https://github.com/GabrielVacirca/informaju-mvp/issues/33): Evolução do contrato `ATENDIMENTO` (`CanalTipo`, `horario`, `exigeAgendamento`, `contato`), `TelefoneValidador`, parsing defensivo e atualização do seed. **Concluída e integrada via PR #36 (commit `a181c18`). Suíte Backend saltou para 119/119 testes verdes.** Desbloqueou Web e Mobile.
-2. **Lote 2 (Paralelo após Backend — Web e Mobile) — [LIBERADO]:**
-   - [**Issue #34 (`O3-02` Web)**](https://github.com/GabrielVacirca/informaju-mvp/issues/34): Cards de canais de atendimento, links `tel:` e digitais, badges de agendamento e cartão de ausência (`RN-05`). *(Liberada para desenvolvimento)*
+2. **Lote 2 (Clientes da Onda 3 — Web e Mobile):**
+   - [**Issue #34 (`O3-02` Web)**](https://github.com/GabrielVacirca/informaju-mvp/issues/34): Cards de canais de atendimento, links `tel:` e digitais, badges de agendamento e cartão de ausência (`RN-05`). **Concluída e integrada via PR #37 (commit `591efe3`). Suíte Web ampliada para 88/88 testes Vitest verdes.**
    - [**Issue #35 (`O3-03` Mobile)**](https://github.com/GabrielVacirca/informaju-mvp/issues/35): Widgets de canais e atendimento em Flutter, discador nativo via `url_launcher` (`tel:`), links digitais e acessibilidade 50+ (`320dp @ 200%`). *(Liberada para desenvolvimento)*
 3. **Lote 3 (Fechamento e Integração da Onda 3):**
    - **`O3-04` (Integração & Qualidade):** Validação ponta a ponta das 4 suítes, conferência dos critérios `CT-O3-01` a `CT-O3-12` e fechamento formal da Onda 3.
@@ -59,11 +59,11 @@ Evoluir de forma retrocompatível o bloco `ATENDIMENTO` do endpoint `GET /api/v1
 
 ---
 
-## 2. [Onda 3 - Web] Implementar cards de canais, horários, links tel: e ausência conhecida (`O3-02` — Issue #34)
+## 2. [Onda 3 - Web] Implementar cards de canais, horários, links tel: e ausência conhecida (`O3-02` — Issue #34) — [CONCLUÍDA]
 
 - **Labels sugeridas:** `onda-3`, `frontend-web`, `accessibility`, `mastigada`
 - **Milestone:** `Onda 3 - Atendimento`
-- **Prioridade:** 2ª (Depende de `O3-01`; roda em paralelo com `O3-03`)
+- **Status:** Concluída e integrada na `main` via PR #37 (`591efe3`) em 16/11/2026. 88/88 testes Vitest verdes em 21 arquivos e build de produção limpo.
 
 ```markdown
 ### Descrição
@@ -75,17 +75,19 @@ Evoluir a seção "Onde buscar atendimento?" na aplicação Web em React 19 para
 
 ### Onde Mexer
 - `frontend-web/src/types/service.ts`
+- `frontend-web/src/utils/telefone.ts` (novo)
+- `frontend-web/src/utils/telefone.test.ts` (novo)
 - `frontend-web/src/components/detalhes/CardCanalAtendimento.tsx` (novo)
 - `frontend-web/src/components/detalhes/CardCanalAtendimento.test.tsx` (novo)
 - `frontend-web/src/components/detalhes/BlocosConteudo.tsx`
 - `frontend-web/src/components/detalhes/BlocosConteudo.test.tsx`
 
 ### Critérios de Aceite
-- [ ] Canais telefônicos renderizam link `tel:` acessível com alvo >= 48px e anúncio amigável em leitores de tela.
-- [ ] Canais digitais renderizam link seguro com aviso `sr-only` ("abre em nova aba").
-- [ ] Badges de agendamento e horários atendem contraste WCAG AA.
-- [ ] Seção `Onde buscar atendimento?` sempre visível; se vazia, exibe cartão neutro `RN-05`.
-- [ ] Testes Vitest 100% verdes e build `tsc -b && vite build` limpo.
+- [x] Canais telefônicos renderizam link `tel:` acessível com alvo >= 48px e anúncio amigável em leitores de tela.
+- [x] Canais digitais renderizam link seguro com aviso `sr-only` ("abre em nova aba").
+- [x] Badges de agendamento e horários atendem contraste WCAG AA.
+- [x] Seção `Onde buscar atendimento?` sempre visível; se vazia, exibe cartão neutro `RN-05`.
+- [x] Testes Vitest 100% verdes (88/88 testes em 21 arquivos) e build `tsc -b && vite build` limpo.
 
 ### Como Testar Localmente
 - `cd frontend-web && npm test && npm run build`

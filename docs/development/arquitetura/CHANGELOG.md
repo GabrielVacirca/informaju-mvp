@@ -1,5 +1,22 @@
 # Changelog de Arquitetura
 
+## [1.0.48] - 2026-11-16
+
+### Trilha Web da Onda 3 na `main`: Cards de Canais, Horários, Links tel: e Ausência Conhecida (Issue #34 / PR #37)
+
+- **Issue #34 Concluída ([Onda 3 - Web] Implementar cards de canais, horários, links tel: e ausência conhecida — PR #37 / `591efe3`):**
+  - Implementada a tipagem estrita da Onda 3 em `frontend-web/src/types/service.ts`: tipo `CanalTipo` (`'PRESENCIAL' | 'DIGITAL' | 'TELEFONICO'`) e extensão opcional retrocompatível de `ItemPublicado` com `canalTipo`, `horario`, `exigeAgendamento` e `contato`.
+  - Criado o utilitário puro `frontend-web/src/utils/telefone.ts` (`apenasDigitos`, `ehTelefoneValido`, `formatarTelefone`, `gerarUriTel`) para sanitização, validação estrita de telefones brasileiros de 10 ou 11 dígitos com DDD válido (11 a 99), formatação canônica e geração de URIs seguras `tel:+55...`, descartando números malformados ou tentativas de injeção (`javascript:`, `data:`).
+  - Criado o componente acessível `frontend-web/src/components/detalhes/CardCanalAtendimento.tsx`:
+    - Renderiza canais por modalidade com ícones semânticos (`MapPin`, `Phone`, `Globe`), badges calmas de canal e agendamento (`Ordem de chegada` vs `Exige agendamento prévio`).
+    - Links telefônicos `href="tel:..."` com alvo de toque $\ge 48\text{px}$ e acessibilidade para leitores de tela; em números inválidos degrada graciosamente para texto seguro sem link.
+    - Links digitais externos seguros com `target="_blank" rel="noopener noreferrer"`, aviso acessível `sr-only` ("abre outro site em nova aba") e ícone decorativo `aria-hidden="true"`.
+    - Resiliência em largura de 320px com escala de até 200% sem estouro horizontal.
+  - Atualizado `frontend-web/src/components/detalhes/BlocosConteudo.tsx` tornando o cabeçalho `<h2>Onde buscar atendimento?</h2>` permanente no DOM, renderizando os cards de canais ou o cartão neutro acolhedor de ausência conhecida (`RN-05`) quando o bloco estiver vazio ou sem dados confirmados.
+  - Suíte de testes do Frontend Web ampliada com 11 novos testes automatizados (`CardCanalAtendimento.test.tsx`, `telefone.test.ts`, `BlocosConteudo.test.tsx`), totalizando **`88/88` testes Vitest aprovados** em 21 arquivos e build `tsc -b && vite build` 100% limpo.
+- **Trilha Restante do Lote 2:**
+  - Com a conclusão das trilhas de Backend (#33) e Web (#34), resta para o encerramento das implementações da Onda 3 a **Issue #35 (`O3-03` Mobile em Flutter)**.
+
 ## [1.0.47] - 2026-11-15
 
 ### Marco Zero da Onda 3 na `main`: Backend Contrato Atendimento (F09/F10), TelefoneValidador e Seed CRAS (Issue #33 / PR #36)
