@@ -46,4 +46,14 @@ class WebCorsConfigTest {
             .andExpect(header().string("Access-Control-Allow-Origin", "http://192.168.1.100:3000"))
             .andExpect(header().exists("Access-Control-Allow-Methods"));
     }
+
+    @Test
+    @DisplayName("Deve permitir método POST no preflight CORS para /api/v1/servicos/busca-necessidade")
+    void deveResponderPreflightCorsPostBuscaNecessidadeComSucesso() throws Exception {
+        mockMvc.perform(options("/api/v1/servicos/busca-necessidade")
+                .header("Origin", "http://localhost:3000")
+                .header("Access-Control-Request-Method", "POST"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:3000"));
+    }
 }

@@ -89,8 +89,8 @@ public class TestCatalogoConfig {
         @Override public <S extends Servico, R> R findBy(Example<S> example, Function<FluentQuery.FetchableFluentQuery<S>, R> queryFunction) { return null; }
         @Override public <S extends Servico> S save(S entity) { return entity; }
         @Override public <S extends Servico> List<S> saveAll(Iterable<S> entities) { return Collections.emptyList(); }
-        @Override public boolean existsById(String s) { return false; }
-        @Override public List<Servico> findAll() { return Collections.emptyList(); }
+        @Override public boolean existsById(String s) { return servicos.stream().anyMatch(srv -> Objects.equals(srv.getId(), s)); }
+        @Override public List<Servico> findAll() { return List.copyOf(servicos); }
         @Override public List<Servico> findAllById(Iterable<String> strings) { return Collections.emptyList(); }
         @Override public void deleteById(String s) {}
         @Override public void delete(Servico entity) {}
