@@ -245,7 +245,7 @@
 ## Onda 4: Acessibilidade e Descoberta por Necessidade — Release 3 (Em Andamento)
 
 **Plano associado:** `docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md`  
-**Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md` (v0.1.0), `docs/design/HANDOFF-ONDA-4.md` (v0.1.0), `docs/tasks/ISSUES-ONDA-4.md`  
+**Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md` (v0.1.0), `docs/design/HANDOFF-ONDA-4.md` (v0.1.0), `docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md` (v1.0.0), `docs/tasks/ISSUES-ONDA-4.md`  
 **Status:** Estruturação documental concluída; Milestone `#5` (`Onda 4 - Acessibilidade e IA 1`) e Issues `#39`, `#40` e `#41` abertas no GitHub Projects. Lote 1 (Backend `O4-01`) liberado para desenvolvimento.
 
 ### Pré-requisitos de Entrada:

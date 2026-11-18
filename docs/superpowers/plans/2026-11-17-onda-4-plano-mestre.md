@@ -14,6 +14,9 @@ A Onda 4 integra o terceiro ciclo de entrega do InformAju, evoluindo o catálogo
 2. **Acessibilidade ativa (`MVP-10`):** Controle direto do tamanho do texto (zoom tipográfico A- / A+) para pessoas 50+ com presbiopia ou baixa visão.
 3. **Descoberta assistida por IA (`MVP-11` / `F01`):** Busca por necessidade em linguagem natural com a Google Gemini API (`gemini-2.5-flash` / Spring AI ou RestClient - ADR-029) e fallback gracioso para busca textual (`pg_trgm`).
 
+> 📖 **Playbook Oficial de Implementação:**  
+> Consulte o [GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md](../../features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md) para o passo a passo detalhado por raia e matriz de testes TDD (`CT-O4-01` a `CT-O4-12`).
+
 ---
 
 ## 2. Divisão em Lotes e Paralelismo

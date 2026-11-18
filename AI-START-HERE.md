@@ -22,6 +22,7 @@ Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Ed
 
 **Ponto de parada atualizado — 17/11/2026 (Onda 4 Iniciada na `main`: Planejamento Aprovado e Issues #39 a #41 Abertas):** A **Onda 4 — Acessibilidade e Descoberta por Necessidade (Release 3: `MVP-09`, `MVP-10` e `MVP-11`)** foi oficialmente iniciada com aprovação de Gabriel Vacirca:
 - **Base Documental da Onda 4 Concluída:**
+  - Guia Prático da Feature 06 (Acessibilidade & IA): [`docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md`](docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md) v1.0.0.
   - Contratos da Onda 4: [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md`](docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md) v0.1.0 (`POST /api/v1/servicos/busca-necessidade`, salvaguardas anti-alucinação, fallback resiliente `pg_trgm`, campos de data de atualização e frescor).
   - Handoff Visual e Acessibilidade 50+: [`docs/design/HANDOFF-ONDA-4.md`](docs/design/HANDOFF-ONDA-4.md) v0.1.0 (zoom tipográfico A-/A+, alvos $\ge 48\text{px}$/$\ge 56\text{dp}$, badges e caixa calma de orientação).
   - Plano Mestre de Implementação: [`docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md`](docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md).

@@ -104,6 +104,7 @@ escolhas técnicas e setup do repositório
 
 **Atualização de 17/11/2026 (Onda 4 — Início Oficial da Release 3: Issues #39 a #41 abertas):**
 - **Onda 4 (Release 3: `MVP-09`, `MVP-10` e `MVP-11`) estruturada documentalmente:**
+  - Guia prático da feature: [`GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md`](../features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md) (v1.0.0)
   - Contrato retrocompatível: [`PROPOSTA-CONTRATOS-ONDA-4.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md) (v0.1.0)
   - Handoff visual & acessibilidade 50+: [`HANDOFF-ONDA-4.md`](../design/HANDOFF-ONDA-4.md) (v0.1.0)
   - Plano mestre de implementação TDD: [`2026-11-17-onda-4-plano-mestre.md`](../superpowers/plans/2026-11-17-onda-4-plano-mestre.md)

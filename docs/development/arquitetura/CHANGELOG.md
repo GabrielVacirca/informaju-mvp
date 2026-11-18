@@ -5,6 +5,7 @@
 ### Abertura Oficial da Onda 4 (Release 3): Acessibilidade e Descoberta por Necessidade (`MVP-09`, `MVP-10` e `MVP-11`)
 
 - **Estruturação Arquitetural e Contratos da Onda 4:**
+  - Criado `docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md` (v1.0.0) como manual prático de implementação da Feature 06 em Backend, Web e Mobile.
   - Criado `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md` (v0.1.0) especificando o endpoint `POST /api/v1/servicos/busca-necessidade`.
   - Definidas salvaguardas anti-alucinação rígidas (ADR-029): injeção de serviços oficiais cadastrados no prompt de sistema da IA, obrigatoriedade do modelo Gemini 2.5 Flash selecionar apenas IDs da lista oficial, validação programática de existência dos IDs no banco de dados e fallback silencioso e imediato para similaridade trigramática (`pg_trgm`) em caso de timeout, quota esgotada (HTTP 429), erro de conectividade ou retorno com IDs desconhecidos.
   - Especificado o status de resposta `origem`: `"IA_GEMINI"` vs `"FALLBACK_TEXTUAL"`, garantindo transparência ao usuário sem interrupção do serviço.

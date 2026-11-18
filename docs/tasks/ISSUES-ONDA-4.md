@@ -4,6 +4,7 @@
 **Status na `main` (17/11/2026):** Planejamento da Onda 4 aprovado; contratos técnicos e handoff de acessibilidade definidos; Milestone e issues prontas para abertura no GitHub.  
 **Ordem de referência:** Issues **#39 a #42** (Milestone `Onda 4 - Acessibilidade e Descoberta`).  
 **Base documental:**
+- [`docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md`](../features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md) (v1.0.0)
 - [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md) (v0.1.0)
 - [`docs/design/HANDOFF-ONDA-4.md`](../design/HANDOFF-ONDA-4.md) (v0.1.0)
 - [`docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md`](../superpowers/plans/2026-11-17-onda-4-plano-mestre.md)

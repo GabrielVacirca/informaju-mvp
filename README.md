@@ -7,19 +7,20 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 1. Leia [AI-START-HERE.md](AI-START-HERE.md) para entender o estado atual e como continuar.
 2. Leia [CONTEXT-MAP.md](CONTEXT-MAP.md) para localizar cada artefato.
 3. Para o guia prático de desenvolvimento e fluxo do time, consulte [MANUAL-DE-DESENVOLVIMENTO.md](docs/development/MANUAL-DE-DESENVOLVIMENTO.md).
-4. Para os playbooks específicos das Ondas 1, 2 e 3, consulte os guias em `docs/features/`:
+4. Para os playbooks específicos das Ondas 1, 2, 3 e 4, consulte os guias em `docs/features/`:
    - [Guia da Feature 01: Busca de Serviços](docs/features/GUIA-FEATURE-01-BUSCA-DE-SERVICOS.md)
    - [Guia da Feature 02: Detalhes do Serviço](docs/features/GUIA-FEATURE-02-DETALHES-DO-SERVICO.md)
    - [Guia da Feature 03: Documentos, Requisitos e Etapas (Onda 2)](docs/features/GUIA-FEATURE-03-DOCUMENTOS-E-ETAPAS-ONDA-2.md)
    - [Guia da Feature 04: Compartilhar Orientação e Rota Estável (Onda 2)](docs/features/GUIA-FEATURE-04-COMPARTILHAR-ORIENTACAO.md)
    - [Guia da Feature 05: Canais e Locais de Atendimento (Onda 3)](docs/features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md)
+   - [Guia da Feature 06: Acessibilidade e Descoberta por Necessidade (Onda 4)](docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md)
 5. Para desenvolvimento, use `docs/development/BASELINE-DE-DESENVOLVIMENTO.md` como referência funcional principal.
 6. Para o contexto original do projeto, consulte `fontes-originais/Projeto MVP 4 Periodo/Docs/02-Contexto-e-Pesquisas/CONTEXTO_MASTER_PROJETO_MVP_SILVER_ECONOMY_2026_2.md`.
 
 ## Estado atual
 
 - **Atualização de 17/11/2026 (Onda 4 Iniciada — Release 3):** Aberta a **Onda 4 — Acessibilidade e Descoberta por Necessidade (`MVP-09`, `MVP-10` e `MVP-11`)**:
-  - Especificação técnica aprovada em `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md`, handoff visual em `docs/design/HANDOFF-ONDA-4.md` e plano mestre em `docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md`.
+  - Especificação técnica aprovada em `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md`, handoff visual em `docs/design/HANDOFF-ONDA-4.md`, guia prático em `docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md` e plano mestre em `docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md`.
   - Abertas as issues no GitHub (Milestone `Onda 4 - Acessibilidade e IA 1`): **Issue #39** (`O4-01` Backend), **Issue #40** (`O4-02` Web) e **Issue #41** (`O4-03` Mobile).
   - Issue **#39** liberada para o desenvolvimento da API de busca por necessidade com Google Gemini (`gemini-2.5-flash` / ADR-029) e fallback para `pg_trgm`.
 - **Atualização de 17/11/2026 (Onda 3 — 100% Concluída na `main` / PRs #36, #37 e #38):** Concluídas e mescladas na `main` todas as 3 entregas da **Onda 3 — Acessar o Atendimento (Release 2: `F09` e `F10`)**:

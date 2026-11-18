@@ -438,6 +438,7 @@ flowchart TD
 Com as **Releases 1 e 2 100% integradas na `main`**, a **Onda 4** implementa a **Release 3** cobrindo controles universais de escala tipográfica (`MVP-10`), visibilidade de data da última confirmação oficial (`MVP-09`) e descoberta assistida por necessidade em linguagem cidadã (`MVP-11` com Google Gemini e fallback resiliente `pg_trgm`).
 
 > 📖 **Playbooks e Especificação da Onda 4:**
+> - 📑 **Guia Prático da Feature 06 (Acessibilidade & IA):** [GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md](../features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md)
 > - 📋 **Issues Prontas (Templates completos):** [ISSUES-ONDA-4.md](../tasks/ISSUES-ONDA-4.md)
 > - 📄 **Contrato Retrocompatível ADR-021 / ADR-029:** [PROPOSTA-CONTRATOS-ONDA-4.md](arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md)
 > - 🎨 **Handoff Visual & Acessibilidade 50+:** [HANDOFF-ONDA-4.md](../design/HANDOFF-ONDA-4.md)
