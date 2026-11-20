@@ -1,5 +1,6 @@
 package com.informaju.catalogo.client;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
@@ -17,7 +18,6 @@ import java.net.http.HttpClient;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -34,7 +34,7 @@ public class GeminiApiClient {
 
     private static final Logger log = LoggerFactory.getLogger(GeminiApiClient.class);
 
-    private static final String GEMINI_BASE_URL =
+    private static final String DEFAULT_BASE_URL =
         "https://generativelanguage.googleapis.com/v1beta/models/";
 
     private static final String DEFAULT_MODEL = "gemini-3.5-flash-lite";
@@ -45,6 +45,7 @@ public class GeminiApiClient {
 
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
+    private final String baseUrl;
     private final String apiKey;
     private final String model;
 
@@ -52,30 +53,17 @@ public class GeminiApiClient {
     public GeminiApiClient(
         ObjectProvider<RestClient.Builder> restClientBuilderProvider,
         ObjectMapper objectMapper,
+        @Value("${gemini.api.base-url:${GEMINI_API_BASE_URL:https://generativelanguage.googleapis.com/v1beta/models/}}") String baseUrl,
         @Value("${gemini.api.key:${GEMINI_API_KEY:}}") String apiKey,
         @Value("${gemini.api.model:${GEMINI_API_MODEL:gemini-3.5-flash-lite}}") String model
     ) {
         this(
             resolverBuilderComTimeouts(restClientBuilderProvider),
             objectMapper,
+            baseUrl,
             apiKey,
             model
         );
-    }
-
-    public GeminiApiClient(
-        ObjectMapper objectMapper,
-        String apiKey
-    ) {
-        this(criarBuilderComTimeouts(), objectMapper, apiKey, DEFAULT_MODEL);
-    }
-
-    public GeminiApiClient(
-        RestClient.Builder restClientBuilder,
-        ObjectMapper objectMapper,
-        String apiKey
-    ) {
-        this(restClientBuilder, objectMapper, apiKey, DEFAULT_MODEL);
     }
 
     public GeminiApiClient(
@@ -84,8 +72,19 @@ public class GeminiApiClient {
         String apiKey,
         String model
     ) {
-        this.restClient = restClientBuilder.build();
+        this(restClientBuilder, objectMapper, DEFAULT_BASE_URL, apiKey, model);
+    }
+
+    private GeminiApiClient(
+        RestClient.Builder restClientBuilder,
+        ObjectMapper objectMapper,
+        String baseUrl,
+        String apiKey,
+        String model
+    ) {
+        this.restClient = (restClientBuilder != null ? restClientBuilder : criarBuilderComTimeouts()).build();
         this.objectMapper = objectMapper;
+        this.baseUrl = normalizarBaseUrl(baseUrl);
         this.apiKey = apiKey != null ? apiKey.trim() : "";
         this.model = normalizarModelo(model);
     }
@@ -110,6 +109,14 @@ public class GeminiApiClient {
 
     private static RestClient.Builder criarBuilderComTimeouts() {
         return RestClient.builder().requestFactory(criarRequestFactoryComTimeouts());
+    }
+
+    private static String normalizarBaseUrl(String baseUrl) {
+        if (baseUrl == null || baseUrl.isBlank()) {
+            return DEFAULT_BASE_URL;
+        }
+        String limpo = baseUrl.trim();
+        return limpo.endsWith("/") ? limpo : limpo + "/";
     }
 
     private static String normalizarModelo(String model) {
@@ -145,21 +152,14 @@ public class GeminiApiClient {
         try {
             String instrucaoSistema = construirInstrucaoSistema(catalogoPublicado);
 
-            Map<String, Object> requestBody = Map.of(
-                "systemInstruction", Map.of(
-                    "parts", List.of(Map.of("text", instrucaoSistema))
-                ),
-                "contents", List.of(
-                    Map.of(
-                        "role", "user",
-                        "parts", List.of(Map.of("text", descricaoNecessidade))
-                    )
-                ),
-                "generationConfig", construirGenerationConfig()
+            GeminiGenerateRequest requestBody = new GeminiGenerateRequest(
+                new GeminiSystemInstruction(List.of(new GeminiPart(instrucaoSistema))),
+                List.of(new GeminiContent("user", List.of(new GeminiPart(descricaoNecessidade)))),
+                construirGenerationConfig()
             );
 
             byte[] responseBytes = restClient.post()
-                .uri(GEMINI_BASE_URL + model + ":generateContent")
+                .uri(baseUrl + model + ":generateContent")
                 .header(HEADER_GEMINI_KEY, apiKey)
                 .accept(MediaType.APPLICATION_JSON, MediaType.ALL)
                 .contentType(MediaType.APPLICATION_JSON)
@@ -181,19 +181,20 @@ public class GeminiApiClient {
         }
     }
 
-    private Map<String, Object> construirGenerationConfig() {
-        Map<String, Object> config = new LinkedHashMap<>();
-        config.put("maxOutputTokens", MAX_OUTPUT_TOKENS);
-        config.put("responseMimeType", "application/json");
-        config.put("responseSchema", RESPONSE_SCHEMA);
-
+    private GeminiGenerationConfig construirGenerationConfig() {
         String modeloLower = model.toLowerCase(Locale.ROOT);
+        GeminiThinkingConfig thinkingConfig = null;
         if (modeloLower.startsWith("gemini-3") || modeloLower.startsWith("gemini-4")) {
-            config.put("thinkingConfig", Map.of("thinkingLevel", "LOW"));
+            thinkingConfig = new GeminiThinkingConfig("LOW", null);
         } else if (modeloLower.startsWith("gemini-2.5-flash")) {
-            config.put("thinkingConfig", Map.of("thinkingBudget", 0));
+            thinkingConfig = new GeminiThinkingConfig(null, 0);
         }
-        return config;
+        return new GeminiGenerationConfig(
+            MAX_OUTPUT_TOKENS,
+            "application/json",
+            RESPONSE_SCHEMA,
+            thinkingConfig
+        );
     }
 
     private static Map<String, Object> construirResponseSchema() {
@@ -354,5 +355,31 @@ public class GeminiApiClient {
         String termoInterpretado,
         String orientacaoGeral,
         List<RecomendacaoIa> recomendacoes
+    ) {}
+
+    private record GeminiGenerateRequest(
+        GeminiSystemInstruction systemInstruction,
+        List<GeminiContent> contents,
+        GeminiGenerationConfig generationConfig
+    ) {}
+
+    private record GeminiSystemInstruction(List<GeminiPart> parts) {}
+
+    private record GeminiContent(String role, List<GeminiPart> parts) {}
+
+    private record GeminiPart(String text) {}
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private record GeminiGenerationConfig(
+        int maxOutputTokens,
+        String responseMimeType,
+        Map<String, Object> responseSchema,
+        GeminiThinkingConfig thinkingConfig
+    ) {}
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private record GeminiThinkingConfig(
+        String thinkingLevel,
+        Integer thinkingBudget
     ) {}
 }

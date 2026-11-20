@@ -32,7 +32,7 @@ class GeminiApiClientTest {
     @Test
     @DisplayName("Quando chave GEMINI_API_KEY não estiver configurada, deve retornar vazio sem lançar exceção")
     void quandoChaveNaoConfigurada_deveRetornarVazioSemLancarExcecao() {
-        GeminiApiClient client = new GeminiApiClient(objectMapper, "");
+        GeminiApiClient client = new GeminiApiClient(null, objectMapper, "", null);
 
         assertThat(client.isConfigurado()).isFalse();
 
@@ -77,7 +77,7 @@ class GeminiApiClientTest {
             .andExpect(content().string(containsString("\"responseSchema\"")))
             .andRespond(withSuccess(geminiPayload, MediaType.APPLICATION_JSON));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test");
+        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
 
         assertThat(client.isConfigurado()).isTrue();
 
@@ -206,7 +206,7 @@ class GeminiApiClientTest {
         server.expect(method(HttpMethod.POST))
             .andRespond(withSuccess(geminiPayload, MediaType.APPLICATION_JSON));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test");
+        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "remédio de pressão",
@@ -244,7 +244,7 @@ class GeminiApiClientTest {
         server.expect(method(HttpMethod.POST))
             .andRespond(withSuccess(payloadSemTexto, MediaType.APPLICATION_JSON));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test");
+        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "remédio de pressão",
@@ -266,7 +266,7 @@ class GeminiApiClientTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .body("{\"error\":{\"code\":400,\"message\":\"Invalid argument\"}}"));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test");
+        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "remédio de pressão",
@@ -286,7 +286,7 @@ class GeminiApiClientTest {
         server.expect(method(HttpMethod.POST))
             .andRespond(withStatus(HttpStatus.TOO_MANY_REQUESTS));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test");
+        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "remédio de pressão",
@@ -308,7 +308,7 @@ class GeminiApiClientTest {
                 throw new ResourceAccessException("Read timed out");
             });
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test");
+        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "passe livre idoso",

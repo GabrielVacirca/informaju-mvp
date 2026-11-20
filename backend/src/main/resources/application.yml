@@ -28,6 +28,7 @@ management:
 
 gemini:
   api:
+    base-url: ${GEMINI_API_BASE_URL:https://generativelanguage.googleapis.com/v1beta/models/}
     key: ${GEMINI_API_KEY:}
     model: ${GEMINI_API_MODEL:gemini-3.5-flash-lite}
 

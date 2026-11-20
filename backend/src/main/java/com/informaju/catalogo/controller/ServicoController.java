@@ -12,7 +12,6 @@ import com.informaju.common.exception.ContratoException.DetalheErro;
 import com.informaju.common.filter.RequestTraceFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
@@ -40,17 +40,12 @@ public class ServicoController {
     private final ServicoService servicoService;
     private final DescobertaNecessidadeService descobertaNecessidadeService;
 
-    public ServicoController(ServicoService servicoService) {
-        this(servicoService, null);
-    }
-
-    @Autowired
     public ServicoController(
         ServicoService servicoService,
         DescobertaNecessidadeService descobertaNecessidadeService
     ) {
-        this.servicoService = servicoService;
-        this.descobertaNecessidadeService = descobertaNecessidadeService;
+        this.servicoService = Objects.requireNonNull(servicoService, "servicoService é obrigatório");
+        this.descobertaNecessidadeService = Objects.requireNonNull(descobertaNecessidadeService, "descobertaNecessidadeService é obrigatório");
     }
 
     /**
