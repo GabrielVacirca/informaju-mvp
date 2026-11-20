@@ -243,7 +243,7 @@ class DescobertaNecessidadeServiceTest {
         private Optional<GeminiInterpretacao> resposta = Optional.empty();
 
         StubGeminiApiClient() {
-            super(null, new ObjectMapper(), "", null);
+            super(null, new ObjectMapper(), null, "", null);
         }
 
         void configurarResposta(boolean configurado, Optional<GeminiInterpretacao> resposta) {

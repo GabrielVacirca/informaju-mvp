@@ -1,16 +1,11 @@
 package com.informaju.catalogo.service;
 
-import com.informaju.catalogo.domain.EsferaGoverno;
-import com.informaju.catalogo.dto.AplicabilidadeDto;
-import com.informaju.catalogo.dto.DetalheServicoDto;
-import com.informaju.catalogo.dto.OrgaoDto;
-import com.informaju.catalogo.dto.ResumoServicoDto;
+import com.informaju.catalogo.service.DataAtualizacaoHelper.MetadadosAtualizacao;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -68,25 +63,19 @@ class DataAtualizacaoHelperTest {
     }
 
     @Test
-    @DisplayName("Construtores legados de ResumoServicoDto e DetalheServicoDto devem preencher data e rótulo automaticamente")
-    void construtoresLegadosDevemPreencherDataERotulo() {
-        OrgaoDto orgao = new OrgaoDto("org-01", "SMS", EsferaGoverno.MUNICIPAL);
+    @DisplayName("calcular deve retornar todos os metadados consistentes para data válida e campos nulos para entrada nula")
+    void calcularDeveRetornarMetadadosCompletosETratarNulo() {
         Instant publicadaEm = Instant.parse("2026-10-20T14:00:00Z");
 
-        ResumoServicoDto resumo = new ResumoServicoDto(
-            "srv-01", "ver-01", "Serviço", "Explicação", orgao, publicadaEm
-        );
-        DetalheServicoDto detalhe = new DetalheServicoDto(
-            "srv-01", "ver-01", "Serviço", "Explicação completa", orgao,
-            new AplicabilidadeDto("Aracaju", "SE", ""), publicadaEm, "Limites", List.of(), List.of()
-        );
+        MetadadosAtualizacao metadados = DataAtualizacaoHelper.calcular(publicadaEm);
 
-        assertThat(resumo.dataAtualizacaoFormatada()).isEqualTo("20 de outubro de 2026");
-        assertThat(resumo.diasDesdeAtualizacao()).isNotNull();
-        assertThat(resumo.rotuloAtualizacao()).isNotBlank();
+        assertThat(metadados.dataAtualizacaoFormatada()).isEqualTo("20 de outubro de 2026");
+        assertThat(metadados.diasDesdeAtualizacao()).isNotNull().isGreaterThanOrEqualTo(0L);
+        assertThat(metadados.rotuloAtualizacao()).isNotBlank();
 
-        assertThat(detalhe.dataAtualizacaoFormatada()).isEqualTo("20 de outubro de 2026");
-        assertThat(detalhe.diasDesdeAtualizacao()).isNotNull();
-        assertThat(detalhe.rotuloAtualizacao()).isNotBlank();
+        MetadadosAtualizacao nulo = DataAtualizacaoHelper.calcular(null);
+        assertThat(nulo.dataAtualizacaoFormatada()).isNull();
+        assertThat(nulo.diasDesdeAtualizacao()).isNull();
+        assertThat(nulo.rotuloAtualizacao()).isNull();
     }
 }

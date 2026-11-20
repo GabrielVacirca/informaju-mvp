@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
@@ -49,7 +48,6 @@ public class GeminiApiClient {
     private final String apiKey;
     private final String model;
 
-    @Autowired
     public GeminiApiClient(
         ObjectProvider<RestClient.Builder> restClientBuilderProvider,
         ObjectMapper objectMapper,
@@ -57,45 +55,18 @@ public class GeminiApiClient {
         @Value("${gemini.api.key:${GEMINI_API_KEY:}}") String apiKey,
         @Value("${gemini.api.model:${GEMINI_API_MODEL:gemini-3.5-flash-lite}}") String model
     ) {
-        this(
-            resolverBuilderComTimeouts(restClientBuilderProvider),
-            objectMapper,
-            baseUrl,
-            apiKey,
-            model
-        );
-    }
-
-    public GeminiApiClient(
-        RestClient.Builder restClientBuilder,
-        ObjectMapper objectMapper,
-        String apiKey,
-        String model
-    ) {
-        this(restClientBuilder, objectMapper, DEFAULT_BASE_URL, apiKey, model);
-    }
-
-    private GeminiApiClient(
-        RestClient.Builder restClientBuilder,
-        ObjectMapper objectMapper,
-        String baseUrl,
-        String apiKey,
-        String model
-    ) {
-        this.restClient = (restClientBuilder != null ? restClientBuilder : criarBuilderComTimeouts()).build();
+        this.restClient = criarRestClient(restClientBuilderProvider);
         this.objectMapper = objectMapper;
         this.baseUrl = normalizarBaseUrl(baseUrl);
         this.apiKey = apiKey != null ? apiKey.trim() : "";
         this.model = normalizarModelo(model);
     }
 
-    private static RestClient.Builder resolverBuilderComTimeouts(
-        ObjectProvider<RestClient.Builder> restClientBuilderProvider
-    ) {
+    protected RestClient criarRestClient(ObjectProvider<RestClient.Builder> restClientBuilderProvider) {
         RestClient.Builder base = restClientBuilderProvider != null
             ? restClientBuilderProvider.getIfAvailable(RestClient::builder)
             : RestClient.builder();
-        return base.clone().requestFactory(criarRequestFactoryComTimeouts());
+        return base.clone().requestFactory(criarRequestFactoryComTimeouts()).build();
     }
 
     private static JdkClientHttpRequestFactory criarRequestFactoryComTimeouts() {
@@ -105,10 +76,6 @@ public class GeminiApiClient {
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(httpClient);
         factory.setReadTimeout(Duration.ofSeconds(8));
         return factory;
-    }
-
-    private static RestClient.Builder criarBuilderComTimeouts() {
-        return RestClient.builder().requestFactory(criarRequestFactoryComTimeouts());
     }
 
     private static String normalizarBaseUrl(String baseUrl) {

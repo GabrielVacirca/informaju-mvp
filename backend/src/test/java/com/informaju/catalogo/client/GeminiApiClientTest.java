@@ -5,6 +5,7 @@ import com.informaju.catalogo.client.GeminiApiClient.GeminiInterpretacao;
 import com.informaju.catalogo.client.GeminiApiClient.ServicoCatalogoPrompt;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -29,10 +30,19 @@ class GeminiApiClientTest {
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
+    private GeminiApiClient criarCliente(RestClient.Builder builder, String apiKey, String model) {
+        return new GeminiApiClient(null, objectMapper, null, apiKey, model) {
+            @Override
+            protected RestClient criarRestClient(ObjectProvider<RestClient.Builder> restClientBuilderProvider) {
+                return builder != null ? builder.build() : super.criarRestClient(null);
+            }
+        };
+    }
+
     @Test
     @DisplayName("Quando chave GEMINI_API_KEY não estiver configurada, deve retornar vazio sem lançar exceção")
     void quandoChaveNaoConfigurada_deveRetornarVazioSemLancarExcecao() {
-        GeminiApiClient client = new GeminiApiClient(null, objectMapper, "", null);
+        GeminiApiClient client = criarCliente(null, "", null);
 
         assertThat(client.isConfigurado()).isFalse();
 
@@ -77,7 +87,7 @@ class GeminiApiClientTest {
             .andExpect(content().string(containsString("\"responseSchema\"")))
             .andRespond(withSuccess(geminiPayload, MediaType.APPLICATION_JSON));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
+        GeminiApiClient client = criarCliente(builder, "fake-api-key-test", null);
 
         assertThat(client.isConfigurado()).isTrue();
 
@@ -126,7 +136,7 @@ class GeminiApiClientTest {
             .andExpect(content().string(containsString("\"thinkingBudget\":0")))
             .andRespond(withSuccess(geminiPayload, MediaType.APPLICATION_JSON));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", "gemini-2.5-flash");
+        GeminiApiClient client = criarCliente(builder, "fake-api-key-test", "gemini-2.5-flash");
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "passe livre de ônibus",
@@ -165,7 +175,7 @@ class GeminiApiClientTest {
             .andExpect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"))
             .andRespond(withSuccess(geminiPayload, MediaType.APPLICATION_JSON));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", "models/gemini-3.8-flash");
+        GeminiApiClient client = criarCliente(builder, "fake-api-key-test", "models/gemini-3.8-flash");
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "preciso de ajuda no cras",
@@ -206,7 +216,7 @@ class GeminiApiClientTest {
         server.expect(method(HttpMethod.POST))
             .andRespond(withSuccess(geminiPayload, MediaType.APPLICATION_JSON));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
+        GeminiApiClient client = criarCliente(builder, "fake-api-key-test", null);
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "remédio de pressão",
@@ -244,7 +254,7 @@ class GeminiApiClientTest {
         server.expect(method(HttpMethod.POST))
             .andRespond(withSuccess(payloadSemTexto, MediaType.APPLICATION_JSON));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
+        GeminiApiClient client = criarCliente(builder, "fake-api-key-test", null);
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "remédio de pressão",
@@ -266,7 +276,7 @@ class GeminiApiClientTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .body("{\"error\":{\"code\":400,\"message\":\"Invalid argument\"}}"));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
+        GeminiApiClient client = criarCliente(builder, "fake-api-key-test", null);
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "remédio de pressão",
@@ -286,7 +296,7 @@ class GeminiApiClientTest {
         server.expect(method(HttpMethod.POST))
             .andRespond(withStatus(HttpStatus.TOO_MANY_REQUESTS));
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
+        GeminiApiClient client = criarCliente(builder, "fake-api-key-test", null);
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "remédio de pressão",
@@ -308,7 +318,7 @@ class GeminiApiClientTest {
                 throw new ResourceAccessException("Read timed out");
             });
 
-        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", null);
+        GeminiApiClient client = criarCliente(builder, "fake-api-key-test", null);
 
         Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
             "passe livre idoso",
