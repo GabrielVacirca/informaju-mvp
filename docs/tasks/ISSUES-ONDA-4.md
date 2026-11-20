@@ -1,11 +1,10 @@
 # Issues Prontas para os Devs — Onda 4 (Acessibilidade e Descoberta por Necessidade / Release 3)
 
-**Milestone no GitHub:** `Onda 4 - Acessibilidade e Descoberta` (Milestone #5)  
-**Status na `main` (17/11/2026):** Planejamento da Onda 4 aprovado; contratos técnicos e handoff de acessibilidade definidos; Milestone e issues prontas para abertura no GitHub.  
-**Ordem de referência:** Issues **#39 a #42** (Milestone `Onda 4 - Acessibilidade e Descoberta`).  
+**Milestone no GitHub:** `Onda 4 - Acessibilidade e IA 1` (Milestone #5)  
+**Status na `main` (20/11/2026):** Marco Zero Backend (`O4-01` / Issue #39) 100% concluído e integrado via PR #42 (152 testes Maven verdes). Lote 2 liberado: **Issue #40 (Web)** é a próxima tarefa prioritária da equipe, e **Issue #41 (Mobile)** está liberada em paralelo.  
 **Base documental:**
 - [`docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md`](../features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md) (v1.0.0)
-- [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md) (v0.1.0)
+- [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md) (v1.0.0)
 - [`docs/design/HANDOFF-ONDA-4.md`](../design/HANDOFF-ONDA-4.md) (v0.1.0)
 - [`docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md`](../superpowers/plans/2026-11-17-onda-4-plano-mestre.md)
 - [`docs/development/BACKLOG-E-CRITERIOS-DE-ACEITE.md`](../development/BACKLOG-E-CRITERIOS-DE-ACEITE.md) (`MVP-09`, `MVP-10`, `MVP-11`)
@@ -15,16 +14,16 @@
 ## Ordem de Execução e Paralelismo
 
 1. **Lote 1 (Marco Zero da Onda 4 — Backend):**
-   - **Issue #39 (`O4-01` Backend):** Endpoint `POST /api/v1/servicos/busca-necessidade` com cliente Google Gemini API (`gemini-2.5-flash` / ADR-029), fallback resiliente para busca por similaridade (`pg_trgm`), e campos de data de atualização formatada nos DTOs de resumo e detalhes (`MVP-09`, `MVP-11`). Desbloqueia Web e Mobile.
+   - **Issue #39 (`O4-01` Backend):** ✅ **CONCLUÍDA** (PR #42 mesclado em `25b5d33`, 152/152 testes). Desbloqueou integralmente as frentes Web e Mobile.
 2. **Lote 2 (Paralelo após Backend — Web e Mobile):**
-   - **Issue #40 (`O4-02` Web):** Controles acessíveis de tamanho de texto (zoom tipográfico A- / A+ com persistência), exibição destacada da data de atualização e interface de busca por necessidade em linguagem natural (`MVP-09`, `MVP-10`, `MVP-11`).
-   - **Issue #41 (`O4-03` Mobile):** Controles de tamanho de texto em Flutter, destaque da data de atualização e tela/campo de descoberta assistida por necessidade com feedback acessível (`MVP-09`, `MVP-10`, `MVP-11`).
+   - **Issue #40 (`O4-02` Web):** 🚀 **LIBERADA PARA DESENVOLVIMENTO (Próxima Issue da Trilha Web)** — Controles acessíveis de tamanho de texto (zoom tipográfico A- / A+ com persistência em localStorage), exibição destacada da data de atualização e interface de busca por necessidade em linguagem natural (`MVP-09`, `MVP-10`, `MVP-11`).
+   - **Issue #41 (`O4-03` Mobile):** 🚀 **LIBERADA PARA DESENVOLVIMENTO (Trilha Mobile em Paralelo)** — Controles de tamanho de texto em Flutter, destaque da data de atualização e tela/campo de descoberta assistida por necessidade com feedback acessível (`MVP-09`, `MVP-10`, `MVP-11`).
 3. **Lote 3 (Fechamento e Integração da Onda 4):**
-   - **Issue #42 (`O4-04` Integração & Qualidade):** Validação ponta a ponta das 4 suítes, testes de salvaguarda anti-alucinação da IA e fallback sem cota/chave.
+   - **Issue `O4-04` (Integração & Qualidade):** Validação ponta a ponta das 4 suítes, testes de salvaguarda anti-alucinação da IA e fallback sem cota/chave.
 
 ---
 
-## 1. [Onda 4 - Backend] Endpoint de Busca por Necessidade com Gemini, Fallback Resiliente e Data de Atualização (`O4-01` — Issue #39)
+## 1. [Onda 4 - Backend] Endpoint de Busca por Necessidade com Gemini, Fallback Resiliente e Data de Atualização (`O4-01` — Issue #39) — ✅ CONCLUÍDA (PR #42)
 
 - **Labels sugeridas:** `onda-4`, `backend`, `ai`, `mastigada`
 - **Milestone:** `Onda 4 - Acessibilidade e Descoberta`
@@ -65,19 +64,20 @@ Implementar o endpoint de descoberta de serviços a partir do relato de necessid
 ## 2. [Onda 4 - Web] Controles de Tamanho de Texto (A-/A+), Destaque de Data e Busca por Necessidade (`O4-02` — Issue #40)
 
 - **Labels sugeridas:** `onda-4`, `frontend-web`, `accessibility`, `ai`, `mastigada`
-- **Milestone:** `Onda 4 - Acessibilidade e Descoberta`
-- **Prioridade:** 2ª (Depende de `O4-01`; roda em paralelo com `O4-03`)
+- **Milestone:** `Onda 4 - Acessibilidade e IA 1`
+- **Prioridade:** 🚀 **1ª Prioridade Liberada para Desenvolvimento** (Backend `O4-01` entregue; roda em paralelo com `O4-03`)
 
 ```markdown
 ### Descrição
 Implementar na aplicação Web em React 19 os controles dedicados de zoom tipográfico (`MVP-10`), o destaque da data de atualização da informação oficial (`MVP-09`) e o painel acolhedor de busca por necessidade assistida por IA (`MVP-11`):
-1. Criar componente `ControleTamanhoFonte.tsx` no Header com botões `A-` e `A+` (alvos >= 48px, 100%, 125%, 150%) com persistência em `localStorage`.
-2. Adicionar badge de data de atualização no topo da tela de detalhes (`DataAtualizacaoBadge.tsx`).
-3. Criar campo expansível de busca por necessidade ("Prefere explicar com suas palavras?"), consumindo `POST /api/v1/servicos/busca-necessidade`.
-4. Renderizar a caixa calma de orientação da IA com aviso legal de transparência e os cards de serviços sugeridos.
+1. Criar componente `ControleTamanhoFonte.tsx` no Header com botões `A-`, `A` e `A+` (alvos >= 48px, escala 100%, 115%, 130%) com persistência em `localStorage`.
+2. Adicionar badge de data de atualização no topo da tela de detalhes e nos cards (`DataAtualizacaoBadge.tsx`).
+3. Criar campo/painel expansível de busca por necessidade ("Prefere explicar com suas palavras?"), consumindo `POST /api/v1/servicos/busca-necessidade`.
+4. Renderizar a caixa calma de orientação com aviso legal de transparência e os cards de serviços sugeridos (com suporte ao status `origem: "FALLBACK_TEXTUAL"`).
 
 ### Onde Mexer
-- `frontend-web/src/context/AcessibilidadeContext.tsx` (novo)
+- `frontend-web/src/types/service.ts` (adicionar `OrigemBuscaNecessidade`, `ServicoRecomendado`, `NecessidadeBuscaResponse`, e estender `ResumoServico` e `DetalheServico`)
+- `frontend-web/src/context/AcessibilidadeContext.tsx` (novo gerenciador de escala com localStorage)
 - `frontend-web/src/components/ControleTamanhoFonte.tsx` (novo)
 - `frontend-web/src/components/ControleTamanhoFonte.test.tsx` (novo)
 - `frontend-web/src/components/Header.tsx`
@@ -85,8 +85,8 @@ Implementar na aplicação Web em React 19 os controles dedicados de zoom tipogr
 - `frontend-web/src/components/detalhes/DataAtualizacaoBadge.test.tsx` (novo)
 - `frontend-web/src/components/BuscaNecessidade.tsx` (novo)
 - `frontend-web/src/components/BuscaNecessidade.test.tsx` (novo)
-- `frontend-web/src/services/servicoService.ts`
-- `frontend-web/src/pages/BuscaServicosPage.tsx` / `App.tsx`
+- `frontend-web/src/services/servicoService.ts` (adicionar `buscarPorNecessidade`)
+- `frontend-web/src/App.tsx` / `frontend-web/src/pages/BuscaServicosPage.tsx`
 - `frontend-web/src/pages/DetalheServicoPage.tsx`
 
 ### Critérios de Aceite

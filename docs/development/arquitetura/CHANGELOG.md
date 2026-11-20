@@ -1,5 +1,30 @@
 # Changelog de Arquitetura
 
+## [1.0.51] - 2026-11-20
+
+### Marco Zero da Onda 4 (Release 3) na `main`: Backend Busca por Necessidade com Gemini e Fallback Resiliente (Issue #39 / PR #42)
+
+- **Issue #39 Concluída ([Onda 4 - Backend] Endpoint de Busca por Necessidade com Gemini, Fallback Resiliente e Data de Atualização — PR #42 / `25b5d33`):**
+  - **Endpoint `POST /api/v1/servicos/busca-necessidade`:** Criado em `ServicoController` com envelope `ApiResponse<NecessidadeBuscaResponse>`, header `Cache-Control: no-store` e validações de entrada (`3..500` caracteres, alias `textoNecessidade`).
+  - **`GeminiApiClient` Resiliente:**
+    - Credencial isolada exclusivamente no header `x-goog-api-key` (nunca em query string ou logs).
+    - Modelo padrão configurado como **`gemini-3.5-flash-lite`** (configurável via `GEMINI_API_MODEL`), validado em teste real com resposta rápida (< 1s).
+    - Configurado `responseSchema` oficial (`v1beta.Schema`), `maxOutputTokens: 4096`, `thinkingConfig` compatível (`thinkingLevel: LOW` para Gemini 3+/4+ e `thinkingBudget: 0` para `gemini-2.5-flash*`).
+    - Parsing resiliente ignorando partes `thought: true`, concatenando múltiplas partes e tratando respostas truncadas com logs `WARN` estruturados.
+  - **`DescobertaNecessidadeService`:**
+    - Salvaguarda estrita anti-alucinação (`RN-06`): validação de cada `servicoId` retornado pela IA contra o catálogo local do banco, descartando IDs inexistentes.
+    - Fallback silencioso para `pg_trgm` (`origem: "FALLBACK_TEXTUAL"`) em caso de timeout (> 4s), HTTP 429 ou ausência de chave.
+    - Sanitização defensiva removendo tags `<script>` e `<style>` com seus conteúdos internos.
+  - **Data de Atualização e Frescor (`MVP-09`):**
+    - `DataAtualizacaoHelper` com formatação brasileira e rótulos acolhedores (`Atualizado recentemente`, `Informação verificada`, `Recomendamos confirmar com o órgão`).
+    - `ResumoServicoDto` e `DetalheServicoDto` estendidos retrocompativelmente com `dataAtualizacaoFormatada`, `diasDesdeAtualizacao` e `rotuloAtualizacao`.
+  - **Ambiente Docker de Usabilidade:**
+    - `backend/Dockerfile` e `frontend-web/Dockerfile` ajustados para compatibilidade com Alpine/Windows (`\r$`).
+  - **Suíte Backend:** Elevada para **`152/152` testes Maven verdes** (32 novos testes criados).
+- **Desbloqueio do Lote 2 da Onda 4 (Frentes de Cliente):**
+  - **Issue #40 (`O4-02` Web):** Liberada para desenvolvimento (1ª Prioridade) — Controles `A-`/`A+`, destaque de data e busca por necessidade em React 19.
+  - **Issue #41 (`O4-03` Mobile):** Liberada para desenvolvimento (Trilha paralela) — Controles de escala de fonte, destaque de data e descoberta assistida em Flutter.
+
 ## [1.0.50] - 2026-11-17
 
 ### Abertura Oficial da Onda 4 (Release 3): Acessibilidade e Descoberta por Necessidade (`MVP-09`, `MVP-10` e `MVP-11`)

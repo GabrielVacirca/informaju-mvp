@@ -20,18 +20,17 @@ Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Ed
 
 ## Onde o projeto parou
 
-**Ponto de parada atualizado — 17/11/2026 (Onda 4 Iniciada na `main`: Planejamento Aprovado e Issues #39 a #41 Abertas):** A **Onda 4 — Acessibilidade e Descoberta por Necessidade (Release 3: `MVP-09`, `MVP-10` e `MVP-11`)** foi oficialmente iniciada com aprovação de Gabriel Vacirca:
-- **Base Documental da Onda 4 Concluída:**
-  - Guia Prático da Feature 06 (Acessibilidade & IA): [`docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md`](docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md) v1.0.0.
-  - Contratos da Onda 4: [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md`](docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md) v0.1.0 (`POST /api/v1/servicos/busca-necessidade`, salvaguardas anti-alucinação, fallback resiliente `pg_trgm`, campos de data de atualização e frescor).
-  - Handoff Visual e Acessibilidade 50+: [`docs/design/HANDOFF-ONDA-4.md`](docs/design/HANDOFF-ONDA-4.md) v0.1.0 (zoom tipográfico A-/A+, alvos $\ge 48\text{px}$/$\ge 56\text{dp}$, badges e caixa calma de orientação).
+**Ponto de parada atualizado — 20/11/2026 (Onda 4: Marco Zero Backend Concluído na `main` / PR #42; Frentes Web e Mobile Liberadas):** O Marco Zero da **Onda 4 — Acessibilidade e Descoberta por Necessidade (Release 3: `MVP-09`, `MVP-10` e `MVP-11`)** foi concluído e mesclado na `main` (`25b5d33`):
+- **Issue #39 / PR #42 (`O4-01` Backend):** Endpoint `POST /api/v1/servicos/busca-necessidade` com `gemini-3.5-flash-lite`, header `x-goog-api-key`, fallback resiliente para `pg_trgm`, salvaguarda estrita anti-alucinação no banco, e DTOs `ResumoServicoDto` e `DetalheServicoDto` estendidos com `dataAtualizacaoFormatada`, `diasDesdeAtualizacao` e `rotuloAtualizacao`. Suíte Backend em **`152/152` testes Maven verdes**.
+- **Frentes Liberadas para Desenvolvimento (Milestone `Onda 4 - Acessibilidade e IA 1`):**
+  - **[Issue #40 (`O4-02` Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/40):** Controles de tamanho de texto (A-/A+), destaque de data e interface de busca por necessidade em React 19. *(🚀 LIBERADA PARA DESENVOLVIMENTO — 1ª Prioridade do time)*.
+  - **[Issue #41 (`O4-03` Mobile)](https://github.com/GabrielVacirca/informaju-mvp/issues/41):** Controles de tamanho de texto em Flutter, destaque de data e descoberta assistida. *(🚀 LIBERADA PARA DESENVOLVIMENTO — Trilha Mobile em Paralelo)*.
+- **Base Documental de Apoio:**
+  - Guia Prático da Feature 06 (Acessibilidade & IA): [`docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md`](docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md).
+  - Contratos da Onda 4: [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md`](docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md).
+  - Handoff Visual e Acessibilidade 50+: [`docs/design/HANDOFF-ONDA-4.md`](docs/design/HANDOFF-ONDA-4.md).
   - Plano Mestre de Implementação: [`docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md`](docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md).
-  - Guia de Issues para o Time: [`docs/tasks/ISSUES-ONDA-4.md`](docs/tasks/ISSUES-ONDA-4.md).
-- **Situação das Issues da Onda 4 no Kanban (`InformAju - MVP` / Milestone `Onda 4 - Acessibilidade e IA 1`):**
-  - **[Issue #39 (`O4-01` Backend)](https://github.com/GabrielVacirca/informaju-mvp/issues/39):** Endpoint de busca por necessidade com Gemini (`gemini-2.5-flash` / ADR-029), fallback resiliente e campos de data de atualização. *(Liberada como Marco Zero da Onda 4)*.
-  - **[Issue #40 (`O4-02` Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/40):** Controles de tamanho de texto (A-/A+), destaque de data e interface de busca por necessidade. *(Aguardando backend #39)*.
-  - **[Issue #41 (`O4-03` Mobile)](https://github.com/GabrielVacirca/informaju-mvp/issues/41):** Controles de tamanho de texto em Flutter, destaque de data e descoberta assistida. *(Aguardando backend #39)*.
-- **Próximo Passo:** Implementação da fatia Backend da Onda 4 pela equipe na **[Issue #39](https://github.com/GabrielVacirca/informaju-mvp/issues/39)**.
+- **Próximo Passo:** Desenvolvimento da **[Issue #40 (Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/40)** pela equipe.
 
 **Registro anterior — 17/11/2026 (Onda 3 — 100% Concluída na `main`: PRs #36, #37 e #38 mesclados):** Todas as entregas da **Onda 3 — Acessar o Atendimento (Release 2: `F09` e `F10`)** foram finalizadas, revisadas e integradas ao tronco principal (`fd1944f`):
 - **Issue #33 / PR #36 (`O3-01` — Backend Contrato Atendimento, merge `a181c18`):** Adicionado enum `CanalTipo` (`PRESENCIAL`, `DIGITAL`, `TELEFONICO`), campos opcionais retrocompatíveis em `ItemPublicadoDto` (`canalTipo`, `horario`, `exigeAgendamento`, `contato`), validador de telefones brasileiros `TelefoneValidador` com geração de URI `tel:+55...`, parsing resiliente por campo em `ConteudoDetalheParser` e atualização do seed `03-seed-cras-detalhes.sql`. Suíte Backend com **`120/120` testes Maven verdes** (incluindo testes de CORS expandidos para rede local).

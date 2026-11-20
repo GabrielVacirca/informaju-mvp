@@ -1,8 +1,8 @@
 # Proposta de Contratos da Onda 4: Acessibilidade e Descoberta por Necessidade (Release 3)
 
-**Versão:** 0.1.0  
-**Data:** 17/11/2026  
-**Status:** Proposta técnica para aprovação e implementação  
+**Versão:** 1.0.0  
+**Data:** 20/11/2026  
+**Status:** Aprovado e implementado no Backend (Issue #39 / PR #42); vigente para consumo no Frontend Web (Issue #40) e Mobile (Issue #41)  
 **Features cobertas:** `MVP-09` (Data de Atualização), `MVP-10` (Ajustar Tamanho do Texto), `MVP-11` (`F01` — Encontrar Serviço a partir da Necessidade / Descoberta com IA)  
 **Decisões de referência:** ADR-016, ADR-017, ADR-021, ADR-024, ADR-029 (Google Gemini API via Free Tier / Spring AI)  
 

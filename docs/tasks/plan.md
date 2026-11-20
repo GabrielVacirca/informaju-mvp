@@ -1,8 +1,8 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
 **Versão:** 1.0.0
-**Status:** Tarefas 1 a 9 aprovadas; Ondas 1, 2 e 3 100% concluídas na `main` (Releases 1 e 2 entregues com 314 testes automatizados verdes); Onda 4 (Release 3: MVP-09, MVP-10 e MVP-11) iniciada com contratos, handoff e Issues #39 a #41 abertas no GitHub Projects.
-**Atualizado em:** 17/11/2026
+**Status:** Tarefas 1 a 9 aprovadas; Ondas 1, 2 e 3 100% concluídas na `main`; Onda 4 (Release 3): Marco Zero Backend concluído na `main` (Issue #39 / PR #42, 152 testes Maven verdes); Lote 2 liberado para desenvolvimento com a Issue #40 (Web) e Issue #41 (Mobile).
+**Atualizado em:** 20/11/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
 ## Visão geral
@@ -102,7 +102,18 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 17/11/2026 (Onda 4 — Início Oficial da Release 3: Issues #39 a #41 abertas):**
+**Atualização de 20/11/2026 (Onda 4 — Marco Zero Backend Concluído na `main` via PR #42 / Issue #39):**
+- **Issue #39 (`O4-01` Backend) concluída e mesclada na `main` (`25b5d33`):**
+  - Implementado `POST /api/v1/servicos/busca-necessidade` com envelope `ApiResponse<NecessidadeBuscaResponse>` e header `Cache-Control: no-store`.
+  - Integração com a Google Gemini API (`gemini-3.5-flash-lite`), header `x-goog-api-key`, schema restrito, timeout de 4s, fallback automático para `pg_trgm` (`origem: "FALLBACK_TEXTUAL"`) e salvaguarda estrita anti-alucinação contra o banco.
+  - Campos de data formatada e frescor (`dataAtualizacaoFormatada`, `diasDesdeAtualizacao`, `rotuloAtualizacao`) adicionados a `ResumoServicoDto` e `DetalheServicoDto`.
+  - Suíte Backend ampliada de 120 para **`152/152` testes Maven verdes**.
+- **Frentes de Cliente Desbloqueadas no Milestone `Onda 4 - Acessibilidade e IA 1`:**
+  - [ ] [**Issue #40 (`O4-02` Web)**](https://github.com/GabrielVacirca/informaju-mvp/issues/40): Controles de tamanho de texto (A-/A+), destaque de data e painel de busca por necessidade em React 19. *(🚀 LIBERADA PARA DESENVOLVIMENTO — 1ª Prioridade da equipe)*
+  - [ ] [**Issue #41 (`O4-03` Mobile)**](https://github.com/GabrielVacirca/informaju-mvp/issues/41): Controles de tamanho de texto, destaque de data e descoberta assistida em Flutter. *(🚀 LIBERADA PARA DESENVOLVIMENTO — Trilha Mobile Paralela)*
+- **Próximo Passo:** Implementação da **[Issue #40 (Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/40)** em React 19 / TypeScript / Tailwind CSS / Vitest.
+
+**Registro anterior — 17/11/2026 (Onda 4 — Início Oficial da Release 3: Issues #39 a #41 abertas):**
 - **Onda 4 (Release 3: `MVP-09`, `MVP-10` e `MVP-11`) estruturada documentalmente:**
   - Guia prático da feature: [`GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md`](../features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md) (v1.0.0)
   - Contrato retrocompatível: [`PROPOSTA-CONTRATOS-ONDA-4.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md) (v0.1.0)

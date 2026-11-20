@@ -19,10 +19,11 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 
 ## Estado atual
 
-- **Atualização de 17/11/2026 (Onda 4 Iniciada — Release 3):** Aberta a **Onda 4 — Acessibilidade e Descoberta por Necessidade (`MVP-09`, `MVP-10` e `MVP-11`)**:
-  - Especificação técnica aprovada em `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md`, handoff visual em `docs/design/HANDOFF-ONDA-4.md`, guia prático em `docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md` e plano mestre em `docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md`.
-  - Abertas as issues no GitHub (Milestone `Onda 4 - Acessibilidade e IA 1`): **Issue #39** (`O4-01` Backend), **Issue #40** (`O4-02` Web) e **Issue #41** (`O4-03` Mobile).
-  - Issue **#39** liberada para o desenvolvimento da API de busca por necessidade com Google Gemini (`gemini-2.5-flash` / ADR-029) e fallback para `pg_trgm`.
+- **Atualização de 20/11/2026 (Onda 4: Marco Zero Backend Concluído na `main` / PR #42; Frentes Web e Mobile Liberadas):**
+  - **Backend Busca por Necessidade com Gemini e Fallback Resiliente (Issue #39 / PR #42):** Implementado endpoint `POST /api/v1/servicos/busca-necessidade` com Google Gemini (`gemini-3.5-flash-lite`), header `x-goog-api-key`, schema restrito, fallback silencioso para `pg_trgm`, salvaguarda estrita anti-alucinação contra o banco, e DTOs `ResumoServicoDto` e `DetalheServicoDto` estendidos com `dataAtualizacaoFormatada`, `diasDesdeAtualizacao` e `rotuloAtualizacao` (`MVP-09`). Suíte Backend ampliada para **`152/152` testes Maven verdes**.
+  - **Frentes de Cliente Liberadas para Desenvolvimento (Milestone `Onda 4 - Acessibilidade e IA 1`):**
+    - **Issue #40 (`O4-02` Web):** Controles de tamanho de texto (`A-`/`A+`), destaque de data e painel de busca por necessidade em React 19 *(1ª Prioridade da equipe)*.
+    - **Issue #41 (`O4-03` Mobile):** Controles de tamanho de texto em Flutter, destaque de data e descoberta assistida *(Trilha paralela)*.
 - **Atualização de 17/11/2026 (Onda 3 — 100% Concluída na `main` / PRs #36, #37 e #38):** Concluídas e mescladas na `main` todas as 3 entregas da **Onda 3 — Acessar o Atendimento (Release 2: `F09` e `F10`)**:
   - **Mobile Canais, Horários, Discador tel: e Ausência Conhecida (Issue #35 / PR #38):** Widgets acessíveis `CardCanalAtendimento` em Flutter com alvos mínimos de 56dp, discador nativo com `url_launcher` (`LaunchMode.externalApplication`), links digitais seguros, resiliência em 320dp a 200% de escala e seção de atendimento permanente com `RN-05`. Suíte Mobile ampliada para **`97/97` testes Flutter verdes** e **`0` issues no `flutter analyze`**.
   - **Release 2 Entregue:** Backend (`120/120` testes Maven com CORS para rede local), Frontend Web (`88/88` testes Vitest em 21 arquivos), Frontend Mobile (`97/97` testes Flutter) e CI (`9/9` testes Node) 100% integrados na `main` (`fd1944f`).

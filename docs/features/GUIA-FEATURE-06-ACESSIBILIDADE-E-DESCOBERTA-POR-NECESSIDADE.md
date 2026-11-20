@@ -66,112 +66,172 @@ flowchart TD
 
 ---
 
-## 2. Contrato da API REST (Extensão da Onda 4)
+## 2. Contrato da API REST (Consolidado e Entregue no Backend — PR #42)
 
 Consulte [`PROPOSTA-CONTRATOS-ONDA-4.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md) para a especificação formal completa.
 
-### 2.1 Novo Endpoint: `POST /api/v1/servicos/busca-necessidade`
+### 2.1 Endpoint: `POST /api/v1/servicos/busca-necessidade`
 
 - **Requisição:**
   ```json
   {
-    "textoNecessidade": "minha mãe precisa de fralda geriátrica e não temos dinheiro",
-    "limite": 5
+    "descricaoNecessidade": "minha mãe precisa de fralda geriátrica e não temos dinheiro"
   }
   ```
-  - `textoNecessidade`: obrigatório, mínimo de 3 caracteres, máximo de 500. Sanitizado contra injeções.
-  - `limite`: opcional (padrão: 5, máximo: 10).
+  *(Nota de flexibilidade: o backend aceita tanto `descricaoNecessidade` quanto o alias `textoNecessidade`).*
+  - Campo obrigatório, mínimo de 3 caracteres, máximo de 500 caracteres.
+  - Sanitizado contra tags HTML e injeções de script/style.
 
-- **Resposta de Sucesso via Gemini (HTTP 200):**
+- **Resposta de Sucesso via Gemini (HTTP 200 OK):**
   ```json
   {
-    "sucesso": true,
-    "dados": {
-      "total": 2,
-      "origem": "IA_GEMINI",
-      "mensagemOrientacao": "Com base na sua necessidade, encontramos serviços da assistência social que podem ajudar com itens básicos e auxílio à família.",
-      "servicos": [
+    "success": true,
+    "data": {
+      "termoOriginal": "minha mãe precisa de fralda geriátrica e não temos dinheiro",
+      "termoInterpretado": "fraldas geriátricas e auxílio vulnerabilidade para idosos",
+      "orientacaoGeral": "Famílias de baixa renda com idosos acamados podem solicitar auxílio e itens de higiene no CRAS de referência do seu bairro em Aracaju.",
+      "servicosRecomendados": [
         {
           "id": "srv-cras-aracaju-01",
           "nome": "Atendimento e Cadastro nos CRAS de Aracaju",
-          "descricao": "Atendimento socioassistencial para famílias...",
-          "orgao": "Secretaria Municipal da Família e da Assistência Social",
-          "dataAtualizacao": "2026-10-15"
+          "explicacaoBreve": "Atendimento socioassistencial para famílias em situação de vulnerabilidade e encaminhamento para benefícios eventuais.",
+          "orgaoNome": "Secretaria Municipal da Família e da Assistência Social (SEMFAS)",
+          "orgaoEsfera": "MUNICIPAL",
+          "motivoRecomendacao": "O CRAS realiza o cadastro da família e viabiliza a concessão de benefícios eventuais e suporte a idosos vulneráveis."
         }
-      ]
+      ],
+      "avisoTransparencia": "Esta orientação foi sugerida com apoio de inteligência artificial para auxiliar sua localização. O InformAju não substitui os órgãos públicos. Confirme sempre as condições oficiais nos canais de atendimento.",
+      "origem": "GEMINI_AI"
     },
-    "mensagem": "Busca por necessidade concluída com sucesso",
-    "timestamp": "2026-11-17T18:00:00Z"
+    "message": "Orientação e serviços recomendados com sucesso.",
+    "timestamp": "2026-11-20T02:00:00Z"
   }
   ```
 
-- **Resposta de Sucesso via Fallback Resiliente (HTTP 200):**
+- **Resposta de Sucesso via Fallback Resiliente (HTTP 200 OK):**
+  Quando a IA estiver sem chave, com timeout (> 4s), limite de cota (HTTP 429) ou erro de comunicação, o backend aciona a busca trigramática (`pg_trgm`) e retorna:
   ```json
   {
-    "sucesso": true,
-    "dados": {
-      "total": 1,
-      "origem": "FALLBACK_TEXTUAL",
-      "mensagemOrientacao": "Apresentamos os serviços mais próximos da sua busca encontrados em nosso catálogo oficial.",
-      "servicos": [ ... ]
+    "success": true,
+    "data": {
+      "termoOriginal": "remédio de pressão",
+      "termoInterpretado": "remédio de pressão",
+      "orientacaoGeral": "Encontramos serviços relacionados à sua busca no catálogo oficial de Aracaju.",
+      "servicosRecomendados": [
+        {
+          "id": "srv-farmacia-basica-01",
+          "nome": "Retirada de Medicamentos na Farmácia Básica",
+          "explicacaoBreve": "Dispensação gratuita de remédios essenciais para pressão, diabetes e dores nas farmácias das UBS de Aracaju.",
+          "orgaoNome": "Secretaria Municipal da Saúde (SMS)",
+          "orgaoEsfera": "MUNICIPAL",
+          "motivoRecomendacao": "Serviço relacionado aos termos informados na pesquisa."
+        }
+      ],
+      "avisoTransparencia": "A busca foi realizada diretamente pelo catálogo oficial de serviços de Aracaju.",
+      "origem": "FALLBACK_TEXTUAL"
     },
-    "mensagem": "Busca concluída via correspondência do catálogo",
-    "timestamp": "2026-11-17T18:00:00Z"
+    "message": "Serviços localizados via catálogo oficial.",
+    "timestamp": "2026-11-20T02:00:00Z"
   }
   ```
 
-### 2.2 Campo de Data de Atualização (`MVP-09`)
-Tanto `ServicoResumoDto` quanto `ServicoDetalheDto` agora expõem:
-- `dataAtualizacao`: `LocalDate | null` (formato ISO `YYYY-MM-DD`).
-- Indica a data da última confirmação humana do serviço no catálogo público.
+### 2.2 Campos de Data de Atualização e Frescor (`MVP-09`)
+Tanto `ResumoServicoDto` quanto `DetalheServicoDto` nos endpoints existentes (`GET /api/v1/servicos` e `GET /api/v1/servicos/{id}`) agora contêm:
+- `dataAtualizacaoFormatada`: `string | null` (ex.: `"15 de outubro de 2026"`, `"Hoje"`, `"Ontem"`)
+- `diasDesdeAtualizacao`: `number | null` (ex.: `28`)
+- `rotuloAtualizacao`: `string | null` (`"Atualizado recentemente"`, `"Informação verificada"`, `"Recomendamos confirmar com o órgão"`)
 
 ---
 
 ## 3. Guia de Implementação por Raia
 
-### 3.1 Raia Backend (Java 21 / Spring Boot / Gemini API / `pg_trgm`)
+### 3.1 Raia Backend (Java 21 / Spring Boot / Gemini API / `pg_trgm`) — ✅ CONCLUÍDA (PR #42)
 
-1. **DTOs e Enums (`com.informaju.catalogo.dto`):**
-   - Criar `BuscaNecessidadeRequest` (record com validação `@NotBlank`, `@Size(min=3, max=500)`).
-   - Criar `OrigemBuscaNecessidade` enum com valores `IA_GEMINI` e `FALLBACK_TEXTUAL`.
-   - Criar `BuscaNecessidadeResponse` (record com `total`, `origem`, `mensagemOrientacao`, `List<ServicoResumoDto> servicos`).
-   - Adicionar o campo `LocalDate dataAtualizacao` em `ServicoResumoDto` e `ServicoDetalheDto`, mantendo construtores anteriores delegados para garantir retrocompatibilidade.
-2. **Integração com a Gemini API (`com.informaju.orientacaoia`):**
-   - Configurar `GeminiClient` utilizando `RestClient` com timeout configurado de conexão (2s) e leitura (4s).
-   - Chave via propriedade `${GEMINI_API_KEY:}`. Se vazia ou inválida, chave ausente deve acionar diretamente o fallback sem exceção fatal.
-   - **System Prompt Restritivo:** Fornecer estritamente a lista de serviços ativos (`id`, `nome`, `descricao`) e exigir resposta em JSON com o formato:
-     ```json
-     {
-       "servicoIds": ["srv-cras-aracaju-01"],
-       "mensagemOrientacao": "..."
-     }
-     ```
-   - **Salvaguarda Anti-Alucinação:** Filtrar os `servicoIds` retornados com consulta rápida ao repositório local. Se um ID retornado pelo modelo não existir no banco, ele é sumariamente descartado. Se nenhum ID for válido, ativar o fallback textual.
-3. **Serviço de Fallback Resiliente (`com.informaju.catalogo.service.FallbackBuscaTextualService`):**
-   - Reutilizar ou expandir a busca por similaridade trigramática (`pg_trgm`) para buscar serviços no catálogo a partir das palavras do texto informado.
-   - Retornar `OrigemBuscaNecessidade.FALLBACK_TEXTUAL`.
-4. **Controller (`com.informaju.catalogo.controller.ServicoController`):**
-   - Implementar `@PostMapping("/busca-necessidade")` chamando o serviço orquestrador.
+A fatia de Backend foi 100% implementada e testada no **PR #42** (152/152 testes Maven verdes):
+- `NecessidadeBuscaRequest`: com validação `@NotBlank`, `@Size(min=3, max=500)` e alias `@JsonAlias({"textoNecessidade"})`.
+- `OrigemBuscaNecessidade`: enum com `GEMINI_AI` e `FALLBACK_TEXTUAL`.
+- `NecessidadeBuscaResponse`: record com `termoOriginal`, `termoInterpretado`, `orientacaoGeral`, `servicosRecomendados`, `avisoTransparencia` e `origem`.
+- `ServicoRecomendadoDto`: record com `id`, `nome`, `explicacaoBreve`, `orgaoNome`, `orgaoEsfera` e `motivoRecomendacao`.
+- `ResumoServicoDto` e `DetalheServicoDto`: estendidos com `dataAtualizacaoFormatada`, `diasDesdeAtualizacao` e `rotuloAtualizacao`.
+- `GeminiApiClient`: integração resiliente com `gemini-3.5-flash-lite`, timeout de 4s, chave em header `x-goog-api-key`, schema restrito e normalização de tokens.
+- `DescobertaNecessidadeService`: salvaguarda anti-alucinação validando IDs no banco e fallback silencioso para `pg_trgm`.
 
-### 3.2 Raia Frontend Web (React 19 / TypeScript / Tailwind CSS / Vitest)
+### 3.2 Raia Frontend Web (React 19 / TypeScript / Tailwind CSS / Vitest) — 🚀 PRÓXIMA ISSUE (#40)
 
-1. **Gerenciador de Escala de Fonte (`frontend-web/src/context/FonteContext.tsx`):**
-   - Estados: `'padrao'` (100%), `'media'` (115%), `'grande'` (130%).
-   - Persistência em `localStorage` sob a chave `informaju_escala_fonte`.
-   - Aplica classe utilitária no elemento raiz (`<html class="fonte-media">` ou Tailwind custom scale) ajustando `font-size` base de forma relativa (`rem`).
-2. **Componente de Controles de Fonte (`frontend-web/src/components/common/ControleFonte.tsx`):**
-   - Botões `A-`, `A` (padrão) e `A+` na barra de navegação/topo.
-   - Alvos de clique de no mínimo **48x48px** com `aria-label` descritivo ("Diminuir texto", "Texto tamanho normal", "Aumentar texto").
-   - Destaque visual acessível (`aria-pressed="true"`) para o botão ativo.
-3. **Badge de Frescor / Data de Atualização (`frontend-web/src/components/common/BadgeDataAtualizacao.tsx`):**
-   - Renderiza: *"Confirmado em DD/MM/AAAA"* ou *"Atualizado recentemente"* se `null`.
-   - Presente nos cards de busca e no topo da página de detalhes.
-4. **Painel de Busca por Necessidade (`frontend-web/src/components/busca/BuscaNecessidadePanel.tsx`):**
-   - Alternador de aba: *"Buscar por nome"* vs *"Preciso de ajuda com..."*.
-   - Campo de texto amplo com placeholder encorajador: *"Ex: Minha mãe é idosa e precisa de auxílio ou remédio"*.
-   - Renderização dos cards resultantes e banner acolhedor quando `origem === 'FALLBACK_TEXTUAL'`.
+1. **Tipagens TypeScript (`frontend-web/src/types/service.ts`):**
+   ```typescript
+   export type OrigemBuscaNecessidade = 'GEMINI_AI' | 'FALLBACK_TEXTUAL';
 
-### 3.3 Raia Frontend Mobile (Flutter 3.29+ / Dart 3.7+)
+   export interface ServicoRecomendado {
+     id: string;
+     nome: string;
+     explicacaoBreve: string;
+     orgaoNome: string;
+     orgaoEsfera: 'MUNICIPAL' | 'ESTADUAL' | 'FEDERAL';
+     motivoRecomendacao: string;
+   }
+
+   export interface NecessidadeBuscaResponse {
+     termoOriginal: string;
+     termoInterpretado: string;
+     orientacaoGeral: string;
+     servicosRecomendados: ServicoRecomendado[];
+     avisoTransparencia: string;
+     origem: OrigemBuscaNecessidade;
+   }
+
+   export interface NecessidadeBuscaRequest {
+     descricaoNecessidade: string;
+     textoNecessidade?: string;
+   }
+   ```
+   E estender `ResumoServico` e `DetalheServico`:
+   ```typescript
+   dataAtualizacaoFormatada?: string | null;
+   diasDesdeAtualizacao?: number | null;
+   rotuloAtualizacao?: string | null;
+   ```
+
+2. **Serviço de Comunicação (`frontend-web/src/services/servicoService.ts`):**
+   - Implementar método `buscarPorNecessidade(request: NecessidadeBuscaRequest): Promise<NecessidadeBuscaResponse>`.
+   - Comunica com `POST /api/v1/servicos/busca-necessidade` usando `api.post`.
+
+3. **Gerenciador de Escala de Fonte (`frontend-web/src/context/FonteContext.tsx`):**
+   - Níveis de escala: `'padrao'` (100% / 16px), `'media'` (115% / 18.4px), `'grande'` (130% / 20.8px).
+   - Persistência obrigatória em `localStorage` sob a chave `informaju_escala_fonte`.
+   - Aplica classe ou variável CSS no elemento raiz (`<html style="--escala-fonte: 1.15">` ou classes utilitárias) de forma que todos os textos em `rem` escalem harmonicamente.
+
+4. **Componente de Controles de Fonte (`frontend-web/src/components/common/ControleFonte.tsx`):**
+   - Três botões claros: `A-` (Diminuir/Padrão), `A` (Normal), `A+` (Aumentar).
+   - Alvos de clique de no mínimo **48x48px**.
+   - Atributos acessíveis: `aria-label`, `aria-pressed="true"` no botão ativo, foco nítido e alto contraste.
+
+5. **Badge de Frescor / Data de Atualização (`frontend-web/src/components/common/BadgeDataAtualizacao.tsx`):**
+   - Exibe de forma calma e acolhedora:
+     - `rotuloAtualizacao` (ex: "Atualizado recentemente", "Informação verificada").
+     - `dataAtualizacaoFormatada` (ex: "Confirmado em 15 de outubro de 2026").
+   - Presente em cada card de serviço e no topo da página de detalhes.
+
+6. **Painel de Busca por Necessidade (`frontend-web/src/components/busca/BuscaNecessidadePanel.tsx`):**
+   - Alternância clara e acessível na tela principal: *"Buscar por palavra-chave"* vs *"Explicar minha necessidade"*.
+   - Área de texto (`textarea` ou `input`) com foco amigável, contador de caracteres e botão de envio $\ge 48\text{px}$.
+   - Renderização dos cards recomendados com a explicação em linguagem simples (`orientacaoGeral` e `motivoRecomendacao`).
+   - Se `origem === 'FALLBACK_TEXTUAL'`, exibir aviso acolhedor e transparente informando que a busca utilizou o catálogo oficial da cidade.
+
+### 3.3 Raia Frontend Mobile (Flutter 3.29+ / Dart 3.7+) — 🚀 EM PARALELO (#41)
+
+1. **Modelos Dart (`mobile/lib/data/models/`):**
+   - Criar `NecessidadeBuscaResponse`, `ServicoRecomendado` e enum `OrigemBuscaNecessidade` (`geminiAi`, `fallbackTextual`).
+   - Estender `ResumoServico` e `DetalheServico` com `dataAtualizacaoFormatada`, `diasDesdeAtualizacao` e `rotuloAtualizacao`.
+2. **Gerenciador de Escala Tipográfica (`mobile/lib/core/theme/`):**
+   - Notifier ou InheritedWidget gerenciando escala (`1.0x`, `1.15x`, `1.30x`).
+   - Persistência com `SharedPreferences`.
+   - Envolve o MaterialApp em `MediaQuery` ajustando `TextScaler.linear(escala)`.
+3. **Widget Seletor de Tamanho de Fonte:**
+   - Botões na AppBar ou gaveta com alvos $\ge 56\text{dp}$ e sem overflow em viewport de 320dp.
+4. **Descoberta Assistida em Flutter:**
+   - Tela ou aba dedicada em `BuscaServicosScreen` chamando o endpoint `POST /api/v1/servicos/busca-necessidade`.
+   - Exibição de cards com `CardServico` adaptado, mostrando motivo da recomendação e badge de data.
 
 1. **Estado de Escala de Texto (`mobile/lib/data/providers/escala_texto_notifier.dart`):**
    - Gerenciador de estado para escala tipográfica (`1.0x`, `1.15x`, `1.30x`).
