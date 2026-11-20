@@ -142,4 +142,41 @@ describe('DetalheServicoPage', () => {
     });
     expect(screen.getByText('Você pode voltar aos resultados e consultar outro serviço.')).toBeInTheDocument();
   });
+
+  it('deve exibir BadgeDataAtualizacao no cabeçalho do detalhe e coexistir com AvisoFonteIndisponivel (ADR-017)', async () => {
+    vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue({
+      ...mockDetalhe,
+      data: {
+        ...mockDetalhe.data,
+        dataAtualizacaoFormatada: '20 de outubro de 2026',
+        rotuloAtualizacao: 'Atualizado recentemente',
+        referencias: [
+          {
+            ...mockDetalhe.data.referencias[0],
+            verificacao: {
+              estado: 'ULTIMA_TENTATIVA_FALHOU',
+              tentativaRegistradaEm: '2026-10-21T08:00:00Z',
+              ultimaVerificacaoBemSucedidaEm: '2026-10-20T08:00:00Z',
+              aviso: {
+                codigo: 'FONTE_INDISPONIVEL',
+                fonteId: 'fonte-1',
+                mensagem: 'A última tentativa de conferência automática com a fonte oficial falhou.',
+              },
+            },
+          },
+        ],
+      },
+    });
+
+    render(<DetalheServicoPage servicoId="srv-cras-aracaju-01" onBack={vi.fn()} />);
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('Informação verificada em 20 de outubro de 2026')
+      ).toBeInTheDocument();
+    });
+
+    expect(screen.getByText('Atualizado recentemente')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+  });
 });
