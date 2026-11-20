@@ -22,6 +22,9 @@ export interface ResumoServico {
   explicacaoBreve: string;
   orgao: OrgaoResumo;
   publicadaEm: string;
+  dataAtualizacaoFormatada?: string | null;
+  diasDesdeAtualizacao?: number | null;
+  rotuloAtualizacao?: string | null;
 }
 
 export interface MetaBusca {
@@ -135,6 +138,9 @@ export interface DetalheServico {
   orgao: OrgaoResumo;
   aplicabilidade: Aplicabilidade;
   publicadaEm: string;
+  dataAtualizacaoFormatada?: string | null;
+  diasDesdeAtualizacao?: number | null;
+  rotuloAtualizacao?: string | null;
   limitesOrientacao: string;
   referencias: ReferenciaPublica[];
   blocos: BlocoPublicado[];
@@ -145,4 +151,40 @@ export interface ApiRespostaDetalhe {
   meta: {
     requestId: string;
   };
+}
+
+/* ==========================================================================
+   Modelos de Descoberta por Necessidade (Feature 06 / Onda 4 / MVP-11)
+   ========================================================================== */
+
+export type OrigemBuscaNecessidade = 'GEMINI_AI' | 'FALLBACK_TEXTUAL';
+
+export interface ServicoRecomendado {
+  id: string;
+  nome: string;
+  explicacaoBreve: string;
+  orgaoNome: string;
+  orgaoEsfera: 'MUNICIPAL' | 'ESTADUAL' | 'FEDERAL' | string;
+  motivoRecomendacao: string;
+}
+
+export interface NecessidadeBuscaRequest {
+  descricaoNecessidade: string;
+  textoNecessidade?: string;
+}
+
+export interface NecessidadeBuscaResponse {
+  termoOriginal: string;
+  termoInterpretado: string;
+  orientacaoGeral: string;
+  servicosRecomendados: ServicoRecomendado[];
+  avisoTransparencia: string;
+  origem: OrigemBuscaNecessidade;
+}
+
+export interface ApiEnvelope<T> {
+  success: boolean;
+  data: T | null;
+  message?: string | null;
+  timestamp?: string;
 }

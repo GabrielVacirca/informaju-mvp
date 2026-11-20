@@ -1,4 +1,11 @@
-import type { ApiRespostaBusca, ApiRespostaDetalhe, ApiErroResponse } from '../types/service';
+import type {
+  ApiRespostaBusca,
+  ApiRespostaDetalhe,
+  ApiErroResponse,
+  NecessidadeBuscaRequest,
+  NecessidadeBuscaResponse,
+  ApiEnvelope,
+} from '../types/service';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 
@@ -13,6 +20,13 @@ export class LimiteRequisicoesError extends Error {
   constructor(message = 'Foram feitas muitas consultas em pouco tempo. Tente novamente em alguns instantes.') {
     super(message);
     this.name = 'LimiteRequisicoesError';
+  }
+}
+
+export class ErroValidacaoNecessidadeError extends Error {
+  constructor(message = 'Descreva sua necessidade com pelo menos 3 caracteres (máximo 500).') {
+    super(message);
+    this.name = 'ErroValidacaoNecessidadeError';
   }
 }
 
@@ -108,4 +122,71 @@ export async function buscarDetalhesServico(servicoId: string): Promise<ApiRespo
   }
 
   return (await response.json()) as ApiRespostaDetalhe;
+}
+
+const MENSAGEM_ERRO_BUSCA_NECESSIDADE =
+  'Não foi possível buscar orientações no momento. Tente novamente em alguns instantes.';
+
+/**
+ * Descoberta assistida por necessidade em linguagem natural (Onda 4 / MVP-11).
+ *
+ * @param request Objeto com descricaoNecessidade (3 a 500 caracteres)
+ * @returns Orientação geral, serviços recomendados, aviso de transparência e origem (GEMINI_AI ou FALLBACK_TEXTUAL)
+ */
+export async function buscarPorNecessidade(
+  request: NecessidadeBuscaRequest
+): Promise<NecessidadeBuscaResponse> {
+  const descricaoLimpa = (request?.descricaoNecessidade ?? request?.textoNecessidade ?? '').trim();
+
+  const url = `${API_BASE_URL}/servicos/busca-necessidade`;
+
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        descricaoNecessidade: descricaoLimpa,
+      }),
+    });
+  } catch {
+    throw new Error(MENSAGEM_ERRO_BUSCA_NECESSIDADE);
+  }
+
+  if (response.status === 400 || response.status === 422) {
+    let mensagemValidacao: string | undefined;
+    try {
+      const errorJson = (await response.json()) as ApiErroResponse;
+      if (errorJson?.error?.message) {
+        mensagemValidacao = errorJson.error.message;
+      }
+    } catch {
+      // Ignora erro de parse do payload de erro
+    }
+    throw new ErroValidacaoNecessidadeError(mensagemValidacao);
+  }
+
+  if (response.status === 429) {
+    throw new LimiteRequisicoesError();
+  }
+
+  if (!response.ok) {
+    throw new Error(MENSAGEM_ERRO_BUSCA_NECESSIDADE);
+  }
+
+  let envelope: ApiEnvelope<NecessidadeBuscaResponse>;
+  try {
+    envelope = (await response.json()) as ApiEnvelope<NecessidadeBuscaResponse>;
+  } catch {
+    throw new Error(MENSAGEM_ERRO_BUSCA_NECESSIDADE);
+  }
+
+  if (!envelope || !envelope.success || !envelope.data) {
+    throw new Error(MENSAGEM_ERRO_BUSCA_NECESSIDADE);
+  }
+
+  return envelope.data;
 }
