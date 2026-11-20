@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.List;
 
 /**
- * Payload completo com dados detalhados da versão publicada de um serviço público.
+ * Payload completo com dados detalhados da versão publicada de um serviço público (ADR-021 / Onda 4 MVP-09).
  */
 public record DetalheServicoDto(
     String servicoId,
@@ -14,6 +14,9 @@ public record DetalheServicoDto(
     OrgaoDto orgao,
     AplicabilidadeDto aplicabilidade,
     Instant publicadaEm,
+    String dataAtualizacaoFormatada,
+    Long diasDesdeAtualizacao,
+    String rotuloAtualizacao,
     String limitesOrientacao,
     List<ReferenciaPublicaDto> referencias,
     List<BlocoPublicadoDto> blocos

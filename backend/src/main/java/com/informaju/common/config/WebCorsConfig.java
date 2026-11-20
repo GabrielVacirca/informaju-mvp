@@ -38,7 +38,7 @@ public class WebCorsConfig implements WebMvcConfigurer {
                 "http://172.31.*:*",
                 "https://*.aracaju.se.gov.br"
             )
-            .allowedMethods("GET", "OPTIONS")
+            .allowedMethods("GET", "POST", "OPTIONS")
             .allowedHeaders("*")
             .maxAge(3600);
     }
