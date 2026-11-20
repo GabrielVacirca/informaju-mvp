@@ -18,7 +18,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
@@ -47,6 +46,8 @@ public class DescobertaNecessidadeService {
 
     private static final Pattern PATTERN_MARCAS = Pattern.compile("\\p{M}+");
     private static final Pattern PATTERN_PONTUACAO = Pattern.compile("[^a-z0-9\\s]+");
+    private static final Pattern PATTERN_SCRIPT_STYLE_BLOCO =
+        Pattern.compile("<(script|style)\\b[^>]*>.*?</\\1>", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
     private static final Pattern PATTERN_HTML_TAGS = Pattern.compile("<[^>]*>");
 
     private static final String AVISO_TRANSPARENCIA_IA =
@@ -81,19 +82,15 @@ public class DescobertaNecessidadeService {
 
     private final GeminiApiClient geminiApiClient;
     private final ServicoRepository servicoRepository;
-    private final TermoNormalizador termoNormalizador;
 
     public DescobertaNecessidadeService(
         GeminiApiClient geminiApiClient,
-        ServicoRepository servicoRepository,
-        TermoNormalizador termoNormalizador
+        ServicoRepository servicoRepository
     ) {
         this.geminiApiClient = geminiApiClient;
         this.servicoRepository = servicoRepository;
-        this.termoNormalizador = termoNormalizador;
     }
 
-    @Transactional(readOnly = true)
     public NecessidadeBuscaResponse descobrir(NecessidadeBuscaRequest request) {
         String relatoOriginal = validarENormalizarEntrada(request);
 
@@ -250,7 +247,13 @@ public class DescobertaNecessidadeService {
         if (texto == null || texto.isBlank()) {
             return "";
         }
-        String semHtml = PATTERN_HTML_TAGS.matcher(texto).replaceAll("").replaceAll("\\s+", " ").trim();
+        String semScripts = PATTERN_SCRIPT_STYLE_BLOCO.matcher(texto).replaceAll(" ");
+        String semHtml = PATTERN_HTML_TAGS.matcher(semScripts)
+            .replaceAll(" ")
+            .replace("<", "")
+            .replace(">", "")
+            .replaceAll("\\s+", " ")
+            .trim();
         if (semHtml.length() > maxChars) {
             return semHtml.substring(0, maxChars).trim();
         }

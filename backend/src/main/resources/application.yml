@@ -29,7 +29,7 @@ management:
 gemini:
   api:
     key: ${GEMINI_API_KEY:}
-    model: ${GEMINI_API_MODEL:gemini-3.8-flash}
+    model: ${GEMINI_API_MODEL:gemini-3.5-flash-lite}
 
 app:
   version: "0.1.0-mvp"

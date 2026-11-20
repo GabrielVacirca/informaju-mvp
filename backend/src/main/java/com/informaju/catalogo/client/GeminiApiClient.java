@@ -4,24 +4,30 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
-import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
 
+import java.net.http.HttpClient;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
 /**
- * Cliente HTTP resiliente para integração com Google Gemini API (gemini-2.5-flash — ADR-029).
+ * Cliente HTTP resiliente para integração com Google Gemini API (padrão gemini-3.5-flash-lite,
+ * configurável via GEMINI_API_MODEL; compatível com ADR-029).
  * Garante isolamento de credenciais via header x-goog-api-key, separação de systemInstruction,
- * timeouts curtos e degradação graciosa em falhas ou cota excedida.
+ * schema JSON estruturado, timeouts curtos e degradação graciosa em falhas ou cota excedida.
  */
 @Component
 public class GeminiApiClient {
@@ -31,8 +37,11 @@ public class GeminiApiClient {
     private static final String GEMINI_BASE_URL =
         "https://generativelanguage.googleapis.com/v1beta/models/";
 
+    private static final String DEFAULT_MODEL = "gemini-3.5-flash-lite";
     private static final String HEADER_GEMINI_KEY = "x-goog-api-key";
-    private static final int MAX_OUTPUT_TOKENS = 512;
+    private static final int MAX_OUTPUT_TOKENS = 4096;
+
+    private static final Map<String, Object> RESPONSE_SCHEMA = construirResponseSchema();
 
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
@@ -41,18 +50,24 @@ public class GeminiApiClient {
 
     @Autowired
     public GeminiApiClient(
+        ObjectProvider<RestClient.Builder> restClientBuilderProvider,
         ObjectMapper objectMapper,
         @Value("${gemini.api.key:${GEMINI_API_KEY:}}") String apiKey,
-        @Value("${gemini.api.model:${GEMINI_API_MODEL:gemini-3.8-flash}}") String model
+        @Value("${gemini.api.model:${GEMINI_API_MODEL:gemini-3.5-flash-lite}}") String model
     ) {
-        this(criarBuilderComTimeouts(), objectMapper, apiKey, model);
+        this(
+            resolverBuilderComTimeouts(restClientBuilderProvider),
+            objectMapper,
+            apiKey,
+            model
+        );
     }
 
     public GeminiApiClient(
         ObjectMapper objectMapper,
         String apiKey
     ) {
-        this(criarBuilderComTimeouts(), objectMapper, apiKey, "gemini-3.8-flash");
+        this(criarBuilderComTimeouts(), objectMapper, apiKey, DEFAULT_MODEL);
     }
 
     public GeminiApiClient(
@@ -60,7 +75,7 @@ public class GeminiApiClient {
         ObjectMapper objectMapper,
         String apiKey
     ) {
-        this(restClientBuilder, objectMapper, apiKey, "gemini-3.8-flash");
+        this(restClientBuilder, objectMapper, apiKey, DEFAULT_MODEL);
     }
 
     public GeminiApiClient(
@@ -72,14 +87,40 @@ public class GeminiApiClient {
         this.restClient = restClientBuilder.build();
         this.objectMapper = objectMapper;
         this.apiKey = apiKey != null ? apiKey.trim() : "";
-        this.model = (model != null && !model.isBlank()) ? model.trim() : "gemini-3.8-flash";
+        this.model = normalizarModelo(model);
+    }
+
+    private static RestClient.Builder resolverBuilderComTimeouts(
+        ObjectProvider<RestClient.Builder> restClientBuilderProvider
+    ) {
+        RestClient.Builder base = restClientBuilderProvider != null
+            ? restClientBuilderProvider.getIfAvailable(RestClient::builder)
+            : RestClient.builder();
+        return base.clone().requestFactory(criarRequestFactoryComTimeouts());
+    }
+
+    private static JdkClientHttpRequestFactory criarRequestFactoryComTimeouts() {
+        HttpClient httpClient = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(3))
+            .build();
+        JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(httpClient);
+        factory.setReadTimeout(Duration.ofSeconds(8));
+        return factory;
     }
 
     private static RestClient.Builder criarBuilderComTimeouts() {
-        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(Duration.ofSeconds(3));
-        factory.setReadTimeout(Duration.ofSeconds(8));
-        return RestClient.builder().requestFactory(factory);
+        return RestClient.builder().requestFactory(criarRequestFactoryComTimeouts());
+    }
+
+    private static String normalizarModelo(String model) {
+        if (model == null || model.isBlank()) {
+            return DEFAULT_MODEL;
+        }
+        String limpo = model.trim();
+        if (limpo.startsWith("models/")) {
+            limpo = limpo.substring("models/".length()).trim();
+        }
+        return limpo.isBlank() ? DEFAULT_MODEL : limpo;
     }
 
     public boolean isConfigurado() {
@@ -114,11 +155,7 @@ public class GeminiApiClient {
                         "parts", List.of(Map.of("text", descricaoNecessidade))
                     )
                 ),
-                "generationConfig", Map.of(
-                    "temperature", 0.1,
-                    "maxOutputTokens", MAX_OUTPUT_TOKENS,
-                    "responseMimeType", "application/json"
-                )
+                "generationConfig", construirGenerationConfig()
             );
 
             byte[] responseBytes = restClient.post()
@@ -130,7 +167,7 @@ public class GeminiApiClient {
                 .retrieve()
                 .body(byte[].class);
 
-            String rawResponse = responseBytes != null ? new String(responseBytes, java.nio.charset.StandardCharsets.UTF_8) : null;
+            String rawResponse = responseBytes != null ? new String(responseBytes, StandardCharsets.UTF_8) : null;
 
             return extrairInterpretacao(rawResponse);
         } catch (RestClientResponseException httpEx) {
@@ -138,10 +175,47 @@ public class GeminiApiClient {
                 httpEx.getStatusCode().value(), httpEx.getStatusText(), model, httpEx.getResponseBodyAsString());
             return Optional.empty();
         } catch (Exception ex) {
-            log.warn("Indisponibilidade ao consultar Gemini API [{}: {}] (acionando fallback textual).",
-                ex.getClass().getSimpleName(), ex.getMessage());
+            log.warn("Indisponibilidade ao consultar Gemini API no modelo '{}' [{}: {}] (acionando fallback textual).",
+                model, ex.getClass().getSimpleName(), ex.getMessage());
             return Optional.empty();
         }
+    }
+
+    private Map<String, Object> construirGenerationConfig() {
+        Map<String, Object> config = new LinkedHashMap<>();
+        config.put("maxOutputTokens", MAX_OUTPUT_TOKENS);
+        config.put("responseMimeType", "application/json");
+        config.put("responseSchema", RESPONSE_SCHEMA);
+
+        String modeloLower = model.toLowerCase(Locale.ROOT);
+        if (modeloLower.startsWith("gemini-3") || modeloLower.startsWith("gemini-4")) {
+            config.put("thinkingConfig", Map.of("thinkingLevel", "LOW"));
+        } else if (modeloLower.startsWith("gemini-2.5-flash")) {
+            config.put("thinkingConfig", Map.of("thinkingBudget", 0));
+        }
+        return config;
+    }
+
+    private static Map<String, Object> construirResponseSchema() {
+        return Map.of(
+            "type", "OBJECT",
+            "properties", Map.of(
+                "termoInterpretado", Map.of("type", "STRING"),
+                "orientacaoGeral", Map.of("type", "STRING"),
+                "recomendacoes", Map.of(
+                    "type", "ARRAY",
+                    "items", Map.of(
+                        "type", "OBJECT",
+                        "properties", Map.of(
+                            "servicoId", Map.of("type", "STRING"),
+                            "motivo", Map.of("type", "STRING")
+                        ),
+                        "required", List.of("servicoId", "motivo")
+                    )
+                )
+            ),
+            "required", List.of("termoInterpretado", "orientacaoGeral", "recomendacoes")
+        );
     }
 
     private String construirInstrucaoSistema(List<ServicoCatalogoPrompt> catalogo) {
@@ -151,8 +225,9 @@ public class GeminiApiClient {
         sb.append("para os serviços listados no catálogo abaixo. NUNCA invente IDs, nomes de serviços, órgãos ou links.\n\n");
         sb.append("CATÁLOGO OFICIAL PUBLICADO:\n");
         for (ServicoCatalogoPrompt s : catalogo) {
-            sb.append("- ID: \"").append(s.id()).append("\" | Nome: \"").append(s.nome())
-              .append("\" | Resumo: \"").append(s.explicacaoBreve()).append("\"\n");
+            sb.append("- ID: \"").append(limparCampoPrompt(s.id()))
+              .append("\" | Nome: \"").append(limparCampoPrompt(s.nome()))
+              .append("\" | Resumo: \"").append(limparCampoPrompt(s.explicacaoBreve())).append("\"\n");
         }
         sb.append("\nResponda ESTRITAMENTE com um objeto JSON em texto puro (sem tags HTML) no formato:\n");
         sb.append("{\n");
@@ -165,18 +240,51 @@ public class GeminiApiClient {
         return sb.toString();
     }
 
+    private static String limparCampoPrompt(String valor) {
+        if (valor == null) {
+            return "";
+        }
+        return valor.replace("\"", "'").replaceAll("\\s+", " ").trim();
+    }
+
     private Optional<GeminiInterpretacao> extrairInterpretacao(String rawResponse) {
         if (rawResponse == null || rawResponse.isBlank()) {
+            log.warn("Gemini API retornou corpo vazio no modelo '{}' (acionando fallback textual).", model);
             return Optional.empty();
         }
+        String finishReason = "DESCONHECIDO";
         try {
             JsonNode root = objectMapper.readTree(rawResponse);
-            JsonNode textNode = root.path("candidates").path(0).path("content").path("parts").path(0).path("text");
-            if (textNode.isMissingNode() || textNode.isNull() || textNode.asText("").isBlank()) {
+
+            String blockReason = root.path("promptFeedback").path("blockReason").asText("");
+            if (!blockReason.isBlank()) {
+                log.warn("Gemini API bloqueou a requisição no modelo '{}' [blockReason={}] (acionando fallback textual).",
+                    model, blockReason);
                 return Optional.empty();
             }
 
-            String jsonText = limparBlocoMarkdown(textNode.asText("").trim());
+            JsonNode candidate = root.path("candidates").path(0);
+            finishReason = candidate.path("finishReason").asText("DESCONHECIDO");
+            JsonNode usage = root.path("usageMetadata");
+
+            String textoExtraido = extrairTextoUtilDasPartes(candidate.path("content").path("parts"));
+            if (textoExtraido.isBlank()) {
+                log.warn(
+                    "Gemini API não retornou texto útil no modelo '{}' [finishReason={}, promptTokens={}, thoughtsTokens={}, outputTokens={}] (acionando fallback textual).",
+                    model,
+                    finishReason,
+                    usage.path("promptTokenCount").asInt(-1),
+                    usage.path("thoughtsTokenCount").asInt(-1),
+                    usage.path("candidatesTokenCount").asInt(-1)
+                );
+                return Optional.empty();
+            }
+
+            if (!"STOP".equalsIgnoreCase(finishReason) && !"DESCONHECIDO".equals(finishReason)) {
+                log.warn("Gemini API finalizou resposta com finishReason='{}' no modelo '{}'.", finishReason, model);
+            }
+
+            String jsonText = limparBlocoMarkdown(textoExtraido.trim());
             if (jsonText.isEmpty()) {
                 return Optional.empty();
             }
@@ -199,9 +307,30 @@ public class GeminiApiClient {
 
             return Optional.of(new GeminiInterpretacao(termoInterpretado, orientacaoGeral, recomendacoes));
         } catch (Exception e) {
-            log.warn("Erro ao interpretar JSON retornado pelo Gemini [{}].", e.getClass().getSimpleName());
+            log.warn("Erro ao interpretar JSON retornado pelo Gemini no modelo '{}' [finishReason={}, {}: {}] (acionando fallback textual).",
+                model, finishReason, e.getClass().getSimpleName(), e.getMessage());
             return Optional.empty();
         }
+    }
+
+    private String extrairTextoUtilDasPartes(JsonNode partsNode) {
+        if (!partsNode.isArray()) {
+            return "";
+        }
+        StringBuilder texto = new StringBuilder();
+        for (JsonNode part : partsNode) {
+            if (part.path("thought").asBoolean(false)) {
+                continue;
+            }
+            JsonNode textNode = part.path("text");
+            if (!textNode.isMissingNode() && !textNode.isNull()) {
+                String trecho = textNode.asText("");
+                if (!trecho.isEmpty()) {
+                    texto.append(trecho);
+                }
+            }
+        }
+        return texto.toString();
     }
 
     private String limparBlocoMarkdown(String texto) {

@@ -36,8 +36,7 @@ class DescobertaNecessidadeServiceTest {
     void setUp() {
         geminiApiClient = new StubGeminiApiClient();
         servicoRepository = new InMemServicoRepository();
-        TermoNormalizador normalizador = new TermoNormalizador();
-        service = new DescobertaNecessidadeService(geminiApiClient, servicoRepository, normalizador);
+        service = new DescobertaNecessidadeService(geminiApiClient, servicoRepository);
 
         servicoFarmacia = new Servico(
             "srv-farmacia-basica-01",
@@ -226,8 +225,17 @@ class DescobertaNecessidadeServiceTest {
         );
 
         assertThat(response.termoInterpretado()).doesNotContain("<", ">");
-        assertThat(response.orientacaoGeral()).doesNotContain("<script>");
+        assertThat(response.orientacaoGeral())
+            .doesNotContain("<script>", "alert(1)")
+            .isEqualTo("Procure a UBS mais próxima.");
         assertThat(response.servicosRecomendados().get(0).motivoRecomendacao()).doesNotContain("<a");
+    }
+
+    @Test
+    @DisplayName("Método descobrir não deve manter transação de banco aberta durante chamada HTTP ao Gemini")
+    void descobrirNaoDeveSerTransactionalParaNaoEsgotarPoolDeConexoes() throws NoSuchMethodException {
+        var metodo = DescobertaNecessidadeService.class.getMethod("descobrir", NecessidadeBuscaRequest.class);
+        assertThat(metodo.isAnnotationPresent(org.springframework.transaction.annotation.Transactional.class)).isFalse();
     }
 
     private static class StubGeminiApiClient extends GeminiApiClient {

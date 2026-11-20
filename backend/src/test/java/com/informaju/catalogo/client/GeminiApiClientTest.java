@@ -67,10 +67,14 @@ class GeminiApiClientTest {
             """;
 
         server.expect(method(HttpMethod.POST))
+            .andExpect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"))
             .andExpect(requestTo(not(containsString("key="))))
             .andExpect(header("x-goog-api-key", "fake-api-key-test"))
             .andExpect(content().string(containsString("systemInstruction")))
-            .andExpect(content().string(containsString("maxOutputTokens")))
+            .andExpect(content().string(containsString("\"maxOutputTokens\":4096")))
+            .andExpect(content().string(not(containsString("\"temperature\""))))
+            .andExpect(content().string(containsString("\"thinkingLevel\":\"LOW\"")))
+            .andExpect(content().string(containsString("\"responseSchema\"")))
             .andRespond(withSuccess(geminiPayload, MediaType.APPLICATION_JSON));
 
         GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test");
@@ -89,6 +93,187 @@ class GeminiApiClientTest {
         assertThat(resultado.get().recomendacoes().get(0).servicoId()).isEqualTo("srv-farmacia-basica-01");
         assertThat(resultado.get().recomendacoes().get(0).motivo()).isEqualTo("Fornece medicamentos gratuitos pelo SUS.");
 
+        server.verify();
+    }
+
+    @Test
+    @DisplayName("Quando modelo for gemini-2.5-flash, não deve enviar thinkingLevel nem temperature, mas sim thinkingBudget 0")
+    void quandoModeloForGemini25Flash_deveUsarThinkingBudgetZeroSemThinkingLevel() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+
+        String geminiPayload = """
+            {
+              "candidates": [
+                {
+                  "finishReason": "STOP",
+                  "content": {
+                    "parts": [
+                      {
+                        "text": "{\\"termoInterpretado\\": \\"passe livre\\", \\"orientacaoGeral\\": \\"Solicite na SMTT.\\", \\"recomendacoes\\": [{\\"servicoId\\": \\"srv-01\\", \\"motivo\\": \\"Atende idosos.\\"}]}"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+            """;
+
+        server.expect(method(HttpMethod.POST))
+            .andExpect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"))
+            .andExpect(content().string(not(containsString("\"temperature\""))))
+            .andExpect(content().string(not(containsString("\"thinkingLevel\""))))
+            .andExpect(content().string(containsString("\"thinkingBudget\":0")))
+            .andRespond(withSuccess(geminiPayload, MediaType.APPLICATION_JSON));
+
+        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", "gemini-2.5-flash");
+
+        Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
+            "passe livre de ônibus",
+            List.of(new ServicoCatalogoPrompt("srv-01", "Passe Livre", "Gratuidade no transporte"))
+        );
+
+        assertThat(resultado).isPresent();
+        assertThat(resultado.get().recomendacoes()).hasSize(1);
+        server.verify();
+    }
+
+    @Test
+    @DisplayName("Quando nome do modelo vier com prefixo models/, deve normalizar URL sem duplicar models/")
+    void quandoModeloVierComPrefixoModels_deveNormalizarUrl() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+
+        String geminiPayload = """
+            {
+              "candidates": [
+                {
+                  "finishReason": "STOP",
+                  "content": {
+                    "parts": [
+                      {
+                        "text": "{\\"termoInterpretado\\": \\"cras\\", \\"orientacaoGeral\\": \\"Procure o CRAS.\\", \\"recomendacoes\\": [{\\"servicoId\\": \\"srv-cras\\", \\"motivo\\": \\"Atendimento social.\\"}]}"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+            """;
+
+        server.expect(method(HttpMethod.POST))
+            .andExpect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"))
+            .andRespond(withSuccess(geminiPayload, MediaType.APPLICATION_JSON));
+
+        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test", "models/gemini-3.8-flash");
+
+        Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
+            "preciso de ajuda no cras",
+            List.of(new ServicoCatalogoPrompt("srv-cras", "CRAS", "Assistência social"))
+        );
+
+        assertThat(resultado).isPresent();
+        server.verify();
+    }
+
+    @Test
+    @DisplayName("Quando resposta incluir parte thought=true antes do JSON, deve ignorar pensamento e extrair JSON válido")
+    void quandoRespostaTiverParteThought_deveIgnorarPensamentoEExtrairJson() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+
+        String geminiPayload = """
+            {
+              "candidates": [
+                {
+                  "finishReason": "STOP",
+                  "content": {
+                    "parts": [
+                      {
+                        "thought": true,
+                        "text": "Analisando o catálogo para encontrar o serviço de farmácia..."
+                      },
+                      {
+                        "text": "{\\"termoInterpretado\\": \\"remédios\\", \\"orientacaoGeral\\": \\"Vá à UBS.\\", \\"recomendacoes\\": [{\\"servicoId\\": \\"srv-01\\", \\"motivo\\": \\"Dispensação gratuita.\\"}]}"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+            """;
+
+        server.expect(method(HttpMethod.POST))
+            .andRespond(withSuccess(geminiPayload, MediaType.APPLICATION_JSON));
+
+        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test");
+
+        Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
+            "remédio de pressão",
+            List.of(new ServicoCatalogoPrompt("srv-01", "Farmácia Básica", "Remédios gratuitos"))
+        );
+
+        assertThat(resultado).isPresent();
+        assertThat(resultado.get().termoInterpretado()).isEqualTo("remédios");
+        assertThat(resultado.get().recomendacoes()).hasSize(1);
+        server.verify();
+    }
+
+    @Test
+    @DisplayName("Quando Gemini retornar finishReason MAX_TOKENS sem texto ou JSON truncado, deve retornar vazio sem exceção")
+    void quandoGeminiRetornarMaxTokensSemTextoOuTruncado_deveRetornarVazio() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+
+        String payloadSemTexto = """
+            {
+              "candidates": [
+                {
+                  "finishReason": "MAX_TOKENS",
+                  "content": { "role": "model" }
+                }
+              ],
+              "usageMetadata": {
+                "promptTokenCount": 320,
+                "thoughtsTokenCount": 512,
+                "totalTokenCount": 832
+              }
+            }
+            """;
+
+        server.expect(method(HttpMethod.POST))
+            .andRespond(withSuccess(payloadSemTexto, MediaType.APPLICATION_JSON));
+
+        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test");
+
+        Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
+            "remédio de pressão",
+            List.of(new ServicoCatalogoPrompt("srv-01", "Farmácia Básica", "Remédios gratuitos"))
+        );
+
+        assertThat(resultado).isEmpty();
+        server.verify();
+    }
+
+    @Test
+    @DisplayName("Quando Gemini retornar HTTP 400 ou 404, deve retornar vazio silenciosamente")
+    void quandoGeminiRetornar400Ou404_deveRetornarVazioSilenciosamente() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+
+        server.expect(method(HttpMethod.POST))
+            .andRespond(withStatus(HttpStatus.BAD_REQUEST)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body("{\"error\":{\"code\":400,\"message\":\"Invalid argument\"}}"));
+
+        GeminiApiClient client = new GeminiApiClient(builder, objectMapper, "fake-api-key-test");
+
+        Optional<GeminiInterpretacao> resultado = client.interpretarNecessidade(
+            "remédio de pressão",
+            List.of(new ServicoCatalogoPrompt("srv-01", "Farmácia", "Explicação"))
+        );
+
+        assertThat(resultado).isEmpty();
         server.verify();
     }
 
