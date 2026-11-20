@@ -60,4 +60,22 @@ public final class DataAtualizacaoHelper {
         }
         return "Recomendamos confirmar com o órgão";
     }
+
+    /**
+     * Calcula todos os metadados temporais em uma única leitura do relógio local de Aracaju.
+     */
+    public static MetadadosAtualizacao calcular(Instant publicadaEm) {
+        if (publicadaEm == null) {
+            return new MetadadosAtualizacao(null, null, null);
+        }
+        LocalDate hoje = LocalDate.now(ZONA_ARACAJU);
+        Long dias = diasDesde(publicadaEm, hoje);
+        return new MetadadosAtualizacao(formatar(publicadaEm), dias, rotulo(dias));
+    }
+
+    public record MetadadosAtualizacao(
+        String dataAtualizacaoFormatada,
+        Long diasDesdeAtualizacao,
+        String rotuloAtualizacao
+    ) {}
 }

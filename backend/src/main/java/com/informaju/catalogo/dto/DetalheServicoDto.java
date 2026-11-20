@@ -1,10 +1,9 @@
 package com.informaju.catalogo.dto;
 
 import com.informaju.catalogo.service.DataAtualizacaoHelper;
+import com.informaju.catalogo.service.DataAtualizacaoHelper.MetadadosAtualizacao;
 
 import java.time.Instant;
-import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.List;
 
 /**
@@ -26,8 +25,6 @@ public record DetalheServicoDto(
     List<BlocoPublicadoDto> blocos
 ) {
 
-    private static final ZoneId ZONA_ARACAJU = ZoneId.of("America/Maceio");
-
     public DetalheServicoDto(
         String servicoId,
         String versaoPublicadaId,
@@ -48,9 +45,37 @@ public record DetalheServicoDto(
             orgao,
             aplicabilidade,
             publicadaEm,
-            DataAtualizacaoHelper.formatar(publicadaEm),
-            DataAtualizacaoHelper.diasDesde(publicadaEm, LocalDate.now(ZONA_ARACAJU)),
-            DataAtualizacaoHelper.rotulo(DataAtualizacaoHelper.diasDesde(publicadaEm, LocalDate.now(ZONA_ARACAJU))),
+            DataAtualizacaoHelper.calcular(publicadaEm),
+            limitesOrientacao,
+            referencias,
+            blocos
+        );
+    }
+
+    private DetalheServicoDto(
+        String servicoId,
+        String versaoPublicadaId,
+        String nome,
+        String explicacao,
+        OrgaoDto orgao,
+        AplicabilidadeDto aplicabilidade,
+        Instant publicadaEm,
+        MetadadosAtualizacao metadados,
+        String limitesOrientacao,
+        List<ReferenciaPublicaDto> referencias,
+        List<BlocoPublicadoDto> blocos
+    ) {
+        this(
+            servicoId,
+            versaoPublicadaId,
+            nome,
+            explicacao,
+            orgao,
+            aplicabilidade,
+            publicadaEm,
+            metadados.dataAtualizacaoFormatada(),
+            metadados.diasDesdeAtualizacao(),
+            metadados.rotuloAtualizacao(),
             limitesOrientacao,
             referencias,
             blocos

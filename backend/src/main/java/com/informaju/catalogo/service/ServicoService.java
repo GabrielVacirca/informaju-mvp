@@ -178,6 +178,8 @@ public class ServicoService {
             servico.getAplicabilidadeDescricao() != null ? servico.getAplicabilidadeDescricao() : ""
         );
 
+        DataAtualizacaoHelper.MetadadosAtualizacao atualizacao = DataAtualizacaoHelper.calcular(servico.getPublicadaEm());
+
         DetalheServicoDto detalheDto = new DetalheServicoDto(
             servico.getId(),
             servico.getVersaoPublicadaId(),
@@ -186,6 +188,9 @@ public class ServicoService {
             orgaoDto,
             aplicabilidadeDto,
             servico.getPublicadaEm(),
+            atualizacao.dataAtualizacaoFormatada(),
+            atualizacao.diasDesdeAtualizacao(),
+            atualizacao.rotuloAtualizacao(),
             servico.getLimitesOrientacao(),
             conteudo.referencias(),
             conteudo.blocos()
@@ -195,13 +200,17 @@ public class ServicoService {
     }
 
     private ResumoServicoDto mapearParaResumoDto(Servico s) {
+        DataAtualizacaoHelper.MetadadosAtualizacao atualizacao = DataAtualizacaoHelper.calcular(s.getPublicadaEm());
         return new ResumoServicoDto(
             s.getId(),
             s.getVersaoPublicadaId(),
             s.getNome(),
             s.getExplicacaoBreve(),
             mapearOrgao(s),
-            s.getPublicadaEm()
+            s.getPublicadaEm(),
+            atualizacao.dataAtualizacaoFormatada(),
+            atualizacao.diasDesdeAtualizacao(),
+            atualizacao.rotuloAtualizacao()
         );
     }
 
