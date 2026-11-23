@@ -1,5 +1,6 @@
 import React from 'react';
 import type { ResumoServico } from '../types/service';
+import { BadgeDataAtualizacao } from './common/BadgeDataAtualizacao';
 
 export interface ServiceCardProps {
   service: ResumoServico;
@@ -20,9 +21,16 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
         {service.explicacaoBreve}
       </p>
 
-      <p className="text-base text-[#46534F] mb-4">
+      <p className="text-base text-[#46534F] mb-2">
         {service.orgao.nome}
       </p>
+
+      <BadgeDataAtualizacao
+        dataAtualizacaoFormatada={service.dataAtualizacaoFormatada}
+        rotuloAtualizacao={service.rotuloAtualizacao}
+        publicadaEm={service.publicadaEm}
+        variante="card"
+      />
 
       <button
         id={`btn-detalhes-${service.servicoId}`}

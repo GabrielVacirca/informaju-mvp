@@ -15,6 +15,7 @@
   --iaju-field-border: #7B8985;
   --iaju-neutral-surface: #F0F3F2;
   --iaju-source-warning: #FFF0EB;
+  --escala-fonte: 1;
 
   font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
   line-height: 1.6;
@@ -28,6 +29,7 @@ body {
   color: #1F2933;
   background-color: #F7FAF9;
   margin: 0;
+  overflow-x: clip;
 }
 
 /* Foco de alta visibilidade para navegação por teclado (Handoff v1.1.0) */

@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import type { DetalheServico, ApiRespostaDetalhe, TipoBlocoPublicado } from './service';
+import type {
+  DetalheServico,
+  ResumoServico,
+  ApiRespostaDetalhe,
+  TipoBlocoPublicado,
+  NecessidadeBuscaResponse,
+  ApiEnvelope,
+} from './service';
 
 describe('Tipos de Detalhe de Serviço (ADR-021)', () => {
   it('deve validar estrutura correta de DetalheServico com blocos e referências', () => {
@@ -66,5 +73,53 @@ describe('Tipos de Detalhe de Serviço (ADR-021)', () => {
     expect(detalhe.servicoId).toBe('srv-cras-aracaju-01');
     expect(detalhe.blocos[0].tipo).toBe(tipo);
     expect(resposta.meta.requestId).toBe('req-01');
+  });
+
+  it('deve aceitar campos de data de atualização em ResumoServico e DetalheServico e estrutura NecessidadeBuscaResponse (Onda 4)', () => {
+    const resumo: ResumoServico = {
+      servicoId: 'srv-farmacia-basica-01',
+      versaoPublicadaId: 'ver-pub-2026-002',
+      nome: 'Retirada de Medicamentos na Farmácia Básica',
+      explicacaoBreve: 'Dispensação gratuita de remédios essenciais nas UBS de Aracaju.',
+      orgao: {
+        orgaoId: 'org-sms-aju',
+        nome: 'Secretaria Municipal da Saúde (SMS)',
+        esfera: 'MUNICIPAL',
+      },
+      publicadaEm: '2026-10-20T14:00:00Z',
+      dataAtualizacaoFormatada: '20 de outubro de 2026',
+      diasDesdeAtualizacao: 28,
+      rotuloAtualizacao: 'Atualizado recentemente',
+    };
+
+    const necessidadeResp: NecessidadeBuscaResponse = {
+      termoOriginal: 'preciso de remédio para pressão',
+      termoInterpretado: 'medicamentos gratuitos para hipertensão',
+      orientacaoGeral: 'Procure a farmácia básica da UBS do seu bairro.',
+      servicosRecomendados: [
+        {
+          id: 'srv-farmacia-basica-01',
+          nome: 'Retirada de Medicamentos na Farmácia Básica',
+          explicacaoBreve: 'Dispensação gratuita de remédios essenciais.',
+          orgaoNome: 'Secretaria Municipal da Saúde (SMS)',
+          orgaoEsfera: 'MUNICIPAL',
+          motivoRecomendacao: 'Fornece medicamentos de uso contínuo gratuitamente.',
+        },
+      ],
+      avisoTransparencia: 'Orientação sugerida com apoio de inteligência artificial.',
+      origem: 'GEMINI_AI',
+    };
+
+    const envelope: ApiEnvelope<NecessidadeBuscaResponse> = {
+      success: true,
+      data: necessidadeResp,
+      message: null,
+      timestamp: '2026-11-20T02:00:00Z',
+    };
+
+    expect(resumo.dataAtualizacaoFormatada).toBe('20 de outubro de 2026');
+    expect(resumo.rotuloAtualizacao).toBe('Atualizado recentemente');
+    expect(envelope.data?.origem).toBe('GEMINI_AI');
+    expect(envelope.data?.servicosRecomendados[0].motivoRecomendacao).toContain('gratuitamente');
   });
 });

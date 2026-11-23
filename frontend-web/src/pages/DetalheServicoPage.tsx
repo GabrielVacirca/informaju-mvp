@@ -5,6 +5,7 @@ import { AvisoFonteIndisponivel } from '../components/detalhes/AvisoFonteIndispo
 import { BlocosConteudo } from '../components/detalhes/BlocosConteudo';
 import { SecaoFontesOficiais } from '../components/detalhes/SecaoFontesOficiais';
 import { BotaoCompartilharOrientacao } from '../components/detalhes/BotaoCompartilharOrientacao';
+import { BadgeDataAtualizacao } from '../components/common/BadgeDataAtualizacao';
 import type { DetalheServico } from '../types/service';
 
 export interface DetalheServicoPageProps {
@@ -192,6 +193,12 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({
         <p className="text-lg text-[#46534F] mb-2">
           Órgão responsável: <span className="font-semibold">{detalhe.orgao.nome}</span>
         </p>
+        <BadgeDataAtualizacao
+          dataAtualizacaoFormatada={detalhe.dataAtualizacaoFormatada}
+          rotuloAtualizacao={detalhe.rotuloAtualizacao}
+          publicadaEm={detalhe.publicadaEm}
+          variante="detalhe"
+        />
         <p className="text-lg text-[#1F2933]">
           Orientações para quem busca atendimento em {detalhe.aplicabilidade?.municipio || 'Aracaju'}.
         </p>

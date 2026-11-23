@@ -34,4 +34,22 @@ describe('ServiceCard', () => {
     await user.click(button);
     expect(handleSelect).toHaveBeenCalledWith('srv-cras-01');
   });
+
+  it('deve exibir o badge de data de atualização e rótulo de frescor quando fornecidos no serviço', () => {
+    render(
+      <ServiceCard
+        service={{
+          ...mockService,
+          dataAtualizacaoFormatada: '20 de outubro de 2026',
+          rotuloAtualizacao: 'Atualizado recentemente',
+        }}
+        onSelectService={vi.fn()}
+      />
+    );
+
+    expect(
+      screen.getByText('Informação verificada em 20 de outubro de 2026')
+    ).toBeInTheDocument();
+    expect(screen.getByText('Atualizado recentemente')).toBeInTheDocument();
+  });
 });

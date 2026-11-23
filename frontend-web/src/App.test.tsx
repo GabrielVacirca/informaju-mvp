@@ -3,11 +3,13 @@ import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { App } from './App';
 import * as servicoService from './services/servicoService';
-import type { ApiRespostaBusca, ApiRespostaDetalhe } from './types/service';
+import type { ApiRespostaBusca, ApiRespostaDetalhe, NecessidadeBuscaResponse } from './types/service';
 
 describe('App - Integração da Tela de Busca e Detalhes', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    window.localStorage.clear();
+    document.documentElement.style.fontSize = '';
   });
 
   const mockRespostaBusca: ApiRespostaBusca = {
@@ -318,6 +320,145 @@ describe('App - Integração da Tela de Busca e Detalhes', () => {
 
     await waitFor(() => {
       expect(screen.getByLabelText(/qual serviço você procura\?/i)).toBeInTheDocument();
+    });
+  });
+
+  it('deve permitir alternar para "Explicar minha necessidade", exibir serviços recomendados, navegar para detalhes e restaurar modo/resultados/foco ao voltar', async () => {
+    window.history.pushState({}, '', '/');
+
+    const mockNecessidade: NecessidadeBuscaResponse = {
+      termoOriginal: 'Preciso de ajuda social no CRAS',
+      termoInterpretado: 'atendimento socioassistencial CRAS',
+      orientacaoGeral: 'Procure o CRAS de referência do seu bairro em Aracaju.',
+      servicosRecomendados: [
+        {
+          id: 'srv-cras-01',
+          nome: 'Atendimento Social no CRAS',
+          explicacaoBreve: 'Apoio para famílias em vulnerabilidade social.',
+          orgaoNome: 'Prefeitura de Aracaju · SEMFAS',
+          orgaoEsfera: 'MUNICIPAL',
+          motivoRecomendacao: 'O CRAS realiza o acolhimento e cadastro da família.',
+        },
+      ],
+      avisoTransparencia:
+        'Esta orientação foi sugerida com apoio de inteligência artificial para auxiliar sua localização.',
+      origem: 'GEMINI_AI',
+    };
+
+    vi.spyOn(servicoService, 'buscarPorNecessidade').mockResolvedValue(mockNecessidade);
+    vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue(mockRespostaDetalhe);
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    const btnModoNecessidade = screen.getByRole('button', {
+      name: /explicar minha necessidade/i,
+    });
+    expect(btnModoNecessidade).toHaveClass('min-h-[48px]');
+    await user.click(btnModoNecessidade);
+    expect(btnModoNecessidade).toHaveAttribute('aria-pressed', 'true');
+
+    const textarea = screen.getByLabelText(/conte o que você precisa/i);
+    await user.type(textarea, 'Preciso de ajuda social no CRAS');
+    await user.click(screen.getByRole('button', { name: /buscar orientação/i }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('heading', {
+          level: 2,
+          name: /orientação sugerida para sua necessidade/i,
+        })
+      ).toBeInTheDocument();
+    });
+
+    const btnDetalhes = screen.getByRole('button', {
+      name: /ver detalhes do serviço: atendimento social no cras/i,
+    });
+    await user.click(btnDetalhes);
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' })
+      ).toBeInTheDocument();
+    });
+
+    const btnVoltar = screen.getByRole('button', { name: /voltar aos resultados/i });
+    await user.click(btnVoltar);
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('heading', {
+          level: 2,
+          name: /orientação sugerida para sua necessidade/i,
+        })
+      ).toBeInTheDocument();
+    });
+
+    expect(screen.getByLabelText(/conte o que você precisa/i)).toHaveValue(
+      'Preciso de ajuda social no CRAS'
+    );
+    const btnDetalhesRestaurado = screen.getByRole('button', {
+      name: /ver detalhes do serviço: atendimento social no cras/i,
+    });
+    expect(btnDetalhesRestaurado).toHaveFocus();
+  });
+
+  it('deve permitir ajustar tamanho de fonte via A+/A- no Header e manter escala aplicada ao navegar para DetalheServicoPage', async () => {
+    window.history.pushState({}, '', '/');
+    vi.spyOn(servicoService, 'buscarServicos').mockResolvedValue(mockRespostaBusca);
+    vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue(mockRespostaDetalhe);
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    const btnAumentar = screen.getByRole('button', { name: /aumentar tamanho do texto/i });
+    await user.click(btnAumentar);
+    expect(document.documentElement.style.fontSize).toBe('115%');
+    expect(window.localStorage.getItem('informaju_escala_fonte')).toBe('media');
+
+    const input = screen.getByLabelText(/qual serviço você procura\?/i);
+    await user.type(input, 'CRAS');
+    await user.click(screen.getByRole('button', { name: /^buscar$/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText('Atendimento Social no CRAS')).toBeInTheDocument();
+    });
+
+    await user.click(
+      screen.getByRole('button', { name: /ver detalhes do serviço: atendimento social no cras/i })
+    );
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' })
+      ).toBeInTheDocument();
+    });
+    expect(document.documentElement.style.fontSize).toBe('115%');
+  });
+
+  it('deve exibir aviso calmo de fallback textual no fluxo completo da tela inicial quando backend responder FALLBACK_TEXTUAL', async () => {
+    window.history.pushState({}, '', '/');
+
+    vi.spyOn(servicoService, 'buscarPorNecessidade').mockResolvedValue({
+      termoOriginal: 'remédio de pressão',
+      termoInterpretado: 'remédio de pressão',
+      orientacaoGeral: 'Encontramos serviços relacionados no catálogo municipal de Aracaju.',
+      servicosRecomendados: [],
+      avisoTransparencia: 'A busca foi realizada pelo catálogo oficial de serviços de Aracaju.',
+      origem: 'FALLBACK_TEXTUAL',
+    });
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /explicar minha necessidade/i }));
+    await user.type(screen.getByLabelText(/conte o que você precisa/i), 'remédio de pressão');
+    await user.click(screen.getByRole('button', { name: /buscar orientação/i }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/busca realizada diretamente no catálogo oficial de serviços de aracaju/i)
+      ).toBeInTheDocument();
     });
   });
 });

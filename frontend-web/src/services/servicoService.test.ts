@@ -2,10 +2,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   buscarServicos,
   buscarDetalhesServico,
+  buscarPorNecessidade,
   ServicoNaoDisponivelError,
   LimiteRequisicoesError,
+  ErroValidacaoNecessidadeError,
 } from './servicoService';
-import type { ApiRespostaBusca, ApiRespostaDetalhe } from '../types/service';
+import type { ApiRespostaBusca, ApiRespostaDetalhe, NecessidadeBuscaResponse } from '../types/service';
 
 describe('servicoService.buscarServicos', () => {
   beforeEach(() => {
@@ -196,6 +198,158 @@ describe('servicoService.buscarDetalhesServico', () => {
 
     await expect(buscarDetalhesServico('srv-cras-aracaju-01')).rejects.toThrow(
       'Não foi possível conectar ao catálogo no momento. Tente novamente em instantes.'
+    );
+  });
+});
+
+describe('servicoService.buscarPorNecessidade', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const mockRespostaIa: NecessidadeBuscaResponse = {
+    termoOriginal: 'Minha mãe precisa de remédio para pressão',
+    termoInterpretado: 'medicamentos gratuitos para hipertensão',
+    orientacaoGeral: 'Pessoas idosas podem retirar medicamentos nas farmácias das UBS de Aracaju.',
+    servicosRecomendados: [
+      {
+        id: 'srv-farmacia-basica-01',
+        nome: 'Retirada de Medicamentos na Farmácia Básica',
+        explicacaoBreve: 'Dispensação gratuita de remédios essenciais nas UBS de Aracaju.',
+        orgaoNome: 'Secretaria Municipal da Saúde (SMS)',
+        orgaoEsfera: 'MUNICIPAL',
+        motivoRecomendacao: 'Fornece medicamentos de uso contínuo sem custo.',
+      },
+    ],
+    avisoTransparencia:
+      'Esta orientação foi sugerida com apoio de inteligência artificial para auxiliar sua localização.',
+    origem: 'GEMINI_AI',
+  };
+
+  it('deve enviar POST /api/v1/servicos/busca-necessidade e desembrulhar ApiEnvelope com origem GEMINI_AI', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        success: true,
+        data: mockRespostaIa,
+        message: null,
+        timestamp: '2026-11-20T02:00:00Z',
+      }),
+    });
+
+    const resultado = await buscarPorNecessidade({
+      descricaoNecessidade: '  Minha mãe precisa de remédio para pressão  ',
+    });
+
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      '/api/v1/servicos/busca-necessidade',
+      expect.objectContaining({
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          descricaoNecessidade: 'Minha mãe precisa de remédio para pressão',
+        }),
+      })
+    );
+    expect(resultado.origem).toBe('GEMINI_AI');
+    expect(resultado.servicosRecomendados).toHaveLength(1);
+    expect(resultado.servicosRecomendados[0].id).toBe('srv-farmacia-basica-01');
+  });
+
+  it('deve retornar resposta válida quando backend acionar FALLBACK_TEXTUAL', async () => {
+    const mockFallback: NecessidadeBuscaResponse = {
+      ...mockRespostaIa,
+      origem: 'FALLBACK_TEXTUAL',
+      avisoTransparencia: 'A busca foi realizada pelo catálogo oficial de serviços de Aracaju.',
+    };
+
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        success: true,
+        data: mockFallback,
+        message: null,
+      }),
+    });
+
+    const resultado = await buscarPorNecessidade({
+      descricaoNecessidade: 'remédio de pressão',
+    });
+
+    expect(resultado.origem).toBe('FALLBACK_TEXTUAL');
+    expect(resultado.avisoTransparencia).toContain('catálogo oficial');
+  });
+
+  it('deve lançar ErroValidacaoNecessidadeError com mensagem do backend quando HTTP 400', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 400,
+      json: async () => ({
+        error: {
+          code: 'REQUISICAO_INVALIDA',
+          message: 'O relato da necessidade deve ter entre 3 e 500 caracteres.',
+        },
+      }),
+    });
+
+    await expect(buscarPorNecessidade({ descricaoNecessidade: 'oi' })).rejects.toThrow(
+      ErroValidacaoNecessidadeError
+    );
+    await expect(buscarPorNecessidade({ descricaoNecessidade: 'oi' })).rejects.toThrow(
+      'O relato da necessidade deve ter entre 3 e 500 caracteres.'
+    );
+  });
+
+  it('deve lançar LimiteRequisicoesError quando HTTP 429', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 429,
+      json: async () => ({
+        error: { code: 'LIMITE_DE_REQUISICOES', message: 'Muitas consultas' },
+      }),
+    });
+
+    await expect(
+      buscarPorNecessidade({ descricaoNecessidade: 'remédio de pressão' })
+    ).rejects.toThrow(LimiteRequisicoesError);
+  });
+
+  it('deve lançar mensagem acolhedora sem jargão técnico em falha de rede, HTTP 500 ou envelope inválido', async () => {
+    globalThis.fetch = vi.fn().mockRejectedValueOnce(new Error('Network error'));
+
+    await expect(
+      buscarPorNecessidade({ descricaoNecessidade: 'remédio de pressão' })
+    ).rejects.toThrow(
+      'Não foi possível buscar orientações no momento. Tente novamente em alguns instantes.'
+    );
+
+    globalThis.fetch = vi.fn().mockResolvedValueOnce({
+      ok: false,
+      status: 500,
+      json: async () => ({ error: { code: 'ERRO_INTERNO' } }),
+    });
+
+    await expect(
+      buscarPorNecessidade({ descricaoNecessidade: 'remédio de pressão' })
+    ).rejects.toThrow(
+      'Não foi possível buscar orientações no momento. Tente novamente em alguns instantes.'
+    );
+
+    globalThis.fetch = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ success: false, data: null }),
+    });
+
+    await expect(
+      buscarPorNecessidade({ descricaoNecessidade: 'remédio de pressão' })
+    ).rejects.toThrow(
+      'Não foi possível buscar orientações no momento. Tente novamente em alguns instantes.'
     );
   });
 });
