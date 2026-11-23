@@ -1,7 +1,7 @@
 # Issues Prontas para os Devs — Onda 4 (Acessibilidade e Descoberta por Necessidade / Release 3)
 
 **Milestone no GitHub:** `Onda 4 - Acessibilidade e IA 1` (Milestone #5)  
-**Status na `main` (20/11/2026):** Marco Zero Backend (`O4-01` / Issue #39) 100% concluído e integrado via PR #42 (152 testes Maven verdes). Lote 2 liberado: **Issue #40 (Web)** é a próxima tarefa prioritária da equipe, e **Issue #41 (Mobile)** está liberada em paralelo.  
+**Status na `main` (23/11/2026):** Backend (`O4-01` / Issue #39 / PR #42, 152 testes Maven) e Frontend Web (`O4-02` / Issue #40 / PR #43, 120 testes Vitest + build limpo) 100% concluídos e integrados na `main`. Resta a trilha Mobile (**Issue #41 / `O4-03`**) como próxima entrega prioritária da equipe.  
 **Base documental:**
 - [`docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md`](../features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md) (v1.0.0)
 - [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md) (v1.0.0)
@@ -15,9 +15,9 @@
 
 1. **Lote 1 (Marco Zero da Onda 4 — Backend):**
    - **Issue #39 (`O4-01` Backend):** ✅ **CONCLUÍDA** (PR #42 mesclado em `25b5d33`, 152/152 testes). Desbloqueou integralmente as frentes Web e Mobile.
-2. **Lote 2 (Paralelo após Backend — Web e Mobile):**
-   - **Issue #40 (`O4-02` Web):** 🚀 **LIBERADA PARA DESENVOLVIMENTO (Próxima Issue da Trilha Web)** — Controles acessíveis de tamanho de texto (zoom tipográfico A- / A+ com persistência em localStorage), exibição destacada da data de atualização e interface de busca por necessidade em linguagem natural (`MVP-09`, `MVP-10`, `MVP-11`).
-   - **Issue #41 (`O4-03` Mobile):** 🚀 **LIBERADA PARA DESENVOLVIMENTO (Trilha Mobile em Paralelo)** — Controles de tamanho de texto em Flutter, destaque da data de atualização e tela/campo de descoberta assistida por necessidade com feedback acessível (`MVP-09`, `MVP-10`, `MVP-11`).
+2. **Lote 2 (Clientes — Web e Mobile):**
+   - **Issue #40 (`O4-02` Web):** ✅ **CONCLUÍDA** (PR #43 mesclado em `7699235`, 120/120 testes Vitest em 25 arquivos e build limpo).
+   - **Issue #41 (`O4-03` Mobile):** 🚀 **LIBERADA PARA DESENVOLVIMENTO (Próxima Issue Prioritária da Onda 4)** — Controles de tamanho de texto em Flutter, destaque da data de atualização e tela/campo de descoberta assistida por necessidade com feedback acessível (`MVP-09`, `MVP-10`, `MVP-11`).
 3. **Lote 3 (Fechamento e Integração da Onda 4):**
    - **Issue `O4-04` (Integração & Qualidade):** Validação ponta a ponta das 4 suítes, testes de salvaguarda anti-alucinação da IA e fallback sem cota/chave.
 
@@ -61,11 +61,11 @@ Implementar o endpoint de descoberta de serviços a partir do relato de necessid
 
 ---
 
-## 2. [Onda 4 - Web] Controles de Tamanho de Texto (A-/A+), Destaque de Data e Busca por Necessidade (`O4-02` — Issue #40)
+## 2. [Onda 4 - Web] Controles de Tamanho de Texto (A-/A+), Destaque de Data e Busca por Necessidade (`O4-02` — Issue #40) — ✅ CONCLUÍDA (PR #43)
 
 - **Labels sugeridas:** `onda-4`, `frontend-web`, `accessibility`, `ai`, `mastigada`
 - **Milestone:** `Onda 4 - Acessibilidade e IA 1`
-- **Prioridade:** 🚀 **1ª Prioridade Liberada para Desenvolvimento** (Backend `O4-01` entregue; roda em paralelo com `O4-03`)
+- **Status:** ✅ **Concluída e mesclada na `main` via PR #43 (`7699235`, 120/120 testes Vitest + build limpo)**
 
 ```markdown
 ### Descrição
@@ -105,8 +105,8 @@ Implementar na aplicação Web em React 19 os controles dedicados de zoom tipogr
 ## 3. [Onda 4 - Mobile] Controles de Tamanho de Texto, Destaque de Data e Descoberta Assistida em Flutter (`O4-03` — Issue #41)
 
 - **Labels sugeridas:** `onda-4`, `mobile`, `accessibility`, `ai`, `mastigada`
-- **Milestone:** `Onda 4 - Acessibilidade e Descoberta`
-- **Prioridade:** 2ª (Depende de `O4-01`; roda em paralelo com `O4-02`)
+- **Milestone:** `Onda 4 - Acessibilidade e IA 1`
+- **Prioridade:** 🚀 **1ª Prioridade Liberada para Desenvolvimento** (Backend `O4-01` e Web `O4-02` concluídos; última trilha de código da Onda 4)
 
 ```markdown
 ### Descrição

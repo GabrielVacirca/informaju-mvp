@@ -1,5 +1,25 @@
 # Changelog de Arquitetura
 
+## [1.0.52] - 2026-11-23
+
+### Trilha Web da Onda 4 (Release 3) na `main`: Controles A-/A+, Destaque de Data e Busca por Necessidade (Issue #40 / PR #43)
+
+- **Issue #40 Concluída ([Onda 4 - Web] Controles de Tamanho de Texto (A-/A+), Destaque de Data e Busca por Necessidade — PR #43 / `7699235`):**
+  - **Contratos TypeScript e Cliente HTTP (`frontend-web/src/types/service.ts`, `servicoService.ts`):**
+    - Adicionados tipos estritos `OrigemBuscaNecessidade` (`'GEMINI_AI' | 'FALLBACK_TEXTUAL'`), `ServicoRecomendado`, `NecessidadeBuscaRequest` e `NecessidadeBuscaResponse`, além da extensão retrocompatível de `ResumoServico` e `DetalheServico` com `dataAtualizacaoFormatada`, `diasDesdeAtualizacao` e `rotuloAtualizacao`.
+    - Implementada a função `buscarPorNecessidade` consumindo `POST /api/v1/servicos/busca-necessidade` com tratamento defensivo de erro.
+  - **Controle de Tamanho de Texto (`MVP-10` — `FonteContext.tsx` e `ControleFonte.tsx`):**
+    - Criado `FonteProvider` / `useFonte` com três níveis (`padrao`: 100%, `media`: 115%, `grande`: 130%) aplicados na raiz e persistidos defensivamente em `localStorage`.
+    - Criado `ControleFonte` integrado ao `Header.tsx` com botões `A-`, `A` e `A+`, alvos de toque $\ge 48\text{px}$, estado `aria-pressed`, desabilitação nos limites (`disabled` / `aria-disabled`) e anúncio dinâmico via `role="status"`.
+  - **Destaque de Data e Frescor (`MVP-09` — `BadgeDataAtualizacao.tsx`):**
+    - Exibição calma e legível de `dataAtualizacaoFormatada` e `rotuloAtualizacao` nos cards de resultado (`ServiceCard.tsx`) e no topo da tela de detalhes (`DetalheServicoPage.tsx`).
+  - **Descoberta Assistida por Necessidade (`MVP-11` — `BuscaNecessidadePanel.tsx` e `App.tsx`):**
+    - Alternância acessível na tela inicial entre *"Buscar por palavra-chave"* e *"Explicar minha necessidade"*, com preservação de modo, resultados e foco ao navegar para detalhes e retornar.
+    - Campo de relato com contador (`0 / 500`), validação acessível sem chamada desnecessária à API (`role="alert"` + foco no campo), estado de carregamento (`aria-busy="true"`), orientação geral, cards recomendados com *"Por que foi sugerido:"*, aviso de transparência da IA (`avisoTransparencia`) e banner acolhedor quando `origem === 'FALLBACK_TEXTUAL'`.
+  - **Verificação:** Suíte Frontend Web ampliada de 88 para **`120/120` testes Vitest verdes** (25 arquivos) e build de produção `tsc -b && vite build` 100% limpo.
+- **Trilha Restante da Onda 4 (Release 3):**
+  - Com Backend (#39 / PR #42) e Frontend Web (#40 / PR #43) integrados na `main`, resta a **Issue #41 (`O4-03` Mobile em Flutter)** e a validação final (`O4-04`) para fechamento da Release 3.
+
 ## [1.0.51] - 2026-11-20
 
 ### Marco Zero da Onda 4 (Release 3) na `main`: Backend Busca por Necessidade com Gemini e Fallback Resiliente (Issue #39 / PR #42)

@@ -1,8 +1,8 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
 **Versão:** 1.0.0
-**Status:** Tarefas 1 a 9 aprovadas; Ondas 1, 2 e 3 100% concluídas na `main`; Onda 4 (Release 3): Marco Zero Backend concluído na `main` (Issue #39 / PR #42, 152 testes Maven verdes); Lote 2 liberado para desenvolvimento com a Issue #40 (Web) e Issue #41 (Mobile).
-**Atualizado em:** 20/11/2026
+**Status:** Tarefas 1 a 9 aprovadas; Ondas 1, 2 e 3 100% concluídas na `main`; Onda 4 (Release 3): Backend (Issue #39 / PR #42, 152 testes Maven) e Frontend Web (Issue #40 / PR #43, 120 testes Vitest + build limpo) concluídos na `main`; resta a Issue #41 (Mobile em Flutter) para fechar as implementações da Release 3.
+**Atualizado em:** 23/11/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
 ## Visão geral
@@ -102,7 +102,17 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 20/11/2026 (Onda 4 — Marco Zero Backend Concluído na `main` via PR #42 / Issue #39):**
+**Atualização de 23/11/2026 (Onda 4 — Trilha Web Concluída na `main` via PR #43 / Issue #40):**
+- **Issue #40 (`O4-02` Web) concluída e mesclada na `main` (`7699235`):**
+  - Implementados `FonteContext` (escala `100%`/`115%`/`130%` com persistência defensiva em `localStorage`), `ControleFonte` (`A-`/`A`/`A+` com alvos $\ge 48\text{px}$ no `Header`), `BadgeDataAtualizacao` (em `ServiceCard` e `DetalheServicoPage`), cliente `buscarPorNecessidade` e painel `BuscaNecessidadePanel` integrado ao `App` com validação acessível (`role="alert"`), `aria-busy`, aviso transparente da IA e banner calmo para `FALLBACK_TEXTUAL`.
+  - Suíte Web ampliada de 88 para **`120/120` testes Vitest verdes** (25 arquivos) e build `tsc -b && vite build` 100% limpo.
+- **Situação das Frentes da Onda 4 (Milestone `Onda 4 - Acessibilidade e IA 1`):**
+  - [x] [**Issue #39 (`O4-01` Backend)**](https://github.com/GabrielVacirca/informaju-mvp/issues/39): Concluída via PR #42 (`152/152` testes Maven).
+  - [x] [**Issue #40 (`O4-02` Web)**](https://github.com/GabrielVacirca/informaju-mvp/issues/40): Concluída via PR #43 (`120/120` testes Vitest + build limpo).
+  - [ ] [**Issue #41 (`O4-03` Mobile)**](https://github.com/GabrielVacirca/informaju-mvp/issues/41): Controles de tamanho de texto, destaque de data e descoberta assistida em Flutter. *(🚀 LIBERADA PARA DESENVOLVIMENTO — Próxima prioridade da equipe)*
+- **Próximo Passo:** Implementação da **[Issue #41 (Mobile)](https://github.com/GabrielVacirca/informaju-mvp/issues/41)** em Flutter e posterior validação ponta a ponta (`O4-04`) para fechamento da Release 3.
+
+**Registro anterior — 20/11/2026 (Onda 4 — Marco Zero Backend Concluído na `main` via PR #42 / Issue #39):**
 - **Issue #39 (`O4-01` Backend) concluída e mesclada na `main` (`25b5d33`):**
   - Implementado `POST /api/v1/servicos/busca-necessidade` com envelope `ApiResponse<NecessidadeBuscaResponse>` e header `Cache-Control: no-store`.
   - Integração com a Google Gemini API (`gemini-3.5-flash-lite`), header `x-goog-api-key`, schema restrito, timeout de 4s, fallback automático para `pg_trgm` (`origem: "FALLBACK_TEXTUAL"`) e salvaguarda estrita anti-alucinação contra o banco.

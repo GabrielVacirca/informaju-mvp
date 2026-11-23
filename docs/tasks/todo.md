@@ -1,8 +1,8 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 9 concluídas; Ondas 1, 2 e 3 100% concluídas na `main` (Releases 1 e 2 entregues com 314 testes automatizados verdes e ambiente de usabilidade humana configurado); Onda 4 (Release 3): Marco Zero Backend concluído na `main` (Issue #39 / PR #42, 152 testes Maven verdes); Lote 2 liberado para desenvolvimento com a Issue #40 (Web) e Issue #41 (Mobile).  
-**Atualizado em:** 20/11/2026
+**Status:** Tarefas 1 a 9 concluídas; Ondas 1, 2 e 3 100% concluídas na `main`; Onda 4 (Release 3): Backend (Issue #39 / PR #42, 152 testes Maven) e Frontend Web (Issue #40 / PR #43, 120 testes Vitest em 25 arquivos + build limpo) concluídos na `main`; resta a Issue #41 (Mobile em Flutter) e a validação final `O4-04`.  
+**Atualizado em:** 23/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
 
@@ -246,7 +246,7 @@
 
 **Plano associado:** `docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md`  
 **Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md` (v0.1.0), `docs/design/HANDOFF-ONDA-4.md` (v0.1.0), `docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md` (v1.0.0), `docs/tasks/ISSUES-ONDA-4.md`  
-**Status:** Estruturação documental concluída; Milestone `#5` (`Onda 4 - Acessibilidade e IA 1`) e Issues `#39`, `#40` e `#41` abertas no GitHub Projects. Lote 1 (Backend `O4-01`) liberado para desenvolvimento.
+**Status:** Backend (`O4-01` / PR #42) e Frontend Web (`O4-02` / PR #43) concluídos na `main`. Resta a trilha Mobile (**Issue #41 / `O4-03`**) e a validação final (`O4-04`) para fechamento da Release 3.
 
 ### Pré-requisitos de Entrada:
 - [x] Conclusão integral da Release 2 na `main` (PRs #36, #37 e #38).
@@ -256,8 +256,8 @@
 
 ### Tarefas / Issues Planejadas por Raia:
 - [x] **Issue #39 / `O4-01` ([Onda 4 - Backend] Endpoint de Busca por Necessidade com Gemini, Fallback Resiliente e Data de Atualização):** Endpoint `POST /api/v1/servicos/busca-necessidade` com `ApiResponse<NecessidadeBuscaResponse>`, integração resiliente com Google Gemini (`gemini-3.5-flash-lite`), header `x-goog-api-key`, schema restrito, fallback silencioso para `pg_trgm`, salvaguarda estrita anti-alucinação no banco, campos de data formatada (`dataAtualizacaoFormatada`, `diasDesdeAtualizacao`, `rotuloAtualizacao`) em `ResumoServicoDto` e `DetalheServicoDto`, e Dockerfiles ajustados. *(Concluída — PR #42 mesclado na `main` em `25b5d33`, 152/152 testes Maven verdes).*
-- [ ] **Issue #40 / `O4-02` ([Onda 4 - Web] Controles de Tamanho de Texto (A-/A+), Destaque de Data e Busca por Necessidade):** Controles persistentes `A-` / `A padrão` / `A+`, badge de data/frescor na busca e detalhes, painel de descoberta por necessidade em linguagem natural com fallback claro e testes Vitest. *(🚀 LIBERADA PARA DESENVOLVIMENTO — 1ª Prioridade da Trilha Web)*
-- [ ] **Issue #41 / `O4-03` ([Onda 4 - Mobile] Controles de Tamanho de Texto, Destaque de Data e Descoberta Assistida em Flutter):** Seletor de escala de texto acessível, destaque de data de atualização, aba/painel de busca por necessidade assistida com tratamento de status `FALLBACK_TEXTUAL` e testes Flutter. *(🚀 LIBERADA PARA DESENVOLVIMENTO — Trilha Mobile em Paralelo)*
+- [x] **Issue #40 / `O4-02` ([Onda 4 - Web] Controles de Tamanho de Texto (A-/A+), Destaque de Data e Busca por Necessidade):** `FonteContext` com escala `100%`/`115%`/`130%` persistida defensivamente em `localStorage`, `ControleFonte` (`A-`/`A`/`A+`, alvos $\ge 48\text{px}$, `role="status"`), `BadgeDataAtualizacao` nos cards e detalhes, e `BuscaNecessidadePanel` integrado ao `App` com validação acessível (`role="alert"`), `aria-busy`, aviso transparente da IA e banner calmo para `FALLBACK_TEXTUAL`. *(Concluída — PR #43 mesclado na `main` em `7699235`, 120/120 testes Vitest verdes em 25 arquivos e build limpo).*
+- [ ] **Issue #41 / `O4-03` ([Onda 4 - Mobile] Controles de Tamanho de Texto, Destaque de Data e Descoberta Assistida em Flutter):** Seletor de escala de texto acessível, destaque de data de atualização, aba/painel de busca por necessidade assistida com tratamento de status `FALLBACK_TEXTUAL` e testes Flutter. *(🚀 LIBERADA PARA DESENVOLVIMENTO — Próxima Issue Prioritária da Onda 4)*
 - [ ] **Issue `O4-04` ([Onda 4 - Qualidade] Validação Ponta a Ponta e Matriz de Conformidade CT-O4-01 a CT-O4-12):** Execução de testes de integração, simulação de falha/timeout de IA para garantia de fallback, verificação de contraste em fontes ampliadas e conformidade da Release 3.
 
 

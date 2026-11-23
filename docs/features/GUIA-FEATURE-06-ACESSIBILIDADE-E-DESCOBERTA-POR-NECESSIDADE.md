@@ -156,69 +156,16 @@ A fatia de Backend foi 100% implementada e testada no **PR #42** (152/152 testes
 - `GeminiApiClient`: integração resiliente com `gemini-3.5-flash-lite`, timeout de 4s, chave em header `x-goog-api-key`, schema restrito e normalização de tokens.
 - `DescobertaNecessidadeService`: salvaguarda anti-alucinação validando IDs no banco e fallback silencioso para `pg_trgm`.
 
-### 3.2 Raia Frontend Web (React 19 / TypeScript / Tailwind CSS / Vitest) — 🚀 PRÓXIMA ISSUE (#40)
+### 3.2 Raia Frontend Web (React 19 / TypeScript / Tailwind CSS / Vitest) — ✅ CONCLUÍDA (PR #43)
 
-1. **Tipagens TypeScript (`frontend-web/src/types/service.ts`):**
-   ```typescript
-   export type OrigemBuscaNecessidade = 'GEMINI_AI' | 'FALLBACK_TEXTUAL';
+A fatia Frontend Web foi 100% implementada e integrada na `main` via **PR #43** (`7699235`, `120/120` testes Vitest verdes em 25 arquivos e build limpo):
+- `frontend-web/src/types/service.ts` e `frontend-web/src/services/servicoService.ts`: contratos da Onda 4 (`OrigemBuscaNecessidade`, `ServicoRecomendado`, `NecessidadeBuscaRequest`, `NecessidadeBuscaResponse`, campos de frescor em `ResumoServico` e `DetalheServico`) e cliente `buscarPorNecessidade`.
+- `frontend-web/src/context/FonteContext.tsx`: escala `padrao` (100%), `media` (115%) e `grande` (130%) com persistência defensiva em `localStorage`.
+- `frontend-web/src/components/common/ControleFonte.tsx`: botões `A-`, `A` e `A+` (alvos $\ge 48\text{px}$, `aria-pressed`, `role="status"`) no `Header.tsx`.
+- `frontend-web/src/components/common/BadgeDataAtualizacao.tsx`: exibido em `ServiceCard.tsx` e `DetalheServicoPage.tsx`.
+- `frontend-web/src/components/busca/BuscaNecessidadePanel.tsx` integrado ao `App.tsx`: alternância entre busca por palavra-chave e relato de necessidade, validação acessível (`role="alert"`), `aria-busy`, aviso transparente da IA e banner calmo para `FALLBACK_TEXTUAL`.
 
-   export interface ServicoRecomendado {
-     id: string;
-     nome: string;
-     explicacaoBreve: string;
-     orgaoNome: string;
-     orgaoEsfera: 'MUNICIPAL' | 'ESTADUAL' | 'FEDERAL';
-     motivoRecomendacao: string;
-   }
-
-   export interface NecessidadeBuscaResponse {
-     termoOriginal: string;
-     termoInterpretado: string;
-     orientacaoGeral: string;
-     servicosRecomendados: ServicoRecomendado[];
-     avisoTransparencia: string;
-     origem: OrigemBuscaNecessidade;
-   }
-
-   export interface NecessidadeBuscaRequest {
-     descricaoNecessidade: string;
-     textoNecessidade?: string;
-   }
-   ```
-   E estender `ResumoServico` e `DetalheServico`:
-   ```typescript
-   dataAtualizacaoFormatada?: string | null;
-   diasDesdeAtualizacao?: number | null;
-   rotuloAtualizacao?: string | null;
-   ```
-
-2. **Serviço de Comunicação (`frontend-web/src/services/servicoService.ts`):**
-   - Implementar método `buscarPorNecessidade(request: NecessidadeBuscaRequest): Promise<NecessidadeBuscaResponse>`.
-   - Comunica com `POST /api/v1/servicos/busca-necessidade` usando `api.post`.
-
-3. **Gerenciador de Escala de Fonte (`frontend-web/src/context/FonteContext.tsx`):**
-   - Níveis de escala: `'padrao'` (100% / 16px), `'media'` (115% / 18.4px), `'grande'` (130% / 20.8px).
-   - Persistência obrigatória em `localStorage` sob a chave `informaju_escala_fonte`.
-   - Aplica classe ou variável CSS no elemento raiz (`<html style="--escala-fonte: 1.15">` ou classes utilitárias) de forma que todos os textos em `rem` escalem harmonicamente.
-
-4. **Componente de Controles de Fonte (`frontend-web/src/components/common/ControleFonte.tsx`):**
-   - Três botões claros: `A-` (Diminuir/Padrão), `A` (Normal), `A+` (Aumentar).
-   - Alvos de clique de no mínimo **48x48px**.
-   - Atributos acessíveis: `aria-label`, `aria-pressed="true"` no botão ativo, foco nítido e alto contraste.
-
-5. **Badge de Frescor / Data de Atualização (`frontend-web/src/components/common/BadgeDataAtualizacao.tsx`):**
-   - Exibe de forma calma e acolhedora:
-     - `rotuloAtualizacao` (ex: "Atualizado recentemente", "Informação verificada").
-     - `dataAtualizacaoFormatada` (ex: "Confirmado em 15 de outubro de 2026").
-   - Presente em cada card de serviço e no topo da página de detalhes.
-
-6. **Painel de Busca por Necessidade (`frontend-web/src/components/busca/BuscaNecessidadePanel.tsx`):**
-   - Alternância clara e acessível na tela principal: *"Buscar por palavra-chave"* vs *"Explicar minha necessidade"*.
-   - Área de texto (`textarea` ou `input`) com foco amigável, contador de caracteres e botão de envio $\ge 48\text{px}$.
-   - Renderização dos cards recomendados com a explicação em linguagem simples (`orientacaoGeral` e `motivoRecomendacao`).
-   - Se `origem === 'FALLBACK_TEXTUAL'`, exibir aviso acolhedor e transparente informando que a busca utilizou o catálogo oficial da cidade.
-
-### 3.3 Raia Frontend Mobile (Flutter 3.29+ / Dart 3.7+) — 🚀 EM PARALELO (#41)
+### 3.3 Raia Frontend Mobile (Flutter 3.29+ / Dart 3.7+) — 🚀 PRÓXIMA ISSUE (#41)
 
 1. **Modelos Dart (`mobile/lib/data/models/`):**
    - Criar `NecessidadeBuscaResponse`, `ServicoRecomendado` e enum `OrigemBuscaNecessidade` (`geminiAi`, `fallbackTextual`).
