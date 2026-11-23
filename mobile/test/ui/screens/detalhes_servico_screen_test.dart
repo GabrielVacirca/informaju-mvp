@@ -408,6 +408,7 @@ void main() {
       expect(botaoSize.height, greaterThanOrEqualTo(56.0));
 
       // Clicar no botão aciona compartilhamento e exibe feedback SnackBar
+      await tester.ensureVisible(botaoFinder);
       await tester.tap(botaoFinder);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
@@ -536,6 +537,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final botaoFinder = find.widgetWithText(ElevatedButton, 'Compartilhar orientação');
+      await tester.ensureVisible(botaoFinder);
       await tester.tap(botaoFinder);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
@@ -593,6 +595,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final botaoFinder = find.widgetWithText(ElevatedButton, 'Compartilhar orientação');
+      await tester.ensureVisible(botaoFinder);
       await tester.tap(botaoFinder);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
@@ -668,6 +671,74 @@ void main() {
 
       expect(find.text('Onde buscar atendimento'), findsOneWidget);
       expect(find.text('Canais de atendimento não detalhados pela fonte'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'DetalhesServicoScreen deve exibir BadgeDataAtualizacao junto ao AvisoFonteBanner (ADR-017) sem overflow em 320x640 @ 200%',
+    (tester) async {
+      final mockClient = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'data': {
+              'servicoId': 'srv-farmacia-01',
+              'versaoPublicadaId': 'ver-02',
+              'nome': 'Retirada de Medicamentos na Farmácia Básica',
+              'explicacao': 'Dispensação gratuita de medicamentos essenciais.',
+              'orgao': {'orgaoId': 'sms', 'nome': 'SMS', 'esfera': 'MUNICIPAL'},
+              'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Residentes.'},
+              'publicadaEm': '2026-10-20T14:00:00Z',
+              'dataAtualizacaoFormatada': '20 de outubro de 2026',
+              'diasDesdeAtualizacao': 28,
+              'rotuloAtualizacao': 'Atualizado recentemente',
+              'limitesOrientacao': 'Limites oficiais.',
+              'referencias': [
+                {
+                  'referenciaId': 'ref-1',
+                  'fonteId': 'f-1',
+                  'nome': 'Portal SMS Aracaju',
+                  'orgaoNome': 'Prefeitura de Aracaju',
+                  'url': 'https://aracaju.se.gov.br',
+                  'verificacao': {'estado': 'ULTIMA_TENTATIVA_FALHOU'},
+                },
+              ],
+              'blocos': [],
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final apiClient = CatalogoApiClient(
+        client: mockClient,
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(320, 640),
+              textScaler: TextScaler.linear(2.0),
+            ),
+            child: DetalhesServicoScreen(
+              servicoId: 'srv-farmacia-01',
+              apiClient: apiClient,
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Aviso sobre a fonte oficial'), findsOneWidget);
+      expect(
+        find.text('Informação verificada em 20 de outubro de 2026'),
+        findsOneWidget,
+      );
+      expect(find.text('Atualizado recentemente'), findsOneWidget);
     },
   );
 }
