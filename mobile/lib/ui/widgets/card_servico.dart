@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/theme.dart';
 import '../../data/models/servico_resumo.dart';
+import 'common/badge_data_atualizacao.dart';
 
 /// Card acessível de exibição de serviço público na lista de resultados da busca
 class CardServico extends StatefulWidget {
@@ -81,6 +82,16 @@ class _CardServicoState extends State<CardServico> {
               height: 1.5,
             ),
           ),
+          if ((servico.dataAtualizacaoFormatada?.trim().isNotEmpty ?? false) ||
+              (servico.rotuloAtualizacao?.trim().isNotEmpty ?? false) ||
+              servico.publicadaEm != null) ...[
+            const SizedBox(height: 12.0),
+            BadgeDataAtualizacao(
+              dataAtualizacaoFormatada: servico.dataAtualizacaoFormatada,
+              rotuloAtualizacao: servico.rotuloAtualizacao,
+              publicadaEm: servico.publicadaEm?.toIso8601String(),
+            ),
+          ],
           const SizedBox(height: 18.0),
           ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48.0),

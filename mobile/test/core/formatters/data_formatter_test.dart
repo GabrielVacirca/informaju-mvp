@@ -20,5 +20,20 @@ void main() {
       expect(DataFormatter.formatarDataCurta('data-indisponivel'), 'data-indisponivel');
       expect(DataFormatter.formatarDataCurta('2026-10-14T10:00:00Z'), '14/10/2026');
     });
+
+    test('formatarDataPorExtenso deve formatar ISO válida em português claro e retornar vazio para nulos/inválidos', () {
+      expect(
+        DataFormatter.formatarDataPorExtenso('2026-10-20T14:00:00Z'),
+        '20 de outubro de 2026',
+      );
+      expect(
+        DataFormatter.formatarDataPorExtenso('2026-10-01'),
+        '1 de outubro de 2026',
+      );
+      expect(DataFormatter.formatarDataPorExtenso(null), '');
+      expect(DataFormatter.formatarDataPorExtenso(''), '');
+      expect(DataFormatter.formatarDataPorExtenso('   '), '');
+      expect(DataFormatter.formatarDataPorExtenso('data-invalida'), '');
+    });
   });
 }
