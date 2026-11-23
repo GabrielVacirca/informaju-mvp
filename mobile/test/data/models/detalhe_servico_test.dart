@@ -356,5 +356,33 @@ void main() {
       expect(blocoGarantido.situacao, SituacaoBlocoPublicado.semDadosConfirmados);
       expect(blocoGarantido.itens, isEmpty);
     });
+
+    test('DetalheServico deve desserializar e serializar campos de data de atualização e frescor (Onda 4 / MVP-09)', () {
+      final payload = {
+        'servicoId': 'srv-o4-01',
+        'versaoPublicadaId': 'ver-o4-01',
+        'nome': 'Farmácia Básica',
+        'explicacao': 'Dispensação gratuita de medicamentos.',
+        'orgao': {'orgaoId': 'org-sms', 'nome': 'SMS', 'esfera': 'MUNICIPAL'},
+        'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Residentes.'},
+        'publicadaEm': '2026-10-20T14:00:00Z',
+        'dataAtualizacaoFormatada': '20 de outubro de 2026',
+        'diasDesdeAtualizacao': 28,
+        'rotuloAtualizacao': 'Atualizado recentemente',
+        'limitesOrientacao': 'Limites padrão.',
+        'referencias': [],
+        'blocos': [],
+      };
+
+      final detalhe = DetalheServico.fromJson(payload);
+      expect(detalhe.dataAtualizacaoFormatada, '20 de outubro de 2026');
+      expect(detalhe.diasDesdeAtualizacao, 28);
+      expect(detalhe.rotuloAtualizacao, 'Atualizado recentemente');
+
+      final serialized = detalhe.toJson();
+      expect(serialized['dataAtualizacaoFormatada'], '20 de outubro de 2026');
+      expect(serialized['diasDesdeAtualizacao'], 28);
+      expect(serialized['rotuloAtualizacao'], 'Atualizado recentemente');
+    });
   });
 }

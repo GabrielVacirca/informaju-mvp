@@ -73,4 +73,48 @@ void main() {
     expect(resultado.meta.totalItens, 0);
     expect(resultado.meta.totalPaginas, 0);
   });
+
+  test('Deve desserializar e serializar campos de data de atualização e frescor (Onda 4 / MVP-09)', () {
+    final json = {
+      "data": [
+        {
+          "servicoId": "srv-farmacia-01",
+          "versaoPublicadaId": "ver-02",
+          "nome": "Farmácia Básica",
+          "explicacaoBreve": "Dispensação gratuita de medicamentos.",
+          "orgao": {
+            "orgaoId": "org-sms",
+            "nome": "Secretaria Municipal da Saúde",
+            "esfera": "MUNICIPAL"
+          },
+          "publicadaEm": "2026-10-20T14:00:00Z",
+          "dataAtualizacaoFormatada": "20 de outubro de 2026",
+          "diasDesdeAtualizacao": 28,
+          "rotuloAtualizacao": "Atualizado recentemente"
+        }
+      ],
+      "meta": {
+        "requestId": "req-o4",
+        "pagina": 1,
+        "tamanhoPagina": 20,
+        "totalItens": 1,
+        "totalPaginas": 1,
+        "maxPagina": 1000,
+        "hasLimiteNavegacao": false,
+        "hasProxima": false,
+        "situacao": "RESULTADOS"
+      }
+    };
+
+    final resultado = ResultadoBusca.fromJson(json);
+    final servico = resultado.data.single;
+    expect(servico.dataAtualizacaoFormatada, "20 de outubro de 2026");
+    expect(servico.diasDesdeAtualizacao, 28);
+    expect(servico.rotuloAtualizacao, "Atualizado recentemente");
+
+    final serialized = servico.toJson();
+    expect(serialized['dataAtualizacaoFormatada'], "20 de outubro de 2026");
+    expect(serialized['diasDesdeAtualizacao'], 28);
+    expect(serialized['rotuloAtualizacao'], "Atualizado recentemente");
+  });
 }

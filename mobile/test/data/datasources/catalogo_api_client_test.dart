@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:informaju_mobile/data/datasources/catalogo_api_client.dart';
+import 'package:informaju_mobile/data/models/necessidade_busca.dart';
 
 void main() {
   test('resolverBaseUrlPadrao deve retornar URL adequada para a plataforma', () {
@@ -197,5 +199,158 @@ void main() {
         ),
       ),
     );
+  });
+
+  group('buscarPorNecessidade (Onda 4 / MVP-11)', () {
+    test('deve enviar POST com descricaoNecessidade e desembrulhar envelope GEMINI_AI', () async {
+      final mockClient = MockClient((request) async {
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/v1/servicos/busca-necessidade');
+        expect(request.headers['Accept'], 'application/json');
+        expect(request.headers['Content-Type'], contains('application/json'));
+        final body = jsonDecode(request.body) as Map<String, dynamic>;
+        expect(body['descricaoNecessidade'], 'remédio de pressão');
+
+        return http.Response(
+          jsonEncode({
+            'success': true,
+            'data': {
+              'termoOriginal': 'remédio de pressão',
+              'termoInterpretado': 'medicamentos hipertensão',
+              'orientacaoGeral': 'Retire gratuitamente nas UBS de Aracaju.',
+              'servicosRecomendados': [
+                {
+                  'id': 'srv-farmacia-01',
+                  'nome': 'Farmácia Básica',
+                  'explicacaoBreve': 'Medicamentos gratuitos nas UBS.',
+                  'orgaoNome': 'SMS',
+                  'orgaoEsfera': 'MUNICIPAL',
+                  'motivoRecomendacao': 'Dispensação de remédios de pressão.',
+                },
+              ],
+              'avisoTransparencia': 'Sugerido com apoio de inteligência artificial.',
+              'origem': 'GEMINI_AI',
+            },
+            'message': 'Orientação gerada.',
+            'timestamp': '2026-11-20T02:00:00Z',
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final client = CatalogoApiClient(client: mockClient, baseUrl: 'http://localhost:8080/api/v1');
+      final resposta = await client.buscarPorNecessidade('  remédio de pressão  ');
+
+      expect(resposta.origem, OrigemBuscaNecessidade.geminiAi);
+      expect(resposta.isFallbackTextual, isFalse);
+      expect(resposta.orientacaoGeral, 'Retire gratuitamente nas UBS de Aracaju.');
+      expect(resposta.servicosRecomendados.single.id, 'srv-farmacia-01');
+    });
+
+    test('deve desembrulhar resposta de FALLBACK_TEXTUAL quando IA estiver indisponível', () async {
+      final mockClient = MockClient((request) async {
+        return http.Response(
+          jsonEncode({
+            'success': true,
+            'data': {
+              'termoOriginal': 'fralda',
+              'termoInterpretado': 'fralda',
+              'orientacaoGeral': 'Encontramos serviços relacionados no catálogo oficial.',
+              'servicosRecomendados': [],
+              'avisoTransparencia': 'Busca pelo catálogo oficial.',
+              'origem': 'FALLBACK_TEXTUAL',
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final client = CatalogoApiClient(client: mockClient, baseUrl: 'http://localhost:8080/api/v1');
+      final resposta = await client.buscarPorNecessidade('fralda');
+
+      expect(resposta.origem, OrigemBuscaNecessidade.fallbackTextual);
+      expect(resposta.isFallbackTextual, isTrue);
+    });
+
+    test('deve lançar CatalogoApiException 400 para texto vazio sem chamar HTTP', () async {
+      bool chamouHttp = false;
+      final mockClient = MockClient((request) async {
+        chamouHttp = true;
+        return http.Response('{}', 200);
+      });
+
+      final client = CatalogoApiClient(client: mockClient, baseUrl: 'http://localhost:8080/api/v1');
+
+      await expectLater(
+        () => client.buscarPorNecessidade('   '),
+        throwsA(
+          isA<CatalogoApiException>()
+              .having((e) => e.statusCode, 'statusCode', 400)
+              .having((e) => e.code, 'code', 'REQUISICAO_INVALIDA'),
+        ),
+      );
+      expect(chamouHttp, isFalse);
+    });
+
+    test('deve propagar mensagem amigável em HTTP 400 e tratar HTTP 429, 500, timeout e envelope inválido', () async {
+      final client400 = CatalogoApiClient(
+        client: MockClient((_) async => http.Response(
+              jsonEncode({
+                'error': {
+                  'code': 'REQUISICAO_INVALIDA',
+                  'message': 'Informe pelo menos 3 caracteres.',
+                },
+              }),
+              400,
+              headers: {'content-type': 'application/json; charset=utf-8'},
+            )),
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+
+      await expectLater(
+        () => client400.buscarPorNecessidade('ab'),
+        throwsA(
+          isA<CatalogoApiException>()
+              .having((e) => e.statusCode, 'statusCode', 400)
+              .having((e) => e.message, 'message', 'Informe pelo menos 3 caracteres.'),
+        ),
+      );
+
+      final client429 = CatalogoApiClient(
+        client: MockClient((_) async => http.Response('{}', 429, headers: {'retry-after': '15'})),
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+      await expectLater(
+        () => client429.buscarPorNecessidade('remédio'),
+        throwsA(
+          isA<CatalogoApiException>()
+              .having((e) => e.statusCode, 'statusCode', 429)
+              .having((e) => e.message, 'message', contains('15 segundos')),
+        ),
+      );
+
+      final clientEnvelopeInvalido = CatalogoApiClient(
+        client: MockClient((_) async => http.Response(jsonEncode({'success': false, 'data': null}), 200)),
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+      await expectLater(
+        () => clientEnvelopeInvalido.buscarPorNecessidade('remédio'),
+        throwsA(isA<CatalogoApiException>()),
+      );
+
+      final clientTimeout = CatalogoApiClient(
+        client: MockClient((_) async => throw TimeoutException('timeout')),
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+      await expectLater(
+        () => clientTimeout.buscarPorNecessidade('remédio'),
+        throwsA(
+          isA<CatalogoApiException>()
+              .having((e) => e.message, 'message', contains('demorou muito')),
+        ),
+      );
+    });
   });
 }
