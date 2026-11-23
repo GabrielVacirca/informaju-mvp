@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../core/theme.dart';
 import '../../data/datasources/catalogo_api_client.dart';
+import '../../data/models/necessidade_busca.dart';
 import '../../data/models/resultado_busca.dart';
 import '../../data/models/servico_resumo.dart';
+import '../widgets/busca/painel_busca_necessidade.dart';
 import '../widgets/cabecalho_acesso.dart';
 import '../widgets/campo_busca.dart';
 import '../widgets/card_servico.dart';
@@ -12,7 +14,10 @@ import 'detalhes_servico_screen.dart';
 
 enum _EstadoTela { inicial, carregando, resultados, semResultados, erro }
 
-/// Tela principal de busca de serviços públicos no mobile (Issue #9 - Onda 1)
+/// Modos de busca disponíveis na tela inicial (Onda 1 + Onda 4 MVP-11).
+enum ModoBusca { palavraChave, necessidade }
+
+/// Tela principal de busca de serviços públicos no mobile (Onda 1 + Onda 4)
 class BuscaServicosScreen extends StatefulWidget {
   final CatalogoApiClient? apiClient;
 
@@ -28,11 +33,16 @@ class BuscaServicosScreen extends StatefulWidget {
 class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
   late final CatalogoApiClient _apiClient;
   final ScrollController _scrollController = ScrollController();
+
+  ModoBusca _modoBusca = ModoBusca.palavraChave;
   _EstadoTela _estado = _EstadoTela.inicial;
   String _termoAtual = '';
   int _paginaAtual = 1;
   ResultadoBusca? _resultadoAtual;
   String? _mensagemErro;
+
+  String _relatoNecessidade = '';
+  NecessidadeBuscaResponse? _resultadoNecessidade;
 
   @override
   void initState() {
@@ -68,7 +78,8 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
 
       setState(() {
         _resultadoAtual = resultado;
-        if (resultado.data.isEmpty || resultado.meta.situacao == 'SEM_CORRESPONDENCIA') {
+        if (resultado.data.isEmpty ||
+            resultado.meta.situacao == 'SEM_CORRESPONDENCIA') {
           _estado = _EstadoTela.semResultados;
         } else {
           _estado = _EstadoTela.resultados;
@@ -84,7 +95,8 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
       if (!mounted) return;
       setState(() {
         _estado = _EstadoTela.erro;
-        _mensagemErro = 'Não foi possível carregar as informações agora. Por favor, tente novamente.';
+        _mensagemErro =
+            'Não foi possível carregar as informações agora. Por favor, tente novamente.';
       });
     }
   }
@@ -101,29 +113,47 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
     );
   }
 
+  void _exibirDetalhesRecomendado(ServicoRecomendado servico) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => DetalhesServicoScreen(
+          servicoId: servico.id,
+          apiClient: _apiClient,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.surface,
       body: SafeArea(
-        child: Column(
-          children: [
-            const CabecalhoAcesso(),
-            Expanded(
-              child: SingleChildScrollView(
-                key: const PageStorageKey<String>('busca_servicos_scroll'),
-                controller: _scrollController,
-                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 24.0),
+        child: SingleChildScrollView(
+          key: const PageStorageKey<String>('busca_servicos_scroll'),
+          controller: _scrollController,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const CabecalhoAcesso(),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20.0,
+                  vertical: 24.0,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text(
-                      'Encontre serviços públicos em Aracaju',
-                      style: TextStyle(
-                        fontSize: 28.0,
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.textDark,
-                        height: 1.2,
+                    Semantics(
+                      header: true,
+                      child: const Text(
+                        'Encontre serviços públicos em Aracaju',
+                        style: TextStyle(
+                          fontSize: 28.0,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textDark,
+                          height: 1.2,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 8.0),
@@ -137,7 +167,10 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
                     ),
                     const SizedBox(height: 14.0),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14.0,
+                        vertical: 10.0,
+                      ),
                       decoration: BoxDecoration(
                         color: AppTheme.neutralSurface,
                         borderRadius: BorderRadius.circular(6.0),
@@ -145,10 +178,12 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
                       ),
                       child: const Row(
                         children: [
-                          Icon(
-                            Icons.check_circle_outline_rounded,
-                            color: AppTheme.primaryTeal,
-                            size: 22,
+                          ExcludeSemantics(
+                            child: Icon(
+                              Icons.check_circle_outline_rounded,
+                              color: AppTheme.primaryTeal,
+                              size: 22,
+                            ),
                           ),
                           SizedBox(width: 10),
                           Expanded(
@@ -164,18 +199,106 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 24.0),
-                    CampoBusca(
-                      termoInicial: _termoAtual,
-                      onBuscar: (termo) => _buscar(termo, 1),
-                    ),
-                    const SizedBox(height: 24.0),
-                    _buildSecaoResultados(),
+                    const SizedBox(height: 20.0),
+                    _buildSeletorModoBusca(),
+                    const SizedBox(height: 20.0),
+                    if (_modoBusca == ModoBusca.palavraChave) ...[
+                      CampoBusca(
+                        termoInicial: _termoAtual,
+                        onBuscar: (termo) => _buscar(termo, 1),
+                      ),
+                      const SizedBox(height: 24.0),
+                      _buildSecaoResultados(),
+                    ] else
+                      PainelBuscaNecessidade(
+                        apiClient: _apiClient,
+                        relatoInicial: _relatoNecessidade,
+                        resultadoInicial: _resultadoNecessidade,
+                        onEstadoAlterado: (relato, resultado) {
+                          _relatoNecessidade = relato;
+                          _resultadoNecessidade = resultado;
+                        },
+                        onSelecionarServico: _exibirDetalhesRecomendado,
+                      ),
                   ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSeletorModoBusca() {
+    return Semantics(
+      container: true,
+      label: 'Escolha como prefere pesquisar',
+      child: Wrap(
+        spacing: 10.0,
+        runSpacing: 10.0,
+        children: [
+          _buildBotaoModo(
+            modo: ModoBusca.palavraChave,
+            rotulo: 'Pesquisar por palavra-chave',
+            icone: Icons.search_rounded,
+          ),
+          _buildBotaoModo(
+            modo: ModoBusca.necessidade,
+            rotulo: 'Explicar minha necessidade',
+            icone: Icons.chat_bubble_outline_rounded,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBotaoModo({
+    required ModoBusca modo,
+    required String rotulo,
+    required IconData icone,
+  }) {
+    final selecionado = _modoBusca == modo;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 56.0),
+      child: OutlinedButton(
+        onPressed: () {
+          if (_modoBusca != modo) {
+            setState(() {
+              _modoBusca = modo;
+            });
+          }
+        },
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(48.0, 56.0),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 16.0,
+            vertical: 12.0,
+          ),
+          backgroundColor: selecionado ? AppTheme.primaryDark : AppTheme.paper,
+          foregroundColor: selecionado ? AppTheme.paper : AppTheme.primaryDark,
+          side: BorderSide(
+            color: selecionado ? AppTheme.primaryDark : AppTheme.fieldBorder,
+            width: 1.5,
+          ),
+          textStyle: const TextStyle(
+            fontSize: 16.0,
+            fontWeight: FontWeight.w600,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(6.0),
+          ),
+        ),
+        child: Semantics(
+          selected: selecionado,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ExcludeSemantics(child: Icon(icone, size: 20.0)),
+              const SizedBox(width: 8.0),
+              Flexible(child: Text(rotulo)),
+            ],
+          ),
         ),
       ),
     );

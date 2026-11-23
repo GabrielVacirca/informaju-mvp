@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../models/detalhe_servico.dart';
+import '../models/necessidade_busca.dart';
 import '../models/resultado_busca.dart';
 
 /// Exceção personalizada para falhas na comunicação com a API de catálogo
@@ -103,6 +104,104 @@ class CatalogoApiClient {
         return DetalheServico.fromJson(data);
       },
     );
+  }
+
+  /// Realiza descoberta assistida por necessidade em linguagem natural (Onda 4 / MVP-11)
+  Future<NecessidadeBuscaResponse> buscarPorNecessidade(
+    String descricaoNecessidade,
+  ) async {
+    final textoNormalizado = descricaoNecessidade.trim();
+    if (textoNormalizado.isEmpty) {
+      throw const CatalogoApiException(
+        message:
+            'Conte com pelo menos 3 letras o que você precisa para que possamos ajudar.',
+        statusCode: 400,
+        code: 'REQUISICAO_INVALIDA',
+      );
+    }
+
+    final uri = Uri.parse('$baseUrl/servicos/busca-necessidade');
+    const mensagemPadrao =
+        'Não foi possível buscar orientações no momento. Tente novamente em alguns instantes.';
+
+    try {
+      final response = await _client
+          .post(
+            uri,
+            headers: const {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Accept': 'application/json',
+            },
+            body: jsonEncode({'descricaoNecessidade': textoNormalizado}),
+          )
+          .timeout(const Duration(seconds: 10));
+
+      if (response.statusCode == 200) {
+        final dynamic decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic> &&
+            decoded['success'] == true &&
+            decoded['data'] is Map<String, dynamic>) {
+          return NecessidadeBuscaResponse.fromJson(
+            decoded['data'] as Map<String, dynamic>,
+          );
+        }
+        throw const CatalogoApiException(
+          message: mensagemPadrao,
+          statusCode: 200,
+          code: 'RESPOSTA_INESPERADA',
+        );
+      }
+
+      if (response.statusCode == 429) {
+        throw CatalogoApiException(
+          message: _resolverMensagem429(response.headers),
+          statusCode: 429,
+          code: 'LIMITE_REQUISICOES',
+        );
+      }
+
+      String mensagemAmigavel =
+          response.statusCode == 400 || response.statusCode == 422
+              ? 'Descreva sua necessidade com pelo menos 3 caracteres (máximo 500).'
+              : mensagemPadrao;
+      String? errorCode;
+
+      try {
+        final Map<String, dynamic> errorBody =
+            jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+        if (errorBody['error'] is Map) {
+          final errorMap = errorBody['error'] as Map<String, dynamic>;
+          errorCode = errorMap['code'] as String?;
+          mensagemAmigavel = errorMap['message'] as String? ?? mensagemAmigavel;
+        }
+      } catch (_) {
+        // Mantém mensagem acolhedora padrão quando o corpo não é JSON estruturado
+      }
+
+      throw CatalogoApiException(
+        message: mensagemAmigavel,
+        statusCode: response.statusCode,
+        code: errorCode,
+      );
+    } on TimeoutException {
+      throw const CatalogoApiException(
+        message:
+            'O servidor demorou muito para responder. Verifique sua conexão com a internet e tente novamente.',
+      );
+    } on SocketException {
+      throw const CatalogoApiException(
+        message: 'Não foi possível conectar ao servidor. Verifique sua internet.',
+      );
+    } on http.ClientException {
+      throw const CatalogoApiException(
+        message:
+            'Não foi possível conectar ao servidor. Verifique se o servidor está ativo e tente novamente.',
+      );
+    } on CatalogoApiException {
+      rethrow;
+    } catch (_) {
+      throw const CatalogoApiException(message: mensagemPadrao);
+    }
   }
 
   Future<T> _executarGet<T>({

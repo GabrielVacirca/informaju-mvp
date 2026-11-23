@@ -26,6 +26,13 @@ class AppTheme {
   static const Color alertForeground = Color(0xFF9A2F19);
   static const Color alertOutline = Color(0xFFC4492E);
 
+  // Tokens visuais e de acessibilidade da Onda 4 (Handoff v0.1.0)
+  static const Color controlSurface = Color(0xFFF0F4F8);
+  static const Color controlBorder = Color(0xFFCBD5E1);
+  static const Color badgeNeutralBg = Color(0xFFF1F5F9);
+  static const Color badgeNeutralText = Color(0xFF334155);
+  static const Color orientacaoBorder = Color(0xFF0D6E6E);
+
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,

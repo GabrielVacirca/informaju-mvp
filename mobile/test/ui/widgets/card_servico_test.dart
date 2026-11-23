@@ -40,4 +40,39 @@ void main() {
     await tester.tap(find.text('Ver detalhes do serviço'));
     expect(clicouDetalhes, isTrue);
   });
+
+  testWidgets('CardServico deve exibir BadgeDataAtualizacao com data formatada e rótulo de frescor (MVP-09)', (tester) async {
+    final servico = ServicoResumo(
+      servicoId: 'srv-02',
+      versaoPublicadaId: 'ver-02',
+      nome: 'Farmácia Básica',
+      explicacaoBreve: 'Medicamentos gratuitos nas UBS.',
+      orgao: const OrgaoResumo(orgaoId: 'sms', nome: 'SMS', esfera: 'MUNICIPAL'),
+      publicadaEm: DateTime.parse('2026-10-20T14:00:00Z'),
+      dataAtualizacaoFormatada: '20 de outubro de 2026',
+      diasDesdeAtualizacao: 28,
+      rotuloAtualizacao: 'Atualizado recentemente',
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: Scaffold(
+          body: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: CardServico(
+              servico: servico,
+              onVerDetalhes: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      find.text('Informação verificada em 20 de outubro de 2026'),
+      findsOneWidget,
+    );
+    expect(find.text('Atualizado recentemente'), findsOneWidget);
+  });
 }

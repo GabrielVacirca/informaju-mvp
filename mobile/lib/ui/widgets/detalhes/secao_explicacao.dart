@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme.dart';
 import '../../../data/models/detalhe_servico.dart';
+import '../common/badge_data_atualizacao.dart';
 
 /// Seção com o cabeçalho descritivo, aplicabilidade e explicações centrais do serviço
 class SecaoExplicacao extends StatelessWidget {
@@ -47,6 +48,16 @@ class SecaoExplicacao extends StatelessWidget {
             height: 1.4,
           ),
         ),
+        if ((detalhe.dataAtualizacaoFormatada?.trim().isNotEmpty ?? false) ||
+            (detalhe.rotuloAtualizacao?.trim().isNotEmpty ?? false) ||
+            detalhe.publicadaEm.trim().isNotEmpty) ...[
+          const SizedBox(height: 10.0),
+          BadgeDataAtualizacao(
+            dataAtualizacaoFormatada: detalhe.dataAtualizacaoFormatada,
+            rotuloAtualizacao: detalhe.rotuloAtualizacao,
+            publicadaEm: detalhe.publicadaEm,
+          ),
+        ],
         const SizedBox(height: 18.0),
 
         // Selo de Aplicabilidade Geográfica

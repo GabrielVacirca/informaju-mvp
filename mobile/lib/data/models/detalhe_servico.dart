@@ -3,7 +3,7 @@ import 'bloco_publicado.dart';
 import 'orgao_resumo.dart';
 import 'referencia_publica.dart';
 
-/// Modelo completo de Detalhes de um Serviço Público publicado (ADR-021)
+/// Modelo completo de Detalhes de um Serviço Público publicado (ADR-021 / Onda 4 MVP-09)
 class DetalheServico {
   final String servicoId;
   final String versaoPublicadaId;
@@ -12,6 +12,9 @@ class DetalheServico {
   final OrgaoResumo orgao;
   final Aplicabilidade aplicabilidade;
   final String publicadaEm;
+  final String? dataAtualizacaoFormatada;
+  final int? diasDesdeAtualizacao;
+  final String? rotuloAtualizacao;
   final String limitesOrientacao;
   final List<ReferenciaPublica> referencias;
   final List<BlocoPublicado> blocos;
@@ -24,6 +27,9 @@ class DetalheServico {
     required this.orgao,
     required this.aplicabilidade,
     required this.publicadaEm,
+    this.dataAtualizacaoFormatada,
+    this.diasDesdeAtualizacao,
+    this.rotuloAtualizacao,
     required this.limitesOrientacao,
     required this.referencias,
     required this.blocos,
@@ -123,6 +129,9 @@ class DetalheServico {
         json['aplicabilidade'] as Map<String, dynamic>? ?? {},
       ),
       publicadaEm: json['publicadaEm'] as String? ?? '',
+      dataAtualizacaoFormatada: json['dataAtualizacaoFormatada'] as String?,
+      diasDesdeAtualizacao: (json['diasDesdeAtualizacao'] as num?)?.toInt(),
+      rotuloAtualizacao: json['rotuloAtualizacao'] as String?,
       limitesOrientacao: json['limitesOrientacao'] as String? ?? '',
       referencias: List<ReferenciaPublica>.unmodifiable(refsParsed),
       blocos: List<BlocoPublicado>.unmodifiable(blocosParsed),
@@ -137,6 +146,11 @@ class DetalheServico {
     'orgao': orgao.toJson(),
     'aplicabilidade': aplicabilidade.toJson(),
     'publicadaEm': publicadaEm,
+    if (dataAtualizacaoFormatada != null)
+      'dataAtualizacaoFormatada': dataAtualizacaoFormatada,
+    if (diasDesdeAtualizacao != null)
+      'diasDesdeAtualizacao': diasDesdeAtualizacao,
+    if (rotuloAtualizacao != null) 'rotuloAtualizacao': rotuloAtualizacao,
     'limitesOrientacao': limitesOrientacao,
     'referencias': referencias.map((r) => r.toJson()).toList(),
     'blocos': blocos.map((b) => b.toJson()).toList(),

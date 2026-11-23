@@ -56,4 +56,12 @@ void main() {
     expect(textStyle?.minimumSize?.resolve({}), const Size(48.0, 48.0));
     expect(textStyle?.tapTargetSize, MaterialTapTargetSize.padded);
   });
+
+  test('AppTheme deve definir os tokens visuais da Onda 4 (Handoff v0.1.0)', () {
+    expect(AppTheme.controlSurface, const Color(0xFFF0F4F8));
+    expect(AppTheme.controlBorder, const Color(0xFFCBD5E1));
+    expect(AppTheme.badgeNeutralBg, const Color(0xFFF1F5F9));
+    expect(AppTheme.badgeNeutralText, const Color(0xFF334155));
+    expect(AppTheme.orientacaoBorder, const Color(0xFF0D6E6E));
+  });
 }

@@ -1,6 +1,6 @@
 import 'orgao_resumo.dart';
 
-/// Representação resumida de um serviço público publicado (ADR-021)
+/// Representação resumida de um serviço público publicado (ADR-021 / Onda 4 MVP-09)
 class ServicoResumo {
   final String servicoId;
   final String versaoPublicadaId;
@@ -8,6 +8,9 @@ class ServicoResumo {
   final String explicacaoBreve;
   final OrgaoResumo orgao;
   final DateTime? publicadaEm;
+  final String? dataAtualizacaoFormatada;
+  final int? diasDesdeAtualizacao;
+  final String? rotuloAtualizacao;
 
   const ServicoResumo({
     required this.servicoId,
@@ -16,6 +19,9 @@ class ServicoResumo {
     required this.explicacaoBreve,
     required this.orgao,
     this.publicadaEm,
+    this.dataAtualizacaoFormatada,
+    this.diasDesdeAtualizacao,
+    this.rotuloAtualizacao,
   });
 
   factory ServicoResumo.fromJson(Map<String, dynamic> json) {
@@ -33,6 +39,9 @@ class ServicoResumo {
           ? OrgaoResumo.fromJson(json['orgao'] as Map<String, dynamic>)
           : const OrgaoResumo(orgaoId: '', nome: '', esfera: ''),
       publicadaEm: dataPublicacao,
+      dataAtualizacaoFormatada: json['dataAtualizacaoFormatada'] as String?,
+      diasDesdeAtualizacao: (json['diasDesdeAtualizacao'] as num?)?.toInt(),
+      rotuloAtualizacao: json['rotuloAtualizacao'] as String?,
     );
   }
 
@@ -44,6 +53,11 @@ class ServicoResumo {
       'explicacaoBreve': explicacaoBreve,
       'orgao': orgao.toJson(),
       'publicadaEm': publicadaEm?.toIso8601String(),
+      if (dataAtualizacaoFormatada != null)
+        'dataAtualizacaoFormatada': dataAtualizacaoFormatada,
+      if (diasDesdeAtualizacao != null)
+        'diasDesdeAtualizacao': diasDesdeAtualizacao,
+      if (rotuloAtualizacao != null) 'rotuloAtualizacao': rotuloAtualizacao,
     };
   }
 }

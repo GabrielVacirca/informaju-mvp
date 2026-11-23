@@ -38,4 +38,19 @@ class DataFormatter {
     final dataAjustada = parsed.isUtc ? parsed.toLocal() : parsed;
     return DateFormat('dd/MM/yyyy', 'pt_BR').format(dataAjustada);
   }
+
+  /// Formata uma data ISO-8601 válida por extenso em português claro
+  /// (ex.: "20 de outubro de 2026"). Retorna string vazia para entradas nulas, vazias ou inválidas.
+  static String formatarDataPorExtenso(String? iso) {
+    if (iso == null) return '';
+    final texto = iso.trim();
+    if (texto.isEmpty) return '';
+
+    final parsed = DateTime.tryParse(texto);
+    if (parsed == null) return '';
+
+    _garantirInicializacaoSincrona();
+    final dataAjustada = parsed.isUtc ? parsed.toLocal() : parsed;
+    return DateFormat("d 'de' MMMM 'de' yyyy", 'pt_BR').format(dataAjustada);
+  }
 }

@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'dart:ui' show Tristate;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:informaju_mobile/core/theme.dart';
+import 'package:informaju_mobile/core/theme/escala_texto_notifier.dart';
 import 'package:informaju_mobile/data/datasources/catalogo_api_client.dart';
 import 'package:informaju_mobile/ui/screens/busca_servicos_screen.dart';
 import 'package:informaju_mobile/ui/screens/detalhes_servico_screen.dart';
@@ -53,6 +55,7 @@ void main() {
     expect(find.text('Consulta pública e gratuita. Não precisa de cadastro.'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'cras');
+    await tester.ensureVisible(find.text('Buscar'));
     await tester.tap(find.text('Buscar'));
     await tester.pump();
     await tester.pumpAndSettle();
@@ -133,6 +136,7 @@ void main() {
 
     // Busca e navega para a página 2
     await tester.enterText(find.byType(TextField), 'cras');
+    await tester.ensureVisible(find.text('Buscar'));
     await tester.tap(find.text('Buscar'));
     await tester.pumpAndSettle();
 
@@ -228,5 +232,194 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('Página 1 de 2'), findsOneWidget);
+  });
+
+  testWidgets('BuscaServicosScreen deve alternar para Explicar minha necessidade, abrir detalhes com badge de frescor e preservar estado ao voltar (CT-O4-11)', (tester) async {
+    final mockClient = MockClient((request) async {
+      if (request.url.path.endsWith('/servicos/busca-necessidade')) {
+        return http.Response(
+          jsonEncode({
+            'success': true,
+            'data': {
+              'termoOriginal': 'remédio de pressão',
+              'termoInterpretado': 'medicamentos gratuitos hipertensão',
+              'orientacaoGeral': 'Retire medicamentos para hipertensão gratuitamente nas UBS.',
+              'servicosRecomendados': [
+                {
+                  'id': 'srv-farmacia-01',
+                  'nome': 'Farmácia Básica',
+                  'explicacaoBreve': 'Dispensação gratuita de remédios essenciais nas UBS.',
+                  'orgaoNome': 'SMS',
+                  'orgaoEsfera': 'MUNICIPAL',
+                  'motivoRecomendacao': 'Fornece medicamentos de uso contínuo sem custo.',
+                },
+              ],
+              'avisoTransparencia': 'Sugerido com apoio de inteligência artificial.',
+              'origem': 'GEMINI_AI',
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      }
+
+      if (request.url.path.endsWith('/servicos/srv-farmacia-01')) {
+        return http.Response(
+          jsonEncode({
+            'data': {
+              'servicoId': 'srv-farmacia-01',
+              'versaoPublicadaId': 'ver-01',
+              'nome': 'Farmácia Básica',
+              'explicacao': 'Dispensação gratuita de remédios essenciais nas UBS.',
+              'orgao': {'orgaoId': 'sms', 'nome': 'SMS', 'esfera': 'MUNICIPAL'},
+              'aplicabilidade': {'municipio': 'Aracaju', 'uf': 'SE', 'descricao': 'Residentes.'},
+              'publicadaEm': '2026-10-20T14:00:00Z',
+              'dataAtualizacaoFormatada': '20 de outubro de 2026',
+              'diasDesdeAtualizacao': 28,
+              'rotuloAtualizacao': 'Atualizado recentemente',
+              'limitesOrientacao': 'Limites oficiais.',
+              'referencias': [],
+              'blocos': [],
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      }
+
+      return http.Response('{}', 404);
+    });
+
+    final apiClient = CatalogoApiClient(client: mockClient);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: BuscaServicosScreen(apiClient: apiClient),
+      ),
+    );
+
+    final botaoModoNecessidade = find.text('Explicar minha necessidade');
+    expect(botaoModoNecessidade, findsOneWidget);
+
+    await tester.tap(botaoModoNecessidade);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'remédio de pressão');
+    await tester.ensureVisible(find.text('Buscar orientação'));
+    await tester.tap(find.text('Buscar orientação'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Orientação sugerida para sua necessidade'), findsOneWidget);
+    expect(find.text('Farmácia Básica'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Ver detalhes do serviço'));
+    await tester.tap(find.text('Ver detalhes do serviço'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(DetalhesServicoScreen), findsOneWidget);
+    expect(find.text('Informação verificada em 20 de outubro de 2026'), findsOneWidget);
+    expect(find.text('Atualizado recentemente'), findsOneWidget);
+
+    await tester.tap(find.text('Voltar aos resultados'));
+    await tester.pumpAndSettle();
+
+    // Relato e resultados preservados no modo necessidade
+    expect(find.byType(DetalhesServicoScreen), findsNothing);
+    expect(find.text('Orientação sugerida para sua necessidade'), findsOneWidget);
+    expect(find.text('Farmácia Básica'), findsOneWidget);
+    final campo = tester.widget<TextField>(find.byType(TextField));
+    expect(campo.controller?.text, 'remédio de pressão');
+  });
+
+  testWidgets('BuscaServicosScreen em modo necessidade com EscalaTextoScope não deve dar overflow em 320x640 @ 200% com teclado aberto e deve expor SemanticsFlag.isSelected nos botões de modo', (tester) async {
+    final handle = tester.ensureSemantics();
+    final notifier = EscalaTextoNotifier(nivelInicial: NivelEscalaTexto.grande);
+    final apiClient = CatalogoApiClient(
+      client: MockClient((_) async => http.Response(
+            jsonEncode({
+              'success': true,
+              'data': {
+                'termoOriginal': 'remédio de pressão',
+                'termoInterpretado': 'medicamentos',
+                'orientacaoGeral': 'Retire gratuitamente nas UBS de Aracaju.',
+                'servicosRecomendados': [
+                  {
+                    'id': 'srv-farmacia-01',
+                    'nome': 'Farmácia Básica',
+                    'explicacaoBreve': 'Medicamentos gratuitos.',
+                    'orgaoNome': 'SMS',
+                    'orgaoEsfera': 'MUNICIPAL',
+                    'motivoRecomendacao': 'Atende hipertensão.',
+                  },
+                ],
+                'avisoTransparencia': 'Sugerido por IA.',
+                'origem': 'GEMINI_AI',
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          )),
+    );
+
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      EscalaTextoScope(
+        notifier: notifier,
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(320, 640),
+              textScaler: TextScaler.linear(2.6),
+              viewInsets: EdgeInsets.only(bottom: 260),
+            ),
+            child: BuscaServicosScreen(apiClient: apiClient),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+
+    final btnPalavraSem = tester.getSemantics(
+      find.widgetWithText(OutlinedButton, 'Pesquisar por palavra-chave'),
+    );
+    final btnNecSem = tester.getSemantics(
+      find.widgetWithText(OutlinedButton, 'Explicar minha necessidade'),
+    );
+    expect(btnPalavraSem.flagsCollection.isSelected, Tristate.isTrue);
+    expect(btnNecSem.flagsCollection.isSelected, Tristate.isFalse);
+
+    await tester.ensureVisible(find.text('Explicar minha necessidade'));
+    await tester.tap(find.text('Explicar minha necessidade'));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester
+          .getSemantics(find.widgetWithText(OutlinedButton, 'Explicar minha necessidade'))
+          .flagsCollection
+          .isSelected,
+      Tristate.isTrue,
+    );
+    expect(
+      tester
+          .getSemantics(find.widgetWithText(OutlinedButton, 'Pesquisar por palavra-chave'))
+          .flagsCollection
+          .isSelected,
+      Tristate.isFalse,
+    );
+
+    await tester.enterText(find.byType(TextField), 'remédio de pressão');
+    await tester.ensureVisible(find.text('Buscar orientação'));
+    await tester.tap(find.text('Buscar orientação'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Farmácia Básica'), findsOneWidget);
+    handle.dispose();
   });
 }

@@ -82,4 +82,43 @@ void main() {
     expect(find.text('Para quem é?'), findsNothing);
     expect(find.text('Aracaju (Região Metropolitana) / SE'), findsOneWidget);
   });
+
+  testWidgets('SecaoExplicacao deve exibir BadgeDataAtualizacao logo abaixo do órgão responsável (MVP-09)', (tester) async {
+    const detalhe = DetalheServico(
+      servicoId: 'srv-03',
+      versaoPublicadaId: 'ver-03',
+      nome: 'Farmácia Básica',
+      explicacao: 'Dispensação gratuita de remédios essenciais.',
+      orgao: OrgaoResumo(orgaoId: 'org-sms', nome: 'SMS', esfera: 'MUNICIPAL'),
+      aplicabilidade: Aplicabilidade(
+        municipio: 'Aracaju',
+        uf: 'SE',
+        descricao: 'Residentes de Aracaju.',
+      ),
+      publicadaEm: '2026-10-20T14:00:00Z',
+      dataAtualizacaoFormatada: '20 de outubro de 2026',
+      diasDesdeAtualizacao: 28,
+      rotuloAtualizacao: 'Atualizado recentemente',
+      limitesOrientacao: 'Limites legais',
+      referencias: [],
+      blocos: [],
+    );
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            padding: EdgeInsets.all(16),
+            child: SecaoExplicacao(detalhe: detalhe),
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      find.text('Informação verificada em 20 de outubro de 2026'),
+      findsOneWidget,
+    );
+    expect(find.text('Atualizado recentemente'), findsOneWidget);
+  });
 }
