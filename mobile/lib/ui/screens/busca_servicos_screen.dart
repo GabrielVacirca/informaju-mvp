@@ -129,13 +129,14 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
     return Scaffold(
       backgroundColor: AppTheme.surface,
       body: SafeArea(
-        child: Column(
-          children: [
-            const CabecalhoAcesso(),
-            Expanded(
-              child: SingleChildScrollView(
-                key: const PageStorageKey<String>('busca_servicos_scroll'),
-                controller: _scrollController,
+        child: SingleChildScrollView(
+          key: const PageStorageKey<String>('busca_servicos_scroll'),
+          controller: _scrollController,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const CabecalhoAcesso(),
+              Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20.0,
                   vertical: 24.0,
@@ -222,8 +223,8 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
                   ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -258,38 +259,38 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
     required IconData icone,
   }) {
     final selecionado = _modoBusca == modo;
-    return Semantics(
-      selected: selecionado,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 56.0),
-        child: OutlinedButton(
-          onPressed: () {
-            if (_modoBusca != modo) {
-              setState(() {
-                _modoBusca = modo;
-              });
-            }
-          },
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size(48.0, 56.0),
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16.0,
-              vertical: 12.0,
-            ),
-            backgroundColor: selecionado ? AppTheme.primaryDark : AppTheme.paper,
-            foregroundColor: selecionado ? AppTheme.paper : AppTheme.primaryDark,
-            side: BorderSide(
-              color: selecionado ? AppTheme.primaryDark : AppTheme.fieldBorder,
-              width: 1.5,
-            ),
-            textStyle: const TextStyle(
-              fontSize: 16.0,
-              fontWeight: FontWeight.w600,
-            ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(6.0),
-            ),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 56.0),
+      child: OutlinedButton(
+        onPressed: () {
+          if (_modoBusca != modo) {
+            setState(() {
+              _modoBusca = modo;
+            });
+          }
+        },
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(48.0, 56.0),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 16.0,
+            vertical: 12.0,
           ),
+          backgroundColor: selecionado ? AppTheme.primaryDark : AppTheme.paper,
+          foregroundColor: selecionado ? AppTheme.paper : AppTheme.primaryDark,
+          side: BorderSide(
+            color: selecionado ? AppTheme.primaryDark : AppTheme.fieldBorder,
+            width: 1.5,
+          ),
+          textStyle: const TextStyle(
+            fontSize: 16.0,
+            fontWeight: FontWeight.w600,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(6.0),
+          ),
+        ),
+        child: Semantics(
+          selected: selecionado,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

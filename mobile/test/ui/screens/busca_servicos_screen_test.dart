@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' show Tristate;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -331,11 +332,39 @@ void main() {
     expect(campo.controller?.text, 'remédio de pressão');
   });
 
-  testWidgets('BuscaServicosScreen em modo necessidade com EscalaTextoScope não deve dar overflow em 320x640 @ 200%', (tester) async {
+  testWidgets('BuscaServicosScreen em modo necessidade com EscalaTextoScope não deve dar overflow em 320x640 @ 200% com teclado aberto e deve expor SemanticsFlag.isSelected nos botões de modo', (tester) async {
+    final handle = tester.ensureSemantics();
     final notifier = EscalaTextoNotifier(nivelInicial: NivelEscalaTexto.grande);
     final apiClient = CatalogoApiClient(
-      client: MockClient((_) async => http.Response('{}', 200)),
+      client: MockClient((_) async => http.Response(
+            jsonEncode({
+              'success': true,
+              'data': {
+                'termoOriginal': 'remédio de pressão',
+                'termoInterpretado': 'medicamentos',
+                'orientacaoGeral': 'Retire gratuitamente nas UBS de Aracaju.',
+                'servicosRecomendados': [
+                  {
+                    'id': 'srv-farmacia-01',
+                    'nome': 'Farmácia Básica',
+                    'explicacaoBreve': 'Medicamentos gratuitos.',
+                    'orgaoNome': 'SMS',
+                    'orgaoEsfera': 'MUNICIPAL',
+                    'motivoRecomendacao': 'Atende hipertensão.',
+                  },
+                ],
+                'avisoTransparencia': 'Sugerido por IA.',
+                'origem': 'GEMINI_AI',
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          )),
     );
+
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
       EscalaTextoScope(
@@ -345,7 +374,8 @@ void main() {
           home: MediaQuery(
             data: const MediaQueryData(
               size: Size(320, 640),
-              textScaler: TextScaler.linear(2.0),
+              textScaler: TextScaler.linear(2.6),
+              viewInsets: EdgeInsets.only(bottom: 260),
             ),
             child: BuscaServicosScreen(apiClient: apiClient),
           ),
@@ -353,11 +383,43 @@ void main() {
       ),
     );
 
+    expect(tester.takeException(), isNull);
+
+    final btnPalavraSem = tester.getSemantics(
+      find.widgetWithText(OutlinedButton, 'Pesquisar por palavra-chave'),
+    );
+    final btnNecSem = tester.getSemantics(
+      find.widgetWithText(OutlinedButton, 'Explicar minha necessidade'),
+    );
+    expect(btnPalavraSem.flagsCollection.isSelected, Tristate.isTrue);
+    expect(btnNecSem.flagsCollection.isSelected, Tristate.isFalse);
+
     await tester.ensureVisible(find.text('Explicar minha necessidade'));
     await tester.tap(find.text('Explicar minha necessidade'));
     await tester.pumpAndSettle();
 
+    expect(
+      tester
+          .getSemantics(find.widgetWithText(OutlinedButton, 'Explicar minha necessidade'))
+          .flagsCollection
+          .isSelected,
+      Tristate.isTrue,
+    );
+    expect(
+      tester
+          .getSemantics(find.widgetWithText(OutlinedButton, 'Pesquisar por palavra-chave'))
+          .flagsCollection
+          .isSelected,
+      Tristate.isFalse,
+    );
+
+    await tester.enterText(find.byType(TextField), 'remédio de pressão');
+    await tester.ensureVisible(find.text('Buscar orientação'));
+    await tester.tap(find.text('Buscar orientação'));
+    await tester.pumpAndSettle();
+
     expect(tester.takeException(), isNull);
-    expect(find.text('Buscar orientação'), findsOneWidget);
+    expect(find.text('Farmácia Básica'), findsOneWidget);
+    handle.dispose();
   });
 }

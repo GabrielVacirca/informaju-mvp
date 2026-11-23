@@ -54,11 +54,128 @@ void main() {
       await tester.enterText(find.byType(TextField), 'ab');
       await tester.tap(find.text('Buscar orientação'));
       await tester.pump();
-      expect(
+      final erroWidget = tester.widget<Text>(
         find.text('Conte com pelo menos 3 letras o que você precisa para que possamos ajudar.'),
+      );
+      expect(erroWidget.style?.color, AppTheme.alertForeground);
+      final campoComErro = tester.widget<TextField>(find.byType(TextField));
+      expect(campoComErro.focusNode?.hasFocus, isTrue);
+      expect(chamouApi, isFalse);
+    });
+
+    testWidgets('deve bloquear relato acima de 500 caracteres e recolher foco após envio válido', (tester) async {
+      bool chamouApi = false;
+      final apiClient = CatalogoApiClient(
+        client: MockClient((_) async {
+          chamouApi = true;
+          return http.Response(
+            jsonEncode({
+              'success': true,
+              'data': {
+                'termoOriginal': 'remédio de pressão',
+                'termoInterpretado': 'remédio de pressão',
+                'orientacaoGeral': 'Procure a UBS.',
+                'servicosRecomendados': [],
+                'avisoTransparencia': 'Aviso IA.',
+                'origem': 'GEMINI_AI',
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16.0),
+              child: PainelBuscaNecessidade(
+                apiClient: apiClient,
+                relatoInicial: 'a' * 501,
+                onSelecionarServico: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.ensureVisible(find.text('Buscar orientação'));
+      await tester.tap(find.text('Buscar orientação'));
+      await tester.pump();
+      expect(
+        find.text('Use um relato mais curto, com até 500 caracteres.'),
         findsOneWidget,
       );
       expect(chamouApi, isFalse);
+
+      // Agora informa relato válido, foca o campo e envia — teclado/foco deve ser recolhido
+      await tester.enterText(find.byType(TextField), 'remédio de pressão');
+      await tester.pump();
+      expect(tester.widget<TextField>(find.byType(TextField)).focusNode?.hasFocus, isTrue);
+
+      await tester.ensureVisible(find.text('Buscar orientação'));
+      await tester.tap(find.text('Buscar orientação'));
+      await tester.pumpAndSettle();
+
+      expect(chamouApi, isTrue);
+      expect(tester.widget<TextField>(find.byType(TextField)).focusNode?.hasFocus, isFalse);
+    });
+
+    testWidgets('deve exibir erro amigável em HTTP 429 com Retry-After e permitir tentar novamente', (tester) async {
+      int tentativas = 0;
+      final apiClient = CatalogoApiClient(
+        client: MockClient((_) async {
+          tentativas++;
+          if (tentativas == 1) {
+            return http.Response('{}', 429, headers: {'retry-after': '20'});
+          }
+          return http.Response(
+            jsonEncode({
+              'success': true,
+              'data': {
+                'termoOriginal': 'passe livre idoso',
+                'termoInterpretado': 'passe livre idoso',
+                'orientacaoGeral': 'Solicite no terminal.',
+                'servicosRecomendados': [],
+                'avisoTransparencia': 'Aviso.',
+                'origem': 'GEMINI_AI',
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(16.0),
+              child: PainelBuscaNecessidade(
+                apiClient: apiClient,
+                onSelecionarServico: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.enterText(find.byType(TextField), 'passe livre idoso');
+      await tester.tap(find.text('Buscar orientação'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('20 segundos'), findsOneWidget);
+      await tester.ensureVisible(find.text('Tentar novamente'));
+      await tester.tap(find.text('Tentar novamente'));
+      await tester.pumpAndSettle();
+
+      expect(tentativas, 2);
+      expect(find.text('Solicite no terminal.'), findsOneWidget);
     });
 
     testWidgets('deve exibir orientação GEMINI_AI, cards com motivo e badge de frescor, aviso de transparência e acionar onSelecionarServico', (tester) async {

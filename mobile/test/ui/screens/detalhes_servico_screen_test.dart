@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:informaju_mobile/core/services/abridor_link_externo.dart';
 import 'package:informaju_mobile/core/services/compartilhador_orientacao.dart';
+import 'package:informaju_mobile/core/theme/escala_texto_notifier.dart';
 import 'package:informaju_mobile/data/datasources/catalogo_api_client.dart';
 import 'package:informaju_mobile/ui/screens/detalhes_servico_screen.dart';
 
@@ -715,16 +716,26 @@ void main() {
         baseUrl: 'http://localhost:8080/api/v1',
       );
 
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final notifier = EscalaTextoNotifier(nivelInicial: NivelEscalaTexto.grande);
+
       await tester.pumpWidget(
-        MaterialApp(
-          home: MediaQuery(
-            data: const MediaQueryData(
-              size: Size(320, 640),
-              textScaler: TextScaler.linear(2.0),
-            ),
-            child: DetalhesServicoScreen(
-              servicoId: 'srv-farmacia-01',
-              apiClient: apiClient,
+        EscalaTextoScope(
+          notifier: notifier,
+          child: MaterialApp(
+            home: MediaQuery(
+              data: const MediaQueryData(
+                size: Size(320, 640),
+                textScaler: TextScaler.linear(2.6),
+                viewInsets: EdgeInsets.only(bottom: 260),
+              ),
+              child: DetalhesServicoScreen(
+                servicoId: 'srv-farmacia-01',
+                apiClient: apiClient,
+              ),
             ),
           ),
         ),
@@ -733,6 +744,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
+      expect(find.text('A+'), findsOneWidget);
       expect(find.text('Aviso sobre a fonte oficial'), findsOneWidget);
       expect(
         find.text('Informação verificada em 20 de outubro de 2026'),

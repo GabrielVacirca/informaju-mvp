@@ -120,6 +120,7 @@ class _PainelBuscaNecessidadeState extends State<PainelBuscaNecessidade> {
   void _submeter() {
     final validado = _validarRelato(_controller.text);
     if (validado == null) return;
+    FocusScope.of(context).unfocus();
     _executarBusca(validado);
   }
 

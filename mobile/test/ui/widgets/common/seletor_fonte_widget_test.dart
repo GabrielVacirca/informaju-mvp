@@ -1,3 +1,4 @@
+import 'dart:ui' show Tristate;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:informaju_mobile/core/theme.dart';
@@ -38,7 +39,7 @@ void main() {
         expect(size.height, greaterThanOrEqualTo(56.0));
       }
 
-      // No mínimo (padrao), A- deve estar desabilitado e A+ habilitado
+      // No mínimo (padrao), A- deve estar desabilitado, A+ habilitado e botão A selecionado semanticamente
       expect(
         tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'A-')).onPressed,
         isNull,
@@ -47,6 +48,10 @@ void main() {
         tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'A+')).onPressed,
         isNotNull,
       );
+      final botaoASemanticsInicial = tester.getSemantics(
+        find.widgetWithText(OutlinedButton, 'A'),
+      );
+      expect(botaoASemanticsInicial.flagsCollection.isSelected, Tristate.isTrue);
 
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
 
@@ -54,6 +59,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(notifier.nivel, NivelEscalaTexto.media);
       expect(find.textContaining('Médio (115%)'), findsOneWidget);
+      final botaoASemanticsMedia = tester.getSemantics(
+        find.widgetWithText(OutlinedButton, 'A'),
+      );
+      expect(botaoASemanticsMedia.flagsCollection.isSelected, Tristate.isFalse);
 
       await tester.tap(find.text('A+'));
       await tester.pumpAndSettle();

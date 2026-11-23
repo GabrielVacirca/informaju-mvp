@@ -53,11 +53,11 @@ class SeletorFonteWidget extends StatelessWidget {
                       semanticsLabel: 'Diminuir tamanho do texto',
                     ),
                   ),
-                  Semantics(
-                    selected: ehPadrao,
-                    child: OutlinedButton(
-                      onPressed: ativo.redefinir,
-                      style: _estiloBotao(selecionado: ehPadrao),
+                  OutlinedButton(
+                    onPressed: ativo.redefinir,
+                    style: _estiloBotao(selecionado: ehPadrao),
+                    child: Semantics(
+                      selected: ehPadrao,
                       child: const Text(
                         'A',
                         semanticsLabel: 'Restaurar tamanho padrão do texto',
