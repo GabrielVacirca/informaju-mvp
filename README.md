@@ -7,18 +7,23 @@ Este repositório é a fonte de verdade independente de ferramenta para o projet
 1. Leia [AI-START-HERE.md](AI-START-HERE.md) para entender o estado atual e como continuar.
 2. Leia [CONTEXT-MAP.md](CONTEXT-MAP.md) para localizar cada artefato.
 3. Para o guia prático de desenvolvimento e fluxo do time, consulte [MANUAL-DE-DESENVOLVIMENTO.md](docs/development/MANUAL-DE-DESENVOLVIMENTO.md).
-4. Para os playbooks específicos das Ondas 1, 2, 3 e 4, consulte os guias em `docs/features/`:
+4. Para os playbooks específicos das Ondas 1 a 5, consulte os guias em `docs/features/`:
    - [Guia da Feature 01: Busca de Serviços](docs/features/GUIA-FEATURE-01-BUSCA-DE-SERVICOS.md)
    - [Guia da Feature 02: Detalhes do Serviço](docs/features/GUIA-FEATURE-02-DETALHES-DO-SERVICO.md)
    - [Guia da Feature 03: Documentos, Requisitos e Etapas (Onda 2)](docs/features/GUIA-FEATURE-03-DOCUMENTOS-E-ETAPAS-ONDA-2.md)
    - [Guia da Feature 04: Compartilhar Orientação e Rota Estável (Onda 2)](docs/features/GUIA-FEATURE-04-COMPARTILHAR-ORIENTACAO.md)
    - [Guia da Feature 05: Canais e Locais de Atendimento (Onda 3)](docs/features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md)
    - [Guia da Feature 06: Acessibilidade e Descoberta por Necessidade (Onda 4)](docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md)
+   - [Guia da Feature 07: Linguagem Simples e Categorias (Onda 5)](docs/features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md)
 5. Para desenvolvimento, use `docs/development/BASELINE-DE-DESENVOLVIMENTO.md` como referência funcional principal.
 6. Para o contexto original do projeto, consulte `fontes-originais/Projeto MVP 4 Periodo/Docs/02-Contexto-e-Pesquisas/CONTEXTO_MASTER_PROJETO_MVP_SILVER_ECONOMY_2026_2.md`.
 
 ## Estado atual
 
+- **Atualização de 24/11/2026 (Onda 4 — 100% Concluída na `main` / PR #44; Onda 5 Aberta):**
+  - **Mobile Controles de Texto, Destaque de Data e Descoberta Assistida (Issue #41 / PR #44, merge `0e15b42`):** Implementados em Flutter `EscalaTextoNotifier` + `shared_preferences` (`1.0x`/`1.15x`/`1.30x`), `SeletorFonteWidget` ($\ge 56\text{dp}$), `BadgeDataAtualizacao` e `PainelBuscaNecessidade` com `ModoBusca` preservando contexto ao navegar para detalhes e resiliência em `320x640 @ 2.6x`. Suíte Mobile elevada para **`133/133` testes Flutter verdes** e **`0` issues no `flutter analyze`**.
+  - **Release 3 (Onda 4) Entregue:** Backend (`152/152` Maven), Web (`120/120` Vitest + build limpo), Mobile (`133/133` Flutter + analyze limpo) e CI (`9/9` Node) 100% integrados na `main`.
+  - **Onda 5 — Compreender e Explorar (Última Onda do MVP: `MVP-12` e `MVP-13`):** Documentação de contratos (`PROPOSTA-CONTRATOS-ONDA-5.md`), handoff (`HANDOFF-ONDA-5.md`), guia (`GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md`) e plano mestre (`2026-11-24-onda-5-plano-mestre.md`) consolidados; implementação iniciada pelo Marco Zero Backend (`O5-01`).
 - **Atualização de 23/11/2026 (Onda 4: Trilha Web Concluída na `main` / PR #43; Frente Mobile Liberada):**
   - **Frontend Web Controles de Fonte (A-/A+), Destaque de Data e Busca por Necessidade (Issue #40 / PR #43):** Implementados em React 19 / TypeScript o `FonteContext` (`100%` / `115%` / `130%` persistido defensivamente em `localStorage`), o `ControleFonte` (`A-`, `A`, `A+` com alvos $\ge 48\text{px}$ no `Header`), o `BadgeDataAtualizacao` nos cards e detalhes (`MVP-09`), e o `BuscaNecessidadePanel` integrado ao `App` com validação acessível (`role="alert"`), `aria-busy`, aviso transparente da IA e suporte calmo ao `FALLBACK_TEXTUAL` (`MVP-11`). Suíte Web ampliada de 88 para **`120/120` testes Vitest verdes** (25 arquivos) e build `tsc -b && vite build` limpo.
   - **Próxima Entrega (Milestone `Onda 4 - Acessibilidade e IA 1`):** Resta a trilha Mobile — **Issue #41 (`O4-03` Mobile)** em Flutter — e a validação final (`O4-04`) para fechamento da Release 3.

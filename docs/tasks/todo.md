@@ -1,8 +1,8 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 9 concluídas; Ondas 1, 2 e 3 100% concluídas na `main`; Onda 4 (Release 3): Backend (Issue #39 / PR #42, 152 testes Maven) e Frontend Web (Issue #40 / PR #43, 120 testes Vitest em 25 arquivos + build limpo) concluídos na `main`; resta a Issue #41 (Mobile em Flutter) e a validação final `O4-04`.  
-**Atualizado em:** 23/11/2026
+**Status:** Tarefas 1 a 9 concluídas; Ondas 1, 2, 3 e 4 100% concluídas na `main`; Onda 5 (Release 4 / Fechamento do MVP: `MVP-12` e `MVP-13`) aberta com implementação iniciada pelo Marco Zero Backend (`O5-01`).  
+**Atualizado em:** 24/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
 
@@ -242,11 +242,11 @@
 - [x] Fluxo ponta a ponta da **Release 2** (`F09`, `F10`) validado sem dependência de IA (`CT-O3-12`) e revisado por Gabriel Vacirca.
 - [x] Ambiente Docker Compose configurado para testes de usabilidade humana com voluntários 50+.
 
-## Onda 4: Acessibilidade e Descoberta por Necessidade — Release 3 (Em Andamento)
+## Onda 4: Acessibilidade e Descoberta por Necessidade — Release 3 (100% Concluída na `main` — PRs #42, #43 e #44)
 
 **Plano associado:** `docs/superpowers/plans/2026-11-17-onda-4-plano-mestre.md`  
-**Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md` (v0.1.0), `docs/design/HANDOFF-ONDA-4.md` (v0.1.0), `docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md` (v1.0.0), `docs/tasks/ISSUES-ONDA-4.md`  
-**Status:** Backend (`O4-01` / PR #42) e Frontend Web (`O4-02` / PR #43) concluídos na `main`. Resta a trilha Mobile (**Issue #41 / `O4-03`**) e a validação final (`O4-04`) para fechamento da Release 3.
+**Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md` (v1.0.0), `docs/design/HANDOFF-ONDA-4.md` (v0.1.0), `docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md` (v1.0.0), `docs/tasks/ISSUES-ONDA-4.md`  
+**Status:** 100% concluída na `main` (PRs #42, #43 e #44 mesclados). Todas as 4 suítes verdes (152 Backend, 120 Web + build limpo, 133 Mobile + 0 issues analyze, 9 CI).
 
 ### Pré-requisitos de Entrada:
 - [x] Conclusão integral da Release 2 na `main` (PRs #36, #37 e #38).
@@ -257,8 +257,20 @@
 ### Tarefas / Issues Planejadas por Raia:
 - [x] **Issue #39 / `O4-01` ([Onda 4 - Backend] Endpoint de Busca por Necessidade com Gemini, Fallback Resiliente e Data de Atualização):** Endpoint `POST /api/v1/servicos/busca-necessidade` com `ApiResponse<NecessidadeBuscaResponse>`, integração resiliente com Google Gemini (`gemini-3.5-flash-lite`), header `x-goog-api-key`, schema restrito, fallback silencioso para `pg_trgm`, salvaguarda estrita anti-alucinação no banco, campos de data formatada (`dataAtualizacaoFormatada`, `diasDesdeAtualizacao`, `rotuloAtualizacao`) em `ResumoServicoDto` e `DetalheServicoDto`, e Dockerfiles ajustados. *(Concluída — PR #42 mesclado na `main` em `25b5d33`, 152/152 testes Maven verdes).*
 - [x] **Issue #40 / `O4-02` ([Onda 4 - Web] Controles de Tamanho de Texto (A-/A+), Destaque de Data e Busca por Necessidade):** `FonteContext` com escala `100%`/`115%`/`130%` persistida defensivamente em `localStorage`, `ControleFonte` (`A-`/`A`/`A+`, alvos $\ge 48\text{px}$, `role="status"`), `BadgeDataAtualizacao` nos cards e detalhes, e `BuscaNecessidadePanel` integrado ao `App` com validação acessível (`role="alert"`), `aria-busy`, aviso transparente da IA e banner calmo para `FALLBACK_TEXTUAL`. *(Concluída — PR #43 mesclado na `main` em `7699235`, 120/120 testes Vitest verdes em 25 arquivos e build limpo).*
-- [ ] **Issue #41 / `O4-03` ([Onda 4 - Mobile] Controles de Tamanho de Texto, Destaque de Data e Descoberta Assistida em Flutter):** Seletor de escala de texto acessível, destaque de data de atualização, aba/painel de busca por necessidade assistida com tratamento de status `FALLBACK_TEXTUAL` e testes Flutter. *(🚀 LIBERADA PARA DESENVOLVIMENTO — Próxima Issue Prioritária da Onda 4)*
-- [ ] **Issue `O4-04` ([Onda 4 - Qualidade] Validação Ponta a Ponta e Matriz de Conformidade CT-O4-01 a CT-O4-12):** Execução de testes de integração, simulação de falha/timeout de IA para garantia de fallback, verificação de contraste em fontes ampliadas e conformidade da Release 3.
+- [x] **Issue #41 / `O4-03` ([Onda 4 - Mobile] Controles de Tamanho de Texto, Destaque de Data e Descoberta Assistida em Flutter):** `EscalaTextoNotifier` + `shared_preferences`, `SeletorFonteWidget` ($\ge 56\text{dp}$), `BadgeDataAtualizacao` e `PainelBuscaNecessidade` com `ModoBusca`, preservação de contexto e resiliência `320x640 @ 2.6x`. *(Concluída — PR #44 mesclado na `main` em `0e15b42`, 133/133 testes Flutter verdes e 0 issues no `flutter analyze`).*
+- [x] **Issue `O4-04` ([Onda 4 - Qualidade] Validação Ponta a Ponta e Matriz de Conformidade CT-O4-01 a CT-O4-12):** Todas as 4 suítes verdes e revisão independente aplicada em Backend, Web e Mobile; Release 3 encerrada.
+
+## Onda 5: Compreender e Explorar — Release 4 / Fechamento do MVP (Em Andamento)
+
+**Plano associado:** `docs/superpowers/plans/2026-11-24-onda-5-plano-mestre.md`  
+**Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md` (v1.0.0), `docs/design/HANDOFF-ONDA-5.md` (v1.0.0), `docs/features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md` (v1.0.0), `docs/tasks/ISSUES-ONDA-5.md`  
+**Status:** Documentação de contratos, handoff, guia e plano mestre consolidada; implementação iniciada pelo Marco Zero Backend (`O5-01`).
+
+### Tarefas / Issues Planejadas por Raia:
+- [ ] **`O5-01` ([Onda 5 - Backend] Categorias de Serviços e Orientação em Linguagem Simples com Gemini + Fallback):** Script `05-add-categorias-servicos.sql`, `GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos`, `categoriaSlug`/`categoriaNome` nos DTOs e `POST /api/v1/servicos/{servicoId}/linguagem-simples` com Gemini e `FALLBACK_ESTRUTURADO`. *(🚀 EM DESENVOLVIMENTO)*
+- [ ] **`O5-02` ([Onda 5 - Web] Exploração por Categorias e Orientação em Linguagem Simples em React 19):** `ListaCategorias` ($\ge 48\text{px}$, `aria-pressed`) e `OrientacaoLinguagemSimples` em `DetalheServicoPage`.
+- [ ] **`O5-03` ([Onda 5 - Mobile] Exploração por Categorias e Orientação em Linguagem Simples em Flutter):** `ListaCategoriasWidget` ($\ge 56\text{dp}$, `Semantics(selected)`) e `OrientacaoLinguagemSimplesCard` em `DetalhesServicoScreen`.
+- [ ] **`O5-04` ([Onda 5 - Qualidade] Validação Ponta a Ponta e Fechamento do MVP):** Conferência `CT-O5-01` a `CT-O5-12` e encerramento das 5 ondas do MVP.
 
 
 

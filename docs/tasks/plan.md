@@ -1,8 +1,8 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
 **Versão:** 1.0.0
-**Status:** Tarefas 1 a 9 aprovadas; Ondas 1, 2 e 3 100% concluídas na `main`; Onda 4 (Release 3): Backend (Issue #39 / PR #42, 152 testes Maven) e Frontend Web (Issue #40 / PR #43, 120 testes Vitest + build limpo) concluídos na `main`; resta a Issue #41 (Mobile em Flutter) para fechar as implementações da Release 3.
-**Atualizado em:** 23/11/2026
+**Status:** Tarefas 1 a 9 aprovadas; Ondas 1, 2, 3 e 4 100% concluídas na `main`; Onda 5 (Release 4 / Fechamento do MVP: `MVP-12` e `MVP-13`) aberta e em implementação a partir do Marco Zero Backend (`O5-01`).
+**Atualizado em:** 24/11/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
 ## Visão geral
@@ -102,7 +102,15 @@ escolhas técnicas e setup do repositório
 
 ## Próxima ação
 
-**Atualização de 23/11/2026 (Onda 4 — Trilha Web Concluída na `main` via PR #43 / Issue #40):**
+**Atualização de 24/11/2026 (Onda 4 — 100% Concluída na `main` via PR #44 / Issue #41; Onda 5 — Última Onda do MVP Aberta):**
+- **Issue #41 (`O4-03` Mobile) concluída e mesclada na `main` (`0e15b42`):**
+  - Implementados `EscalaTextoNotifier` + `shared_preferences`, `SeletorFonteWidget` ($\ge 56\text{dp}$), `BadgeDataAtualizacao`, `PainelBuscaNecessidade` com `ModoBusca` e resiliência `320x640 @ 2.6x`.
+  - Suíte Mobile ampliada de 97 para **`133/133` testes Flutter verdes** e **`0` issues no `flutter analyze`**, fechando 100% da **Onda 4 (Release 3)**.
+- **Onda 5 — Compreender e Explorar (Release 4 / Fechamento do MVP: `MVP-12` e `MVP-13`):**
+  - Documentação consolidada: [`PROPOSTA-CONTRATOS-ONDA-5.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md), [`HANDOFF-ONDA-5.md`](../design/HANDOFF-ONDA-5.md), [`GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md`](../features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md), [`2026-11-24-onda-5-plano-mestre.md`](../superpowers/plans/2026-11-24-onda-5-plano-mestre.md) e [`ISSUES-ONDA-5.md`](ISSUES-ONDA-5.md).
+- **Próximo Passo:** Implementação do Marco Zero Backend (`O5-01`), seguido por Web (`O5-02`), Mobile (`O5-03`) e validação final (`O5-04`).
+
+**Registro anterior — 23/11/2026 (Onda 4 — Trilha Web Concluída na `main` via PR #43 / Issue #40):**
 - **Issue #40 (`O4-02` Web) concluída e mesclada na `main` (`7699235`):**
   - Implementados `FonteContext` (escala `100%`/`115%`/`130%` com persistência defensiva em `localStorage`), `ControleFonte` (`A-`/`A`/`A+` com alvos $\ge 48\text{px}$ no `Header`), `BadgeDataAtualizacao` (em `ServiceCard` e `DetalheServicoPage`), cliente `buscarPorNecessidade` e painel `BuscaNecessidadePanel` integrado ao `App` com validação acessível (`role="alert"`), `aria-busy`, aviso transparente da IA e banner calmo para `FALLBACK_TEXTUAL`.
   - Suíte Web ampliada de 88 para **`120/120` testes Vitest verdes** (25 arquivos) e build `tsc -b && vite build` 100% limpo.

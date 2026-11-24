@@ -480,8 +480,30 @@ flowchart TD
 | :---: | :--- | :---: | :--- | :--- | :--- | :---: |
 | **1ª (Marco Zero)** | **`O4-01`** Backend Busca por Necessidade, Gemini e Fallback (Issue #39) | Backend / IA | Ninguém (`main` atual) | Ninguém | Cria `POST /api/v1/servicos/busca-necessidade`, integração com `gemini-3.5-flash-lite`, fallback imediato para `pg_trgm`, salvaguarda de IDs no banco, e expõe `dataAtualizacaoFormatada` e frescor em DTOs. | ✅ **Concluída** (PR #42, 152/152 testes) |
 | **2ª (Paralela)** | **`O4-02`** Web Controles A-/A+, Destaque Data e Busca Necessidade (Issue #40) | Web | **`O4-01`** | **`O4-03`** | Adiciona controles `A-` / `A` / `A+` persistentes (`FonteContext` / `ControleFonte`), `BadgeDataAtualizacao`, e `BuscaNecessidadePanel` com suporte a IA e `FALLBACK_TEXTUAL`. | ✅ **Concluída** (PR #43, 120/120 testes) |
-| **2ª (Próxima)** | **`O4-03`** Mobile Escala de Fonte, Destaque Data e Busca Assistida (Issue #41) | Mobile | **`O4-01`** | Ninguém (última do Lote 2) | Cria seletor acessível de escala de texto, badge de frescor de informação, aba/painel de busca por necessidade e suporte nativo ao status `FALLBACK_TEXTUAL`. | 🚀 **Liberada (Próxima entrega)** (Issue #41) |
-| **3ª (Final)** | **`O4-04`** Validação Ponta a Ponta e Resiliência Onda 4 | QA / Integração | **`O4-02`** e **`O4-03`** | Ninguém | Executa todas as suítes verdes, simula falha do Gemini (offline/timeout) validando fallback funcional e confere critérios `CT-O4-01` a `CT-O4-12`. | ⏳ **Aguardando O4-03** |
+| **2ª (Paralela)** | **`O4-03`** Mobile Escala de Fonte, Destaque Data e Busca Assistida (Issue #41) | Mobile | **`O4-01`** | **`O4-02`** | Cria `EscalaTextoNotifier` + `shared_preferences`, `SeletorFonteWidget` ($\ge 56\text{dp}$), `BadgeDataAtualizacao` e `PainelBuscaNecessidade` com `ModoBusca` e resiliência `320x640 @ 2.6x`. | ✅ **Concluída** (PR #44, 133/133 testes) |
+| **3ª (Final)** | **`O4-04`** Validação Ponta a Ponta e Resiliência Onda 4 | QA / Integração | **`O4-02`** e **`O4-03`** | Ninguém | Executa todas as 4 suítes verdes, valida fallback e critérios `CT-O4-01` a `CT-O4-12`. | ✅ **Concluída** (Release 3 Entregue) |
+
+---
+
+### Mapa de Dependências e Ordem de Prioridade (Onda 5 — Compreender e Explorar / Release 4 — Fechamento do MVP)
+
+Com as **Releases 1, 2 e 3 (Ondas 1 a 4) 100% integradas na `main`**, a **Onda 5** encerra o escopo funcional aprovado do MVP com **Explorar Serviços por Categoria (`MVP-13`)** e **Receber Orientação em Linguagem Simples (`MVP-12`)**.
+
+> 📖 **Playbooks e Especificação da Onda 5:**
+> - 📑 **Guia Prático da Feature 07 (Linguagem Simples & Categorias):** [GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md](../features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md)
+> - 📋 **Issues Prontas:** [ISSUES-ONDA-5.md](../tasks/ISSUES-ONDA-5.md)
+> - 📄 **Contrato Retrocompatível:** [PROPOSTA-CONTRATOS-ONDA-5.md](arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md)
+> - 🎨 **Handoff Visual & Acessibilidade 50+:** [HANDOFF-ONDA-5.md](../design/HANDOFF-ONDA-5.md)
+> - 🎯 **Plano Mestre de Implementação TDD:** [2026-11-24-onda-5-plano-mestre.md](../superpowers/plans/2026-11-24-onda-5-plano-mestre.md)
+
+#### Guia de Priorização para o Time (Onda 5):
+
+| Prioridade | Tarefa / Issue | Camada | Depende de quem? | Pode rodar em paralelo com? | O que entrega? | Status |
+| :---: | :--- | :---: | :--- | :--- | :--- | :---: |
+| **1ª (Marco Zero)** | **`O5-01`** Backend Categorias + Linguagem Simples (Gemini & Fallback) | Backend / IA | Ninguém (`main` atual) | Ninguém | Script `05-add-categorias-servicos.sql`, `GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos` e `POST /api/v1/servicos/{servicoId}/linguagem-simples` com Gemini e `FALLBACK_ESTRUTURADO`. | 🚀 **Em desenvolvimento** |
+| **2ª (Paralela)** | **`O5-02`** Web Categorias e Linguagem Simples | Web | **`O5-01`** | **`O5-03`** | `ListaCategorias` ($\ge 48\text{px}$, `aria-pressed`) na busca e `OrientacaoLinguagemSimples` na tela de detalhes. | ⏳ **Aguardando O5-01** |
+| **2ª (Paralela)** | **`O5-03`** Mobile Categorias e Linguagem Simples | Mobile | **`O5-01`** | **`O5-02`** | `ListaCategoriasWidget` ($\ge 56\text{dp}$, `Semantics(selected)`) e `OrientacaoLinguagemSimplesCard` em Flutter. | ⏳ **Aguardando O5-01** |
+| **3ª (Final)** | **`O5-04`** Validação Ponta a Ponta e Fechamento do MVP | QA / Integração | **`O5-02`** e **`O5-03`** | Ninguém | Conferência `CT-O5-01` a `CT-O5-12` e encerramento das 5 ondas do MVP. | ⏳ **Aguardando O5-02/O5-03** |
 
 ---
 

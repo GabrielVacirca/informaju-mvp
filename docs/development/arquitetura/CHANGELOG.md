@@ -1,5 +1,26 @@
 # Changelog de Arquitetura
 
+## [1.0.54] - 2026-11-24
+
+### Abertura Oficial da Onda 5 (Release 4 / Fechamento do MVP): Linguagem Simples (`MVP-12`) e Categorias (`MVP-13`)
+
+- **Especificação e Contratos da Última Onda do MVP:**
+  - Criado `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md` (v1.0.0) definindo:
+    - Evolução do catálogo com `categoria_slug`, `categoria_nome` e `categoria_descricao` (`scripts/db/05-add-categorias-servicos.sql`), endpoint `GET /api/v1/categorias` e filtro opcional retrocompatível `?categoria=` em `GET /api/v1/servicos`.
+    - Novo endpoint `POST /api/v1/servicos/{servicoId}/linguagem-simples` com integração resiliente ao Gemini (`GEMINI_AI`), salvaguardas anti-alucinação, preenchimento exclusivo de `fontesOficiais` a partir do banco e fallback determinístico `FALLBACK_ESTRUTURADO`.
+    - Critérios verificáveis `CT-O5-01` a `CT-O5-12`.
+  - Criados `docs/design/HANDOFF-ONDA-5.md`, `docs/features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md`, `docs/superpowers/plans/2026-11-24-onda-5-plano-mestre.md` e `docs/tasks/ISSUES-ONDA-5.md`.
+  - Atualizados `AGENTS.md`, `AI-START-HERE.md`, `README.md`, `CONTEXT-MAP.md`, `docs/tasks/todo.md`, `docs/tasks/plan.md` e `docs/development/MANUAL-DE-DESENVOLVIMENTO.md`.
+
+## [1.0.53] - 2026-11-24
+
+### Conclusão Integral da Onda 4 (Release 3) na `main`: Trilha Mobile (Issue #41 / PR #44)
+
+- **Issue #41 Concluída ([Onda 4 - Mobile] Controles de Tamanho de Texto, Destaque de Data e Descoberta Assistida em Flutter — PR #44 / `0e15b42`):**
+  - Implementados `EscalaTextoNotifier` + `EscalaTextoScope` com persistência em `shared_preferences` (`1.0x`/`1.15x`/`1.30x`), `SeletorFonteWidget` ($\ge 56\text{dp}$), `BadgeDataAtualizacao` e `PainelBuscaNecessidade` com `ModoBusca` preservando contexto ao navegar para detalhes e resiliência em `320x640 @ 2.6x`.
+  - Suíte Mobile elevada de 97 para **`133/133` testes Flutter verdes** e **`0` issues no `flutter analyze`**.
+- **Fechamento da Release 3 (Onda 4):** Backend (`152/152` Maven), Web (`120/120` Vitest + build limpo), Mobile (`133/133` Flutter + analyze limpo) e CI (`9/9` Node) 100% integrados na `main`.
+
 ## [1.0.52] - 2026-11-23
 
 ### Trilha Web da Onda 4 (Release 3) na `main`: Controles A-/A+, Destaque de Data e Busca por Necessidade (Issue #40 / PR #43)

@@ -20,7 +20,20 @@ Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Ed
 
 ## Onde o projeto parou
 
-**Ponto de parada atualizado — 23/11/2026 (Onda 4: Backend PR #42 e Frontend Web PR #43 Concluídos na `main`; Frente Mobile Liberada):** As duas primeiras entregas da **Onda 4 — Acessibilidade e Descoberta por Necessidade (Release 3: `MVP-09`, `MVP-10` e `MVP-11`)** foram concluídas e integradas na `main`:
+**Ponto de parada atualizado — 24/11/2026 (Onda 4 100% Concluída na `main` com PR #44; Onda 5 — Última Onda do MVP Aberta e em Implementação):**
+- **Fechamento Integral da Onda 4 (Release 3: `MVP-09`, `MVP-10` e `MVP-11`):**
+  - **Issue #39 / PR #42 (`O4-01` Backend, merge `25b5d33`):** Endpoint `POST /api/v1/servicos/busca-necessidade` com `gemini-3.5-flash-lite`, fallback resiliente `pg_trgm`, salvaguarda anti-alucinação e campos de data formatada/frescor nos DTOs (`152/152` testes Maven).
+  - **Issue #40 / PR #43 (`O4-02` Web, merge `7699235`):** `FonteContext` (`100%`/`115%`/`130%`), `ControleFonte` (`A-`/`A`/`A+` $\ge 48\text{px}$), `BadgeDataAtualizacao` e `BuscaNecessidadePanel` (`120/120` testes Vitest em 25 arquivos + build limpo).
+  - **Issue #41 / PR #44 (`O4-03` Mobile, merge `0e15b42`):** `EscalaTextoNotifier` + `shared_preferences`, `SeletorFonteWidget` ($\ge 56\text{dp}$), `BadgeDataAtualizacao` e `PainelBuscaNecessidade` com `ModoBusca` e resiliência `320x640 @ 2.6x` (`133/133` testes Flutter + `0` issues no `flutter analyze`).
+- **Onda 5 — Compreender e Explorar (Release 4 / Fechamento do MVP: `MVP-12` e `MVP-13`):**
+  - Contratos: [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md`](docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md).
+  - Handoff Visual e Acessibilidade 50+: [`docs/design/HANDOFF-ONDA-5.md`](docs/design/HANDOFF-ONDA-5.md).
+  - Guia Prático da Feature 07: [`docs/features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md`](docs/features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md).
+  - Plano Mestre TDD: [`docs/superpowers/plans/2026-11-24-onda-5-plano-mestre.md`](docs/superpowers/plans/2026-11-24-onda-5-plano-mestre.md).
+  - Catálogo de Issues: [`docs/tasks/ISSUES-ONDA-5.md`](docs/tasks/ISSUES-ONDA-5.md).
+- **Próximo Passo Imediato:** Implementação do Marco Zero Backend (`O5-01`: categorias `GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos` e orientação em linguagem simples `POST /api/v1/servicos/{servicoId}/linguagem-simples`), seguido por Web (`O5-02`), Mobile (`O5-03`) e fechamento (`O5-04`).
+
+**Registro anterior — 23/11/2026 (Onda 4: Backend PR #42 e Frontend Web PR #43 Concluídos na `main`; Frente Mobile Liberada):** As duas primeiras entregas da **Onda 4 — Acessibilidade e Descoberta por Necessidade (Release 3: `MVP-09`, `MVP-10` e `MVP-11`)** foram concluídas e integradas na `main`:
 - **Issue #39 / PR #42 (`O4-01` Backend, merge `25b5d33`):** Endpoint `POST /api/v1/servicos/busca-necessidade` com `gemini-3.5-flash-lite`, header `x-goog-api-key`, fallback resiliente para `pg_trgm`, salvaguarda estrita anti-alucinação no banco, e DTOs `ResumoServicoDto` e `DetalheServicoDto` estendidos com `dataAtualizacaoFormatada`, `diasDesdeAtualizacao` e `rotuloAtualizacao`. Suíte Backend em **`152/152` testes Maven verdes**.
 - **Issue #40 / PR #43 (`O4-02` Web, merge `7699235`):** Implementados em React 19 / TypeScript o `FonteContext` com escala `100%` / `115%` / `130%` persistida defensivamente em `localStorage`, o componente `ControleFonte` (`A-`, `A`, `A+` com alvos $\ge 48\text{px}$ e `role="status"` no `Header`), o `BadgeDataAtualizacao` em `ServiceCard` e `DetalheServicoPage`, e o `BuscaNecessidadePanel` integrado ao `App` com validação acessível (`role="alert"`), `aria-busy`, aviso de transparência da IA e banner calmo para `FALLBACK_TEXTUAL`. Suíte Web elevada para **`120/120` testes Vitest verdes** (25 arquivos) e build `tsc -b && vite build` limpo.
 - **Trilha Restante da Onda 4 (Milestone `Onda 4 - Acessibilidade e IA 1`):**

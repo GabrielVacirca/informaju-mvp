@@ -1,7 +1,7 @@
 # Issues Prontas para os Devs — Onda 4 (Acessibilidade e Descoberta por Necessidade / Release 3)
 
 **Milestone no GitHub:** `Onda 4 - Acessibilidade e IA 1` (Milestone #5)  
-**Status na `main` (23/11/2026):** Backend (`O4-01` / Issue #39 / PR #42, 152 testes Maven) e Frontend Web (`O4-02` / Issue #40 / PR #43, 120 testes Vitest + build limpo) 100% concluídos e integrados na `main`. Resta a trilha Mobile (**Issue #41 / `O4-03`**) como próxima entrega prioritária da equipe.  
+**Status na `main` (24/11/2026):** **100% CONCLUÍDA NA `main`** — Backend (`O4-01` / Issue #39 / PR #42, `152/152` testes Maven), Frontend Web (`O4-02` / Issue #40 / PR #43, `120/120` testes Vitest + build limpo) e Frontend Mobile (`O4-03` / Issue #41 / PR #44, `133/133` testes Flutter + `0` issues no `flutter analyze`) integrados ao tronco principal. Próxima fase aberta em [`ISSUES-ONDA-5.md`](ISSUES-ONDA-5.md).  
 **Base documental:**
 - [`docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md`](../features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md) (v1.0.0)
 - [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-4.md) (v1.0.0)
