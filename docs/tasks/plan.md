@@ -1,7 +1,7 @@
 # Plano de Consolidação Arquitetural: Governança de Publicação
 
 **Versão:** 1.0.0
-**Status:** Tarefas 1 a 9 aprovadas; Ondas 1, 2, 3 e 4 100% concluídas na `main`; Onda 5 (Release 4 / Fechamento do MVP: `MVP-12` e `MVP-13`) aberta e em implementação a partir do Marco Zero Backend (`O5-01`).
+**Status:** Tarefas 1 a 9 aprovadas; Ondas 1, 2, 3 e 4 100% concluídas na `main`; Onda 5 (Release 4 / Fechamento do MVP: `MVP-12` e `MVP-13`) aberta com Issues #45, #46 e #47 no GitHub (`Onda 5 - Compreensao e IA 2`).
 **Atualizado em:** 24/11/2026
 **Especificação de origem:** `development/arquitetura/ESPEC-POLITICA-DE-PUBLICACAO.md`
 
@@ -108,7 +108,11 @@ escolhas técnicas e setup do repositório
   - Suíte Mobile ampliada de 97 para **`133/133` testes Flutter verdes** e **`0` issues no `flutter analyze`**, fechando 100% da **Onda 4 (Release 3)**.
 - **Onda 5 — Compreender e Explorar (Release 4 / Fechamento do MVP: `MVP-12` e `MVP-13`):**
   - Documentação consolidada: [`PROPOSTA-CONTRATOS-ONDA-5.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md), [`HANDOFF-ONDA-5.md`](../design/HANDOFF-ONDA-5.md), [`GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md`](../features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md), [`2026-11-24-onda-5-plano-mestre.md`](../superpowers/plans/2026-11-24-onda-5-plano-mestre.md) e [`ISSUES-ONDA-5.md`](ISSUES-ONDA-5.md).
-- **Próximo Passo:** Implementação do Marco Zero Backend (`O5-01`), seguido por Web (`O5-02`), Mobile (`O5-03`) e validação final (`O5-04`).
+  - **Issues abertas no GitHub Projects (Milestone `Onda 5 - Compreensao e IA 2`):**
+    - [ ] [Issue #45 (`O5-01` Backend)](https://github.com/GabrielVacirca/informaju-mvp/issues/45): Categorias de Serviços e Orientação em Linguagem Simples com Gemini e Fallback. *(🚀 Liberada — 1ª Prioridade / Marco Zero)*
+    - [ ] [Issue #46 (`O5-02` Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/46): Exploração por Categorias e Orientação em Linguagem Simples em React 19. *(⏳ Aguardando Issue #45)*
+    - [ ] [Issue #47 (`O5-03` Mobile)](https://github.com/GabrielVacirca/informaju-mvp/issues/47): Exploração por Categorias e Orientação em Linguagem Simples em Flutter. *(⏳ Aguardando Issue #45)*
+- **Próximo Passo:** Desenvolvimento do Marco Zero Backend na **[Issue #45](https://github.com/GabrielVacirca/informaju-mvp/issues/45)** pela equipe, seguido em paralelo por **#46 (Web)** e **#47 (Mobile)** e validação final (`O5-04`).
 
 **Registro anterior — 23/11/2026 (Onda 4 — Trilha Web Concluída na `main` via PR #43 / Issue #40):**
 - **Issue #40 (`O4-02` Web) concluída e mesclada na `main` (`7699235`):**

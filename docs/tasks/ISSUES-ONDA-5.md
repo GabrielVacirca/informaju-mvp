@@ -1,7 +1,7 @@
 # Issues Prontas para os Devs — Onda 5 (Compreender e Explorar / Release 4 — Fechamento do MVP)
 
-**Milestone no GitHub:** `Onda 5 - Compreensao e IA 2`  
-**Status (24/11/2026):** Onda 4 100% concluída na `main` (PRs #42, #43 e #44). Onda 5 aberta com Marco Zero Backend (`O5-01`) em desenvolvimento imediato.  
+**Milestone no GitHub:** `Onda 5 - Compreensao e IA 2` (Milestone #6)  
+**Status (24/11/2026):** Onda 4 100% concluída na `main` (PRs #42, #43 e #44). Issues **#45 (`O5-01`)**, **#46 (`O5-02`)** e **#47 (`O5-03`)** criadas no GitHub e vinculadas ao Projeto 2 (`InformAju - MVP`). **Issue #45 (Backend)** liberada como 1ª prioridade do time!  
 **Base documental:**
 - [`docs/features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md`](../features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md) (v1.0.0)
 - [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md) (v1.0.0)
@@ -14,16 +14,16 @@
 ## Ordem de Execução e Paralelismo
 
 1. **Lote 1 (Marco Zero da Onda 5 — Backend):**
-   - **`O5-01` (Backend):** Categorias (`GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos`, script SQL `05-add-categorias-servicos.sql`) + Orientação em Linguagem Simples (`POST /api/v1/servicos/{servicoId}/linguagem-simples` com Gemini e `FALLBACK_ESTRUTURADO`). *(🚀 EM DESENVOLVIMENTO — 1ª Prioridade)*
-2. **Lote 2 (Clientes — Web e Mobile em paralelo após `O5-01`):**
-   - **`O5-02` (Web):** Exploração por categorias na busca + painel *"Explicar em linguagem mais simples"* na tela de detalhes em React 19.
-   - **`O5-03` (Mobile):** Exploração por categorias + orientação em linguagem simples em Flutter 3.29+ (`>= 56dp`, `320dp @ 200%`).
+   - **[Issue #45 (`O5-01` Backend)](https://github.com/GabrielVacirca/informaju-mvp/issues/45):** Categorias (`GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos`, script SQL `05-add-categorias-servicos.sql`) + Orientação em Linguagem Simples (`POST /api/v1/servicos/{servicoId}/linguagem-simples` com Gemini e `FALLBACK_ESTRUTURADO`). *(🚀 LIBERADA PARA DESENVOLVIMENTO — 1ª Prioridade / Marco Zero)*
+2. **Lote 2 (Clientes — Web e Mobile em paralelo após Issue #45):**
+   - **[Issue #46 (`O5-02` Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/46):** Exploração por categorias na busca + painel *"Explicar em linguagem mais simples"* na tela de detalhes em React 19. *(⏳ Aguardando Issue #45)*
+   - **[Issue #47 (`O5-03` Mobile)](https://github.com/GabrielVacirca/informaju-mvp/issues/47):** Exploração por categorias + orientação em linguagem simples em Flutter 3.29+ (`>= 56dp`, `320dp @ 200%`). *(⏳ Aguardando Issue #45)*
 3. **Lote 3 (Fechamento do MVP):**
    - **`O5-04` (Qualidade & Fechamento do MVP):** Validação ponta a ponta das 4 suítes, conferência `CT-O5-01` a `CT-O5-12` e encerramento das 5 ondas do MVP.
 
 ---
 
-## 1. [Onda 5 - Backend] Categorias de Serviços e Orientação em Linguagem Simples com Gemini + Fallback (`O5-01`)
+## 1. [Onda 5 - Backend] Categorias de Serviços e Orientação em Linguagem Simples com Gemini + Fallback (`O5-01` — [Issue #45](https://github.com/GabrielVacirca/informaju-mvp/issues/45))
 
 - **Labels sugeridas:** `onda-5`, `backend`, `database`, `ai`, `mastigada`
 - **Milestone:** `Onda 5 - Compreensao e IA 2`
@@ -41,7 +41,7 @@
 
 ---
 
-## 2. [Onda 5 - Web] Exploração por Categorias e Orientação em Linguagem Simples em React 19 (`O5-02`)
+## 2. [Onda 5 - Web] Exploração por Categorias e Orientação em Linguagem Simples em React 19 (`O5-02` — [Issue #46](https://github.com/GabrielVacirca/informaju-mvp/issues/46))
 
 - **Labels sugeridas:** `onda-5`, `frontend-web`, `accessibility`, `ai`, `mastigada`
 - **Milestone:** `Onda 5 - Compreensao e IA 2`
@@ -58,7 +58,7 @@
 
 ---
 
-## 3. [Onda 5 - Mobile] Exploração por Categorias e Orientação em Linguagem Simples em Flutter (`O5-03`)
+## 3. [Onda 5 - Mobile] Exploração por Categorias e Orientação em Linguagem Simples em Flutter (`O5-03` — [Issue #47](https://github.com/GabrielVacirca/informaju-mvp/issues/47))
 
 - **Labels sugeridas:** `onda-5`, `mobile`, `accessibility`, `ai`, `mastigada`
 - **Milestone:** `Onda 5 - Compreensao e IA 2`

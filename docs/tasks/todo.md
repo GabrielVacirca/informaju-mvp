@@ -1,7 +1,7 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 9 concluídas; Ondas 1, 2, 3 e 4 100% concluídas na `main`; Onda 5 (Release 4 / Fechamento do MVP: `MVP-12` e `MVP-13`) aberta com implementação iniciada pelo Marco Zero Backend (`O5-01`).  
+**Status:** Tarefas 1 a 9 concluídas; Ondas 1, 2, 3 e 4 100% concluídas na `main`; Onda 5 (Release 4 / Fechamento do MVP: `MVP-12` e `MVP-13`) aberta com Issues #45, #46 e #47 no GitHub (`Onda 5 - Compreensao e IA 2`).  
 **Atualizado em:** 24/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
@@ -264,12 +264,12 @@
 
 **Plano associado:** `docs/superpowers/plans/2026-11-24-onda-5-plano-mestre.md`  
 **Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md` (v1.0.0), `docs/design/HANDOFF-ONDA-5.md` (v1.0.0), `docs/features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md` (v1.0.0), `docs/tasks/ISSUES-ONDA-5.md`  
-**Status:** Documentação de contratos, handoff, guia e plano mestre consolidada; implementação iniciada pelo Marco Zero Backend (`O5-01`).
+**Status:** Documentação de contratos, handoff, guia e plano mestre consolidada; Issues **#45 (`O5-01`)**, **#46 (`O5-02`)** e **#47 (`O5-03`)** abertas no GitHub e vinculadas ao Projeto 2 (`InformAju - MVP`).
 
 ### Tarefas / Issues Planejadas por Raia:
-- [ ] **`O5-01` ([Onda 5 - Backend] Categorias de Serviços e Orientação em Linguagem Simples com Gemini + Fallback):** Script `05-add-categorias-servicos.sql`, `GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos`, `categoriaSlug`/`categoriaNome` nos DTOs e `POST /api/v1/servicos/{servicoId}/linguagem-simples` com Gemini e `FALLBACK_ESTRUTURADO`. *(🚀 EM DESENVOLVIMENTO)*
-- [ ] **`O5-02` ([Onda 5 - Web] Exploração por Categorias e Orientação em Linguagem Simples em React 19):** `ListaCategorias` ($\ge 48\text{px}$, `aria-pressed`) e `OrientacaoLinguagemSimples` em `DetalheServicoPage`.
-- [ ] **`O5-03` ([Onda 5 - Mobile] Exploração por Categorias e Orientação em Linguagem Simples em Flutter):** `ListaCategoriasWidget` ($\ge 56\text{dp}$, `Semantics(selected)`) e `OrientacaoLinguagemSimplesCard` em `DetalhesServicoScreen`.
+- [ ] **[Issue #45](https://github.com/GabrielVacirca/informaju-mvp/issues/45) / `O5-01` ([Onda 5 - Backend] Categorias de Serviços e Orientação em Linguagem Simples com Gemini + Fallback):** Script `05-add-categorias-servicos.sql`, `GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos`, `categoriaSlug`/`categoriaNome` nos DTOs e `POST /api/v1/servicos/{servicoId}/linguagem-simples` com Gemini e `FALLBACK_ESTRUTURADO`. *(🚀 LIBERADA PARA DESENVOLVIMENTO — 1ª Prioridade / Marco Zero)*
+- [ ] **[Issue #46](https://github.com/GabrielVacirca/informaju-mvp/issues/46) / `O5-02` ([Onda 5 - Web] Exploração por Categorias e Orientação em Linguagem Simples em React 19):** `ListaCategorias` ($\ge 48\text{px}$, `aria-pressed`) e `OrientacaoLinguagemSimples` em `DetalheServicoPage`. *(⏳ Aguardando Issue #45)*
+- [ ] **[Issue #47](https://github.com/GabrielVacirca/informaju-mvp/issues/47) / `O5-03` ([Onda 5 - Mobile] Exploração por Categorias e Orientação em Linguagem Simples em Flutter):** `ListaCategoriasWidget` ($\ge 56\text{dp}$, `Semantics(selected)`) e `OrientacaoLinguagemSimplesCard` em `DetalhesServicoScreen`. *(⏳ Aguardando Issue #45)*
 - [ ] **`O5-04` ([Onda 5 - Qualidade] Validação Ponta a Ponta e Fechamento do MVP):** Conferência `CT-O5-01` a `CT-O5-12` e encerramento das 5 ondas do MVP.
 
 

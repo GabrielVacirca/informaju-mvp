@@ -10,6 +10,10 @@
     - Novo endpoint `POST /api/v1/servicos/{servicoId}/linguagem-simples` com integração resiliente ao Gemini (`GEMINI_AI`), salvaguardas anti-alucinação, preenchimento exclusivo de `fontesOficiais` a partir do banco e fallback determinístico `FALLBACK_ESTRUTURADO`.
     - Critérios verificáveis `CT-O5-01` a `CT-O5-12`.
   - Criados `docs/design/HANDOFF-ONDA-5.md`, `docs/features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md`, `docs/superpowers/plans/2026-11-24-onda-5-plano-mestre.md` e `docs/tasks/ISSUES-ONDA-5.md`.
+  - Abertas no GitHub (Milestone `Onda 5 - Compreensao e IA 2` / Projeto 2 `InformAju - MVP`) as Issues:
+    - [Issue #45](https://github.com/GabrielVacirca/informaju-mvp/issues/45): `[Onda 5 - Backend] Categorias de Servicos e Orientacao em Linguagem Simples com Gemini e Fallback` (`O5-01` — Marco Zero / Liberada).
+    - [Issue #46](https://github.com/GabrielVacirca/informaju-mvp/issues/46): `[Onda 5 - Web] Exploracao por Categorias e Orientacao em Linguagem Simples em React 19` (`O5-02` — Aguardando #45).
+    - [Issue #47](https://github.com/GabrielVacirca/informaju-mvp/issues/47): `[Onda 5 - Mobile] Exploracao por Categorias e Orientacao em Linguagem Simples em Flutter` (`O5-03` — Aguardando #45).
   - Atualizados `AGENTS.md`, `AI-START-HERE.md`, `README.md`, `CONTEXT-MAP.md`, `docs/tasks/todo.md`, `docs/tasks/plan.md` e `docs/development/MANUAL-DE-DESENVOLVIMENTO.md`.
 
 ## [1.0.53] - 2026-11-24

@@ -500,9 +500,9 @@ Com as **Releases 1, 2 e 3 (Ondas 1 a 4) 100% integradas na `main`**, a **Onda 5
 
 | Prioridade | Tarefa / Issue | Camada | Depende de quem? | Pode rodar em paralelo com? | O que entrega? | Status |
 | :---: | :--- | :---: | :--- | :--- | :--- | :---: |
-| **1ª (Marco Zero)** | **`O5-01`** Backend Categorias + Linguagem Simples (Gemini & Fallback) | Backend / IA | Ninguém (`main` atual) | Ninguém | Script `05-add-categorias-servicos.sql`, `GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos` e `POST /api/v1/servicos/{servicoId}/linguagem-simples` com Gemini e `FALLBACK_ESTRUTURADO`. | 🚀 **Em desenvolvimento** |
-| **2ª (Paralela)** | **`O5-02`** Web Categorias e Linguagem Simples | Web | **`O5-01`** | **`O5-03`** | `ListaCategorias` ($\ge 48\text{px}$, `aria-pressed`) na busca e `OrientacaoLinguagemSimples` na tela de detalhes. | ⏳ **Aguardando O5-01** |
-| **2ª (Paralela)** | **`O5-03`** Mobile Categorias e Linguagem Simples | Mobile | **`O5-01`** | **`O5-02`** | `ListaCategoriasWidget` ($\ge 56\text{dp}$, `Semantics(selected)`) e `OrientacaoLinguagemSimplesCard` em Flutter. | ⏳ **Aguardando O5-01** |
+| **1ª (Marco Zero)** | **`O5-01`** Backend Categorias + Linguagem Simples (Issue #45) | Backend / IA | Ninguém (`main` atual) | Ninguém | Script `05-add-categorias-servicos.sql`, `GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos` e `POST /api/v1/servicos/{servicoId}/linguagem-simples` com Gemini e `FALLBACK_ESTRUTURADO`. | 🚀 **Liberada (Issue #45)** |
+| **2ª (Paralela)** | **`O5-02`** Web Categorias e Linguagem Simples (Issue #46) | Web | **`O5-01`** (#45) | **`O5-03`** (#47) | `ListaCategorias` ($\ge 48\text{px}$, `aria-pressed`) na busca e `OrientacaoLinguagemSimples` na tela de detalhes. | ⏳ **Aguardando #45** |
+| **2ª (Paralela)** | **`O5-03`** Mobile Categorias e Linguagem Simples (Issue #47) | Mobile | **`O5-01`** (#45) | **`O5-02`** (#46) | `ListaCategoriasWidget` ($\ge 56\text{dp}$, `Semantics(selected)`) e `OrientacaoLinguagemSimplesCard` em Flutter. | ⏳ **Aguardando #45** |
 | **3ª (Final)** | **`O5-04`** Validação Ponta a Ponta e Fechamento do MVP | QA / Integração | **`O5-02`** e **`O5-03`** | Ninguém | Conferência `CT-O5-01` a `CT-O5-12` e encerramento das 5 ondas do MVP. | ⏳ **Aguardando O5-02/O5-03** |
 
 ---
