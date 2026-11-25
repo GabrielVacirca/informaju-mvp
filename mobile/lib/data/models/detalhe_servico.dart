@@ -16,6 +16,8 @@ class DetalheServico {
   final int? diasDesdeAtualizacao;
   final String? rotuloAtualizacao;
   final String limitesOrientacao;
+  final String? categoriaSlug;
+  final String? categoriaNome;
   final List<ReferenciaPublica> referencias;
   final List<BlocoPublicado> blocos;
 
@@ -31,6 +33,8 @@ class DetalheServico {
     this.diasDesdeAtualizacao,
     this.rotuloAtualizacao,
     required this.limitesOrientacao,
+    this.categoriaSlug,
+    this.categoriaNome,
     required this.referencias,
     required this.blocos,
   });
@@ -133,6 +137,8 @@ class DetalheServico {
       diasDesdeAtualizacao: (json['diasDesdeAtualizacao'] as num?)?.toInt(),
       rotuloAtualizacao: json['rotuloAtualizacao'] as String?,
       limitesOrientacao: json['limitesOrientacao'] as String? ?? '',
+      categoriaSlug: json['categoriaSlug'] as String?,
+      categoriaNome: json['categoriaNome'] as String?,
       referencias: List<ReferenciaPublica>.unmodifiable(refsParsed),
       blocos: List<BlocoPublicado>.unmodifiable(blocosParsed),
     );
@@ -152,6 +158,8 @@ class DetalheServico {
       'diasDesdeAtualizacao': diasDesdeAtualizacao,
     if (rotuloAtualizacao != null) 'rotuloAtualizacao': rotuloAtualizacao,
     'limitesOrientacao': limitesOrientacao,
+    if (categoriaSlug != null) 'categoriaSlug': categoriaSlug,
+    if (categoriaNome != null) 'categoriaNome': categoriaNome,
     'referencias': referencias.map((r) => r.toJson()).toList(),
     'blocos': blocos.map((b) => b.toJson()).toList(),
   };

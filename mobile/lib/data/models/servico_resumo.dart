@@ -11,6 +11,8 @@ class ServicoResumo {
   final String? dataAtualizacaoFormatada;
   final int? diasDesdeAtualizacao;
   final String? rotuloAtualizacao;
+  final String? categoriaSlug;
+  final String? categoriaNome;
 
   const ServicoResumo({
     required this.servicoId,
@@ -22,6 +24,8 @@ class ServicoResumo {
     this.dataAtualizacaoFormatada,
     this.diasDesdeAtualizacao,
     this.rotuloAtualizacao,
+    this.categoriaSlug,
+    this.categoriaNome,
   });
 
   factory ServicoResumo.fromJson(Map<String, dynamic> json) {
@@ -42,6 +46,8 @@ class ServicoResumo {
       dataAtualizacaoFormatada: json['dataAtualizacaoFormatada'] as String?,
       diasDesdeAtualizacao: (json['diasDesdeAtualizacao'] as num?)?.toInt(),
       rotuloAtualizacao: json['rotuloAtualizacao'] as String?,
+      categoriaSlug: json['categoriaSlug'] as String?,
+      categoriaNome: json['categoriaNome'] as String?,
     );
   }
 
@@ -58,6 +64,8 @@ class ServicoResumo {
       if (diasDesdeAtualizacao != null)
         'diasDesdeAtualizacao': diasDesdeAtualizacao,
       if (rotuloAtualizacao != null) 'rotuloAtualizacao': rotuloAtualizacao,
+      if (categoriaSlug != null) 'categoriaSlug': categoriaSlug,
+      if (categoriaNome != null) 'categoriaNome': categoriaNome,
     };
   }
 }
