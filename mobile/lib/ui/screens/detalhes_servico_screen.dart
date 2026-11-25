@@ -11,6 +11,7 @@ import '../widgets/cabecalho_acesso.dart';
 import '../widgets/detalhes/aviso_fonte_banner.dart';
 import '../widgets/detalhes/bloco_conteudo.dart';
 import '../widgets/detalhes/feedback_detalhes.dart';
+import '../widgets/detalhes/orientacao_linguagem_simples_card.dart';
 import '../widgets/detalhes/secao_explicacao.dart';
 import '../widgets/detalhes/secao_fontes_oficiais.dart';
 
@@ -281,6 +282,15 @@ class _DetalhesServicoScreenState extends State<DetalhesServicoScreen> {
 
             // Seção de Apresentação e Explicação
             SecaoExplicacao(detalhe: detalhe),
+            const SizedBox(height: 16.0),
+
+            // Orientação em Linguagem Simples sob demanda (Onda 5 / MVP-12 / CT-O5-10)
+            OrientacaoLinguagemSimplesCard(
+              servicoId: detalhe.servicoId,
+              servicoNome: detalhe.nome,
+              apiClient: _client,
+              onAbrirLink: _abrirLink,
+            ),
             const SizedBox(height: 16.0),
 
             // Botão in-flow "Compartilhar orientação" (F13 / MVP-06 / CT-O2-07)

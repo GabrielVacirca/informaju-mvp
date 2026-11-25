@@ -33,6 +33,10 @@ class AppTheme {
   static const Color badgeNeutralText = Color(0xFF334155);
   static const Color orientacaoBorder = Color(0xFF0D6E6E);
 
+  // Tokens visuais e de acessibilidade da Onda 5 (HANDOFF-ONDA-5.md v1.0.0)
+  static const Color warningSurface = Color(0xFFFFF8EB);
+  static const Color warningBorder = Color(0xFFD97706);
+
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,

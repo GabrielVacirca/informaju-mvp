@@ -753,6 +753,106 @@ void main() {
       expect(find.text('Atualizado recentemente'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'DetalhesServicoScreen deve exibir botao Explicar em linguagem mais simples, renderizar orientacao e abrir link oficial (CT-O5-10)',
+    (tester) async {
+      final abridorFake = _FakeAbridorLinkExterno(retorno: true);
+
+      final mockClient = MockClient((request) async {
+        if (request.method == 'POST' &&
+            request.url.path.endsWith(
+              '/servicos/srv-farmacia-01/linguagem-simples',
+            )) {
+          return http.Response(
+            jsonEncode({
+              'success': true,
+              'data': {
+                'servicoId': 'srv-farmacia-01',
+                'servicoNome': 'Farmácia Básica',
+                'resumoSimples':
+                    'Pegue remédios de graça na UBS do seu bairro.',
+                'paraQuemServe':
+                    'Moradores de Aracaju com receita médica do SUS.',
+                'passosPrincipais': ['Vá à UBS com receita e documento.'],
+                'documentosPrincipais': ['RG e CPF', 'Receita do SUS'],
+                'pontosDeAtencao': [
+                  'Confirme a disponibilidade do medicamento.',
+                ],
+                'fontesOficiais': [
+                  {
+                    'referenciaId': 'ref-sms',
+                    'titulo': 'Portal da Saúde de Aracaju',
+                    'orgaoNome': 'SMS',
+                    'urlOficial': 'https://www.aracaju.se.gov.br/saude',
+                  },
+                ],
+                'avisoTransparencia':
+                    'Explicação simplificada com apoio de inteligência artificial.',
+                'origem': 'GEMINI_AI',
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }
+
+        return http.Response(
+          jsonEncode({
+            'data': {
+              'servicoId': 'srv-farmacia-01',
+              'versaoPublicadaId': 'ver-01',
+              'nome': 'Farmácia Básica',
+              'explicacao': 'Dispensação de medicamentos essenciais nas UBS.',
+              'orgao': {'orgaoId': 'sms', 'nome': 'SMS', 'esfera': 'MUNICIPAL'},
+              'aplicabilidade': {
+                'municipio': 'Aracaju',
+                'uf': 'SE',
+                'descricao': 'Moradores',
+              },
+              'publicadaEm': '2026-10-20T10:00:00Z',
+              'limitesOrientacao': 'Limites oficiais.',
+              'referencias': [],
+              'blocos': [],
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: DetalhesServicoScreen(
+            servicoId: 'srv-farmacia-01',
+            apiClient: CatalogoApiClient(client: mockClient),
+            abridorLink: abridorFake,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final btnSimples = find.text('Explicar em linguagem mais simples');
+      expect(btnSimples, findsOneWidget);
+
+      await tester.ensureVisible(btnSimples);
+      await tester.tap(btnSimples);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Orientação em linguagem simples'), findsOneWidget);
+      expect(
+        find.text('Pegue remédios de graça na UBS do seu bairro.'),
+        findsOneWidget,
+      );
+
+      final btnFonte = find.text('Consultar Portal da Saúde de Aracaju');
+      await tester.ensureVisible(btnFonte);
+      await tester.tap(btnFonte);
+      await tester.pumpAndSettle();
+
+      expect(abridorFake.ultimaUrlAberta, 'https://www.aracaju.se.gov.br/saude');
+    },
+  );
 }
 
 class _FakeAbridorLinkExterno implements AbridorLinkExterno {
