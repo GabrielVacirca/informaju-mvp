@@ -52,4 +52,19 @@ describe('ServiceCard', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('Atualizado recentemente')).toBeInTheDocument();
   });
+
+  it('deve renderizar o badge de categoria quando categoriaNome for fornecida (MVP-13)', () => {
+    render(
+      <ServiceCard
+        service={{
+          ...mockService,
+          categoriaSlug: 'saude',
+          categoriaNome: 'Saúde',
+        }}
+        onSelectService={vi.fn()}
+      />
+    );
+
+    expect(screen.getByText('Saúde')).toBeInTheDocument();
+  });
 });

@@ -5,6 +5,7 @@ import { AvisoFonteIndisponivel } from '../components/detalhes/AvisoFonteIndispo
 import { BlocosConteudo } from '../components/detalhes/BlocosConteudo';
 import { SecaoFontesOficiais } from '../components/detalhes/SecaoFontesOficiais';
 import { BotaoCompartilharOrientacao } from '../components/detalhes/BotaoCompartilharOrientacao';
+import { OrientacaoLinguagemSimples } from '../components/detalhes/OrientacaoLinguagemSimples';
 import { BadgeDataAtualizacao } from '../components/common/BadgeDataAtualizacao';
 import type { DetalheServico } from '../types/service';
 
@@ -183,6 +184,13 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({
       {renderBackBtn()}
 
       <header className="mb-6">
+        {detalhe.categoriaNome && (
+          <div className="mb-2">
+            <span className="inline-block text-sm font-semibold px-2.5 py-1 rounded-[4px] bg-[#E6F3F1] text-[#084F4F] border border-[#CBD5E1]">
+              {detalhe.categoriaNome}
+            </span>
+          </div>
+        )}
         <h1
           ref={titleRef}
           tabIndex={-1}
@@ -218,10 +226,15 @@ export const DetalheServicoPage: React.FC<DetalheServicoPageProps> = ({
           <h2 className="text-2xl font-semibold text-[#1F2933] mb-3">O que é?</h2>
           <p className="text-lg text-[#1F2933] leading-relaxed mb-3">{detalhe.explicacao}</p>
           {detalhe.referencias.length > 0 && (
-            <p className="text-base text-[#46534F]">
+            <p className="text-base text-[#46534F] mb-4">
               Fonte: {detalhe.referencias[0].nome}.
             </p>
           )}
+
+          <OrientacaoLinguagemSimples
+            servicoId={detalhe.servicoId}
+            servicoNome={detalhe.nome}
+          />
         </section>
 
         <section className="py-6 border-t border-[#D7DEDC]">

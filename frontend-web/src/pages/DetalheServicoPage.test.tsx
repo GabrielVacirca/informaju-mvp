@@ -179,4 +179,26 @@ describe('DetalheServicoPage', () => {
     expect(screen.getByText('Atualizado recentemente')).toBeInTheDocument();
     expect(screen.getByRole('alert')).toBeInTheDocument();
   });
+
+  it('deve exibir badge de categoria no cabeçalho e botão de orientação em linguagem simples (MVP-12 e MVP-13)', async () => {
+    vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue({
+      ...mockDetalhe,
+      data: {
+        ...mockDetalhe.data,
+        categoriaSlug: 'assistencia-social',
+        categoriaNome: 'Assistência Social e Benefícios',
+      },
+    });
+
+    render(<DetalheServicoPage servicoId="srv-cras-aracaju-01" onBack={vi.fn()} />);
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' })).toBeInTheDocument();
+    });
+
+    expect(screen.getByText('Assistência Social e Benefícios')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /explicar em linguagem mais simples/i })
+    ).toBeInTheDocument();
+  });
 });
