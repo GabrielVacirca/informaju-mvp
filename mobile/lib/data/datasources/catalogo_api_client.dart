@@ -37,11 +37,29 @@ class CatalogoApiClient {
   })  : baseUrl = baseUrl ?? resolverBaseUrlPadrao(),
         _client = client ?? http.Client();
 
-  /// Resolve a URL padrão de acordo com a plataforma de execução
-  /// - Emulador Android: 10.0.2.2:8080
-  /// - Windows Desktop, Web, iOS Simulator, macOS, Linux: localhost:8080
-  static String resolverBaseUrlPadrao() {
-    if (kIsWeb) {
+  /// Resolve a URL padrão de acordo com a plataforma de execução:
+  /// - Variável de compilação `--dart-define=INFORMAJU_API_BASE_URL=...` (se informada)
+  /// - Flutter Web em rede local (ex.: `http://192.168.1.4:3001` no celular Android): usa o mesmo host na porta `8080`
+  /// - Emulador Android nativo: `http://10.0.2.2:8080/api/v1`
+  /// - Windows Desktop, Web local, iOS Simulator, macOS, Linux: `http://localhost:8080/api/v1`
+  static String resolverBaseUrlPadrao({Uri? uriBaseAtual}) {
+    const envBaseUrl = String.fromEnvironment(
+      'INFORMAJU_API_BASE_URL',
+      defaultValue: '',
+    );
+    if (envBaseUrl.trim().isNotEmpty) {
+      return envBaseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+    }
+
+    if (kIsWeb || uriBaseAtual != null) {
+      final uri = uriBaseAtual ?? Uri.base;
+      final host = uri.host.trim();
+      if (host.isNotEmpty && host != 'localhost' && host != '127.0.0.1') {
+        final scheme = (uri.scheme == 'http' || uri.scheme == 'https')
+            ? uri.scheme
+            : 'http';
+        return '$scheme://$host:8080/api/v1';
+      }
       return 'http://localhost:8080/api/v1';
     }
     switch (defaultTargetPlatform) {

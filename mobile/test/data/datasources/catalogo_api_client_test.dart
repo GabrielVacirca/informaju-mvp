@@ -8,13 +8,18 @@ import 'package:informaju_mobile/data/datasources/catalogo_api_client.dart';
 import 'package:informaju_mobile/data/models/necessidade_busca.dart';
 
 void main() {
-  test('resolverBaseUrlPadrao deve retornar URL adequada para a plataforma', () {
+  test('resolverBaseUrlPadrao deve retornar URL adequada para a plataforma e rede local', () {
     final urlPadrao = CatalogoApiClient.resolverBaseUrlPadrao();
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
       expect(urlPadrao, 'http://localhost:8080/api/v1');
     } else {
       expect(urlPadrao, 'http://10.0.2.2:8080/api/v1');
     }
+
+    final urlRedeLocal = CatalogoApiClient.resolverBaseUrlPadrao(
+      uriBaseAtual: Uri.parse('http://192.168.1.4:3001/'),
+    );
+    expect(urlRedeLocal, 'http://192.168.1.4:8080/api/v1');
   });
 
   test('buscarServicos deve retornar ResultadoBusca quando HTTP 200', () async {

@@ -1,7 +1,7 @@
 # Issues Prontas para os Devs — Onda 5 (Compreender e Explorar / Release 4 — Fechamento do MVP)
 
 **Milestone no GitHub:** `Onda 5 - Compreensao e IA 2` (Milestone #6)  
-**Status (24/11/2026):** Onda 4 100% concluída na `main` (PRs #42, #43 e #44). Issues **#45 (`O5-01`)**, **#46 (`O5-02`)** e **#47 (`O5-03`)** criadas no GitHub e vinculadas ao Projeto 2 (`InformAju - MVP`). **Issue #45 (Backend)** liberada como 1ª prioridade do time!  
+**Status (25/11/2026):** **Onda 5 e MVP 100% Concluídos na `main`!** Issues **#45 (`O5-01` Backend — PR #48)**, **#46 (`O5-02` Web — PR #49)** e **#47 (`O5-03` Mobile — PR #50)** implementadas, revisadas e mescladas na `main`, seguidas pela homologação de usabilidade e auditoria Playwright (`O5-04`).  
 **Base documental:**
 - [`docs/features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md`](../features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md) (v1.0.0)
 - [`docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md`](../development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md) (v1.0.0)

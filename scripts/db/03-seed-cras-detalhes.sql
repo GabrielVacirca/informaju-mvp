@@ -39,7 +39,7 @@ INSERT INTO servicos (
           "fonteId": "fonte-semfas-portal",
           "nome": "Portal da Assistência Social de Aracaju",
           "orgaoNome": "Prefeitura Municipal de Aracaju",
-          "url": "https://www.aracaju.se.gov.br/assistenciasocial",
+          "url": "https://www.aracaju.se.gov.br/secretarias/assistencia_social",
           "trechoOuSecao": "Serviços CRAS",
           "dataNaFonte": "2026-10-01",
           "camposSustentados": ["nome", "explicacao", "blocos"],
@@ -89,7 +89,7 @@ INSERT INTO servicos (
               "natureza": null,
               "requerConfirmacaoOficial": true,
               "referenciaIds": ["ref-semfas-01"],
-              "urlOficial": "https://www.aracaju.se.gov.br/assistenciasocial"
+              "urlOficial": "https://www.aracaju.se.gov.br/secretarias/assistencia_social"
             },
             {
               "itemId": "item-etapa-02",
@@ -140,7 +140,7 @@ INSERT INTO servicos (
               "natureza": null,
               "requerConfirmacaoOficial": true,
               "referenciaIds": ["ref-semfas-01"],
-              "urlOficial": "https://www.aracaju.se.gov.br/assistenciasocial",
+              "urlOficial": "https://www.aracaju.se.gov.br/secretarias/assistencia_social",
               "canalTipo": "DIGITAL",
               "horario": "Disponível 24 horas pela internet",
               "exigeAgendamento": true,

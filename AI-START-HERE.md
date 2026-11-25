@@ -20,7 +20,19 @@ Consulte o edital original em `fontes-originais/Projeto MVP 4 Periodo/Docs/01-Ed
 
 ## Onde o projeto parou
 
-**Ponto de parada atualizado — 24/11/2026 (Onda 4 100% Concluída na `main` com PR #44; Onda 5 — Última Onda do MVP Aberta com Issues #45, #46 e #47 no GitHub):**
+**Ponto de parada atualizado — 25/11/2026 (Onda 5 e MVP 100% Concluídos na `main` com PRs #48, #49 e #50 + Homologação de Usabilidade Web/Android e Auditoria Playwright `O5-04`):**
+- **Fechamento Integral da Onda 5 — Compreender e Explorar (Release 4 / Última Onda do MVP: `MVP-12` e `MVP-13`):**
+  - **Issue #45 / PR #48 (`O5-01` Backend, merge `3a56995`):** Script `05-add-categorias-servicos.sql` (6 categorias para os 12 serviços de Aracaju), endpoint `GET /api/v1/categorias`, filtro `?categoria=` combinado ou isolado em `GET /api/v1/servicos` e endpoint `POST /api/v1/servicos/{servicoId}/linguagem-simples` com `GeminiApiClient` (`gemini-3.5-flash-lite`), salvaguarda anti-alucinação e `FALLBACK_ESTRUTURADO` (`179/179` testes Maven verdes).
+  - **Issue #46 / PR #49 (`O5-02` Web, merge `9847785`):** Componentes `ListaCategorias.tsx` ($\ge 48\text{px}$, `aria-pressed`) e `OrientacaoLinguagemSimples.tsx` em React 19 / TypeScript com preservação de estado e fallback de área de transferência em rede local HTTP (`140/140` testes Vitest em 27 arquivos + build `tsc -b && vite build` limpo).
+  - **Issue #47 / PR #50 (`O5-03` Mobile, merge `b279b40`):** Widgets `ListaCategoriasWidget` ($\ge 56\text{dp}$, `Semantics(selected)`) e `OrientacaoLinguagemSimplesCard` em Flutter 3.29+ com resiliência `320dp @ 200%`, sincronização de `CampoBusca`, resolução automática de IP de rede local em `CatalogoApiClient` e fallback DOM de cópia para conexões HTTP (`151/151` testes Flutter verdes + `0` issues no `flutter analyze`).
+  - **Validação Ponta a Ponta, Usabilidade Humana e Auditoria de Links Oficiais (`O5-04`):** Testes de usabilidade realizados em computador e celular Android físico na rede Wi-Fi com IA Gemini ativa, seguidos por auditoria completa via MCP Playwright nos 12 serviços publicados e atualização das URLs oficiais das secretarias da Prefeitura de Aracaju (`SEMFAS`, `SMS`, `SMTT`, `SEMFAZ`, `EMURB`, `SEJESP`) nos seeds `03` e `04`, todas verificadas com `HTTP 200 OK`.
+- **Resumo Geral de Qualidade do MVP (Ondas 1 a 5 Concluídas):**
+  - **Backend (Java 21 / Spring Boot):** `179/179` testes verdes.
+  - **Frontend Web (React 19 / TypeScript / Vite):** `140/140` testes verdes (27 arquivos) + build limpo.
+  - **Frontend Mobile (Flutter / Dart):** `151/151` testes verdes + `0` issues no `flutter analyze`.
+  - **CI Bot Pedagógico (Node.js):** `9/9` testes verdes.
+
+**Registro anterior — 24/11/2026 (Onda 4 100% Concluída na `main` com PR #44; Onda 5 — Última Onda do MVP Aberta com Issues #45, #46 e #47 no GitHub):**
 - **Fechamento Integral da Onda 4 (Release 3: `MVP-09`, `MVP-10` e `MVP-11`):**
   - **Issue #39 / PR #42 (`O4-01` Backend, merge `25b5d33`):** Endpoint `POST /api/v1/servicos/busca-necessidade` com `gemini-3.5-flash-lite`, fallback resiliente `pg_trgm`, salvaguarda anti-alucinação e campos de data formatada/frescor nos DTOs (`152/152` testes Maven).
   - **Issue #40 / PR #43 (`O4-02` Web, merge `7699235`):** `FonteContext` (`100%`/`115%`/`130%`), `ControleFonte` (`A-`/`A`/`A+` $\ge 48\text{px}$), `BadgeDataAtualizacao` e `BuscaNecessidadePanel` (`120/120` testes Vitest em 25 arquivos + build limpo).

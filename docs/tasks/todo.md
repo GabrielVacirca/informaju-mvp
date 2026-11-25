@@ -1,8 +1,8 @@
 # Tarefas: Consolidação Arquitetural
 
 **Plano associado:** `plan.md`  
-**Status:** Tarefas 1 a 9 concluídas; Ondas 1, 2, 3 e 4 100% concluídas na `main`; Onda 5 (Release 4 / Fechamento do MVP: `MVP-12` e `MVP-13`) aberta com Issues #45, #46 e #47 no GitHub (`Onda 5 - Compreensao e IA 2`).  
-**Atualizado em:** 24/11/2026
+**Status:** Tarefas 1 a 9 concluídas; **Ondas 1, 2, 3, 4 e 5 (Releases 1 a 4 — Escopo Integral do MVP) 100% concluídas e homologadas na `main`** (PRs #14 a #50 + fechamento `O5-04`, totalizando 479 testes automatizados verdes).  
+**Atualizado em:** 25/11/2026
 
 ## Tarefa 1: Modelo lógico de publicação
 
@@ -260,17 +260,17 @@
 - [x] **Issue #41 / `O4-03` ([Onda 4 - Mobile] Controles de Tamanho de Texto, Destaque de Data e Descoberta Assistida em Flutter):** `EscalaTextoNotifier` + `shared_preferences`, `SeletorFonteWidget` ($\ge 56\text{dp}$), `BadgeDataAtualizacao` e `PainelBuscaNecessidade` com `ModoBusca`, preservação de contexto e resiliência `320x640 @ 2.6x`. *(Concluída — PR #44 mesclado na `main` em `0e15b42`, 133/133 testes Flutter verdes e 0 issues no `flutter analyze`).*
 - [x] **Issue `O4-04` ([Onda 4 - Qualidade] Validação Ponta a Ponta e Matriz de Conformidade CT-O4-01 a CT-O4-12):** Todas as 4 suítes verdes e revisão independente aplicada em Backend, Web e Mobile; Release 3 encerrada.
 
-## Onda 5: Compreender e Explorar — Release 4 / Fechamento do MVP (Em Andamento)
+## Onda 5: Compreender e Explorar — Release 4 / Fechamento do MVP (100% Concluída na `main` — PRs #48, #49 e #50)
 
 **Plano associado:** `docs/superpowers/plans/2026-11-24-onda-5-plano-mestre.md`  
 **Especificações & Guias:** `docs/development/arquitetura/PROPOSTA-CONTRATOS-ONDA-5.md` (v1.0.0), `docs/design/HANDOFF-ONDA-5.md` (v1.0.0), `docs/features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md` (v1.0.0), `docs/tasks/ISSUES-ONDA-5.md`  
-**Status:** Documentação de contratos, handoff, guia e plano mestre consolidada; Issues **#45 (`O5-01`)**, **#46 (`O5-02`)** e **#47 (`O5-03`)** abertas no GitHub e vinculadas ao Projeto 2 (`InformAju - MVP`).
+**Status:** 100% concluída na `main` (PRs #48, #49 e #50 mesclados + validação ponta a ponta `O5-04`). Todas as 4 suítes verdes (`179/179` Backend, `140/140` Web + build limpo, `151/151` Mobile + 0 issues analyze, `9/9` CI), testes de usabilidade Web/Android concluídos e links oficiais verificados via MCP Playwright.
 
 ### Tarefas / Issues Planejadas por Raia:
-- [ ] **[Issue #45](https://github.com/GabrielVacirca/informaju-mvp/issues/45) / `O5-01` ([Onda 5 - Backend] Categorias de Serviços e Orientação em Linguagem Simples com Gemini + Fallback):** Script `05-add-categorias-servicos.sql`, `GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos`, `categoriaSlug`/`categoriaNome` nos DTOs e `POST /api/v1/servicos/{servicoId}/linguagem-simples` com Gemini e `FALLBACK_ESTRUTURADO`. *(🚀 LIBERADA PARA DESENVOLVIMENTO — 1ª Prioridade / Marco Zero)*
-- [ ] **[Issue #46](https://github.com/GabrielVacirca/informaju-mvp/issues/46) / `O5-02` ([Onda 5 - Web] Exploração por Categorias e Orientação em Linguagem Simples em React 19):** `ListaCategorias` ($\ge 48\text{px}$, `aria-pressed`) e `OrientacaoLinguagemSimples` em `DetalheServicoPage`. *(⏳ Aguardando Issue #45)*
-- [ ] **[Issue #47](https://github.com/GabrielVacirca/informaju-mvp/issues/47) / `O5-03` ([Onda 5 - Mobile] Exploração por Categorias e Orientação em Linguagem Simples em Flutter):** `ListaCategoriasWidget` ($\ge 56\text{dp}$, `Semantics(selected)`) e `OrientacaoLinguagemSimplesCard` em `DetalhesServicoScreen`. *(⏳ Aguardando Issue #45)*
-- [ ] **`O5-04` ([Onda 5 - Qualidade] Validação Ponta a Ponta e Fechamento do MVP):** Conferência `CT-O5-01` a `CT-O5-12` e encerramento das 5 ondas do MVP.
+- [x] **[Issue #45](https://github.com/GabrielVacirca/informaju-mvp/issues/45) / `O5-01` ([Onda 5 - Backend] Categorias de Serviços e Orientação em Linguagem Simples com Gemini + Fallback):** Script `05-add-categorias-servicos.sql`, `GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos`, `categoriaSlug`/`categoriaNome` nos DTOs e `POST /api/v1/servicos/{servicoId}/linguagem-simples` com Gemini e `FALLBACK_ESTRUTURADO`. *(Concluída — PR #48 mesclado na `main` em `3a56995`, 179/179 testes Maven verdes)*
+- [x] **[Issue #46](https://github.com/GabrielVacirca/informaju-mvp/issues/46) / `O5-02` ([Onda 5 - Web] Exploração por Categorias e Orientação em Linguagem Simples em React 19):** `ListaCategorias` ($\ge 48\text{px}$, `aria-pressed`) e `OrientacaoLinguagemSimples` em `DetalheServicoPage`. *(Concluída — PR #49 mesclado na `main` em `9847785`, 140/140 testes Vitest verdes em 27 arquivos e build limpo)*
+- [x] **[Issue #47](https://github.com/GabrielVacirca/informaju-mvp/issues/47) / `O5-03` ([Onda 5 - Mobile] Exploração por Categorias e Orientação em Linguagem Simples em Flutter):** `ListaCategoriasWidget` ($\ge 56\text{dp}$, `Semantics(selected)`) e `OrientacaoLinguagemSimplesCard` em `DetalhesServicoScreen`. *(Concluída — PR #50 mesclado na `main` em `b279b40`, 151/151 testes Flutter verdes e 0 issues no `flutter analyze`)*
+- [x] **`O5-04` ([Onda 5 - Qualidade] Validação Ponta a Ponta e Fechamento do MVP):** Conferência `CT-O5-01` a `CT-O5-12`, testes de usabilidade Web + Android na rede Wi-Fi com IA Gemini ativa, auditoria de links oficiais via MCP Playwright e encerramento formal das 5 ondas do MVP.
 
 
 

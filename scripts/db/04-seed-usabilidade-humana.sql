@@ -25,7 +25,7 @@ INSERT INTO servicos (
           "fonteId": "fonte-smtt-portal",
           "nome": "Portal da SMTT Aracaju",
           "orgaoNome": "Prefeitura Municipal de Aracaju",
-          "url": "https://smttaju.com.br",
+          "url": "https://www.aracaju.se.gov.br/autarquias/smtt",
           "trechoOuSecao": "Credencial do Idoso",
           "dataNaFonte": "2026-10-05",
           "camposSustentados": ["nome", "explicacao", "blocos"],
@@ -63,7 +63,7 @@ INSERT INTO servicos (
             {
               "itemId": "item-estac-etapa-01", "ordem": 1,
               "texto": "Acesse o portal da SMTT ou compareça à sede do órgão portando os documentos.",
-              "natureza": null, "requerConfirmacaoOficial": true, "referenciaIds": ["ref-smtt-01"], "urlOficial": "https://smttaju.com.br"
+              "natureza": null, "requerConfirmacaoOficial": true, "referenciaIds": ["ref-smtt-01"], "urlOficial": "https://www.aracaju.se.gov.br/autarquias/smtt"
             },
             {
               "itemId": "item-estac-etapa-02", "ordem": 2,
@@ -94,7 +94,7 @@ INSERT INTO servicos (
             {
               "itemId": "item-estac-atend-03", "ordem": 3,
               "texto": "Portal Eletrônico da SMTT",
-              "natureza": null, "requerConfirmacaoOficial": true, "referenciaIds": ["ref-smtt-01"], "urlOficial": "https://smttaju.com.br",
+              "natureza": null, "requerConfirmacaoOficial": true, "referenciaIds": ["ref-smtt-01"], "urlOficial": "https://www.aracaju.se.gov.br/autarquias/smtt",
               "canalTipo": "DIGITAL", "horario": "Disponível 24 horas pela internet", "exigeAgendamento": false,
               "contato": "Emissão direta no site da SMTT."
             }
@@ -126,7 +126,7 @@ INSERT INTO servicos (
         {
           "referenciaId": "ref-semfas-02", "fonteId": "fonte-semfas-carteira",
           "nome": "Guia de Benefícios SEMFAS", "orgaoNome": "Prefeitura de Aracaju",
-          "url": "https://www.aracaju.se.gov.br/assistenciasocial", "trechoOuSecao": "Passe Livre da Pessoa Idosa",
+          "url": "https://www.aracaju.se.gov.br/secretarias/assistencia_social", "trechoOuSecao": "Passe Livre da Pessoa Idosa",
           "dataNaFonte": "2026-10-10", "camposSustentados": ["nome", "explicacao", "blocos"],
           "verificacao": { "estado": "ULTIMA_TENTATIVA_SUCESSO", "tentativaRegistradaEm": "2026-10-16T10:00:00Z", "ultimaVerificacaoBemSucedidaEm": "2026-10-16T10:00:00Z", "aviso": null }
         }
@@ -144,7 +144,7 @@ INSERT INTO servicos (
           "tipo": "ETAPAS", "situacao": "COM_ITENS", "referenciaIds": ["ref-semfas-02"],
           "itens": [
             { "itemId": "item-pl-etapa-01", "ordem": 1, "texto": "Compareça ao CRAS do seu bairro para consultar o NIS ou emitir a folha resumo.", "natureza": null, "requerConfirmacaoOficial": false, "referenciaIds": ["ref-semfas-02"], "urlOficial": null },
-            { "itemId": "item-pl-etapa-02", "ordem": 2, "texto": "Emita a Carteira da Pessoa Idosa digitalmente ou solicite o cartão de bilhetagem eletrônica no Setransp.", "natureza": null, "requerConfirmacaoOficial": true, "referenciaIds": ["ref-semfas-02"], "urlOficial": "https://www.aracaju.se.gov.br/assistenciasocial" }
+            { "itemId": "item-pl-etapa-02", "ordem": 2, "texto": "Emita a Carteira da Pessoa Idosa digitalmente ou solicite o cartão de bilhetagem eletrônica no Setransp.", "natureza": null, "requerConfirmacaoOficial": true, "referenciaIds": ["ref-semfas-02"], "urlOficial": "https://www.aracaju.se.gov.br/secretarias/assistencia_social" }
           ]
         },
         {
@@ -190,7 +190,7 @@ INSERT INTO servicos (
         {
           "referenciaId": "ref-sms-01", "fonteId": "fonte-sms-portal",
           "nome": "Portal da Saúde de Aracaju", "orgaoNome": "Prefeitura de Aracaju",
-          "url": "https://saude.aracaju.se.gov.br", "trechoOuSecao": "Calendário de Vacinas",
+          "url": "https://www.aracaju.se.gov.br/secretarias/saude", "trechoOuSecao": "Calendário de Vacinas",
           "dataNaFonte": "2026-10-12", "camposSustentados": ["nome", "explicacao", "blocos"],
           "verificacao": { "estado": "ULTIMA_TENTATIVA_SUCESSO", "tentativaRegistradaEm": "2026-10-18T08:00:00Z", "ultimaVerificacaoBemSucedidaEm": "2026-10-18T08:00:00Z", "aviso": null }
         }
@@ -254,7 +254,7 @@ INSERT INTO servicos (
         {
           "referenciaId": "ref-sms-02", "fonteId": "fonte-sms-farmacia",
           "nome": "Guia Farmacêutico SMS", "orgaoNome": "Prefeitura de Aracaju",
-          "url": "https://saude.aracaju.se.gov.br", "trechoOuSecao": "Farmácia Básica",
+          "url": "https://www.aracaju.se.gov.br/secretarias/saude", "trechoOuSecao": "Farmácia Básica",
           "dataNaFonte": "2026-10-15", "camposSustentados": ["nome", "explicacao", "blocos"],
           "verificacao": { "estado": "ULTIMA_TENTATIVA_SUCESSO", "tentativaRegistradaEm": "2026-10-20T12:00:00Z", "ultimaVerificacaoBemSucedidaEm": "2026-10-20T12:00:00Z", "aviso": null }
         }
@@ -318,7 +318,7 @@ INSERT INTO servicos (
         {
           "referenciaId": "ref-semfaz-01", "fonteId": "fonte-semfaz-portal",
           "nome": "Portal do Contribuinte SEMFAZ", "orgaoNome": "Prefeitura de Aracaju",
-          "url": "https://fazenda.aracaju.se.gov.br", "trechoOuSecao": "Isenções e Benefícios Fiscais",
+          "url": "https://fazenda.aracaju.se.gov.br/app-semfaz/", "trechoOuSecao": "Isenções e Benefícios Fiscais",
           "dataNaFonte": "2026-10-18", "camposSustentados": ["nome", "explicacao", "blocos"],
           "verificacao": { "estado": "ULTIMA_TENTATIVA_SUCESSO", "tentativaRegistradaEm": "2026-10-22T09:00:00Z", "ultimaVerificacaoBemSucedidaEm": "2026-10-22T09:00:00Z", "aviso": null }
         }
@@ -336,7 +336,7 @@ INSERT INTO servicos (
           "tipo": "ETAPAS", "situacao": "COM_ITENS", "referenciaIds": ["ref-semfaz-01"],
           "itens": [
             { "itemId": "item-iptu-etapa-01", "ordem": 1, "texto": "Reúna os comprovantes de renda e escritura do imóvel residencial.", "natureza": null, "requerConfirmacaoOficial": false, "referenciaIds": ["ref-semfaz-01"], "urlOficial": null },
-            { "itemId": "item-iptu-etapa-02", "ordem": 2, "texto": "Abra o processo administrativo presencialmente no Ceac ou via Portal do Contribuinte.", "natureza": null, "requerConfirmacaoOficial": true, "referenciaIds": ["ref-semfaz-01"], "urlOficial": "https://fazenda.aracaju.se.gov.br" }
+            { "itemId": "item-iptu-etapa-02", "ordem": 2, "texto": "Abra o processo administrativo presencialmente no Ceac ou via Portal do Contribuinte.", "natureza": null, "requerConfirmacaoOficial": true, "referenciaIds": ["ref-semfaz-01"], "urlOficial": "https://fazenda.aracaju.se.gov.br/app-semfaz/" }
           ]
         },
         {
@@ -356,7 +356,7 @@ INSERT INTO servicos (
             },
             {
               "itemId": "item-iptu-atend-03", "ordem": 3, "texto": "Portal Fazenda Aracaju",
-              "natureza": null, "requerConfirmacaoOficial": true, "referenciaIds": ["ref-semfaz-01"], "urlOficial": "https://fazenda.aracaju.se.gov.br",
+              "natureza": null, "requerConfirmacaoOficial": true, "referenciaIds": ["ref-semfaz-01"], "urlOficial": "https://fazenda.aracaju.se.gov.br/app-semfaz/",
               "canalTipo": "DIGITAL", "horario": "Disponível 24 horas", "exigeAgendamento": false,
               "contato": "Abertura de requerimento tributário online."
             }
@@ -388,7 +388,7 @@ INSERT INTO servicos (
         {
           "referenciaId": "ref-semfas-03", "fonteId": "fonte-semfas-convivencia",
           "nome": "Assistência Social Aracaju", "orgaoNome": "Prefeitura de Aracaju",
-          "url": "https://www.aracaju.se.gov.br/assistenciasocial", "trechoOuSecao": "Serviço de Convivência",
+          "url": "https://www.aracaju.se.gov.br/secretarias/assistencia_social", "trechoOuSecao": "Serviço de Convivência",
           "dataNaFonte": "2026-10-20", "camposSustentados": ["nome", "explicacao", "blocos"],
           "verificacao": { "estado": "ULTIMA_TENTATIVA_SUCESSO", "tentativaRegistradaEm": "2026-10-23T14:00:00Z", "ultimaVerificacaoBemSucedidaEm": "2026-10-23T14:00:00Z", "aviso": null }
         }
@@ -452,7 +452,7 @@ INSERT INTO servicos (
         {
           "referenciaId": "ref-sms-03", "fonteId": "fonte-sms-domiciliar",
           "nome": "Atenção Primária SMS Aracaju", "orgaoNome": "Prefeitura de Aracaju",
-          "url": "https://saude.aracaju.se.gov.br", "trechoOuSecao": "Melhor em Casa",
+          "url": "https://www.aracaju.se.gov.br/secretarias/saude", "trechoOuSecao": "Melhor em Casa",
           "dataNaFonte": "2026-10-20", "camposSustentados": ["nome", "explicacao", "blocos"],
           "verificacao": { "estado": "ULTIMA_TENTATIVA_SUCESSO", "tentativaRegistradaEm": "2026-10-24T15:00:00Z", "ultimaVerificacaoBemSucedidaEm": "2026-10-24T15:00:00Z", "aviso": null }
         }
@@ -515,7 +515,7 @@ INSERT INTO servicos (
         {
           "referenciaId": "ref-semfas-04", "fonteId": "fonte-semfas-cadunico",
           "nome": "Portal SEMFAS CadÚnico", "orgaoNome": "Prefeitura de Aracaju",
-          "url": "https://www.aracaju.se.gov.br/assistenciasocial", "trechoOuSecao": "CadÚnico Aracaju",
+          "url": "https://www.aracaju.se.gov.br/secretarias/assistencia_social", "trechoOuSecao": "CadÚnico Aracaju",
           "dataNaFonte": "2026-10-22", "camposSustentados": ["nome", "explicacao", "blocos"],
           "verificacao": { "estado": "ULTIMA_TENTATIVA_SUCESSO", "tentativaRegistradaEm": "2026-10-25T09:00:00Z", "ultimaVerificacaoBemSucedidaEm": "2026-10-25T09:00:00Z", "aviso": null }
         }
@@ -579,7 +579,7 @@ INSERT INTO servicos (
         {
           "referenciaId": "ref-emurb-01", "fonteId": "fonte-emurb-iluminacao",
           "nome": "Disque Iluminação Aracaju", "orgaoNome": "Prefeitura de Aracaju",
-          "url": "https://www.aracaju.se.gov.br", "trechoOuSecao": "Iluminação Pública",
+          "url": "https://www.aracaju.se.gov.br/empresas/emurb", "trechoOuSecao": "Iluminação Pública",
           "dataNaFonte": "2026-10-20", "camposSustentados": ["nome", "explicacao", "blocos"],
           "verificacao": { "estado": "ULTIMA_TENTATIVA_SUCESSO", "tentativaRegistradaEm": "2026-10-26T11:00:00Z", "ultimaVerificacaoBemSucedidaEm": "2026-10-26T11:00:00Z", "aviso": null }
         }
@@ -642,7 +642,7 @@ INSERT INTO servicos (
         {
           "referenciaId": "ref-semfas-05", "fonteId": "fonte-semfas-creas",
           "nome": "Proteção Social Especial SEMFAS", "orgaoNome": "Prefeitura de Aracaju",
-          "url": "https://www.aracaju.se.gov.br/assistenciasocial", "trechoOuSecao": "CREAS Idoso",
+          "url": "https://www.aracaju.se.gov.br/secretarias/assistencia_social", "trechoOuSecao": "CREAS Idoso",
           "dataNaFonte": "2026-10-20", "camposSustentados": ["nome", "explicacao", "blocos"],
           "verificacao": { "estado": "ULTIMA_TENTATIVA_SUCESSO", "tentativaRegistradaEm": "2026-10-27T13:00:00Z", "ultimaVerificacaoBemSucedidaEm": "2026-10-27T13:00:00Z", "aviso": null }
         }
@@ -705,7 +705,7 @@ INSERT INTO servicos (
         {
           "referenciaId": "ref-secesp-01", "fonteId": "fonte-secesp-portal",
           "nome": "Portal da Juventude e Esporte", "orgaoNome": "Prefeitura de Aracaju",
-          "url": "https://www.aracaju.se.gov.br", "trechoOuSecao": "Inclusão Digital",
+          "url": "https://www.aracaju.se.gov.br/secretarias/sejesp", "trechoOuSecao": "Inclusão Digital",
           "dataNaFonte": "2026-10-25", "camposSustentados": ["nome", "explicacao"],
           "verificacao": { "estado": "ULTIMA_TENTATIVA_SUCESSO", "tentativaRegistradaEm": "2026-10-28T08:00:00Z", "ultimaVerificacaoBemSucedidaEm": "2026-10-28T08:00:00Z", "aviso": null }
         }

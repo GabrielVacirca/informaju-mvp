@@ -147,12 +147,36 @@ export async function compartilharOrientacao(
     }
   }
 
-  // Fallback Clipboard
+  // Fallback Clipboard (Async Clipboard API em HTTPS/localhost)
+  const textoCompleto = formatarTextoCompartilhamento(detalhe, urlServico, true);
   if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
     try {
-      const textoCompleto = formatarTextoCompartilhamento(detalhe, urlServico, true);
       await navigator.clipboard.writeText(textoCompleto);
       return { status: 'COPIADO' };
+    } catch {
+      // Cai para fallback síncrono via DOM caso o contexto seja HTTP em rede local
+    }
+  }
+
+  // Fallback síncrono via DOM para navegadores mobile em rede local HTTP (http://192.168.x.x)
+  if (typeof document !== 'undefined' && typeof document.execCommand === 'function' && document.body) {
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = textoCompleto;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '0';
+      textarea.style.left = '-9999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, textoCompleto.length);
+      const copiado = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      if (copiado) {
+        return { status: 'COPIADO' };
+      }
     } catch {
       return { status: 'INDISPONIVEL' };
     }

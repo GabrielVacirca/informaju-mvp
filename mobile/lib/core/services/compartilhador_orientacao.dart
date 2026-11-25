@@ -1,5 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
+
+import 'clipboard_fallback_stub.dart'
+    if (dart.library.js_interop) 'clipboard_fallback_web.dart';
 
 /// Estado resultante de uma tentativa de compartilhamento da orientação (F13 / MVP-06)
 enum StatusCompartilhamento {
@@ -52,7 +56,20 @@ class CompartilhadorOrientacaoNativo implements CompartilhadorOrientacao {
     String texto, {
     String? subject,
     Rect? sharePositionOrigin,
-  }) {
+  }) async {
+    // Em Flutter Web acessado por HTTP em IP de rede local (ex.: http://192.168.x.x),
+    // o navegador desabilita `navigator.share` (exclusivo de HTTPS/localhost) e o
+    // `share_plus` abre um `mailto:` indesejado. Nesses casos, sinalizamos `unavailable`
+    // diretamente para acionar a cópia limpa da orientação para a área de transferência.
+    if (kIsWeb) {
+      final scheme = Uri.base.scheme.toLowerCase();
+      final host = Uri.base.host.toLowerCase();
+      final isContextoSeguroWebShare =
+          scheme == 'https' || host == 'localhost' || host == '127.0.0.1';
+      if (!isContextoSeguroWebShare) {
+        return ShareResult.unavailable;
+      }
+    }
     return Share.share(
       texto,
       subject: subject,
@@ -60,8 +77,15 @@ class CompartilhadorOrientacaoNativo implements CompartilhadorOrientacao {
     );
   }
 
-  static Future<void> _defaultClipboard(String texto) {
-    return Clipboard.setData(ClipboardData(text: texto));
+  static Future<void> _defaultClipboard(String texto) async {
+    try {
+      await Clipboard.setData(ClipboardData(text: texto));
+    } catch (_) {
+      final copiadoViaFallback = await copiarTextoFallbackPlataforma(texto);
+      if (!copiadoViaFallback) {
+        rethrow;
+      }
+    }
   }
 
   @override

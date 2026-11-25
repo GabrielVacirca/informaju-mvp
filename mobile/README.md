@@ -26,4 +26,4 @@ flutter test
 ```
 
 - **Análise estática atual:** `0 issues` no `flutter analyze`.
-- **Suíte automatizada atual:** `46/46` testes unitários e de widgets aprovados.
+- **Suíte automatizada atual:** `151/151` testes unitários e de widgets aprovados (Ondas 1 a 5 completas).
