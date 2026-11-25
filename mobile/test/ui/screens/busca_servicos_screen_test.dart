@@ -422,4 +422,154 @@ void main() {
     expect(find.text('Farmácia Básica'), findsOneWidget);
     handle.dispose();
   });
+
+  testWidgets(
+    'BuscaServicosScreen deve listar categorias, filtrar por categoria e preservar filtro ao abrir detalhes e voltar (CT-O5-09)',
+    (tester) async {
+      final mockClient = MockClient((request) async {
+        if (request.url.path.endsWith('/categorias')) {
+          return http.Response(
+            jsonEncode({
+              'success': true,
+              'data': {
+                'categorias': [
+                  {
+                    'slug': 'saude',
+                    'nome': 'Saúde',
+                    'descricao': 'Vacinas e remédios gratuitos',
+                    'totalServicos': 2,
+                  },
+                  {
+                    'slug': 'transporte-mobilidade',
+                    'nome': 'Transporte e Mobilidade',
+                    'descricao': 'Passe livre e estacionamento',
+                    'totalServicos': 1,
+                  },
+                ],
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }
+
+        if (request.url.path.endsWith('/servicos') &&
+            request.url.queryParameters['categoria'] == 'saude') {
+          return http.Response(
+            jsonEncode({
+              'data': [
+                {
+                  'servicoId': 'srv-vacina-01',
+                  'versaoPublicadaId': 'ver-01',
+                  'nome': 'Vacinação para Pessoas 50+ e Idosos',
+                  'explicacaoBreve': 'Imunização gratuita nas UBS de Aracaju.',
+                  'orgao': {
+                    'orgaoId': 'sms',
+                    'nome': 'SMS',
+                    'esfera': 'MUNICIPAL',
+                  },
+                  'publicadaEm': '2026-10-20T10:00:00Z',
+                  'categoriaSlug': 'saude',
+                  'categoriaNome': 'Saúde',
+                },
+              ],
+              'meta': {
+                'requestId': 'req-saude',
+                'pagina': 1,
+                'tamanhoPagina': 20,
+                'totalItens': 1,
+                'totalPaginas': 1,
+                'maxPagina': 1000,
+                'hasLimiteNavegacao': false,
+                'hasProxima': false,
+                'situacao': 'RESULTADOS',
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }
+
+        if (request.url.path.endsWith('/servicos/srv-vacina-01')) {
+          return http.Response(
+            jsonEncode({
+              'data': {
+                'servicoId': 'srv-vacina-01',
+                'versaoPublicadaId': 'ver-01',
+                'nome': 'Vacinação para Pessoas 50+ e Idosos',
+                'explicacao': 'Calendário de vacinação nas UBS de Aracaju.',
+                'orgao': {
+                  'orgaoId': 'sms',
+                  'nome': 'SMS',
+                  'esfera': 'MUNICIPAL',
+                },
+                'aplicabilidade': {
+                  'municipio': 'Aracaju',
+                  'uf': 'SE',
+                  'descricao': 'Pessoas 50+',
+                },
+                'publicadaEm': '2026-10-20T10:00:00Z',
+                'limitesOrientacao': 'Leve documento e cartão de vacina.',
+                'categoriaSlug': 'saude',
+                'categoriaNome': 'Saúde',
+                'referencias': [],
+                'blocos': [],
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }
+
+        return http.Response('{}', 404);
+      });
+
+      final apiClient = CatalogoApiClient(client: mockClient);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: BuscaServicosScreen(apiClient: apiClient),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Explorar por assunto'), findsOneWidget);
+      expect(find.text('Saúde (2 serviços)'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Saúde (2 serviços)'));
+      await tester.tap(find.text('Saúde (2 serviços)'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Mostrando serviços de: Saúde'), findsOneWidget);
+      expect(find.text('Vacinação para Pessoas 50+ e Idosos'), findsOneWidget);
+      expect(
+        find.textContaining('1 serviço encontrado em "Saúde"'),
+        findsOneWidget,
+      );
+
+      // Abre detalhes e volta
+      await tester.ensureVisible(find.text('Ver detalhes do serviço'));
+      await tester.tap(find.text('Ver detalhes do serviço'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(DetalhesServicoScreen), findsOneWidget);
+      await tester.tap(find.text('Voltar aos resultados'));
+      await tester.pumpAndSettle();
+
+      // Categoria ativa e resultados preservados
+      expect(find.text('Mostrando serviços de: Saúde'), findsOneWidget);
+      expect(find.text('Vacinação para Pessoas 50+ e Idosos'), findsOneWidget);
+
+      // Limpa filtro de categoria
+      await tester.ensureVisible(
+        find.text('Ver todas as categorias / Limpar filtro'),
+      );
+      await tester.tap(find.text('Ver todas as categorias / Limpar filtro'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Mostrando serviços de: Saúde'), findsNothing);
+      expect(find.text('Vacinação para Pessoas 50+ e Idosos'), findsNothing);
+    },
+  );
 }

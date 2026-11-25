@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../core/theme.dart';
 import '../../data/datasources/catalogo_api_client.dart';
+import '../../data/models/categoria_resumo.dart';
 import '../../data/models/necessidade_busca.dart';
 import '../../data/models/resultado_busca.dart';
 import '../../data/models/servico_resumo.dart';
+import '../widgets/busca/lista_categorias_widget.dart';
 import '../widgets/busca/painel_busca_necessidade.dart';
 import '../widgets/cabecalho_acesso.dart';
 import '../widgets/campo_busca.dart';
@@ -44,10 +46,53 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
   String _relatoNecessidade = '';
   NecessidadeBuscaResponse? _resultadoNecessidade;
 
+  List<CategoriaResumo> _categorias = const [];
+  CategoriaResumo? _categoriaSelecionada;
+
   @override
   void initState() {
     super.initState();
     _apiClient = widget.apiClient ?? CatalogoApiClient();
+    _carregarCategorias();
+  }
+
+  Future<void> _carregarCategorias() async {
+    try {
+      final lista = await _apiClient.listarCategorias();
+      if (!mounted || lista.isEmpty) return;
+      setState(() {
+        _categorias = lista;
+      });
+    } catch (_) {
+      // Falha silenciosa: a busca textual e por necessidade continuam funcionando mesmo sem categorias carregadas
+    }
+  }
+
+  void _selecionarCategoria(CategoriaResumo categoria) {
+    if (_categoriaSelecionada?.slug == categoria.slug) {
+      _limparCategoria();
+      return;
+    }
+    setState(() {
+      _categoriaSelecionada = categoria;
+    });
+    _buscar(_termoAtual, 1);
+  }
+
+  void _limparCategoria() {
+    setState(() {
+      _categoriaSelecionada = null;
+    });
+    if (_termoAtual.trim().isNotEmpty) {
+      _buscar(_termoAtual, 1);
+    } else {
+      setState(() {
+        _estado = _EstadoTela.inicial;
+        _resultadoAtual = null;
+        _paginaAtual = 1;
+        _mensagemErro = null;
+      });
+    }
   }
 
   @override
@@ -70,6 +115,7 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
     try {
       final resultado = await _apiClient.buscarServicos(
         termo: termo,
+        categoria: _categoriaSelecionada?.slug,
         pagina: pagina,
         tamanhoPagina: 20,
       );
@@ -207,6 +253,15 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
                         termoInicial: _termoAtual,
                         onBuscar: (termo) => _buscar(termo, 1),
                       ),
+                      if (_categorias.isNotEmpty) ...[
+                        const SizedBox(height: 20.0),
+                        ListaCategoriasWidget(
+                          categorias: _categorias,
+                          categoriaSelecionadaSlug: _categoriaSelecionada?.slug,
+                          onSelecionarCategoria: _selecionarCategoria,
+                          onLimparCategoria: _limparCategoria,
+                        ),
+                      ],
                       const SizedBox(height: 24.0),
                       _buildSecaoResultados(),
                     ] else
@@ -313,7 +368,10 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
         return const FeedbackBusca.carregando();
 
       case _EstadoTela.semResultados:
-        return FeedbackBusca.semResultados(termo: _termoAtual);
+        final rotuloBusca = _termoAtual.trim().isNotEmpty
+            ? _termoAtual
+            : (_categoriaSelecionada?.nome ?? '');
+        return FeedbackBusca.semResultados(termo: rotuloBusca);
 
       case _EstadoTela.erro:
         return FeedbackBusca.erro(
@@ -331,9 +389,7 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              total == 1
-                  ? '1 serviço encontrado para "$_termoAtual":'
-                  : '$total serviços encontrados para "$_termoAtual":',
+              _formatarResumoResultados(total),
               style: const TextStyle(
                 fontSize: 18.0,
                 fontWeight: FontWeight.w600,
@@ -366,5 +422,21 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
           ],
         );
     }
+  }
+
+  String _formatarResumoResultados(int total) {
+    final prefixo = total == 1
+        ? '1 serviço encontrado'
+        : '$total serviços encontrados';
+    final temTermo = _termoAtual.trim().isNotEmpty;
+    final categoria = _categoriaSelecionada;
+
+    if (temTermo && categoria != null) {
+      return '$prefixo para "$_termoAtual" em "${categoria.nome}":';
+    }
+    if (!temTermo && categoria != null) {
+      return '$prefixo em "${categoria.nome}":';
+    }
+    return '$prefixo para "$_termoAtual":';
   }
 }
