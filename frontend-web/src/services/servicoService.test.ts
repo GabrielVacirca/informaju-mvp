@@ -3,11 +3,18 @@ import {
   buscarServicos,
   buscarDetalhesServico,
   buscarPorNecessidade,
+  listarCategorias,
+  obterOrientacaoLinguagemSimples,
   ServicoNaoDisponivelError,
   LimiteRequisicoesError,
   ErroValidacaoNecessidadeError,
 } from './servicoService';
-import type { ApiRespostaBusca, ApiRespostaDetalhe, NecessidadeBuscaResponse } from '../types/service';
+import type {
+  ApiRespostaBusca,
+  ApiRespostaDetalhe,
+  NecessidadeBuscaResponse,
+  OrientacaoLinguagemSimplesResponse,
+} from '../types/service';
 
 describe('servicoService.buscarServicos', () => {
   beforeEach(() => {
@@ -85,6 +92,50 @@ describe('servicoService.buscarServicos', () => {
     const resultado = await buscarServicos('inexistente');
     expect(resultado.data).toHaveLength(0);
     expect(resultado.meta.situacao).toBe('SEM_CORRESPONDENCIA');
+  });
+
+  it('deve incluir parâmetro categoria na query string quando fornecido (MVP-13)', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: [],
+        meta: { situacao: 'RESULTADOS', totalItens: 0, pagina: 1, tamanhoPagina: 20 },
+      }),
+    });
+
+    await buscarServicos('vacina', 1, 20, 'saude');
+
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      expect.stringContaining('categoria=saude'),
+      expect.any(Object)
+    );
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      expect.stringContaining('termo=vacina'),
+      expect.any(Object)
+    );
+  });
+
+  it('deve permitir buscar apenas por categoria sem termo (MVP-13)', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        data: [],
+        meta: { situacao: 'RESULTADOS', totalItens: 0, pagina: 1, tamanhoPagina: 20 },
+      }),
+    });
+
+    await buscarServicos('', 1, 20, 'saude');
+
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      expect.stringContaining('categoria=saude'),
+      expect.any(Object)
+    );
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      expect.not.stringContaining('termo='),
+      expect.any(Object)
+    );
   });
 
   it('deve lançar erro tratado quando backend responder com 422 (termo inválido)', async () => {
@@ -350,6 +401,152 @@ describe('servicoService.buscarPorNecessidade', () => {
       buscarPorNecessidade({ descricaoNecessidade: 'remédio de pressão' })
     ).rejects.toThrow(
       'Não foi possível buscar orientações no momento. Tente novamente em alguns instantes.'
+    );
+  });
+});
+
+describe('servicoService.listarCategorias (MVP-13)', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('deve retornar lista de categorias com sucesso', async () => {
+    const mockCategorias = [
+      {
+        slug: 'saude',
+        nome: 'Saúde',
+        descricao: 'Vacinas e postos',
+        totalServicos: 3,
+      },
+      {
+        slug: 'assistencia-social',
+        nome: 'Assistência Social',
+        descricao: 'CRAS e benefícios',
+        totalServicos: 2,
+      },
+    ];
+
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        success: true,
+        data: { categorias: mockCategorias },
+      }),
+    });
+
+    const resultado = await listarCategorias();
+
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/api/v1/categorias'),
+      expect.objectContaining({
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+      })
+    );
+    expect(resultado).toHaveLength(2);
+    expect(resultado[0].slug).toBe('saude');
+  });
+
+  it('deve lançar erro amigável quando backend falhar ou retornar erro', async () => {
+    globalThis.fetch = vi.fn().mockRejectedValue(new Error('Network error'));
+
+    await expect(listarCategorias()).rejects.toThrow(
+      'Não foi possível carregar as categorias no momento.'
+    );
+
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 500,
+    });
+
+    await expect(listarCategorias()).rejects.toThrow(
+      'Não foi possível carregar as categorias no momento.'
+    );
+  });
+});
+
+describe('servicoService.obterOrientacaoLinguagemSimples (MVP-12)', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('deve obter orientação em linguagem simples com sucesso via POST', async () => {
+    const mockResposta: OrientacaoLinguagemSimplesResponse = {
+      servicoId: 'srv-farmacia-basica-01',
+      servicoNome: 'Retirada de Medicamentos na Farmácia Básica',
+      resumoSimples: 'Você pode pegar remédios de graça no posto.',
+      paraQuemServe: 'Moradores com receita do SUS.',
+      passosPrincipais: ['Vá à UBS'],
+      documentosPrincipais: ['Receita médica'],
+      pontosDeAtencao: ['Depende do estoque'],
+      fontesOficiais: [
+        {
+          referenciaId: 'ref-1',
+          titulo: 'Portal Saúde',
+          orgaoNome: 'SMS',
+          urlOficial: 'https://aracaju.se.gov.br/saude',
+        },
+      ],
+      avisoTransparencia: 'Apoio de inteligência artificial.',
+      origem: 'GEMINI_AI',
+    };
+
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        success: true,
+        data: mockResposta,
+      }),
+    });
+
+    const resultado = await obterOrientacaoLinguagemSimples('srv-farmacia-basica-01');
+
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/api/v1/servicos/srv-farmacia-basica-01/linguagem-simples'),
+      expect.objectContaining({
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+      })
+    );
+    expect(resultado.servicoId).toBe('srv-farmacia-basica-01');
+    expect(resultado.origem).toBe('GEMINI_AI');
+    expect(resultado.passosPrincipais).toContain('Vá à UBS');
+  });
+
+  it('deve lançar ServicoNaoDisponivelError para id vazio ou retorno 404/400', async () => {
+    await expect(obterOrientacaoLinguagemSimples('')).rejects.toThrow(ServicoNaoDisponivelError);
+
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 404,
+    });
+    await expect(obterOrientacaoLinguagemSimples('srv-inexistente')).rejects.toThrow(
+      ServicoNaoDisponivelError
+    );
+  });
+
+  it('deve lançar LimiteRequisicoesError para status HTTP 429', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 429,
+    });
+    await expect(obterOrientacaoLinguagemSimples('srv-1')).rejects.toThrow(LimiteRequisicoesError);
+  });
+
+  it('deve lançar mensagem amigável sem jargão em erro de conexão de rede ou HTTP 500', async () => {
+    globalThis.fetch = vi.fn().mockRejectedValue(new Error('Network error'));
+    await expect(obterOrientacaoLinguagemSimples('srv-1')).rejects.toThrow(
+      'Não foi possível carregar a explicação simplificada no momento.'
+    );
+
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 500,
+    });
+    await expect(obterOrientacaoLinguagemSimples('srv-1')).rejects.toThrow(
+      'Não foi possível carregar a explicação simplificada no momento.'
     );
   });
 });

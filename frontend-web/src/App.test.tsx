@@ -436,6 +436,74 @@ describe('App - Integração da Tela de Busca e Detalhes', () => {
     expect(document.documentElement.style.fontSize).toBe('115%');
   });
 
+  it('deve permitir explorar por categoria, manter categoria ativa e restaurar filtro e foco ao voltar de detalhes (CT-O5-07)', async () => {
+    window.history.pushState({}, '', '/');
+
+    vi.spyOn(servicoService, 'listarCategorias').mockResolvedValue([
+      {
+        slug: 'assistencia-social',
+        nome: 'Assistência Social e Benefícios',
+        descricao: 'CRAS e benefícios',
+        totalServicos: 1,
+      },
+    ]);
+
+    const buscarSpy = vi.spyOn(servicoService, 'buscarServicos').mockResolvedValue(mockRespostaBusca);
+    vi.spyOn(servicoService, 'buscarDetalhesServico').mockResolvedValue(mockRespostaDetalhe);
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    // 1. Deve renderizar ListaCategorias na busca
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /assistência social e benefícios/i })).toBeInTheDocument();
+    });
+
+    // 2. Clicar na categoria deve disparar busca por categoria
+    await user.click(screen.getByRole('button', { name: /assistência social e benefícios/i }));
+
+    expect(buscarSpy).toHaveBeenCalledWith('', 1, 20, 'assistencia-social');
+
+    await waitFor(() => {
+      expect(screen.getByText('Atendimento Social no CRAS')).toBeInTheDocument();
+    });
+
+    // Banner de filtro ativo
+    expect(screen.getByText(/mostrando serviços de:/i)).toBeInTheDocument();
+
+    // 3. Clicar em ver detalhes
+    const btnDetalhes = screen.getByRole('button', {
+      name: /ver detalhes do serviço: atendimento social no cras/i,
+    });
+    await user.click(btnDetalhes);
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('heading', { level: 1, name: 'Atendimento Social no CRAS' })
+      ).toBeInTheDocument();
+    });
+
+    // 4. Voltar aos resultados deve restaurar categoria e foco
+    const btnVoltar = screen.getByRole('button', { name: /voltar aos resultados/i });
+    await user.click(btnVoltar);
+
+    await waitFor(() => {
+      expect(screen.getByText('Atendimento Social no CRAS')).toBeInTheDocument();
+      expect(screen.getByText(/mostrando serviços de:/i)).toBeInTheDocument();
+    });
+
+    const btnRestaurado = screen.getByRole('button', {
+      name: /ver detalhes do serviço: atendimento social no cras/i,
+    });
+    expect(btnRestaurado).toHaveFocus();
+
+    // 5. Limpar categoria
+    const btnLimpar = screen.getByRole('button', { name: /ver todas as categorias/i });
+    await user.click(btnLimpar);
+
+    expect(screen.queryByText(/mostrando serviços de:/i)).not.toBeInTheDocument();
+  });
+
   it('deve exibir aviso calmo de fallback textual no fluxo completo da tela inicial quando backend responder FALLBACK_TEXTUAL', async () => {
     window.history.pushState({}, '', '/');
 

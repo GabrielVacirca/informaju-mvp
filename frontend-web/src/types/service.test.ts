@@ -6,6 +6,11 @@ import type {
   TipoBlocoPublicado,
   NecessidadeBuscaResponse,
   ApiEnvelope,
+  CategoriaResumo,
+  ListaCategoriasResponse,
+  OrientacaoLinguagemSimplesResponse,
+  OrigemLinguagemSimples,
+  FonteOficialSimples,
 } from './service';
 
 describe('Tipos de Detalhe de Serviço (ADR-021)', () => {
@@ -121,5 +126,61 @@ describe('Tipos de Detalhe de Serviço (ADR-021)', () => {
     expect(resumo.rotuloAtualizacao).toBe('Atualizado recentemente');
     expect(envelope.data?.origem).toBe('GEMINI_AI');
     expect(envelope.data?.servicosRecomendados[0].motivoRecomendacao).toContain('gratuitamente');
+  });
+
+  it('deve aceitar campos de categorias e estrutura de OrientacaoLinguagemSimplesResponse (Onda 5 / MVP-12 e MVP-13)', () => {
+    const categoria: CategoriaResumo = {
+      slug: 'saude',
+      nome: 'Saúde',
+      descricao: 'Vacinas, remédios gratuitos e atendimento médico nas unidades de saúde',
+      totalServicos: 3,
+    };
+
+    const listaCategorias: ListaCategoriasResponse = {
+      categorias: [categoria],
+    };
+
+    const fonte: FonteOficialSimples = {
+      referenciaId: 'ref-sms-farmacia',
+      titulo: 'Prefeitura de Aracaju — Assistência Farmacêutica',
+      orgaoNome: 'Secretaria Municipal da Saúde (SMS)',
+      urlOficial: 'https://www.aracaju.se.gov.br/saude/',
+    };
+
+    const origem: OrigemLinguagemSimples = 'GEMINI_AI';
+
+    const orientacao: OrientacaoLinguagemSimplesResponse = {
+      servicoId: 'srv-farmacia-basica-01',
+      servicoNome: 'Retirada de Medicamentos na Farmácia Básica',
+      resumoSimples: 'Você pode pegar remédios de graça no posto do seu bairro.',
+      paraQuemServe: 'Para moradores de Aracaju com receita do SUS.',
+      passosPrincipais: ['Passe por consulta', 'Vá à farmácia da UBS', 'Retire os remédios'],
+      documentosPrincipais: ['Documento com foto', 'Cartão do SUS', 'Receita médica válida'],
+      pontosDeAtencao: ['Depende da disponibilidade do estoque'],
+      fontesOficiais: [fonte],
+      avisoTransparencia: 'Explicação simplificada com apoio de inteligência artificial.',
+      origem,
+    };
+
+    const resumoComCategoria: ResumoServico = {
+      servicoId: 'srv-farmacia-basica-01',
+      versaoPublicadaId: 'ver-pub-2026-002',
+      nome: 'Retirada de Medicamentos na Farmácia Básica',
+      explicacaoBreve: 'Dispensação gratuita de remédios essenciais.',
+      orgao: {
+        orgaoId: 'org-sms-aju',
+        nome: 'Secretaria Municipal da Saúde (SMS)',
+        esfera: 'MUNICIPAL',
+      },
+      publicadaEm: '2026-10-20T14:00:00Z',
+      categoriaSlug: 'saude',
+      categoriaNome: 'Saúde',
+    };
+
+    expect(listaCategorias.categorias[0].slug).toBe('saude');
+    expect(orientacao.origem).toBe('GEMINI_AI');
+    expect(orientacao.fontesOficiais[0].referenciaId).toBe('ref-sms-farmacia');
+    expect(resumoComCategoria.categoriaSlug).toBe('saude');
+    expect(resumoComCategoria.categoriaNome).toBe('Saúde');
   });
 });

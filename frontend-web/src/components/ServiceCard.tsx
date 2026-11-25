@@ -13,6 +13,14 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
 }) => {
   return (
     <article className="p-6 mt-4 bg-white border border-[#D7DEDC] rounded-[8px] text-[#1F2933] shadow-xs">
+      {service.categoriaNome && (
+        <div className="mb-2">
+          <span className="inline-block text-sm font-semibold px-2.5 py-1 rounded-[4px] bg-[#E6F3F1] text-[#084F4F] border border-[#CBD5E1]">
+            {service.categoriaNome}
+          </span>
+        </div>
+      )}
+
       <h3 className="text-2xl font-semibold text-[#1F2933] leading-snug mb-3">
         {service.nome}
       </h3>

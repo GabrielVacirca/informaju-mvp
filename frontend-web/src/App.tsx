@@ -6,6 +6,7 @@ import { SearchFeedback, type StatusBusca } from './components/SearchFeedback';
 import { ServiceList } from './components/ServiceList';
 import { Footer } from './components/Footer';
 import { BuscaNecessidadePanel } from './components/busca/BuscaNecessidadePanel';
+import { ListaCategorias } from './components/busca/ListaCategorias';
 import { DetalheServicoPage } from './pages/DetalheServicoPage';
 import { FonteProvider } from './context/FonteContext';
 import { buscarServicos } from './services/servicoService';
@@ -88,6 +89,8 @@ export const App: React.FC = () => {
   });
 
   const [modoBusca, setModoBusca] = useState<ModoBusca>('PALAVRA_CHAVE');
+  const [categoriaAtiva, setCategoriaAtiva] = useState<string | null>(null);
+  const [nomeCategoriaAtiva, setNomeCategoriaAtiva] = useState<string | null>(null);
   const [termoAtivo, setTermoAtivo] = useState<string>('');
   const [paginaAtual, setPaginaAtual] = useState<number>(1);
   const [status, setStatus] = useState<StatusBusca>('INICIAL');
@@ -152,14 +155,28 @@ export const App: React.FC = () => {
     }
   }, [rota, status, resultado, modoBusca, resultadoNecessidade]);
 
-  const executarBusca = async (termo: string, pagina = 1) => {
+  const executarBusca = async (
+    termo: string,
+    pagina = 1,
+    categoria: string | null = categoriaAtiva
+  ) => {
     setTermoAtivo(termo);
     setPaginaAtual(pagina);
     setStatus('CARREGANDO');
-    setAnuncioAcessivel(`Buscando serviços para ${termo}. Por favor aguarde.`);
+    const msgBusca = termo
+      ? `Buscando serviços para ${termo}. Por favor aguarde.`
+      : categoria
+      ? `Buscando serviços da categoria. Por favor aguarde.`
+      : 'Buscando serviços. Por favor aguarde.';
+    setAnuncioAcessivel(msgBusca);
 
     try {
-      const resp = await buscarServicos(termo, pagina);
+      const resp = await buscarServicos(
+        termo,
+        pagina,
+        20,
+        categoria ?? undefined
+      );
       setResultado(resp);
 
       if (resp.data.length > 0) {
@@ -168,12 +185,17 @@ export const App: React.FC = () => {
           resp.meta.totalItens === 1
             ? '1 serviço encontrado'
             : `${resp.meta.totalItens} serviços encontrados`;
-        setAnuncioAcessivel(`${contagem} para ${termo}.`);
+        const sufixo = termo ? ` para ${termo}.` : '.';
+        setAnuncioAcessivel(`${contagem}${sufixo}`);
       } else {
         if (resp.meta.situacao === 'SEM_CORRESPONDENCIA') {
           setStatus('VAZIO');
-          setAnuncioAcessivel(`Não encontramos nenhum serviço para ${termo}.`);
-        } else if (resp.meta.totalItens === 0 && !termo) {
+          setAnuncioAcessivel(
+            termo
+              ? `Não encontramos nenhum serviço para ${termo}.`
+              : 'Não encontramos nenhum serviço para esta categoria.'
+          );
+        } else if (resp.meta.totalItens === 0 && !termo && !categoria) {
           setStatus('CATALOGO_VAZIO');
           setAnuncioAcessivel('Ainda não há serviços publicados no catálogo.');
         } else if (pagina > 1) {
@@ -181,12 +203,34 @@ export const App: React.FC = () => {
           setAnuncioAcessivel('Esta página não tem mais resultados.');
         } else {
           setStatus('VAZIO');
-          setAnuncioAcessivel(`Não encontramos nenhum serviço para ${termo}.`);
+          setAnuncioAcessivel(
+            termo
+              ? `Não encontramos nenhum serviço para ${termo}.`
+              : 'Não encontramos nenhum serviço para esta categoria.'
+          );
         }
       }
     } catch {
       setStatus('ERRO');
       setAnuncioAcessivel('Não foi possível buscar os serviços agora. Sua busca foi mantida.');
+    }
+  };
+
+  const handleSelectCategoria = (slug: string, nome?: string) => {
+    setCategoriaAtiva(slug);
+    setNomeCategoriaAtiva(nome ?? slug);
+    executarBusca(termoAtivo, 1, slug);
+  };
+
+  const handleLimparCategoria = () => {
+    setCategoriaAtiva(null);
+    setNomeCategoriaAtiva(null);
+    if (termoAtivo && termoAtivo.trim()) {
+      executarBusca(termoAtivo, 1, null);
+    } else {
+      setStatus('INICIAL');
+      setResultado(null);
+      setAnuncioAcessivel('Filtro de categoria removido.');
     }
   };
 
@@ -225,6 +269,11 @@ export const App: React.FC = () => {
     window.history.pushState({}, '', '/');
     setRota({ tipo: 'BUSCA' });
     setCameFromSearch(false);
+    setCategoriaAtiva(null);
+    setNomeCategoriaAtiva(null);
+    setTermoAtivo('');
+    setStatus('INICIAL');
+    setResultado(null);
     setTimeout(() => {
       const targetId =
         modoBusca === 'NECESSIDADE' ? 'ir-necessidade-input' : 'ir-search-web';
@@ -305,24 +354,31 @@ export const App: React.FC = () => {
               ) : (
                 <>
                   <SearchBar
-                    onSearch={(t) => executarBusca(t, 1)}
+                    onSearch={(t) => executarBusca(t, 1, categoriaAtiva)}
                     isLoading={status === 'CARREGANDO'}
                     initialTerm={termoAtivo}
                   />
 
+                  <ListaCategorias
+                    categoriaAtiva={categoriaAtiva}
+                    nomeCategoriaAtiva={nomeCategoriaAtiva}
+                    onSelectCategoria={handleSelectCategoria}
+                    onLimparCategoria={handleLimparCategoria}
+                  />
+
                   <SearchFeedback
                     status={status}
-                    termo={termoAtivo}
-                    onRetry={() => executarBusca(termoAtivo, paginaAtual)}
-                    onGoFirstPage={() => executarBusca(termoAtivo, 1)}
+                    termo={termoAtivo || (nomeCategoriaAtiva ?? undefined)}
+                    onRetry={() => executarBusca(termoAtivo, paginaAtual, categoriaAtiva)}
+                    onGoFirstPage={() => executarBusca(termoAtivo, 1, categoriaAtiva)}
                   />
 
                   {status === 'RESULTADOS' && resultado && (
                     <ServiceList
                       servicos={resultado.data}
                       meta={resultado.meta}
-                      termo={termoAtivo}
-                      onPageChange={(novaPagina) => executarBusca(termoAtivo, novaPagina)}
+                      termo={termoAtivo || (nomeCategoriaAtiva ?? '')}
+                      onPageChange={(novaPagina) => executarBusca(termoAtivo, novaPagina, categoriaAtiva)}
                       onSelectService={handleSelectService}
                     />
                   )}
