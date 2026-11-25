@@ -48,6 +48,7 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
 
   List<CategoriaResumo> _categorias = const [];
   CategoriaResumo? _categoriaSelecionada;
+  int _requisicaoBuscaId = 0;
 
   @override
   void initState() {
@@ -80,6 +81,7 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
   }
 
   void _limparCategoria() {
+    _requisicaoBuscaId++;
     setState(() {
       _categoriaSelecionada = null;
     });
@@ -105,22 +107,24 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
   }
 
   Future<void> _buscar(String termo, int pagina) async {
+    final requisicaoId = ++_requisicaoBuscaId;
+    final termoNormalizado = termo.trim();
     setState(() {
       _estado = _EstadoTela.carregando;
-      _termoAtual = termo;
+      _termoAtual = termoNormalizado;
       _paginaAtual = pagina;
       _mensagemErro = null;
     });
 
     try {
       final resultado = await _apiClient.buscarServicos(
-        termo: termo,
+        termo: termoNormalizado,
         categoria: _categoriaSelecionada?.slug,
         pagina: pagina,
         tamanhoPagina: 20,
       );
 
-      if (!mounted) return;
+      if (!mounted || requisicaoId != _requisicaoBuscaId) return;
 
       setState(() {
         _resultadoAtual = resultado;
@@ -132,13 +136,13 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
         }
       });
     } on CatalogoApiException catch (e) {
-      if (!mounted) return;
+      if (!mounted || requisicaoId != _requisicaoBuscaId) return;
       setState(() {
         _estado = _EstadoTela.erro;
         _mensagemErro = e.message;
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || requisicaoId != _requisicaoBuscaId) return;
       setState(() {
         _estado = _EstadoTela.erro;
         _mensagemErro =
@@ -251,6 +255,10 @@ class _BuscaServicosScreenState extends State<BuscaServicosScreen> {
                     if (_modoBusca == ModoBusca.palavraChave) ...[
                       CampoBusca(
                         termoInicial: _termoAtual,
+                        permiteBuscaVazia: _categoriaSelecionada != null,
+                        onChanged: (valor) {
+                          _termoAtual = valor.trim();
+                        },
                         onBuscar: (termo) => _buscar(termo, 1),
                       ),
                       if (_categorias.isNotEmpty) ...[

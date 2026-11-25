@@ -4,12 +4,16 @@ import '../../core/theme.dart';
 /// Campo de busca acessível empilhado com botão de busca para mobile
 class CampoBusca extends StatefulWidget {
   final ValueChanged<String> onBuscar;
+  final ValueChanged<String>? onChanged;
   final String? termoInicial;
+  final bool permiteBuscaVazia;
 
   const CampoBusca({
     super.key,
     required this.onBuscar,
+    this.onChanged,
     this.termoInicial,
+    this.permiteBuscaVazia = false,
   });
 
   @override
@@ -34,7 +38,7 @@ class _CampoBuscaState extends State<CampoBusca> {
 
   void _executarBusca() {
     final texto = _controller.text.trim();
-    if (texto.isEmpty) {
+    if (texto.isEmpty && !widget.permiteBuscaVazia) {
       setState(() {
         _erroValidacao = 'Por favor, digite o que você procura.';
       });
@@ -67,10 +71,11 @@ class _CampoBuscaState extends State<CampoBusca> {
           controller: _controller,
           textInputAction: TextInputAction.search,
           onSubmitted: (_) => _executarBusca(),
-          onChanged: (_) {
+          onChanged: (valor) {
             if (_erroValidacao != null) {
               setState(() => _erroValidacao = null);
             }
+            widget.onChanged?.call(valor);
           },
           style: const TextStyle(
             fontSize: 18.0,

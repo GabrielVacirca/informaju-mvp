@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/services/url_validador.dart';
 import '../../../core/theme.dart';
 import '../../../data/datasources/catalogo_api_client.dart';
 import '../../../data/models/orientacao_linguagem_simples.dart';
@@ -94,11 +95,6 @@ class _OrientacaoLinguagemSimplesCardState
     setState(() {
       _visivel = false;
     });
-  }
-
-  bool _isUrlSegura(String url) {
-    final limpo = url.trim().toLowerCase();
-    return limpo.startsWith('https://') || limpo.startsWith('http://');
   }
 
   @override
@@ -521,7 +517,7 @@ class _OrientacaoLinguagemSimplesCardState
   }
 
   Widget _buildCardFonteOficial(FonteOficialSimples fonte) {
-    final temUrlValida = _isUrlSegura(fonte.urlOficial);
+    final uriValida = UrlValidador.validarHttpHttps(fonte.urlOficial);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10.0),
@@ -554,12 +550,13 @@ class _OrientacaoLinguagemSimplesCardState
               ),
             ),
           ],
-          if (temUrlValida) ...[
+          if (uriValida != null) ...[
             const SizedBox(height: 10.0),
             ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 56.0),
               child: OutlinedButton.icon(
-                onPressed: () => widget.onAbrirLink?.call(fonte.urlOficial),
+                onPressed: () =>
+                    widget.onAbrirLink?.call(uriValida.toString()),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(48.0, 56.0),
                   backgroundColor: AppTheme.paper,
@@ -583,7 +580,11 @@ class _OrientacaoLinguagemSimplesCardState
                 icon: const ExcludeSemantics(
                   child: Icon(Icons.open_in_new, size: 18.0),
                 ),
-                label: Text('Consultar ${fonte.titulo}'),
+                label: Text(
+                  'Consultar ${fonte.titulo}',
+                  semanticsLabel:
+                      'Consultar ${fonte.titulo} (abre no navegador)',
+                ),
               ),
             ),
           ],

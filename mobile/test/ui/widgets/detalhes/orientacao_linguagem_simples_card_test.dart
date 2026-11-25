@@ -261,7 +261,7 @@ void main() {
   );
 
   testWidgets(
-    'OrientacaoLinguagemSimplesCard deve omitir passos/documentos vazios e não exibir botão quebrado quando urlOficial estiver vazia',
+    'OrientacaoLinguagemSimplesCard deve omitir passos/documentos vazios, rejeitar URLs malformadas/localhost via UrlValidador e anunciar (abre no navegador) para leitores de tela',
     (tester) async {
       final mockClient = MockClient((_) async {
         return http.Response(
@@ -281,6 +281,18 @@ void main() {
                   'titulo': 'Portaria Municipal',
                   'orgaoNome': 'Prefeitura de Aracaju',
                   'urlOficial': '',
+                },
+                {
+                  'referenciaId': 'ref-url-malformada',
+                  'titulo': 'Fonte Malformada',
+                  'orgaoNome': 'Órgão',
+                  'urlOficial': 'https://localhost:8080/interno',
+                },
+                {
+                  'referenciaId': 'ref-url-valida',
+                  'titulo': 'Portal Oficial de Aracaju',
+                  'orgaoNome': 'Prefeitura',
+                  'urlOficial': 'https://www.aracaju.se.gov.br/saude',
                 },
               ],
               'avisoTransparencia': 'Aviso oficial.',
@@ -314,6 +326,15 @@ void main() {
       expect(find.text('Documentos principais'), findsNothing);
       expect(find.text('Portaria Municipal'), findsOneWidget);
       expect(find.text('Consultar Portaria Municipal'), findsNothing);
+      expect(find.text('Fonte Malformada'), findsOneWidget);
+      expect(find.text('Consultar Fonte Malformada'), findsNothing);
+      expect(find.text('Consultar Portal Oficial de Aracaju'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(
+          'Consultar Portal Oficial de Aracaju (abre no navegador)',
+        ),
+        findsOneWidget,
+      );
     },
   );
 }
