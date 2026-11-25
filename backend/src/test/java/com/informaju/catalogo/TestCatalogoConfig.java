@@ -1,6 +1,7 @@
 package com.informaju.catalogo;
 
 import com.informaju.catalogo.domain.Servico;
+import com.informaju.catalogo.dto.CategoriaResumoDto;
 import com.informaju.catalogo.repository.ServicoRepository;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
@@ -13,8 +14,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.repository.query.FluentQuery;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -54,8 +59,79 @@ public class TestCatalogoConfig {
         public Page<Servico> buscarPorTermo(String termo, Pageable pageable) {
             List<Servico> filtrados = servicos.stream()
                 .filter(s -> s.getNomeNormalizado().contains(termo) || s.getExplicacaoNormalizada().contains(termo))
+                .sorted(comparadorRelevanciaTermo(termo))
                 .toList();
 
+            return paginar(filtrados, pageable);
+        }
+
+        @Override
+        public List<CategoriaResumoDto> listarCategoriasPublicadas() {
+            Map<String, List<Servico>> porSlug = new LinkedHashMap<>();
+            for (Servico s : servicos) {
+                if (s.getCategoriaSlug() != null && !s.getCategoriaSlug().isBlank()) {
+                    porSlug.computeIfAbsent(s.getCategoriaSlug(), k -> new ArrayList<>()).add(s);
+                }
+            }
+
+            List<CategoriaResumoDto> resultado = new ArrayList<>();
+            for (Map.Entry<String, List<Servico>> entry : porSlug.entrySet()) {
+                List<Servico> grupo = entry.getValue();
+                Servico primeiro = grupo.get(0);
+                resultado.add(new CategoriaResumoDto(
+                    entry.getKey(),
+                    primeiro.getCategoriaNome(),
+                    primeiro.getCategoriaDescricao(),
+                    grupo.size()
+                ));
+            }
+
+            resultado.sort(Comparator
+                .comparing((CategoriaResumoDto c) -> c.nome() != null ? c.nome() : "")
+                .thenComparing(CategoriaResumoDto::slug));
+            return List.copyOf(resultado);
+        }
+
+        @Override
+        public Page<Servico> buscarPorCategoria(String categoriaSlug, Pageable pageable) {
+            List<Servico> filtrados = servicos.stream()
+                .filter(s -> Objects.equals(s.getCategoriaSlug(), categoriaSlug))
+                .sorted(Comparator
+                    .comparing((Servico s) -> s.getNomeNormalizado() != null ? s.getNomeNormalizado() : "")
+                    .thenComparing(Servico::getId))
+                .toList();
+
+            return paginar(filtrados, pageable);
+        }
+
+        @Override
+        public Page<Servico> buscarPorTermoECategoria(String termo, String categoriaSlug, Pageable pageable) {
+            List<Servico> filtrados = servicos.stream()
+                .filter(s -> Objects.equals(s.getCategoriaSlug(), categoriaSlug))
+                .filter(s -> s.getNomeNormalizado().contains(termo) || s.getExplicacaoNormalizada().contains(termo))
+                .sorted(comparadorRelevanciaTermo(termo))
+                .toList();
+
+            return paginar(filtrados, pageable);
+        }
+
+        private Comparator<Servico> comparadorRelevanciaTermo(String termo) {
+            return Comparator
+                .comparingInt((Servico s) -> {
+                    String nomeNorm = s.getNomeNormalizado() != null ? s.getNomeNormalizado() : "";
+                    if (nomeNorm.equals(termo)) {
+                        return 1;
+                    }
+                    if (nomeNorm.contains(termo)) {
+                        return 2;
+                    }
+                    return 3;
+                })
+                .thenComparing(s -> s.getNomeNormalizado() != null ? s.getNomeNormalizado() : "")
+                .thenComparing(Servico::getId);
+        }
+
+        private Page<Servico> paginar(List<Servico> filtrados, Pageable pageable) {
             int start = (int) pageable.getOffset();
             if (start >= filtrados.size()) {
                 return new PageImpl<>(Collections.emptyList(), pageable, filtrados.size());

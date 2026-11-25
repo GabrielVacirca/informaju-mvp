@@ -2,7 +2,9 @@ package com.informaju.catalogo.client;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.informaju.catalogo.client.GeminiApiClient.GeminiInterpretacao;
+import com.informaju.catalogo.client.GeminiApiClient.GeminiLinguagemSimples;
 import com.informaju.catalogo.client.GeminiApiClient.ServicoCatalogoPrompt;
+import com.informaju.catalogo.client.GeminiApiClient.ServicoDetalhePrompt;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.ObjectProvider;
@@ -327,5 +329,130 @@ class GeminiApiClientTest {
 
         assertThat(resultado).isEmpty();
         server.verify();
+    }
+
+    // --- Testes da Onda 5: Orientação em Linguagem Simples (MVP-12 / Issue #45) ---
+
+    @Test
+    @DisplayName("gerarLinguagemSimples: quando chave não estiver configurada, deve retornar vazio sem lançar exceção")
+    void gerarLinguagemSimples_quandoChaveNaoConfigurada_deveRetornarVazio() {
+        GeminiApiClient client = criarCliente(null, "", null);
+
+        ServicoDetalhePrompt prompt = new ServicoDetalhePrompt(
+            "srv-farmacia-basica-01",
+            "Retirada de Medicamentos na Farmácia Básica",
+            "Secretaria Municipal da Saúde (SMS)",
+            "Dispensação gratuita de remédios essenciais.",
+            "O Programa disponibiliza medicamentos pelo SUS.",
+            "Munícipes de Aracaju com receita do SUS.",
+            "A entrega depende de estoque.",
+            List.of("Receita médica", "Cartão SUS"),
+            List.of("Apresente a receita na UBS"),
+            List.of("Farmácias das UBS"),
+            List.of()
+        );
+
+        assertThat(client.gerarLinguagemSimples(prompt)).isEmpty();
+    }
+
+    @Test
+    @DisplayName("CT-O5-04: gerarLinguagemSimples quando Gemini responder 200 OK com JSON válido deve extrair campos estruturados")
+    void gerarLinguagemSimples_quandoGeminiResponder200ComJsonValido_deveExtrairCamposEstruturados() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+
+        String geminiPayload = """
+            {
+              "candidates": [
+                {
+                  "finishReason": "STOP",
+                  "content": {
+                    "parts": [
+                      {
+                        "text": "{\\"resumoSimples\\": \\"Pegue remédios de graça para pressão e diabetes na UBS do seu bairro.\\", \\"paraQuemServe\\": \\"Moradores de Aracaju com receita médica do SUS.\\", \\"passosPrincipais\\": [\\"Leve a receita ao posto.\\", \\"Retire no balcão.\\"], \\"documentosPrincipais\\": [\\"RG e CPF\\", \\"Cartão do SUS\\"], \\"pontosDeAtencao\\": [\\"Sujeito à disponibilidade em estoque.\\"]}"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+            """;
+
+        server.expect(method(HttpMethod.POST))
+            .andExpect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"))
+            .andExpect(header("x-goog-api-key", "fake-api-key-test"))
+            .andExpect(content().string(containsString("systemInstruction")))
+            .andExpect(content().string(containsString("\"resumoSimples\"")))
+            .andExpect(content().string(containsString("\"paraQuemServe\"")))
+            .andRespond(withSuccess(geminiPayload, MediaType.APPLICATION_JSON));
+
+        GeminiApiClient client = criarCliente(builder, "fake-api-key-test", null);
+
+        ServicoDetalhePrompt prompt = new ServicoDetalhePrompt(
+            "srv-farmacia-basica-01",
+            "Retirada de Medicamentos na Farmácia Básica",
+            "Secretaria Municipal da Saúde (SMS)",
+            "Dispensação gratuita de remédios essenciais.",
+            "O Programa disponibiliza medicamentos pelo SUS.",
+            "Munícipes de Aracaju com receita do SUS.",
+            "Sujeito à disponibilidade em estoque.",
+            List.of("RG e CPF", "Cartão do SUS"),
+            List.of("Leve a receita ao posto.", "Retire no balcão."),
+            List.of("Farmácias das UBS"),
+            List.of()
+        );
+
+        Optional<GeminiLinguagemSimples> resultado = client.gerarLinguagemSimples(prompt);
+
+        assertThat(resultado).isPresent();
+        assertThat(resultado.get().resumoSimples()).isEqualTo("Pegue remédios de graça para pressão e diabetes na UBS do seu bairro.");
+        assertThat(resultado.get().paraQuemServe()).isEqualTo("Moradores de Aracaju com receita médica do SUS.");
+        assertThat(resultado.get().passosPrincipais()).containsExactly("Leve a receita ao posto.", "Retire no balcão.");
+        assertThat(resultado.get().documentosPrincipais()).containsExactly("RG e CPF", "Cartão do SUS");
+        assertThat(resultado.get().pontosDeAtencao()).containsExactly("Sujeito à disponibilidade em estoque.");
+        server.verify();
+    }
+
+    @Test
+    @DisplayName("CT-O5-05: gerarLinguagemSimples quando Gemini retornar HTTP 429 ou resumo vazio deve retornar Optional.empty()")
+    void gerarLinguagemSimples_quandoGeminiRetornar429OuResumoVazio_deveRetornarVazio() {
+        RestClient.Builder builder429 = RestClient.builder();
+        MockRestServiceServer server429 = MockRestServiceServer.bindTo(builder429).build();
+        server429.expect(method(HttpMethod.POST))
+            .andRespond(withStatus(HttpStatus.TOO_MANY_REQUESTS));
+
+        GeminiApiClient client429 = criarCliente(builder429, "fake-api-key-test", null);
+        ServicoDetalhePrompt prompt = new ServicoDetalhePrompt(
+            "srv-01", "Nome", "Orgao", "Breve", "Explicacao", "Aplic", "Limites",
+            List.of(), List.of(), List.of(), List.of()
+        );
+
+        assertThat(client429.gerarLinguagemSimples(prompt)).isEmpty();
+        server429.verify();
+
+        RestClient.Builder builderVazio = RestClient.builder();
+        MockRestServiceServer serverVazio = MockRestServiceServer.bindTo(builderVazio).build();
+        String payloadResumoVazio = """
+            {
+              "candidates": [
+                {
+                  "finishReason": "STOP",
+                  "content": {
+                    "parts": [
+                      {
+                        "text": "{\\"resumoSimples\\": \\"   \\", \\"paraQuemServe\\": \\"Idosos\\", \\"passosPrincipais\\": [], \\"documentosPrincipais\\": [], \\"pontosDeAtencao\\": []}"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+            """;
+        serverVazio.expect(method(HttpMethod.POST))
+            .andRespond(withSuccess(payloadResumoVazio, MediaType.APPLICATION_JSON));
+
+        GeminiApiClient clientVazio = criarCliente(builderVazio, "fake-api-key-test", null);
+        assertThat(clientVazio.gerarLinguagemSimples(prompt)).isEmpty();
+        serverVazio.verify();
     }
 }

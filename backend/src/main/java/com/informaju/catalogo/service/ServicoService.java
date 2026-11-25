@@ -3,8 +3,10 @@ package com.informaju.catalogo.service;
 import com.informaju.catalogo.domain.Servico;
 import com.informaju.catalogo.dto.AplicabilidadeDto;
 import com.informaju.catalogo.dto.BuscaServicosResponse;
+import com.informaju.catalogo.dto.CategoriaResumoDto;
 import com.informaju.catalogo.dto.DetalheServicoDto;
 import com.informaju.catalogo.dto.DetalheServicoResponse;
+import com.informaju.catalogo.dto.ListaCategoriasResponse;
 import com.informaju.catalogo.dto.MetaBuscaDto;
 import com.informaju.catalogo.dto.MetaDetalheDto;
 import com.informaju.catalogo.dto.OrgaoDto;
@@ -22,10 +24,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
- * Serviço de aplicação para busca e consulta ao catálogo de serviços públicos.
+ * Serviço de aplicação para busca, categorias e consulta ao catálogo de serviços públicos.
  */
 @Service
 public class ServicoService {
@@ -36,6 +39,7 @@ public class ServicoService {
     private static final int MAX_TAMANHO_PAGINA = 50;
 
     private static final Pattern SERVICO_ID_PATTERN = Pattern.compile("^[a-zA-Z0-9_-]{1,128}$");
+    private static final Pattern CATEGORIA_SLUG_PATTERN = Pattern.compile("^[a-z0-9-]{1,64}$");
 
     private static final String MUNICIPIO_PADRAO = "Aracaju";
     private static final String UF_PADRAO = "SE";
@@ -53,10 +57,34 @@ public class ServicoService {
     }
 
     /**
-     * Executa a busca paginada no catálogo público aplicando normalização, ranking e validações contratuais.
+     * Lista as categorias que possuem ao menos um serviço publicado, ordenadas alfabeticamente (Onda 5 MVP-13).
+     */
+    @Transactional(readOnly = true)
+    public ListaCategoriasResponse listarCategorias() {
+        List<CategoriaResumoDto> categorias = servicoRepository.listarCategoriasPublicadas();
+        return new ListaCategoriasResponse(categorias != null ? categorias : Collections.emptyList());
+    }
+
+    /**
+     * Sobrecarga retrocompatível da busca paginada por termo sem filtro de categoria (Ondas 1 a 4).
      */
     @Transactional(readOnly = true)
     public BuscaServicosResponse buscarServicos(String termo, int pagina, int tamanhoPagina, String requestId) {
+        return buscarServicos(termo, null, pagina, tamanhoPagina, requestId);
+    }
+
+    /**
+     * Executa a busca paginada no catálogo público aplicando normalização, filtro opcional de categoria,
+     * ranking e validações contratuais (ADR-021 / Onda 5 MVP-13).
+     */
+    @Transactional(readOnly = true)
+    public BuscaServicosResponse buscarServicos(
+        String termo,
+        String categoria,
+        int pagina,
+        int tamanhoPagina,
+        String requestId
+    ) {
         // 1. Validação de parâmetros de paginação antes de qualquer consulta ao banco
         if (pagina < MIN_PAGINA || pagina > MAX_PAGINA_CONTRATUAL) {
             throw new ContratoException(
@@ -76,10 +104,27 @@ public class ServicoService {
             );
         }
 
-        // 2. Normalização e validação do termo
-        String termoNormalizado = termoNormalizador.normalizar(termo);
+        // 2. Normalização e validação de categoria (quando informada)
+        String categoriaNormalizada = null;
+        if (categoria != null && !categoria.isBlank()) {
+            categoriaNormalizada = categoria.trim().toLowerCase(Locale.ROOT);
+            if (!CATEGORIA_SLUG_PATTERN.matcher(categoriaNormalizada).matches()) {
+                throw new ContratoException(
+                    HttpStatus.BAD_REQUEST,
+                    "PARAMETRO_INVALIDO",
+                    "A categoria informada possui formato inválido.",
+                    List.of(new DetalheErro("categoria", "FORMATO_INVALIDO"))
+                );
+            }
+        }
 
-        // 3. Precedência de Catálogo Sem Publicação
+        // 3. Normalização e validação do termo (obrigatório quando categoria estiver ausente)
+        String termoNormalizado = null;
+        if (categoriaNormalizada == null || (termo != null && !termo.isBlank())) {
+            termoNormalizado = termoNormalizador.normalizar(termo);
+        }
+
+        // 4. Precedência de Catálogo Sem Publicação
         long totalCatalogo = servicoRepository.count();
         if (totalCatalogo == 0) {
             MetaBuscaDto meta = new MetaBuscaDto(
@@ -96,16 +141,21 @@ public class ServicoService {
             return new BuscaServicosResponse(Collections.emptyList(), meta);
         }
 
-        // 4. Execução da busca paginada com ranking contratual
-        Page<Servico> pageResult = servicoRepository.buscarPorTermo(
-            termoNormalizado,
-            PageRequest.of(pagina - 1, tamanhoPagina)
-        );
+        // 5. Execução da busca paginada (por categoria, termo+categoria ou apenas termo)
+        PageRequest pageRequest = PageRequest.of(pagina - 1, tamanhoPagina);
+        Page<Servico> pageResult;
+        if (categoriaNormalizada != null && termoNormalizado != null) {
+            pageResult = servicoRepository.buscarPorTermoECategoria(termoNormalizado, categoriaNormalizada, pageRequest);
+        } else if (categoriaNormalizada != null) {
+            pageResult = servicoRepository.buscarPorCategoria(categoriaNormalizada, pageRequest);
+        } else {
+            pageResult = servicoRepository.buscarPorTermo(termoNormalizado, pageRequest);
+        }
 
         long totalItens = pageResult.getTotalElements();
         int totalPaginas = totalItens == 0 ? 0 : (int) Math.ceil((double) totalItens / tamanhoPagina);
 
-        // 5. Determinação da situação da busca
+        // 6. Determinação da situação da busca
         SituacaoBusca situacao;
         if (totalItens == 0) {
             situacao = SituacaoBusca.SEM_CORRESPONDENCIA;
@@ -193,7 +243,9 @@ public class ServicoService {
             atualizacao.rotuloAtualizacao(),
             servico.getLimitesOrientacao(),
             conteudo.referencias(),
-            conteudo.blocos()
+            conteudo.blocos(),
+            servico.getCategoriaSlug(),
+            servico.getCategoriaNome()
         );
 
         return new DetalheServicoResponse(detalheDto, new MetaDetalheDto(requestId));
@@ -210,7 +262,9 @@ public class ServicoService {
             s.getPublicadaEm(),
             atualizacao.dataAtualizacaoFormatada(),
             atualizacao.diasDesdeAtualizacao(),
-            atualizacao.rotuloAtualizacao()
+            atualizacao.rotuloAtualizacao(),
+            s.getCategoriaSlug(),
+            s.getCategoriaNome()
         );
     }
 

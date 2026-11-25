@@ -18,9 +18,13 @@ CREATE TABLE IF NOT EXISTS servicos (
     explicacao TEXT,
     aplicabilidade_descricao TEXT,
     limites_orientacao TEXT,
-    conteudo_detalhes_json TEXT
+    conteudo_detalhes_json TEXT,
+    categoria_slug VARCHAR(64),
+    categoria_nome VARCHAR(128),
+    categoria_descricao TEXT
 );
 
 -- Índices Trigram para busca textual tolerante a trechos
 CREATE INDEX IF NOT EXISTS idx_servicos_nome_trgm ON servicos USING gin (nome_normalizado gin_trgm_ops);
 CREATE INDEX IF NOT EXISTS idx_servicos_explicacao_trgm ON servicos USING gin (explicacao_normalizada gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS idx_servicos_categoria_slug ON servicos (categoria_slug);

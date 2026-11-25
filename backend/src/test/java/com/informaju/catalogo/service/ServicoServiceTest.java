@@ -6,7 +6,9 @@ import com.informaju.catalogo.domain.EsferaGoverno;
 import com.informaju.catalogo.domain.Servico;
 import com.informaju.catalogo.domain.TipoBlocoPublicado;
 import com.informaju.catalogo.dto.BuscaServicosResponse;
+import com.informaju.catalogo.dto.CategoriaResumoDto;
 import com.informaju.catalogo.dto.DetalheServicoResponse;
+import com.informaju.catalogo.dto.ListaCategoriasResponse;
 import com.informaju.catalogo.dto.SituacaoBusca;
 import com.informaju.catalogo.repository.ServicoRepository;
 import com.informaju.common.exception.ContratoException;
@@ -293,10 +295,140 @@ class ServicoServiceTest {
         assertEquals("item-doc-01", response.data().blocos().get(0).itens().get(0).itemId());
     }
 
+    // --- Testes da Onda 5: Categorias de Serviços (MVP-13 / Issue #45) ---
+
+    @Test
+    @DisplayName("CT-O5-01: Deve listar categorias publicadas ordenadas com total de serviços")
+    void deveListarCategoriasPublicadasOrdenadas() {
+        fakeRepository.categoriasPublicadas = List.of(
+            new CategoriaResumoDto("assistencia-social", "Assistência Social e Benefícios", "CRAS e CadÚnico", 2L),
+            new CategoriaResumoDto("saude", "Saúde", "Vacinas e remédios gratuitos", 3L)
+        );
+
+        ListaCategoriasResponse response = servicoService.listarCategorias();
+
+        assertNotNull(response);
+        assertEquals(2, response.categorias().size());
+        assertEquals("assistencia-social", response.categorias().get(0).slug());
+        assertEquals("Assistência Social e Benefícios", response.categorias().get(0).nome());
+        assertEquals(2L, response.categorias().get(0).totalServicos());
+        assertEquals("saude", response.categorias().get(1).slug());
+        assertEquals(3L, response.categorias().get(1).totalServicos());
+    }
+
+    @Test
+    @DisplayName("CT-O5-02: Deve buscar serviços apenas por categoria válida mesmo quando termo for nulo ou em branco")
+    void deveBuscarServicosApenasPorCategoriaSemTermo() {
+        Instant agora = Instant.now();
+        Servico s = new Servico(
+            "srv-farmacia-basica-01",
+            "ver-pub-2026-005",
+            "Retirada de Medicamentos na Farmácia Básica",
+            "retirada de medicamentos na farmacia basica",
+            "Dispensação gratuita de remédios...",
+            "dispensacao gratuita de remedios...",
+            "org-sms-aju",
+            "Secretaria Municipal da Saúde (SMS)",
+            EsferaGoverno.MUNICIPAL,
+            agora,
+            agora
+        ).comCategoria("saude", "Saúde", "Vacinas e remédios gratuitos");
+
+        fakeRepository.totalCount = 1L;
+        fakeRepository.resultadoBusca = new PageImpl<>(List.of(s), PageRequest.of(0, 20), 1);
+
+        BuscaServicosResponse response = servicoService.buscarServicos(null, "  SAUDE ", 1, 20, "req-cat-1");
+
+        assertEquals(SituacaoBusca.RESULTADOS, response.meta().situacao());
+        assertTrue(fakeRepository.buscarPorCategoriaChamado);
+        assertEquals("saude", fakeRepository.ultimaCategoriaBuscada);
+        assertEquals(1, response.data().size());
+        assertEquals("saude", response.data().get(0).categoriaSlug());
+        assertEquals("Saúde", response.data().get(0).categoriaNome());
+    }
+
+    @Test
+    @DisplayName("CT-O5-02: Deve buscar serviços combinando termo e categoria quando ambos forem informados")
+    void deveBuscarServicosCombinandoTermoECategoria() {
+        Instant agora = Instant.now();
+        Servico s = new Servico(
+            "srv-farmacia-basica-01",
+            "ver-pub-2026-005",
+            "Retirada de Medicamentos na Farmácia Básica",
+            "retirada de medicamentos na farmacia basica",
+            "Dispensação gratuita de remédios...",
+            "dispensacao gratuita de remedios...",
+            "org-sms-aju",
+            "Secretaria Municipal da Saúde (SMS)",
+            EsferaGoverno.MUNICIPAL,
+            agora,
+            agora
+        ).comCategoria("saude", "Saúde", "Vacinas e remédios gratuitos");
+
+        fakeRepository.totalCount = 1L;
+        fakeRepository.resultadoBusca = new PageImpl<>(List.of(s), PageRequest.of(0, 20), 1);
+
+        BuscaServicosResponse response = servicoService.buscarServicos("Farmácia", "saude", 1, 20, "req-cat-termo");
+
+        assertEquals(SituacaoBusca.RESULTADOS, response.meta().situacao());
+        assertTrue(fakeRepository.buscarPorTermoECategoriaChamado);
+        assertEquals("farmacia", fakeRepository.ultimoTermoBuscado);
+        assertEquals("saude", fakeRepository.ultimaCategoriaBuscada);
+        assertEquals(1, response.data().size());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"saude@123", "categoria com espaco", "saude_invalida", "saude/123", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"})
+    @DisplayName("CT-O5-02: Deve rejeitar categoria com formato inválido lançando 400 PARAMETRO_INVALIDO")
+    void deveRejeitarCategoriaComFormatoInvalidoCom400ParametroInvalido(String categoriaInvalida) {
+        ContratoException ex = assertThrows(
+            ContratoException.class,
+            () -> servicoService.buscarServicos(null, categoriaInvalida, 1, 20, "req-cat-inv")
+        );
+        assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
+        assertEquals("PARAMETRO_INVALIDO", ex.getCode());
+        assertEquals("categoria", ex.getDetails().get(0).field());
+    }
+
+    @Test
+    @DisplayName("Deve mapear categoriaSlug e categoriaNome no DetalheServicoDto quando presentes")
+    void deveMapearCategoriaSlugECategoriaNomeEmDetalhe() {
+        Instant agora = Instant.now();
+        Servico s = new Servico(
+            "srv-cras-aracaju-01",
+            "ver-pub-2026-001",
+            "Atendimento Social no CRAS",
+            "atendimento social no cras",
+            "Breve",
+            "breve",
+            "org-semfas-aju",
+            "SEMFAS",
+            EsferaGoverno.MUNICIPAL,
+            agora,
+            agora,
+            "Explicação completa",
+            "Aracaju/SE",
+            "Limites",
+            "{\"referencias\":[],\"blocos\":[]}"
+        ).comCategoria("assistencia-social", "Assistência Social e Benefícios", "CRAS e CadÚnico");
+
+        fakeRepository.servicoExistente = s;
+
+        DetalheServicoResponse detalhe = servicoService.buscarDetalhePorId("srv-cras-aracaju-01", "req-det-cat");
+
+        assertEquals("assistencia-social", detalhe.data().categoriaSlug());
+        assertEquals("Assistência Social e Benefícios", detalhe.data().categoriaNome());
+    }
+
     private static class TestableServicoRepository implements ServicoRepository {
         long totalCount = 0L;
         Page<Servico> resultadoBusca = new PageImpl<>(Collections.emptyList());
         boolean buscarPorTermoChamado = false;
+        boolean buscarPorCategoriaChamado = false;
+        boolean buscarPorTermoECategoriaChamado = false;
+        String ultimoTermoBuscado = null;
+        String ultimaCategoriaBuscada = null;
+        List<CategoriaResumoDto> categoriasPublicadas = Collections.emptyList();
         Servico servicoExistente = null;
 
         @Override
@@ -307,6 +439,27 @@ class ServicoServiceTest {
         @Override
         public Page<Servico> buscarPorTermo(String termo, Pageable pageable) {
             this.buscarPorTermoChamado = true;
+            this.ultimoTermoBuscado = termo;
+            return resultadoBusca;
+        }
+
+        @Override
+        public List<CategoriaResumoDto> listarCategoriasPublicadas() {
+            return categoriasPublicadas;
+        }
+
+        @Override
+        public Page<Servico> buscarPorCategoria(String categoriaSlug, Pageable pageable) {
+            this.buscarPorCategoriaChamado = true;
+            this.ultimaCategoriaBuscada = categoriaSlug;
+            return resultadoBusca;
+        }
+
+        @Override
+        public Page<Servico> buscarPorTermoECategoria(String termo, String categoriaSlug, Pageable pageable) {
+            this.buscarPorTermoECategoriaChamado = true;
+            this.ultimoTermoBuscado = termo;
+            this.ultimaCategoriaBuscada = categoriaSlug;
             return resultadoBusca;
         }
 
