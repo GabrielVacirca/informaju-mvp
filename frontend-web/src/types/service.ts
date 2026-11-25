@@ -25,6 +25,8 @@ export interface ResumoServico {
   dataAtualizacaoFormatada?: string | null;
   diasDesdeAtualizacao?: number | null;
   rotuloAtualizacao?: string | null;
+  categoriaSlug?: string | null;
+  categoriaNome?: string | null;
 }
 
 export interface MetaBusca {
@@ -141,6 +143,8 @@ export interface DetalheServico {
   dataAtualizacaoFormatada?: string | null;
   diasDesdeAtualizacao?: number | null;
   rotuloAtualizacao?: string | null;
+  categoriaSlug?: string | null;
+  categoriaNome?: string | null;
   limitesOrientacao: string;
   referencias: ReferenciaPublica[];
   blocos: BlocoPublicado[];
@@ -187,4 +191,41 @@ export interface ApiEnvelope<T> {
   data: T | null;
   message?: string | null;
   timestamp?: string;
+}
+
+/* ==========================================================================
+   Modelos de Categorias e Orientação em Linguagem Simples (Onda 5 / MVP-12 e MVP-13)
+   ========================================================================== */
+
+export interface CategoriaResumo {
+  slug: string;
+  nome: string;
+  descricao: string;
+  totalServicos: number;
+}
+
+export interface ListaCategoriasResponse {
+  categorias: CategoriaResumo[];
+}
+
+export type OrigemLinguagemSimples = 'GEMINI_AI' | 'FALLBACK_ESTRUTURADO';
+
+export interface FonteOficialSimples {
+  referenciaId: string;
+  titulo: string;
+  orgaoNome: string;
+  urlOficial: string;
+}
+
+export interface OrientacaoLinguagemSimplesResponse {
+  servicoId: string;
+  servicoNome: string;
+  resumoSimples: string;
+  paraQuemServe: string;
+  passosPrincipais: string[];
+  documentosPrincipais: string[];
+  pontosDeAtencao: string[];
+  fontesOficiais: FonteOficialSimples[];
+  avisoTransparencia: string;
+  origem: OrigemLinguagemSimples;
 }
