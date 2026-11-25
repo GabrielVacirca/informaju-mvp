@@ -12,11 +12,13 @@ Aplicativo móvel do **InformAju — Guia de Serviços Públicos em Aracaju**, d
 
 - `lib/core/`: Design tokens (`theme.dart`) e utilitários (`formatters/data_formatter.dart`).
 - `lib/data/models/`: DTOs imutáveis defensivos (`List.unmodifiable`) em conformidade com ADR-021 e ADR-017.
-- `lib/data/datasources/`: Cliente HTTP `CatalogoApiClient` com resolução automática de `baseUrl` por plataforma (`http://10.0.2.2:8080/api/v1` no Emulador Android; `http://localhost:8080/api/v1` em Web, Desktop e iOS).
+- `lib/data/datasources/`: Cliente HTTP `CatalogoApiClient`. Aceita `INFORMAJU_API_BASE_URL` em tempo de compilação; sem configuração explícita, usa endereços locais por plataforma.
 - `lib/ui/screens/`: `BuscaServicosScreen` e `DetalhesServicoScreen` integradas com preservação de termo, paginação, posição de rolagem (`PageStorageKey`) e foco no card de origem.
 - `lib/ui/widgets/`: Componentes de busca, paginação e módulos de detalhes (`aviso_fonte_banner.dart`, `secao_explicacao.dart`, `bloco_conteudo.dart`, `secao_fontes_oficiais.dart`, `feedback_detalhes.dart`).
 
-## Comandos de Verificação
+## Execute e verifique
+
+O [guia de execução local](../GUIA-EXECUCAO-LOCAL.md#6-flutter-e-desenvolvimento) explica como subir a API Docker e rodar o cliente Flutter no Chrome, incluindo a configuração opcional de `INFORMAJU_WEB_ORIGIN` para links compartilhados. Este checkout não contém o projeto nativo `android/`; a geração de APK não faz parte da instalação documentada.
 
 ```bash
 cd mobile

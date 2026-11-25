@@ -1,71 +1,85 @@
-# InformAju - MVP Silver Economy 2026.2
+<img src="frontend-web/public/assets/informaju-horizontal.svg" alt="InformAju" width="220">
 
-Este repositório é a fonte de verdade independente de ferramenta para o projeto InformAju. Ele reúne os artefatos produzidos pela equipe, os materiais originais, a documentação consolidada e o contexto necessário para uma nova pessoa ou IA continuar o trabalho sem depender de um chat específico.
+# InformAju — Guia de serviços públicos de Aracaju
 
-## Comece por aqui
+O InformAju ajuda pessoas com **50 anos ou mais** e familiares a encontrar e entender orientações sobre serviços públicos de Aracaju (SE). Em vez de navegar por vários portais, a pessoa pode pesquisar sem cadastro, conferir o que está disponível sobre documentos e atendimento e seguir para a fonte oficial.
 
-1. Leia [AI-START-HERE.md](AI-START-HERE.md) para entender o estado atual e como continuar.
-2. Leia [CONTEXT-MAP.md](CONTEXT-MAP.md) para localizar cada artefato.
-3. Para o guia prático de desenvolvimento e fluxo do time, consulte [MANUAL-DE-DESENVOLVIMENTO.md](docs/development/MANUAL-DE-DESENVOLVIMENTO.md).
-4. Para os playbooks específicos das Ondas 1 a 5, consulte os guias em `docs/features/`:
-   - [Guia da Feature 01: Busca de Serviços](docs/features/GUIA-FEATURE-01-BUSCA-DE-SERVICOS.md)
-   - [Guia da Feature 02: Detalhes do Serviço](docs/features/GUIA-FEATURE-02-DETALHES-DO-SERVICO.md)
-   - [Guia da Feature 03: Documentos, Requisitos e Etapas (Onda 2)](docs/features/GUIA-FEATURE-03-DOCUMENTOS-E-ETAPAS-ONDA-2.md)
-   - [Guia da Feature 04: Compartilhar Orientação e Rota Estável (Onda 2)](docs/features/GUIA-FEATURE-04-COMPARTILHAR-ORIENTACAO.md)
-   - [Guia da Feature 05: Canais e Locais de Atendimento (Onda 3)](docs/features/GUIA-FEATURE-05-CANAIS-E-LOCAIS-DE-ATENDIMENTO.md)
-   - [Guia da Feature 06: Acessibilidade e Descoberta por Necessidade (Onda 4)](docs/features/GUIA-FEATURE-06-ACESSIBILIDADE-E-DESCOBERTA-POR-NECESSIDADE.md)
-   - [Guia da Feature 07: Linguagem Simples e Categorias (Onda 5)](docs/features/GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md)
-5. Para desenvolvimento, use `docs/development/BASELINE-DE-DESENVOLVIMENTO.md` como referência funcional principal.
-6. Para o contexto original do projeto, consulte `fontes-originais/Projeto MVP 4 Periodo/Docs/02-Contexto-e-Pesquisas/CONTEXTO_MASTER_PROJETO_MVP_SILVER_ECONOMY_2026_2.md`.
+**Projeto acadêmico · MVP Silver Economy 2026.2 · Aplicações Web e Flutter**
 
-## Estado atual
+[Executar localmente](#execute-localmente) · [Guia para avaliadores](GUIA-EXECUCAO-LOCAL.md) · [Arquitetura e decisões](docs/development/DECISOES-DE-ARQUITETURA.md)
 
-- **Atualização de 25/11/2026 (Onda 5 e MVP 100% Concluídos na `main` / PRs #48, #49 e #50 + Fechamento `O5-04`):**
-  - **Backend Categorias e Linguagem Simples com Gemini (Issue #45 / PR #48, merge `3a56995`):** Script `scripts/db/05-add-categorias-servicos.sql`, `GET /api/v1/categorias`, filtro `?categoria=` em `GET /api/v1/servicos`, e `POST /api/v1/servicos/{servicoId}/linguagem-simples` com `gemini-3.5-flash-lite`, schema JSON restrito, `fontesOficiais` estritamente do banco e `FALLBACK_ESTRUTURADO` (`179/179` testes Maven verdes).
-  - **Frontend Web Categorias e Linguagem Simples (Issue #46 / PR #49, merge `9847785`):** `ListaCategorias` ($\ge 48\text{px}$, `aria-pressed`) e `OrientacaoLinguagemSimples` em React 19 / TypeScript com preservação de contexto ao voltar de detalhes (`140/140` testes Vitest verdes em 27 arquivos e build limpo).
-  - **Frontend Mobile Categorias e Linguagem Simples (Issue #47 / PR #50, merge `b279b40`):** `ListaCategoriasWidget` ($\ge 56\text{dp}$, `Semantics(selected)`) e `OrientacaoLinguagemSimplesCard` em Flutter com resiliência `320dp @ 200%`, resolução automática de host de rede local em `CatalogoApiClient` e fallback de cópia em conexões HTTP (`151/151` testes Flutter verdes e `0` issues no `flutter analyze`).
-  - **Homologação de Usabilidade Web + Android & Auditoria Playwright (`O5-04`):** Fluxos das Ondas 1 a 5 validados em PC e smartphone Android na rede Wi-Fi com IA Gemini real e todas as URLs oficiais dos 12 serviços de Aracaju auditadas e atualizadas para rotas ativas (`HTTP 200 OK`) do portal da Prefeitura de Aracaju.
-- **Atualização de 24/11/2026 (Onda 4 — 100% Concluída na `main` / PR #44; Onda 5 Aberta):**
-  - **Mobile Controles de Texto, Destaque de Data e Descoberta Assistida (Issue #41 / PR #44, merge `0e15b42`):** Implementados em Flutter `EscalaTextoNotifier` + `shared_preferences` (`1.0x`/`1.15x`/`1.30x`), `SeletorFonteWidget` ($\ge 56\text{dp}$), `BadgeDataAtualizacao` e `PainelBuscaNecessidade` com `ModoBusca` preservando contexto ao navegar para detalhes e resiliência em `320x640 @ 2.6x`. Suíte Mobile elevada para **`133/133` testes Flutter verdes** e **`0` issues no `flutter analyze`**.
-  - **Release 3 (Onda 4) Entregue:** Backend (`152/152` Maven), Web (`120/120` Vitest + build limpo), Mobile (`133/133` Flutter + analyze limpo) e CI (`9/9` Node) 100% integrados na `main`.
-  - **Onda 5 — Compreender e Explorar (Última Onda do MVP: `MVP-12` e `MVP-13`):** Documentação de contratos (`PROPOSTA-CONTRATOS-ONDA-5.md`), handoff (`HANDOFF-ONDA-5.md`), guia (`GUIA-FEATURE-07-LINGUAGEM-SIMPLES-E-CATEGORIAS.md`) e plano mestre (`2026-11-24-onda-5-plano-mestre.md`) consolidados; Issues **[#45 (Backend)](https://github.com/GabrielVacirca/informaju-mvp/issues/45)**, **[#46 (Web)](https://github.com/GabrielVacirca/informaju-mvp/issues/46)** e **[#47 (Mobile)](https://github.com/GabrielVacirca/informaju-mvp/issues/47)** criadas no GitHub (`Onda 5 - Compreensao e IA 2`), com **Issue #45** liberada como 1ª prioridade.
-- **Atualização de 23/11/2026 (Onda 4: Trilha Web Concluída na `main` / PR #43; Frente Mobile Liberada):**
-  - **Frontend Web Controles de Fonte (A-/A+), Destaque de Data e Busca por Necessidade (Issue #40 / PR #43):** Implementados em React 19 / TypeScript o `FonteContext` (`100%` / `115%` / `130%` persistido defensivamente em `localStorage`), o `ControleFonte` (`A-`, `A`, `A+` com alvos $\ge 48\text{px}$ no `Header`), o `BadgeDataAtualizacao` nos cards e detalhes (`MVP-09`), e o `BuscaNecessidadePanel` integrado ao `App` com validação acessível (`role="alert"`), `aria-busy`, aviso transparente da IA e suporte calmo ao `FALLBACK_TEXTUAL` (`MVP-11`). Suíte Web ampliada de 88 para **`120/120` testes Vitest verdes** (25 arquivos) e build `tsc -b && vite build` limpo.
-  - **Próxima Entrega (Milestone `Onda 4 - Acessibilidade e IA 1`):** Resta a trilha Mobile — **Issue #41 (`O4-03` Mobile)** em Flutter — e a validação final (`O4-04`) para fechamento da Release 3.
-- **Atualização de 20/11/2026 (Onda 4: Marco Zero Backend Concluído na `main` / PR #42; Frentes Web e Mobile Liberadas):**
-  - **Backend Busca por Necessidade com Gemini e Fallback Resiliente (Issue #39 / PR #42):** Implementado endpoint `POST /api/v1/servicos/busca-necessidade` com Google Gemini (`gemini-3.5-flash-lite`), header `x-goog-api-key`, schema restrito, fallback silencioso para `pg_trgm`, salvaguarda estrita anti-alucinação contra o banco, e DTOs `ResumoServicoDto` e `DetalheServicoDto` estendidos com `dataAtualizacaoFormatada`, `diasDesdeAtualizacao` e `rotuloAtualizacao` (`MVP-09`). Suíte Backend ampliada para **`152/152` testes Maven verdes**.
-- **Atualização de 17/11/2026 (Onda 3 — 100% Concluída na `main` / PRs #36, #37 e #38):** Concluídas e mescladas na `main` todas as 3 entregas da **Onda 3 — Acessar o Atendimento (Release 2: `F09` e `F10`)**:
-  - **Mobile Canais, Horários, Discador tel: e Ausência Conhecida (Issue #35 / PR #38):** Widgets acessíveis `CardCanalAtendimento` em Flutter com alvos mínimos de 56dp, discador nativo com `url_launcher` (`LaunchMode.externalApplication`), links digitais seguros, resiliência em 320dp a 200% de escala e seção de atendimento permanente com `RN-05`. Suíte Mobile ampliada para **`97/97` testes Flutter verdes** e **`0` issues no `flutter analyze`**.
-  - **Release 2 Entregue:** Backend (`120/120` testes Maven com CORS para rede local), Frontend Web (`88/88` testes Vitest em 21 arquivos), Frontend Mobile (`97/97` testes Flutter) e CI (`9/9` testes Node) 100% integrados na `main` (`fd1944f`).
-  - **Ambiente de Testes de Usabilidade Humana (Docker Compose):** O `docker-compose.yml` agora oferece o profile `usabilidade` (`docker compose --profile usabilidade up -d --build`), compilando e subindo o stack completo (PostgreSQL com `pg_trgm`, Backend Spring Boot na 8080 e Frontend Web com Nginx na 3000) com o seed `scripts/db/04-seed-usabilidade-humana.sql` contendo 11 serviços reais de Aracaju para validação de busca textual, paginação e canais de atendimento.
-- **Atualização de 16/11/2026 (Onda 3 — Trilha Web Concluída na `main` / PR #37):** Concluída e mesclada na `main` a segunda entrega da **Onda 3 — Acessar o Atendimento (Release 2: `F09` e `F10`)**:
-  - **Frontend Web Cards de Canais, Horários, Links tel: e Ausência Conhecida (Issue #34 / PR #37):** Implementados em React 19 / TypeScript os cards acessíveis de atendimento (`F09`) com identificação clara de modalidade (`Presencial`, `Telefone`, `Internet`), badges de agendamento (`F10`), links diretos `href="tel:..."` validados com DDD brasileiro via `utils/telefone.ts`, links digitais seguros com `target="_blank" rel="noopener noreferrer"` e aviso `sr-only`, além da renderização permanente da seção *"Onde buscar atendimento?"* com cartão neutro acolhedor de ausência conhecida (`RN-05`). A suíte Web foi ampliada de 77 para **`88/88` testes Vitest verdes** (21 arquivos) e build de produção 100% limpo. Resta agora a trilha Mobile (**Issue #35**) para fechar a implementação da Onda 3.
-- **Atualização de 15/11/2026 (Onda 3 — Backend Concluído na `main` / PR #36):** Concluída e mesclada na `main` a primeira entrega da **Onda 3 — Acessar o Atendimento (Release 2: `F09` e `F10`)**:
-  - **Backend Contrato Atendimento, TelefoneValidador & Seed CRAS (Issue #33 / PR #36):** Implementado o enum `CanalTipo` (`PRESENCIAL`, `DIGITAL`, `TELEFONICO`), estendido `ItemPublicadoDto` com atributos opcionais retrocompatíveis (`canalTipo`, `horario`, `exigeAgendamento`, `contato`), criado `TelefoneValidador` com sanitização e link `tel:+55...`, adicionado parsing resiliente em `ConteudoDetalheParser` e atualizado o seed `scripts/db/03-seed-cras-detalhes.sql` com canais reais do CRAS. A suíte Backend foi ampliada de 87 para **`119/119` testes Maven verdes**, desbloqueando o desenvolvimento das frentes de cliente: **Issue #34 (Web)** e **Issue #35 (Mobile)**.
-- **Atualização de 13/11/2026 (Onda 2 — Release 1 100% Concluída na `main` / PRs #26 a #32):** Concluídas e mescladas na `main` todas as 6 entregas da **Onda 2 — Preparar e Agir (Release 1)**:
-  - **Mobile Documentos/Etapas (Issue #23 / PR #31):** Badges de natureza (`Obrigatório`, `Recomendação`, `Observação`), procedência oficial por item, link `Consultar fonte`, caixa calma de confirmação oficial e ausência conhecida (`RN-05`), tokens de contraste (`#9A2F19`/`#C4492E`), acessibilidade `Semantics(header: true)` e resiliência a 320dp com fonte a 200% (`55/55` testes Flutter verdes).
-  - **Mobile Compartilhar Orientação e Links Externos Reais (Issue #25 / PR #32):** Adição de `share_plus` e `url_launcher`, abstrações testáveis injetáveis (`UrlValidador`, `AbridorLinkExterno`, `CompartilhamentoFormatter`, `CompartilhadorOrientacao`), botão in-flow 56dp *"Compartilhar orientação"*, abertura de URLs oficiais no navegador do aparelho com feedback acolhedor e tratamento de HTTP 400. Suíte Mobile com **`79/79` testes Flutter verdes** e **`0` issues no `flutter analyze`**.
-  - **Release 1 Entregue:** Backend (`87/87` testes Maven), Frontend Web (`77/77` testes Vitest em 19 arquivos + build limpo), Frontend Mobile (`79/79` testes Flutter + analyze limpo) e CI (`9/9` testes Node) 100% integrados na `main` (`14c183c`) sem dependência de IA.
-- **Atualização de 11/11/2026 (Onda 2 — PRs #26, #27, #28 e #29 na `main`):** Concluídas as frentes de **CI**, **Backend** e **Frontend Web** da **Onda 2 — Preparar e Agir (Release 1)**:
-  - **Bot de Code Review CI (Issue #21 / PR #26):** `.github/scripts/ai-code-review.js` estruturado em 3 camadas e priorizando arquivos de código (`backend/`, `frontend-web/`, `mobile/`, `scripts/`, `.github/`) antes de `docs/` no recorte de 50.000 caracteres (`CT-O2-14`), com `9/9` testes automatizados em `node --test`.
-  - **Backend Contrato Onda 2 & Observabilidade (Issue #20 / PR #27):** Evolução retrocompatível de `GET /api/v1/servicos/{servicoId}` com `NaturezaItemPublicado`, `SituacaoBlocoPublicado`, parsing resiliente por campo em `ConteudoDetalheParser`, `UrlOficialValidador`, `RequestTraceFilter` (`X-Request-Id` + SLF4J `MDC`), atualização de `scripts/db/03-seed-cras-detalhes.sql` e `87/87` testes Maven verdes. O `docker-compose.yml` agora inclui o serviço idempotente `db-sync` para reaplicar automaticamente `scripts/db/*.sql` ao subir com `docker compose up -d`.
-  - **Frontend Web Documentos/Etapas (Issue #22 / PR #28) e Rota Estável/Compartilhar (Issue #24 / PR #29):** Exibição de badges de natureza (`Obrigatório`, `Recomendação`, `Observação`), fonte oficial desduplicada por item, link seguro `Consultar fonte: ...`, caixa calma de confirmação oficial (`Confirme antes de seguir`), cartões neutros de ausência conhecida (`RN-05`), roteamento SPA `/servicos/{servicoId}` via History API (`popstate`, `document.title`, foco defensivo, tratamento de HTTP 400/404 e query strings externas) e botão *"Compartilhar orientação"* (`BotaoCompartilharOrientacao` com Web Share API, fallback Clipboard e `aria-live="polite"` persistente). Suíte Web com `77/77` testes Vitest (`19` arquivos) e `tsc -b && vite build` limpo.
-- **Atualização de 10/11/2026 (Mobile Detalhes):** Concluída a implementação e aplicados os refinamentos do Code Review do PR #19 para a tela de Detalhes do Serviço no Mobile (Issue #12 em Flutter 3.29+ / Dart 3.7+), fechando integralmente todas as entregas da Onda 1 (Primeiro Corte Vertical). Apresenta DTOs com listas imutáveis (`List.unmodifiable`), padronização de datas com `package:intl`, suporte a múltiplas fontes afetadas (ADR-017), estado neutro `SEM_TENTATIVA`, tratamento de HTTP 429, layout resiliente a fonte 200% em 320dp e retorno preservando termo, página, lista, scroll (`PageStorageKey`) e foco no card de origem. Testada com 46 testes automatizados e 0 issues no `flutter analyze`.
-- **Atualização de 09/11/2026 (Web Detalhes):** Concluída e mesclada na `main` a tela de Detalhes do Serviço na Web (Issue #11 / PR #18 em React 19 / TypeScript / Vite / Tailwind CSS). Apresenta blocos estruturados de requisitos, etapas e atendimento, aviso de fontes indisponíveis (ADR-017), referências a fontes oficiais com salvaguardas e preservação total de navegação/foco de volta à busca. Testada com 39 testes Vitest 100% verdes.
-- **Atualização de 08/11/2026:** Concluídas e mescladas na `main` as implementações de busca da Onda 1: Frontend Web (Issue #8 / PR #17 em React 19) e Frontend Mobile (Issue #9 / PR #16 em Flutter). Ambas as soluções atendem aos contratos REST da ADR-021 e às diretrizes de acessibilidade 50+ (identidade visual Acesso v1.1.0).
-- **Atualização de 07/11/2026:** Backend da Onda 1 (Primeiro Corte Vertical) concluído com sucesso e mesclado na branch `main`. Endpoints públicos `GET /api/v1/servicos` (Issue #7 / PR #14) e `GET /api/v1/servicos/{servicoId}` (Issue #10 / PR #15) 100% implementados, testados (47 testes unitários e de integração MockMvc) e validados. O pacote de design da Onda 1 está consolidado em `docs/design/HANDOFF-ONDA-1.md` com protótipo interativo e identidade visual Acesso.
+## Conheça o produto
 
-## Estrutura do Projeto
+![Tela inicial do InformAju com busca por palavra-chave, ajuste de tamanho do texto e seis categorias de serviços](assets/portfolio/busca-web.png)
 
-- `backend/`: Monólito modular em Java 21 / Spring Boot com Maven e pacotes dos 6 módulos aprovados (ADR-018).
-- `frontend-web/`: Aplicação Web em React 19 + TypeScript + Vite + Tailwind CSS com foco em acessibilidade 50+ (ADR-030).
-- `mobile/`: Aplicativo Mobile em Flutter 3.29+ / Dart 3.7+ estruturado em camadas (UI, Logic, Data).
-- `docker-compose.yml`: Ambiente local com PostgreSQL 18.6 (`pg_trgm`), sincronização automática de `scripts/db/*.sql` (`db-sync`) e Adminer (porta 8081).
-- `.github/`: Pipeline de CI (`ci.yml`) e templates padronizados de issues para o time.
-- `.agent/skills/`: Catálogo e guia de Agent Skills recomendadas (Superpowers, React best practices, etc.).
-- `docs/`: Documentação oficial, ADRs, decisões de arquitetura e manual da equipe.
-- `fontes-originais/`: Cópia preservada dos materiais iniciais do projeto.
+<details>
+<summary>Ver a tela de detalhes da Web em tamanho de celular</summary>
 
-## Privacidade
+<img src="assets/portfolio/detalhes-web-mobile.png" alt="Página de detalhes do CRAS em tela estreita, com órgão responsável, data e ação de compartilhamento" width="360">
 
-O repositório deve permanecer privado. Não inclua segredos, chaves de API, dados pessoais sensíveis ou credenciais em commits futuros.
+</details>
+
+- **Encontrar:** busca por palavras-chave, exploração por categoria e sugestões a partir de uma necessidade descrita pela pessoa.
+- **Entender:** detalhes com fontes, data da orientação e, quando registrados no catálogo, documentos, próximos passos e canais de atendimento.
+- **Usar e compartilhar:** ajuste do tamanho do texto, navegação por teclado na Web e links diretos para compartilhar orientações.
+- **Usar IA quando disponível:** Gemini apoia a busca por necessidade e a explicação em linguagem simples. Se não estiver configurado ou falhar, o sistema oferece uma alternativa baseada no catálogo.
+
+> O InformAju não é um canal governamental e não garante acesso, elegibilidade ou atendimento. Confirme as instruções na fonte oficial. O catálogo inicial é um recorte, não uma lista completa de serviços da cidade.
+
+## Execute localmente
+
+Com **Git** e **Docker com Compose** instalados e o Docker em execução:
+
+```bash
+git clone https://github.com/GabrielVacirca/informaju-mvp.git
+cd informaju-mvp
+docker compose --profile usabilidade up -d --build
+```
+
+Abra **http://localhost:3000** e pesquise **CRAS**. Não é necessário instalar Java, Node.js ou PostgreSQL no computador. O primeiro build precisa de internet; uma chave Gemini é **opcional** para a demonstração local. Enquanto o repositório estiver privado, o clone exige acesso concedido pela equipe.
+
+O [guia de execução local](GUIA-EXECUCAO-LOCAL.md) explica como abrir a aplicação no celular pela mesma rede, configurar sua própria chave, verificar o ambiente, testar o cliente Flutter no Chrome e parar os containers sem apagar o banco.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    WEB["Web · React / Nginx"] --> API["API REST · Java / Spring Boot"]
+    MOBILE["Cliente mobile · Flutter"] --> API
+    API --> DB["PostgreSQL · pg_trgm"]
+    API --> IA["Gemini API · opcional no ambiente local"]
+```
+
+| Camada | Tecnologia e decisão |
+| --- | --- |
+| Web | React 19, TypeScript, Vite e Tailwind CSS. O Nginx serve a aplicação e encaminha as chamadas à API no Docker. |
+| Mobile | Flutter e Dart. O cliente consome a mesma API da Web. |
+| Backend | Monólito modular em Java 21, Spring Boot 3.4.3 e Spring Data JPA/Hibernate. |
+| Dados | PostgreSQL 18 com `pg_trgm` para busca por trechos. Scripts SQL preparam o catálogo inicial. |
+| IA | Integração com o Google Gemini no backend. As recomendações são limitadas ao catálogo e a orientação aponta para as fontes cadastradas. |
+
+**Decisões de projeto:** compartilhar a API entre os dois clientes evita duplicar as regras de catálogo; manter fontes e data visíveis ajuda a pessoa a conferir a orientação; ter alternativas à IA evita que uma falha do provedor impeça a consulta.
+
+## Testes e documentação
+
+| Área | Como verificar |
+| --- | --- |
+| Backend, em `backend/` | `./mvnw test` (Linux/macOS) ou `.\mvnw.cmd test` (Windows), com JDK 21. |
+| Web, em `frontend-web/` | `npm ci`, `npm test` e `npm run build`, com Node.js 22. |
+| Mobile, em `mobile/` | `flutter pub get`, `flutter test` e `flutter analyze`, com Flutter SDK. |
+| Ambiente integrado | Siga a [verificação rápida do guia local](GUIA-EXECUCAO-LOCAL.md#verificação-rápida-opcional), sem precisar de chave Gemini. |
+
+O [histórico de entregas](docs/tasks/todo.md) reúne a homologação de 25/11/2026 e o resultado das suítes naquele marco. A [integração contínua](.github/workflows/ci.yml) executa verificações de backend, Web e mobile.
+
+- [`backend/`](backend/) — API e regras de catálogo.
+- [`frontend-web/`](frontend-web/) — experiência Web.
+- [`mobile/`](mobile/) — cliente Flutter.
+- [`scripts/db/`](scripts/db/) — inicialização do banco e catálogo inicial.
+- [`docs/`](docs/) — arquitetura, decisões de produto e documentação de design.
+- [Manual da equipe](docs/development/MANUAL-DE-DESENVOLVIMENTO.md) · [Contexto interno](AI-START-HERE.md).
+
+## Equipe e distribuição
+
+Desenvolvido pela equipe InformAju no projeto **MVP Silver Economy 2026.2**, com coordenação de [Gabriel Vacirca](https://github.com/GabrielVacirca). Veja as contribuições no [histórico do repositório](https://github.com/GabrielVacirca/informaju-mvp/graphs/contributors).
+
+O projeto não declara uma licença geral de redistribuição. O acesso ao código não autoriza a redistribuição de materiais acadêmicos ou de terceiros. Não versionamos chaves Gemini, arquivos `.env` reais nem credenciais de nuvem.
