@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import '../models/categoria_resumo.dart';
 import '../models/detalhe_servico.dart';
 import '../models/necessidade_busca.dart';
+import '../models/orientacao_linguagem_simples.dart';
 import '../models/resultado_busca.dart';
 
 /// Exceção personalizada para falhas na comunicação com a API de catálogo
@@ -54,18 +56,52 @@ class CatalogoApiClient {
     }
   }
 
-  /// Realiza busca textual no catálogo publicado de serviços
+  /// Lista as categorias que possuem ao menos um serviço publicado (Onda 5 / MVP-13)
+  Future<List<CategoriaResumo>> listarCategorias() async {
+    final uri = Uri.parse('$baseUrl/categorias');
+
+    return _executarGet<List<CategoriaResumo>>(
+      uri: uri,
+      mensagemPadraoHttp:
+          'Não foi possível carregar as categorias de serviços no momento.',
+      mensagemGenerica:
+          'Ocorreu um erro ao carregar as categorias. Por favor, tente novamente.',
+      onSuccess: (body) {
+        final data = body['data'];
+        if (data is! Map<String, dynamic>) {
+          return const <CategoriaResumo>[];
+        }
+        final rawCategorias = data['categorias'];
+        if (rawCategorias is! List) {
+          return const <CategoriaResumo>[];
+        }
+        final categorias = rawCategorias
+            .whereType<Map<String, dynamic>>()
+            .map(CategoriaResumo.fromJson)
+            .toList();
+        return List<CategoriaResumo>.unmodifiable(categorias);
+      },
+    );
+  }
+
+  /// Realiza busca textual e/ou por categoria no catálogo publicado de serviços
   Future<ResultadoBusca> buscarServicos({
-    required String termo,
+    String termo = '',
+    String? categoria,
     int pagina = 1,
     int tamanhoPagina = 20,
   }) async {
-    final uri = Uri.parse('$baseUrl/servicos').replace(
-      queryParameters: {
+    final categoriaNormalizada = categoria?.trim() ?? '';
+    final queryParameters = <String, String>{
+      if (termo.trim().isNotEmpty || categoriaNormalizada.isEmpty)
         'termo': termo,
-        'pagina': pagina.toString(),
-        'tamanhoPagina': tamanhoPagina.toString(),
-      },
+      if (categoriaNormalizada.isNotEmpty) 'categoria': categoriaNormalizada,
+      'pagina': pagina.toString(),
+      'tamanhoPagina': tamanhoPagina.toString(),
+    };
+
+    final uri = Uri.parse('$baseUrl/servicos').replace(
+      queryParameters: queryParameters,
     );
 
     return _executarGet<ResultadoBusca>(
@@ -164,6 +200,103 @@ class CatalogoApiClient {
           response.statusCode == 400 || response.statusCode == 422
               ? 'Descreva sua necessidade com pelo menos 3 caracteres (máximo 500).'
               : mensagemPadrao;
+      String? errorCode;
+
+      try {
+        final Map<String, dynamic> errorBody =
+            jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+        if (errorBody['error'] is Map) {
+          final errorMap = errorBody['error'] as Map<String, dynamic>;
+          errorCode = errorMap['code'] as String?;
+          mensagemAmigavel = errorMap['message'] as String? ?? mensagemAmigavel;
+        }
+      } catch (_) {
+        // Mantém mensagem acolhedora padrão quando o corpo não é JSON estruturado
+      }
+
+      throw CatalogoApiException(
+        message: mensagemAmigavel,
+        statusCode: response.statusCode,
+        code: errorCode,
+      );
+    } on TimeoutException {
+      throw const CatalogoApiException(
+        message:
+            'O servidor demorou muito para responder. Verifique sua conexão com a internet e tente novamente.',
+      );
+    } on SocketException {
+      throw const CatalogoApiException(
+        message: 'Não foi possível conectar ao servidor. Verifique sua internet.',
+      );
+    } on http.ClientException {
+      throw const CatalogoApiException(
+        message:
+            'Não foi possível conectar ao servidor. Verifique se o servidor está ativo e tente novamente.',
+      );
+    } on CatalogoApiException {
+      rethrow;
+    } catch (_) {
+      throw const CatalogoApiException(message: mensagemPadrao);
+    }
+  }
+
+  /// Obtém orientação em linguagem simples para um serviço publicado (Onda 5 / MVP-12)
+  Future<OrientacaoLinguagemSimples> obterOrientacaoLinguagemSimples(
+    String servicoId,
+  ) async {
+    final idNormalizado = servicoId.trim();
+    if (idNormalizado.isEmpty) {
+      throw const CatalogoApiException(
+        message:
+            'As informações deste serviço não estão disponíveis para consulta no momento.',
+        statusCode: 404,
+        code: 'SERVICO_NAO_DISPONIVEL',
+      );
+    }
+
+    final uri = Uri.parse(
+      '$baseUrl/servicos/${Uri.encodeComponent(idNormalizado)}/linguagem-simples',
+    );
+    const mensagemPadrao =
+        'Não foi possível preparar a explicação simplificada no momento. Tente novamente em alguns instantes.';
+
+    try {
+      final response = await _client
+          .post(
+            uri,
+            headers: const {
+              'Accept': 'application/json',
+            },
+          )
+          .timeout(const Duration(seconds: 10));
+
+      if (response.statusCode == 200) {
+        final dynamic decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic> &&
+            decoded['success'] == true &&
+            decoded['data'] is Map<String, dynamic>) {
+          return OrientacaoLinguagemSimples.fromJson(
+            decoded['data'] as Map<String, dynamic>,
+          );
+        }
+        throw const CatalogoApiException(
+          message: mensagemPadrao,
+          statusCode: 200,
+          code: 'RESPOSTA_INESPERADA',
+        );
+      }
+
+      if (response.statusCode == 429) {
+        throw CatalogoApiException(
+          message: _resolverMensagem429(response.headers),
+          statusCode: 429,
+          code: 'LIMITE_REQUISICOES',
+        );
+      }
+
+      String mensagemAmigavel = response.statusCode == 404
+          ? 'As informações deste serviço não estão disponíveis para consulta no momento.'
+          : mensagemPadrao;
       String? errorCode;
 
       try {

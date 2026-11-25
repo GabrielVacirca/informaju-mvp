@@ -353,4 +353,177 @@ void main() {
       );
     });
   });
+
+  group('Onda 5 — Categorias e Linguagem Simples no CatalogoApiClient', () {
+    test('listarCategorias deve retornar lista imutável de CategoriaResumo em HTTP 200', () async {
+      final mockClient = MockClient((request) async {
+        expect(request.url.path, '/api/v1/categorias');
+        return http.Response(
+          jsonEncode({
+            'success': true,
+            'data': {
+              'categorias': [
+                {
+                  'slug': 'assistencia-social',
+                  'nome': 'Assistência Social e Benefícios',
+                  'descricao': 'CRAS e CadÚnico',
+                  'totalServicos': 2,
+                },
+                {
+                  'slug': 'saude',
+                  'nome': 'Saúde',
+                  'descricao': 'UBS e remédios',
+                  'totalServicos': 3,
+                },
+              ],
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final client = CatalogoApiClient(
+        client: mockClient,
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+      final categorias = await client.listarCategorias();
+
+      expect(categorias, hasLength(2));
+      expect(categorias.first.slug, 'assistencia-social');
+      expect(categorias.last.totalServicos, 3);
+    });
+
+    test('buscarServicos com categoria e sem termo deve enviar apenas categoria na query string', () async {
+      final mockClient = MockClient((request) async {
+        expect(request.url.path, '/api/v1/servicos');
+        expect(request.url.queryParameters['categoria'], 'saude');
+        expect(request.url.queryParameters.containsKey('termo'), isFalse);
+        return http.Response(
+          jsonEncode({
+            'data': [],
+            'meta': {
+              'requestId': 'req-cat',
+              'pagina': 1,
+              'tamanhoPagina': 20,
+              'totalItens': 0,
+              'totalPaginas': 0,
+              'maxPagina': 1000,
+              'hasLimiteNavegacao': false,
+              'hasProxima': false,
+              'situacao': 'SEM_CORRESPONDENCIA',
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final client = CatalogoApiClient(
+        client: mockClient,
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+      final res = await client.buscarServicos(categoria: 'saude');
+      expect(res.meta.situacao, 'SEM_CORRESPONDENCIA');
+    });
+
+    test('buscarServicos com termo e categoria deve enviar ambos na query string', () async {
+      final mockClient = MockClient((request) async {
+        expect(request.url.queryParameters['termo'], 'vacina');
+        expect(request.url.queryParameters['categoria'], 'saude');
+        return http.Response(
+          jsonEncode({
+            'data': [],
+            'meta': {
+              'requestId': 'req-cat-termo',
+              'pagina': 1,
+              'tamanhoPagina': 20,
+              'totalItens': 0,
+              'totalPaginas': 0,
+              'maxPagina': 1000,
+              'hasLimiteNavegacao': false,
+              'hasProxima': false,
+              'situacao': 'RESULTADOS',
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final client = CatalogoApiClient(
+        client: mockClient,
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+      await client.buscarServicos(termo: 'vacina', categoria: 'saude');
+    });
+
+    test('obterOrientacaoLinguagemSimples deve fazer POST e retornar OrientacaoLinguagemSimples', () async {
+      final mockClient = MockClient((request) async {
+        expect(request.method, 'POST');
+        expect(
+          request.url.path,
+          '/api/v1/servicos/srv-farmacia-01/linguagem-simples',
+        );
+        return http.Response(
+          jsonEncode({
+            'success': true,
+            'data': {
+              'servicoId': 'srv-farmacia-01',
+              'servicoNome': 'Farmácia Básica',
+              'resumoSimples': 'Pegue remédios gratuitos na UBS.',
+              'paraQuemServe': 'Moradores de Aracaju com receita do SUS.',
+              'passosPrincipais': ['Leve receita e documento à UBS.'],
+              'documentosPrincipais': ['RG', 'Receita do SUS'],
+              'pontosDeAtencao': ['Sujeito à disponibilidade no estoque.'],
+              'fontesOficiais': [
+                {
+                  'referenciaId': 'ref-1',
+                  'titulo': 'Portal SMS Aracaju',
+                  'orgaoNome': 'SMS',
+                  'urlOficial': 'https://www.aracaju.se.gov.br/saude',
+                },
+              ],
+              'avisoTransparencia': 'Simplificado com apoio de IA.',
+              'origem': 'GEMINI_AI',
+            },
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      final client = CatalogoApiClient(
+        client: mockClient,
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+      final orientacao = await client.obterOrientacaoLinguagemSimples('srv-farmacia-01');
+
+      expect(orientacao.servicoId, 'srv-farmacia-01');
+      expect(orientacao.resumoSimples, 'Pegue remédios gratuitos na UBS.');
+      expect(orientacao.origem.toApiString(), 'GEMINI_AI');
+      expect(orientacao.fontesOficiais, hasLength(1));
+    });
+
+    test('obterOrientacaoLinguagemSimples deve tratar erro 404 e ID vazio com CatalogoApiException', () async {
+      final client = CatalogoApiClient(
+        client: MockClient((_) async => http.Response('{}', 404)),
+        baseUrl: 'http://localhost:8080/api/v1',
+      );
+
+      await expectLater(
+        () => client.obterOrientacaoLinguagemSimples('   '),
+        throwsA(
+          isA<CatalogoApiException>().having((e) => e.statusCode, 'statusCode', 404),
+        ),
+      );
+
+      await expectLater(
+        () => client.obterOrientacaoLinguagemSimples('srv-inexistente'),
+        throwsA(
+          isA<CatalogoApiException>().having((e) => e.statusCode, 'statusCode', 404),
+        ),
+      );
+    });
+  });
 }
