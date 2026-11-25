@@ -65,6 +65,7 @@ export const ListaCategorias: React.FC<ListaCategoriasProps> = ({
           <button
             type="button"
             onClick={carregar}
+            aria-label="Tentar carregar categorias novamente"
             className="inline-flex items-center gap-1.5 font-semibold text-sm min-h-[48px] px-3 py-2 rounded-[6px] bg-[#0B6B6B] hover:bg-[#084F4F] text-white transition-colors focus:outline-none focus:ring-3 focus:ring-[#084F4F]"
           >
             <RefreshCw className="w-4 h-4" aria-hidden="true" />
