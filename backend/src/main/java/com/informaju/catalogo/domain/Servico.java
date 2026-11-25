@@ -69,6 +69,15 @@ public class Servico {
     @Column(name = "conteudo_detalhes_json", columnDefinition = "TEXT")
     private String conteudoDetalhesJson;
 
+    @Column(name = "categoria_slug", length = 64)
+    private String categoriaSlug;
+
+    @Column(name = "categoria_nome", length = 128)
+    private String categoriaNome;
+
+    @Column(name = "categoria_descricao", columnDefinition = "TEXT")
+    private String categoriaDescricao;
+
     public Servico() {
     }
 
@@ -107,6 +116,13 @@ public class Servico {
         this.aplicabilidadeDescricao = aplicabilidadeDescricao;
         this.limitesOrientacao = limitesOrientacao;
         this.conteudoDetalhesJson = conteudoDetalhesJson;
+        return this;
+    }
+
+    public Servico comCategoria(String categoriaSlug, String categoriaNome, String categoriaDescricao) {
+        this.categoriaSlug = categoriaSlug;
+        this.categoriaNome = categoriaNome;
+        this.categoriaDescricao = categoriaDescricao;
         return this;
     }
 
@@ -228,6 +244,30 @@ public class Servico {
 
     public void setConteudoDetalhesJson(String conteudoDetalhesJson) {
         this.conteudoDetalhesJson = conteudoDetalhesJson;
+    }
+
+    public String getCategoriaSlug() {
+        return categoriaSlug;
+    }
+
+    public void setCategoriaSlug(String categoriaSlug) {
+        this.categoriaSlug = categoriaSlug;
+    }
+
+    public String getCategoriaNome() {
+        return categoriaNome;
+    }
+
+    public void setCategoriaNome(String categoriaNome) {
+        this.categoriaNome = categoriaNome;
+    }
+
+    public String getCategoriaDescricao() {
+        return categoriaDescricao;
+    }
+
+    public void setCategoriaDescricao(String categoriaDescricao) {
+        this.categoriaDescricao = categoriaDescricao;
     }
 
     @Override

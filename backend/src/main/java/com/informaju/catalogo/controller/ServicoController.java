@@ -4,7 +4,9 @@ import com.informaju.catalogo.dto.BuscaServicosResponse;
 import com.informaju.catalogo.dto.DetalheServicoResponse;
 import com.informaju.catalogo.dto.NecessidadeBuscaRequest;
 import com.informaju.catalogo.dto.NecessidadeBuscaResponse;
+import com.informaju.catalogo.dto.OrientacaoLinguagemSimplesResponse;
 import com.informaju.catalogo.service.DescobertaNecessidadeService;
+import com.informaju.catalogo.service.OrientacaoLinguagemSimplesService;
 import com.informaju.catalogo.service.ServicoService;
 import com.informaju.common.api.ApiResponse;
 import com.informaju.common.exception.ContratoException;
@@ -35,17 +37,20 @@ import java.util.UUID;
 @RequestMapping("/api/v1/servicos")
 public class ServicoController {
 
-    private static final Set<String> PARAMETROS_PERMITIDOS_BUSCA = Set.of("termo", "pagina", "tamanhoPagina");
+    private static final Set<String> PARAMETROS_PERMITIDOS_BUSCA = Set.of("termo", "categoria", "pagina", "tamanhoPagina");
 
     private final ServicoService servicoService;
     private final DescobertaNecessidadeService descobertaNecessidadeService;
+    private final OrientacaoLinguagemSimplesService orientacaoLinguagemSimplesService;
 
     public ServicoController(
         ServicoService servicoService,
-        DescobertaNecessidadeService descobertaNecessidadeService
+        DescobertaNecessidadeService descobertaNecessidadeService,
+        OrientacaoLinguagemSimplesService orientacaoLinguagemSimplesService
     ) {
         this.servicoService = Objects.requireNonNull(servicoService, "servicoService é obrigatório");
         this.descobertaNecessidadeService = Objects.requireNonNull(descobertaNecessidadeService, "descobertaNecessidadeService é obrigatório");
+        this.orientacaoLinguagemSimplesService = Objects.requireNonNull(orientacaoLinguagemSimplesService, "orientacaoLinguagemSimplesService é obrigatório");
     }
 
     /**
@@ -54,13 +59,15 @@ public class ServicoController {
     @GetMapping
     public ResponseEntity<BuscaServicosResponse> buscarServicos(
         @RequestParam(name = "termo", required = false) String termo,
+        @RequestParam(name = "categoria", required = false) String categoria,
         @RequestParam(name = "pagina", required = false, defaultValue = "1") Integer pagina,
         @RequestParam(name = "tamanhoPagina", required = false, defaultValue = "20") Integer tamanhoPagina,
         HttpServletRequest request
     ) {
         validarParametrosPermitidos(request, PARAMETROS_PERMITIDOS_BUSCA);
 
-        if (termo == null) {
+        boolean semCategoria = categoria == null || categoria.isBlank();
+        if (semCategoria && termo == null) {
             throw new ContratoException(
                 HttpStatus.UNPROCESSABLE_ENTITY,
                 "TERMO_OBRIGATORIO",
@@ -70,7 +77,7 @@ public class ServicoController {
         }
 
         String requestId = resolverRequestId(request);
-        BuscaServicosResponse response = servicoService.buscarServicos(termo, pagina, tamanhoPagina, requestId);
+        BuscaServicosResponse response = servicoService.buscarServicos(termo, categoria, pagina, tamanhoPagina, requestId);
 
         return responderSemCache(response);
     }
@@ -110,6 +117,21 @@ public class ServicoController {
         DetalheServicoResponse response = servicoService.buscarDetalhePorId(servicoId, requestId);
 
         return responderSemCache(response);
+    }
+
+    /**
+     * Endpoint público de orientação em linguagem simples com IA e fallback estruturado (Onda 5 MVP-12):
+     * POST /api/v1/servicos/{servicoId}/linguagem-simples
+     */
+    @PostMapping("/{servicoId}/linguagem-simples")
+    public ResponseEntity<ApiResponse<OrientacaoLinguagemSimplesResponse>> gerarOrientacaoLinguagemSimples(
+        @PathVariable("servicoId") String servicoId,
+        HttpServletRequest request
+    ) {
+        validarSemParametrosQuery(request);
+
+        OrientacaoLinguagemSimplesResponse response = orientacaoLinguagemSimplesService.gerarOrientacao(servicoId);
+        return responderSemCache(ApiResponse.ok(response));
     }
 
     private void validarParametrosPermitidos(HttpServletRequest request, Set<String> permitidos) {

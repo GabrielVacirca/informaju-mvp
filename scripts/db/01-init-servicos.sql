@@ -18,7 +18,10 @@ CREATE TABLE IF NOT EXISTS servicos (
     explicacao TEXT,
     aplicabilidade_descricao TEXT,
     limites_orientacao TEXT,
-    conteudo_detalhes_json TEXT
+    conteudo_detalhes_json TEXT,
+    categoria_slug VARCHAR(64),
+    categoria_nome VARCHAR(128),
+    categoria_descricao TEXT
 );
 
 -- Índices Trigram para busca textual tolerante a trechos
