@@ -4,18 +4,28 @@ import com.informaju.catalogo.domain.Servico;
 import com.informaju.catalogo.dto.CategoriaResumoDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Repositório Spring Data JPA para serviços públicos.
  */
 @Repository
 public interface ServicoRepository extends JpaRepository<Servico, String> {
+
+    @Override
+    @EntityGraph(attributePaths = {"orgao", "categoria"})
+    Optional<Servico> findById(String id);
+
+    @Override
+    @EntityGraph(attributePaths = {"orgao", "categoria"})
+    List<Servico> findAll();
 
     /**
      * Busca serviços públicos por trecho no nome ou explicação normalizada,
@@ -32,6 +42,8 @@ public interface ServicoRepository extends JpaRepository<Servico, String> {
     @Query(
         value = """
             SELECT s FROM Servico s
+            JOIN FETCH s.orgao
+            LEFT JOIN FETCH s.categoria
             WHERE s.nomeNormalizado LIKE %:termo% OR s.explicacaoNormalizada LIKE %:termo%
             ORDER BY CASE
                 WHEN s.nomeNormalizado = :termo THEN 1
@@ -52,15 +64,15 @@ public interface ServicoRepository extends JpaRepository<Servico, String> {
      */
     @Query("""
         SELECT new com.informaju.catalogo.dto.CategoriaResumoDto(
-            s.categoriaSlug,
-            MAX(s.categoriaNome),
-            MAX(s.categoriaDescricao),
+            c.slug,
+            c.nome,
+            c.descricao,
             COUNT(s)
         )
         FROM Servico s
-        WHERE s.categoriaSlug IS NOT NULL AND s.categoriaSlug <> ''
-        GROUP BY s.categoriaSlug
-        ORDER BY MAX(s.categoriaNome) ASC, s.categoriaSlug ASC
+        JOIN s.categoria c
+        GROUP BY c.slug, c.nome, c.descricao
+        ORDER BY c.nome ASC, c.slug ASC
     """)
     List<CategoriaResumoDto> listarCategoriasPublicadas();
 
@@ -70,12 +82,14 @@ public interface ServicoRepository extends JpaRepository<Servico, String> {
     @Query(
         value = """
             SELECT s FROM Servico s
-            WHERE s.categoriaSlug = :categoriaSlug
+            JOIN FETCH s.orgao
+            JOIN FETCH s.categoria c
+            WHERE c.slug = :categoriaSlug
             ORDER BY s.nomeNormalizado ASC, s.id ASC
         """,
         countQuery = """
             SELECT COUNT(s) FROM Servico s
-            WHERE s.categoriaSlug = :categoriaSlug
+            WHERE s.categoria.slug = :categoriaSlug
         """
     )
     Page<Servico> buscarPorCategoria(@Param("categoriaSlug") String categoriaSlug, Pageable pageable);
@@ -86,7 +100,9 @@ public interface ServicoRepository extends JpaRepository<Servico, String> {
     @Query(
         value = """
             SELECT s FROM Servico s
-            WHERE s.categoriaSlug = :categoriaSlug
+            JOIN FETCH s.orgao
+            JOIN FETCH s.categoria c
+            WHERE c.slug = :categoriaSlug
               AND (s.nomeNormalizado LIKE %:termo% OR s.explicacaoNormalizada LIKE %:termo%)
             ORDER BY CASE
                 WHEN s.nomeNormalizado = :termo THEN 1
@@ -96,7 +112,7 @@ public interface ServicoRepository extends JpaRepository<Servico, String> {
         """,
         countQuery = """
             SELECT COUNT(s) FROM Servico s
-            WHERE s.categoriaSlug = :categoriaSlug
+            WHERE s.categoria.slug = :categoriaSlug
               AND (s.nomeNormalizado LIKE %:termo% OR s.explicacaoNormalizada LIKE %:termo%)
         """
     )

@@ -2,9 +2,10 @@ package com.informaju.catalogo.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import java.time.Instant;
@@ -12,6 +13,7 @@ import java.util.Objects;
 
 /**
  * Entidade JPA representativa de um Serviço Público publicado no catálogo.
+ * Relaciona-se de forma normalizada (3FN) com {@link Orgao} e {@link Categoria}.
  */
 @Entity
 @Table(name = "servicos")
@@ -36,15 +38,13 @@ public class Servico {
     @Column(name = "explicacao_normalizada", columnDefinition = "TEXT", nullable = false)
     private String explicacaoNormalizada;
 
-    @Column(name = "orgao_id", length = 128, nullable = false)
-    private String orgaoId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "orgao_id", nullable = false)
+    private Orgao orgao;
 
-    @Column(name = "orgao_nome", length = 255, nullable = false)
-    private String orgaoNome;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "orgao_esfera", length = 32, nullable = false)
-    private EsferaGoverno orgaoEsfera;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "categoria_slug")
+    private Categoria categoria;
 
     @Column(name = "publicada_em", nullable = false)
     private Instant publicadaEm;
@@ -69,32 +69,37 @@ public class Servico {
     @Column(name = "conteudo_detalhes_json", columnDefinition = "TEXT")
     private String conteudoDetalhesJson;
 
-    @Column(name = "categoria_slug", length = 64)
-    private String categoriaSlug;
-
-    @Column(name = "categoria_nome", length = 128)
-    private String categoriaNome;
-
-    @Column(name = "categoria_descricao", columnDefinition = "TEXT")
-    private String categoriaDescricao;
-
     public Servico() {
     }
 
     public Servico(String id, String versaoPublicadaId, String nome, String nomeNormalizado,
-                   String explicacaoBreve, String explicacaoNormalizada, String orgaoId,
-                   String orgaoNome, EsferaGoverno orgaoEsfera, Instant publicadaEm, Instant criadoEm) {
+                   String explicacaoBreve, String explicacaoNormalizada, Orgao orgao,
+                   Instant publicadaEm, Instant criadoEm) {
         this.id = id;
         this.versaoPublicadaId = versaoPublicadaId;
         this.nome = nome;
         this.nomeNormalizado = nomeNormalizado;
         this.explicacaoBreve = explicacaoBreve;
         this.explicacaoNormalizada = explicacaoNormalizada;
-        this.orgaoId = orgaoId;
-        this.orgaoNome = orgaoNome;
-        this.orgaoEsfera = orgaoEsfera;
+        this.orgao = orgao;
         this.publicadaEm = publicadaEm;
         this.criadoEm = criadoEm;
+    }
+
+    public Servico(String id, String versaoPublicadaId, String nome, String nomeNormalizado,
+                   String explicacaoBreve, String explicacaoNormalizada, String orgaoId,
+                   String orgaoNome, EsferaGoverno orgaoEsfera, Instant publicadaEm, Instant criadoEm) {
+        this(
+            id,
+            versaoPublicadaId,
+            nome,
+            nomeNormalizado,
+            explicacaoBreve,
+            explicacaoNormalizada,
+            new Orgao(orgaoId, orgaoNome, orgaoEsfera),
+            publicadaEm,
+            criadoEm
+        );
     }
 
     public Servico(String id, String versaoPublicadaId, String nome, String nomeNormalizado,
@@ -119,10 +124,17 @@ public class Servico {
         return this;
     }
 
+    public Servico comCategoria(Categoria categoria) {
+        this.categoria = categoria;
+        return this;
+    }
+
     public Servico comCategoria(String categoriaSlug, String categoriaNome, String categoriaDescricao) {
-        this.categoriaSlug = categoriaSlug;
-        this.categoriaNome = categoriaNome;
-        this.categoriaDescricao = categoriaDescricao;
+        if (categoriaSlug == null || categoriaSlug.isBlank()) {
+            this.categoria = null;
+        } else {
+            this.categoria = new Categoria(categoriaSlug, categoriaNome, categoriaDescricao);
+        }
         return this;
     }
 
@@ -174,28 +186,53 @@ public class Servico {
         this.explicacaoNormalizada = explicacaoNormalizada;
     }
 
+    public Orgao getOrgao() {
+        return orgao;
+    }
+
+    public void setOrgao(Orgao orgao) {
+        this.orgao = orgao;
+    }
+
     public String getOrgaoId() {
-        return orgaoId;
+        return orgao != null ? orgao.getId() : null;
     }
 
     public void setOrgaoId(String orgaoId) {
-        this.orgaoId = orgaoId;
+        if (this.orgao == null) {
+            this.orgao = new Orgao();
+        }
+        this.orgao.setId(orgaoId);
     }
 
     public String getOrgaoNome() {
-        return orgaoNome;
+        return orgao != null ? orgao.getNome() : null;
     }
 
     public void setOrgaoNome(String orgaoNome) {
-        this.orgaoNome = orgaoNome;
+        if (this.orgao == null) {
+            this.orgao = new Orgao();
+        }
+        this.orgao.setNome(orgaoNome);
     }
 
     public EsferaGoverno getOrgaoEsfera() {
-        return orgaoEsfera;
+        return orgao != null ? orgao.getEsfera() : null;
     }
 
     public void setOrgaoEsfera(EsferaGoverno orgaoEsfera) {
-        this.orgaoEsfera = orgaoEsfera;
+        if (this.orgao == null) {
+            this.orgao = new Orgao();
+        }
+        this.orgao.setEsfera(orgaoEsfera);
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
     }
 
     public Instant getPublicadaEm() {
@@ -247,27 +284,40 @@ public class Servico {
     }
 
     public String getCategoriaSlug() {
-        return categoriaSlug;
+        return categoria != null ? categoria.getSlug() : null;
     }
 
     public void setCategoriaSlug(String categoriaSlug) {
-        this.categoriaSlug = categoriaSlug;
+        if (categoriaSlug == null) {
+            this.categoria = null;
+            return;
+        }
+        if (this.categoria == null) {
+            this.categoria = new Categoria();
+        }
+        this.categoria.setSlug(categoriaSlug);
     }
 
     public String getCategoriaNome() {
-        return categoriaNome;
+        return categoria != null ? categoria.getNome() : null;
     }
 
     public void setCategoriaNome(String categoriaNome) {
-        this.categoriaNome = categoriaNome;
+        if (this.categoria == null) {
+            this.categoria = new Categoria();
+        }
+        this.categoria.setNome(categoriaNome);
     }
 
     public String getCategoriaDescricao() {
-        return categoriaDescricao;
+        return categoria != null ? categoria.getDescricao() : null;
     }
 
     public void setCategoriaDescricao(String categoriaDescricao) {
-        this.categoriaDescricao = categoriaDescricao;
+        if (this.categoria == null) {
+            this.categoria = new Categoria();
+        }
+        this.categoria.setDescricao(categoriaDescricao);
     }
 
     @Override

@@ -38,4 +38,6 @@ Desktop.ini
 .playwright-mcp/
 tmp/
 .superpowers/
+.opencode/
+opencode.json
 

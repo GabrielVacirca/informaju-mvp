@@ -88,6 +88,14 @@ flutter run -d chrome --dart-define=INFORMAJU_API_BASE_URL=http://localhost:8080
 
 O cliente também aceita `INFORMAJU_WEB_ORIGIN` com o endereço da Web React, para incluir links da aplicação no compartilhamento. Para links úteis a outro aparelho na rede, use o IP do computador, não `localhost`.
 
-Este checkout não contém a pasta `mobile/android`; não há receita de APK a partir de um clone limpo nesta entrega. Em um projeto Android já preparado, o emulador padrão acessa a máquina hospedeira por `10.0.2.2`; um aparelho físico usa o IPv4 do computador e a porta da API. Isso não é necessário para testar a Web em um celular.
+Para executar no **emulador Android** (que acessa o computador hospedeiro por `10.0.2.2`) ou gerar um **APK** para instalar em celular físico na mesma rede Wi-Fi (exige JDK 17–21 e Android SDK configurados):
+
+```bash
+# Emulador Android
+flutter run -d android --dart-define=INFORMAJU_API_BASE_URL=http://10.0.2.2:8080/api/v1
+
+# Gerar APK apontando para a API na rede local
+flutter build apk --release --dart-define=INFORMAJU_API_BASE_URL=http://IP_DO_COMPUTADOR:8080/api/v1
+```
 
 Para desenvolvimento sem containers na aplicação, consulte o [manual da equipe](docs/development/MANUAL-DE-DESENVOLVIMENTO.md). A configuração nativa de banco do backend usa `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD` no **ambiente do processo Java**; o `.env.example` da raiz destina-se ao Docker Compose.
