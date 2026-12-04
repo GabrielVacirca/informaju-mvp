@@ -1,6 +1,14 @@
 -- Script de Seed para Homologação e Demonstração da Feature 02 e Onda 2 (Detalhes do Serviço)
 -- Serviço oficial: Atendimento Social no CRAS (SEMFAS - Aracaju/SE)
 
+INSERT INTO orgaos (id, nome, esfera) VALUES (
+    'org-semfas-aju',
+    'Secretaria Municipal da Assistência Social (SEMFAS)',
+    'MUNICIPAL'
+) ON CONFLICT (id) DO UPDATE SET
+    nome = EXCLUDED.nome,
+    esfera = EXCLUDED.esfera;
+
 INSERT INTO servicos (
     id,
     versao_publicada_id,
@@ -9,8 +17,6 @@ INSERT INTO servicos (
     explicacao_breve,
     explicacao_normalizada,
     orgao_id,
-    orgao_nome,
-    orgao_esfera,
     publicada_em,
     criado_em,
     explicacao,
@@ -25,8 +31,6 @@ INSERT INTO servicos (
     'Apoio e acolhimento para famílias em vulnerabilidade social, cadastro em programas sociais e solicitação de auxílios em Aracaju.',
     'apoio e acolhimento para familias em vulnerabilidade social cadastro em programas sociais e solicitacao de auxilios em aracaju',
     'org-semfas-aju',
-    'Secretaria Municipal da Assistência Social (SEMFAS)',
-    'MUNICIPAL',
     '2026-10-14 10:00:00+00',
     CURRENT_TIMESTAMP,
     'O Centro de Referência de Assistência Social (CRAS) é a porta de entrada para os serviços sociais do município. Nele, a família pode se inscrever ou atualizar o Cadastro Único (CadÚnico), solicitar auxílios e receber acompanhamento com assistentes sociais.',
@@ -158,8 +162,6 @@ ON CONFLICT (id) DO UPDATE SET
     explicacao_breve = EXCLUDED.explicacao_breve,
     explicacao_normalizada = EXCLUDED.explicacao_normalizada,
     orgao_id = EXCLUDED.orgao_id,
-    orgao_nome = EXCLUDED.orgao_nome,
-    orgao_esfera = EXCLUDED.orgao_esfera,
     publicada_em = EXCLUDED.publicada_em,
     explicacao = EXCLUDED.explicacao,
     aplicabilidade_descricao = EXCLUDED.aplicabilidade_descricao,

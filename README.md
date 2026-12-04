@@ -54,8 +54,8 @@ flowchart LR
 | --- | --- |
 | Web | React 19, TypeScript, Vite e Tailwind CSS. O Nginx serve a aplicação e encaminha as chamadas à API no Docker. |
 | Mobile | Flutter e Dart. O cliente consome a mesma API da Web. |
-| Backend | Monólito modular em Java 21, Spring Boot 3.4.3 e Spring Data JPA/Hibernate. |
-| Dados | PostgreSQL 18 com `pg_trgm` para busca por trechos. Scripts SQL preparam o catálogo inicial. |
+| Backend | Monólito modular em Java 21, Spring Boot 3.4.3 e Spring Data JPA/Hibernate (arquitetura MVC com entidades normalizadas). |
+| Dados | PostgreSQL 18 normalizado em 3FN (`orgaos`, `categorias` e `servicos` com chaves estrangeiras) e extensão `pg_trgm` para busca por trechos. Scripts SQL preparam o catálogo inicial. |
 | IA | Integração com o Google Gemini no backend. As recomendações são limitadas ao catálogo e a orientação aponta para as fontes cadastradas. |
 
 **Decisões de projeto:** compartilhar a API entre os dois clientes evita duplicar as regras de catálogo; manter fontes e data visíveis ajuda a pessoa a conferir a orientação; ter alternativas à IA evita que uma falha do provedor impeça a consulta.

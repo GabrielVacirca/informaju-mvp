@@ -1,19 +1,30 @@
 -- =============================================================================
 -- Script de Seed Expandido para Testes de Usabilidade Humana (Pessoas 50+)
--- Adiciona serviços reais e confirmados de Aracaju para permitir validação
--- de busca textual, paginação (> 10 itens), filtros, canais (Onda 3) e detalhes.
+-- Adiciona órgãos municipais e serviços reais confirmados de Aracaju (modelo 3FN)
+-- para validação de busca textual, paginação (> 10 itens), filtros e canais.
 -- =============================================================================
+
+INSERT INTO orgaos (id, nome, esfera) VALUES
+    ('org-semfas-aju', 'Secretaria Municipal da Assistência Social (SEMFAS)', 'MUNICIPAL'),
+    ('org-smtt-aju', 'Superintendência Municipal de Transportes e Trânsito (SMTT)', 'MUNICIPAL'),
+    ('org-sms-aju', 'Secretaria Municipal da Saúde (SMS)', 'MUNICIPAL'),
+    ('org-semfaz-aju', 'Secretaria Municipal da Fazenda (SEMFAZ)', 'MUNICIPAL'),
+    ('org-emurb-aju', 'Empresa Municipal de Obras e Urbanização (EMURB)', 'MUNICIPAL'),
+    ('org-secesp-aju', 'Secretaria Municipal de Juventude e Esporte (SECESP)', 'MUNICIPAL')
+ON CONFLICT (id) DO UPDATE SET
+    nome = EXCLUDED.nome,
+    esfera = EXCLUDED.esfera;
 
 -- 1. Cartão de Estacionamento para Idoso (SMTT Aracaju)
 INSERT INTO servicos (
     id, versao_publicada_id, nome, nome_normalizado, explicacao_breve, explicacao_normalizada,
-    orgao_id, orgao_nome, orgao_esfera, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
+    orgao_id, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
 ) VALUES (
     'srv-estacionamento-idoso-01', 'ver-pub-2026-002',
     'Cartão de Estacionamento para Idoso', 'cartao de estacionamento para idoso',
     'Emissão de credencial oficial que garante o direito de estacionar em vagas reservadas para pessoas a partir de 60 anos em Aracaju.',
     'emissao de credencial oficial que garante o direito de estacionar em vagas reservadas para pessoas a partir de 60 anos em aracaju',
-    'org-smtt-aju', 'Superintendência Municipal de Transportes e Trânsito (SMTT)', 'MUNICIPAL',
+    'org-smtt-aju',
     '2026-10-15 09:00:00+00', CURRENT_TIMESTAMP,
     'A credencial de estacionamento para pessoa idosa é um documento padronizado nacionalmente, de uso pessoal e intransferível, que deve ser colocado no painel do veículo para uso de vagas demarcadas.',
     'Pessoas com 60 anos completos ou mais residentes em Aracaju/SE.',
@@ -110,13 +121,13 @@ INSERT INTO servicos (
 -- 2. Carteira da Pessoa Idosa / Passe Livre no Transporte Público (SEMFAS/SMTT)
 INSERT INTO servicos (
     id, versao_publicada_id, nome, nome_normalizado, explicacao_breve, explicacao_normalizada,
-    orgao_id, orgao_nome, orgao_esfera, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
+    orgao_id, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
 ) VALUES (
     'srv-passe-livre-idoso-01', 'ver-pub-2026-003',
     'Passe Livre e Carteira da Pessoa Idosa', 'passe livre e carteira da pessoa idosa',
     'Gratuidade no transporte público coletivo urbano para idosos a partir de 65 anos e interestadual para renda até 2 salários mínimos.',
     'gratuidade no transporte publico coletivo urbano para idosos a partir de 65 anos e interestadual para renda ate 2 salarios minimos',
-    'org-semfas-aju', 'Secretaria Municipal da Assistência Social (SEMFAS)', 'MUNICIPAL',
+    'org-semfas-aju',
     '2026-10-16 11:00:00+00', CURRENT_TIMESTAMP,
     'O benefício garante acesso gratuito aos ônibus municipais de Aracaju para pessoas a partir de 65 anos mediante apresentação de documento oficial, além da Carteira da Pessoa Idosa (federal) para viagens interestaduais gratuitas ou com 50% de desconto.',
     'Pessoas com 60 anos ou mais inscritas no Cadastro Único e idosos a partir de 65 anos.',
@@ -174,13 +185,13 @@ INSERT INTO servicos (
 -- 3. Vacinação para a Pessoa Idosa (SMS Aracaju)
 INSERT INTO servicos (
     id, versao_publicada_id, nome, nome_normalizado, explicacao_breve, explicacao_normalizada,
-    orgao_id, orgao_nome, orgao_esfera, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
+    orgao_id, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
 ) VALUES (
     'srv-vacinacao-idoso-01', 'ver-pub-2026-004',
     'Vacinação da Pessoa Idosa nas UBS', 'vacinacao da pessoa idosa nas ubs',
     'Aplicação gratuita de vacinas contra Gripe (Influenza), Covid-19, Pneumocócica e Tétano para idosos nas Unidades Básicas de Saúde.',
     'aplicacao gratuita de vacinas contra gripe influenza covid-19 pneumococica e tetano para idosos nas unidades basicas de saude',
-    'org-sms-aju', 'Secretaria Municipal da Saúde (SMS)', 'MUNICIPAL',
+    'org-sms-aju',
     '2026-10-18 08:30:00+00', CURRENT_TIMESTAMP,
     'O calendário nacional de vacinação do idoso protege contra doenças respiratórias e infecções graves. Todas as 45 Unidades Básicas de Saúde de Aracaju oferecem as doses sem necessidade de agendamento.',
     'Pessoas com 60 anos ou mais residentes em Aracaju.',
@@ -238,13 +249,13 @@ INSERT INTO servicos (
 -- 4. Farmácia Básica Municipal / Medicamentos Contínuos (SMS Aracaju)
 INSERT INTO servicos (
     id, versao_publicada_id, nome, nome_normalizado, explicacao_breve, explicacao_normalizada,
-    orgao_id, orgao_nome, orgao_esfera, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
+    orgao_id, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
 ) VALUES (
     'srv-farmacia-basica-01', 'ver-pub-2026-005',
     'Retirada de Medicamentos na Farmácia Básica', 'retirada de medicamentos na farmacia basica',
     'Dispensação gratuita de remédios essenciais para pressão, diabetes, colesterol e dores nas farmácias das UBS de Aracaju.',
     'dispensacao gratuita de remedios essenciais para pressao diabetes colesterol e dores nas farmacias das ubs de aracaju',
-    'org-sms-aju', 'Secretaria Municipal da Saúde (SMS)', 'MUNICIPAL',
+    'org-sms-aju',
     '2026-10-20 14:00:00+00', CURRENT_TIMESTAMP,
     'O Programa de Assistência Farmacêutica disponibiliza medicamentos da Relação Municipal de Medicamentos Essenciais (REMUME) para pacientes atendidos pelo Sistema Único de Saúde (SUS).',
     'Munícipes de Aracaju com receita médica válida prescrita no âmbito do SUS.',
@@ -302,13 +313,13 @@ INSERT INTO servicos (
 -- 5. Isenção de IPTU para Idosos e Aposentados (SEMFAZ Aracaju)
 INSERT INTO servicos (
     id, versao_publicada_id, nome, nome_normalizado, explicacao_breve, explicacao_normalizada,
-    orgao_id, orgao_nome, orgao_esfera, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
+    orgao_id, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
 ) VALUES (
     'srv-isencao-iptu-01', 'ver-pub-2026-006',
     'Isenção de IPTU para Aposentados e Idosos', 'isencao de iptu para aposentados e idosos',
     'Solicitação de benefício fiscal que isenta do pagamento de IPTU imóveis residenciais de pessoas idosas ou aposentadas com renda limitada.',
     'solicitacao de beneficio fiscal que isenta do pagamento de iptu imoveis residenciais de pessoas idosas ou aposentadas com renda limitada',
-    'org-semfaz-aju', 'Secretaria Municipal da Fazenda (SEMFAZ)', 'MUNICIPAL',
+    'org-semfaz-aju',
     '2026-10-22 10:00:00+00', CURRENT_TIMESTAMP,
     'A legislação tributária municipal prevê isenção do Imposto Predial e Territorial Urbano para proprietários de imóvel único, utilizado exclusivamente como residência familiar, cuja renda não ultrapasse o teto estabelecido em lei municipal.',
     'Aposentados, pensionistas e idosos com mais de 65 anos residentes em Aracaju.',
@@ -372,13 +383,13 @@ INSERT INTO servicos (
 -- 6. Centro de Convivência da Pessoa Idosa (SEMFAS Aracaju)
 INSERT INTO servicos (
     id, versao_publicada_id, nome, nome_normalizado, explicacao_breve, explicacao_normalizada,
-    orgao_id, orgao_nome, orgao_esfera, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
+    orgao_id, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
 ) VALUES (
     'srv-centro-convivencia-idoso-01', 'ver-pub-2026-007',
     'Centro de Convivência e Atividades para Idosos', 'centro de convivencia e atividades para idosos',
     'Espaço público com oficinas culturais, dança, artesanato, palestras e atividades físicas para socialização de pessoas idosas.',
     'espaco publico com oficinas culturais danca artesanato palestras e atividades fisicas para socializacao de pessoas idosas',
-    'org-semfas-aju', 'Secretaria Municipal da Assistência Social (SEMFAS)', 'MUNICIPAL',
+    'org-semfas-aju',
     '2026-10-23 15:30:00+00', CURRENT_TIMESTAMP,
     'Os Centros de Convivência fortalecem os vínculos comunitários e familiares, estimulando a autonomia e o envelhecimento ativo por meio de atividades lúdicas e recreativas.',
     'Pessoas a partir de 60 anos residentes em Aracaju.',
@@ -436,13 +447,13 @@ INSERT INTO servicos (
 -- 7. Atendimento Domiciliar de Saúde / Programa Melhor em Casa (SMS Aracaju)
 INSERT INTO servicos (
     id, versao_publicada_id, nome, nome_normalizado, explicacao_breve, explicacao_normalizada,
-    orgao_id, orgao_nome, orgao_esfera, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
+    orgao_id, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
 ) VALUES (
     'srv-atendimento-domiciliar-01', 'ver-pub-2026-008',
     'Atendimento Domiciliar de Saúde para Idosos Acamados', 'atendimento domiciliar de saude para idosos acamados',
     'Visitas médicas, de enfermagem e fisioterapia em casa para idosos com limitação severa de locomoção em Aracaju.',
     'visitas medicas de enfermagem e fisioterapia em casa para idosos com limitacao severa de locomocao em aracaju',
-    'org-sms-aju', 'Secretaria Municipal da Saúde (SMS)', 'MUNICIPAL',
+    'org-sms-aju',
     '2026-10-24 16:00:00+00', CURRENT_TIMESTAMP,
     'O serviço de Atenção Domiciliar garante assistência médica e multidisciplinar contínua para pessoas idosas que não têm condições físicas de comparecer à Unidade Básica de Saúde.',
     'Idosos acamados ou com mobilidade restrita cadastrados na rede municipal de saúde de Aracaju.',
@@ -499,13 +510,13 @@ INSERT INTO servicos (
 -- 8. Cadastro Único (CadÚnico) - Inscrição e Atualização (SEMFAS Aracaju)
 INSERT INTO servicos (
     id, versao_publicada_id, nome, nome_normalizado, explicacao_breve, explicacao_normalizada,
-    orgao_id, orgao_nome, orgao_esfera, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
+    orgao_id, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
 ) VALUES (
     'srv-cadunico-aracaju-01', 'ver-pub-2026-009',
     'Cadastro Único (CadÚnico) - Atualização e Inscrição', 'cadastro unico cadunico atualizacao e inscricao',
     'Inscrição e atualização obrigatória para famílias de baixa renda acessarem Bolsa Família, BPC/LOAS e Tarifa Social de Energia.',
     'inscricao e atualizacao obrigatoria para familias de baixa renda acessarem bolsa familia bpc loas e tarifa social de energia',
-    'org-semfas-aju', 'Secretaria Municipal da Assistência Social (SEMFAS)', 'MUNICIPAL',
+    'org-semfas-aju',
     '2026-10-25 10:00:00+00', CURRENT_TIMESTAMP,
     'O Cadastro Único reúne informações sobre as famílias brasileiras em situação de vulnerabilidade, sendo a principal porta de entrada para mais de 30 programas sociais federais, estaduais e municipais.',
     'Famílias com renda mensal de até meio salário mínimo por pessoa que residem em Aracaju.',
@@ -563,13 +574,13 @@ INSERT INTO servicos (
 -- 9. Iluminação Pública e Reparo de Lâmpadas (EMURB Aracaju)
 INSERT INTO servicos (
     id, versao_publicada_id, nome, nome_normalizado, explicacao_breve, explicacao_normalizada,
-    orgao_id, orgao_nome, orgao_esfera, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
+    orgao_id, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
 ) VALUES (
     'srv-iluminacao-publica-01', 'ver-pub-2026-010',
     'Solicitação de Reparo de Iluminação Pública', 'solicitacao de reparo de iluminacao publica',
     'Pedido de conserto e substituição de lâmpadas apagadas ou com defeito em postes das ruas de Aracaju.',
     'pedido de conserto e substituicao de lampadas apagadas ou com defeito em postes das ruas de aracaju',
-    'org-emurb-aju', 'Empresa Municipal de Obras e Urbanização (EMURB)', 'MUNICIPAL',
+    'org-emurb-aju',
     '2026-10-26 12:00:00+00', CURRENT_TIMESTAMP,
     'Serviço destinado à manutenção da rede de iluminação das vias públicas e praças de Aracaju, promovendo segurança e visibilidade para a comunidade.',
     'Moradores de qualquer bairro ou povoado do município de Aracaju.',
@@ -626,13 +637,13 @@ INSERT INTO servicos (
 -- 10. Balcão de Orientação Jurídica e Direitos da Pessoa Idosa (SEMFAS)
 INSERT INTO servicos (
     id, versao_publicada_id, nome, nome_normalizado, explicacao_breve, explicacao_normalizada,
-    orgao_id, orgao_nome, orgao_esfera, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
+    orgao_id, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
 ) VALUES (
     'srv-orientacao-juridica-idoso-01', 'ver-pub-2026-011',
     'Orientação Jurídica e Proteção à Pessoa Idosa', 'orientacao juridica e protecao a pessoa idosa',
     'Apoio jurídico, mediação de conflitos familiares e denúncias de violência contra idosos através do CREAS em Aracaju.',
     'apoio juridico mediacao de conflitos familiares e denuncias de violencia contra idosos atraves do creas em aracaju',
-    'org-semfas-aju', 'Secretaria Municipal da Assistência Social (SEMFAS)', 'MUNICIPAL',
+    'org-semfas-aju',
     '2026-10-27 14:00:00+00', CURRENT_TIMESTAMP,
     'O Centro de Referência Especializado de Assistência Social (CREAS) oferece acolhimento psicológico e orientação jurídica para idosos vítimas de negligência, violência financeira ou maus-tratos.',
     'Pessoas idosas em situação de violação de direitos ou familiares em busca de mediação.',
@@ -689,13 +700,13 @@ INSERT INTO servicos (
 -- 11. Serviço de Demonstração de Ausência Conhecida (RN-05) - Sem Dados Confirmados
 INSERT INTO servicos (
     id, versao_publicada_id, nome, nome_normalizado, explicacao_breve, explicacao_normalizada,
-    orgao_id, orgao_nome, orgao_esfera, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
+    orgao_id, publicada_em, criado_em, explicacao, aplicabilidade_descricao, limites_orientacao, conteudo_detalhes_json
 ) VALUES (
     'srv-demonstracao-ausencia-01', 'ver-pub-2026-012',
     'Oficinas de Inclusão Digital da Terceira Idade', 'oficinas de inclusao digital da terceira idade',
     'Cursos práticos de uso de celular, WhatsApp e internet para idosos em telecentros comunitários.',
     'cursos praticos de uso de celular whatsapp e internet para idosos em telecentros comunitarios',
-    'org-secesp-aju', 'Secretaria Municipal de Juventude e Esporte (SECESP)', 'MUNICIPAL',
+    'org-secesp-aju',
     '2026-10-28 09:00:00+00', CURRENT_TIMESTAMP,
     'Serviço pedagógico gratuito voltado à alfabetização digital de pessoas 50+, ensinando o uso seguro de smartphones, aplicativos de mensagens e portais de serviços públicos.',
     'Pessoas com 50 anos ou mais domiciliadas em Aracaju.',

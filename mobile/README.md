@@ -18,7 +18,7 @@ Aplicativo móvel do **InformAju — Guia de Serviços Públicos em Aracaju**, d
 
 ## Execute e verifique
 
-O [guia de execução local](../GUIA-EXECUCAO-LOCAL.md#6-flutter-e-desenvolvimento) explica como subir a API Docker e rodar o cliente Flutter no Chrome, incluindo a configuração opcional de `INFORMAJU_WEB_ORIGIN` para links compartilhados. Este checkout não contém o projeto nativo `android/`; a geração de APK não faz parte da instalação documentada.
+O [guia de execução local](../GUIA-EXECUCAO-LOCAL.md#6-flutter-e-desenvolvimento) explica como subir a API Docker e rodar o cliente Flutter no Chrome, em emulador Android (`mobile/android` incluído) ou gerar APK para rede local, incluindo a configuração opcional de `INFORMAJU_WEB_ORIGIN` para links compartilhados.
 
 ```bash
 cd mobile
