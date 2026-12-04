@@ -21,6 +21,7 @@
 | Implementação Backend, Web e Mobile | `backend/`, `frontend-web/` e `mobile/` |
 | Regras para uso de IA pela equipe | `docs/development/CONTEXTO-PARA-IAS-E-ACORDO-DE-TRABALHO.md` |
 | Identidade e handoff visual | `docs/entrega/InformAju-handoff/` |
+| Estudo de viabilidade e planilha financeira | `docs/entrega/viabilidade-2026-10-21/` |
 | Pitch do MVP Canvas | `docs/apresentacao/` |
 | Landing page e código React | `fontes-originais/Projeto MVP 4 Periodo/Docs/Landing Page InformAju/Projeto/InformAju-Landing-Page/` |
 

@@ -1,0 +1,29 @@
+# Normalização automática de texto
+* text=auto
+
+# Scripts Unix, containers e wrappers sempre em LF (evita falha no Docker/Alpine em clones Windows)
+*.sh text eol=lf
+**/mvnw text eol=lf
+**/.mvn/wrapper/maven-wrapper.properties text eol=lf
+**/Dockerfile text eol=lf
+**/nginx.conf text eol=lf
+*.sql text eol=lf
+
+# Scripts Windows em CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Arquivos binários explícitos
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.zip binary
+*.mp4 binary
+*.jar binary
+*.bundle binary
